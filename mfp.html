@@ -233,13 +233,14 @@ var FUNDED_MAX = 10, EVAL_MAX = 100, WEEKS = 48, DAYS = 6, RUNS = 4000, SAFE = 0
 // $158.66 and MFP failed the account. The bot now sizes a trade for a stop 8 points worse (slip: 8: a 5K stop loses $125)
 // and ends an account whose room is under 35% of a full stop (minShare).
 var MFP_PACE = [7,19,19,23,24,15,8,23,14,12,12,13,7,23,24,20,24,18,9,16,19,24,16,18,7,17,11,9,15,6,2,8,10,14,14,14,7,16,21,17,17,11,9,8,14,12,9,11,6,12,8,8,4,5,13,10,15,9,9,6,11,12,13,13,8,7,13,16,16,17,12,3,13,9,12,9,11,5,10,10,21,25,15,6,12,16,18,23,15,12,11,17,14,25,20,8,13,22,24,27,19,11,21,25];
+// Prices: MFP's list prices, read on its site 29 Nov 2026 (the owner: "Yes, list prices"; its sale is limited supply)
 var BUILDS = [
-  { name: 'Elite 5K · 10% · 5% · 3% · 80%', size: 5000, dd: 0.05, dl: 0.03, tg: [0.10], split: 0.80, price: 36, tries: 1, frr: 2, pace: MFP_PACE, slip: 8, minShare: 0.35, dlKeep: 0.9429, pick: true, feeSide: 0.000025, maxLev: 40, minClaim: 50, fundedMax: 20, evalMax: 20, twin: { go: true, tries: 2, stat: [0.2388, 177.9, 7.06] }, stat: [0.3198, 183.7, 3.03] },
-  { name: 'Elite 10K · 10% · 5% · 3% · 80%', size: 10000, dd: 0.05, dl: 0.03, tg: [0.10], split: 0.80, price: 71, tries: 1, frr: 2, pace: MFP_PACE, slip: 8, minShare: 0.35, dlKeep: 0.9429, feeSide: 0.000025, maxLev: 40, minClaim: 100, fundedMax: 10, evalMax: 10, stat: [0.3198, 367.5, 3.03] },
-  { name: 'Elite 25K · 10% · 5% · 3% · 80%', size: 25000, dd: 0.05, dl: 0.03, tg: [0.10], split: 0.80, price: 186, tries: 1, slip: 8, minShare: 0.35, dlKeep: 0.9429, feeSide: 0.000025, maxLev: 40, minClaim: 250, fundedMax: 4, evalMax: 4, stat: [0.3196, 858, 3.79] },
-  { name: 'Elite 50K · 10% · 5% · 3% · 80%', size: 50000, dd: 0.05, dl: 0.03, tg: [0.10], split: 0.80, price: 371, tries: 1, slip: 8, minShare: 0.35, dlKeep: 0.9429, feeSide: 0.000025, maxLev: 40, minClaim: 500, fundedMax: 2, evalMax: 2, stat: [0.3196, 1717, 3.79] },
-  { name: 'Signature 10K · 10% · 6% · 3% · 80%', size: 10000, dd: 0.06, dl: 0.03, tg: [0.10], split: 0.80, price: 65, tries: 1, feeSide: 0.00005, lock: true, minClaim: 600, fundedMax: 10, evalMax: 10, stat: [0.3416, 190.4, 3.65] },
-  { name: 'Select 10K · 9% · 3% · 3% · 80%', size: 10000, dd: 0.03, dl: 0.03, tg: [0.09], split: 0.80, price: 30, tries: 1, feeSide: 0.00005, lock: true, minClaim: 900, fundedMax: 10, evalMax: 10, stat: [0.225, 116.9, 1.82] }
+  { name: 'Elite 5K · 10% · 5% · 3% · 80%', size: 5000, dd: 0.05, dl: 0.03, tg: [0.10], split: 0.80, price: 49, tries: 1, frr: 2, pace: MFP_PACE, slip: 8, minShare: 0.35, dlKeep: 0.9429, pick: true, feeSide: 0.000025, maxLev: 40, minClaim: 50, fundedMax: 20, evalMax: 20, twin: { go: true, tries: 2, stat: [0.2388, 177.9, 7.06] }, stat: [0.3198, 183.7, 3.03] },
+  { name: 'Elite 10K · 10% · 5% · 3% · 80%', size: 10000, dd: 0.05, dl: 0.03, tg: [0.10], split: 0.80, price: 95, tries: 1, frr: 2, pace: MFP_PACE, slip: 8, minShare: 0.35, dlKeep: 0.9429, feeSide: 0.000025, maxLev: 40, minClaim: 100, fundedMax: 10, evalMax: 10, stat: [0.3198, 367.5, 3.03] },
+  { name: 'Elite 25K · 10% · 5% · 3% · 80%', size: 25000, dd: 0.05, dl: 0.03, tg: [0.10], split: 0.80, price: 249, tries: 1, slip: 8, minShare: 0.35, dlKeep: 0.9429, feeSide: 0.000025, maxLev: 40, minClaim: 250, fundedMax: 4, evalMax: 4, stat: [0.3196, 858, 3.79] },
+  { name: 'Elite 50K · 10% · 5% · 3% · 80%', size: 50000, dd: 0.05, dl: 0.03, tg: [0.10], split: 0.80, price: 495, tries: 1, slip: 8, minShare: 0.35, dlKeep: 0.9429, feeSide: 0.000025, maxLev: 40, minClaim: 500, fundedMax: 2, evalMax: 2, stat: [0.3196, 1717, 3.79] },
+  { name: 'Signature 10K · 10% · 6% · 3% · 80%', size: 10000, dd: 0.06, dl: 0.03, tg: [0.10], split: 0.80, price: 87, tries: 1, feeSide: 0.00005, lock: true, minClaim: 600, fundedMax: 10, evalMax: 10, stat: [0.3416, 190.4, 3.65] },
+  { name: 'Select 10K · 9% · 3% · 3% · 80%', size: 10000, dd: 0.03, dl: 0.03, tg: [0.09], split: 0.80, price: 40, tries: 1, feeSide: 0.00005, lock: true, minClaim: 900, fundedMax: 10, evalMax: 10, stat: [0.225, 116.9, 1.82] }
 ];
 // The days the market is shut all day (the owner, 28 Nov 2026: "do all edits we did", the G1 and V2 tabs' holidays): CME's index
 // futures, which our signals and NAS100 follow, close on Christmas, New Year and Good Friday. No trade, eval or payout day falls on
@@ -452,6 +453,10 @@ function vestPlan(b, st, opp, runs, weeks){
 // the size this page plans with: evals open, funded open, and Paid = evals bought since the feed began x the eval price.
 // Anything not exactly as expected is no feed (null), and the boxes stay typed. MFP's API shows no payouts: Received is typed.
 var FEED_URL = 'https://raw.githubusercontent.com/3bdotrades/3bdotrades.github.io/track/mfp.json';                          // '' = no feed (this file); the MFP page has the address
+// The owner, 29 Nov 2026: "Yes, list prices" (MFP's sale, $36 / $71 / $186 / $371 for the Elite, is "Limited Supply"): the plan
+// buys at the list prices (BUILDS). The evals bought by then were bought on the sale: Paid counts the first n of a size at that
+// price (the feed had bought 20 5K and one 10K), the rest at the list price.
+var SALE_PAID = { 5000: { n: 20, at: 36 }, 10000: { n: 1, at: 71 } };
 function vestFeed(o, size, price, next){
   if (!o || o.v !== 1 || !o.counts || typeof o.at !== 'string' || !/^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ$/.test(o.at)) return null;
   var out = {}, ok = true;
@@ -463,7 +468,8 @@ function vestFeed(o, size, price, next){
   if (!ok) return null;
   var rc = o.counts.received, rv = rc && typeof rc === 'object' ? rc[size] : undefined;      // Received: only a feed that reads payouts has it
   if (rv !== undefined && (typeof rv !== 'number' || !isFinite(rv) || rv < 0 || rv > 1e8)) return null;
-  var res = { evals: out.evals, funded: out.funded, paid: Math.round(out.bought * price * 100) / 100, recv: rv === undefined ? null : Math.round(rv * 100) / 100, at: o.at };
+  var sp = SALE_PAID && SALE_PAID[size], paidAll = sp ? Math.min(out.bought, sp.n) * sp.at + Math.max(0, out.bought - sp.n) * price : out.bought * price;
+  var res = { evals: out.evals, funded: out.funded, paid: Math.round(paidAll * 100) / 100, recv: rv === undefined ? null : Math.round(rv * 100) / 100, at: o.at };
   // the evals the bot has finished, every size of the firm (the blend: vestBlend); none where the feed does not count them
   var pz = o.counts.passed, fz = o.counts.failed, pn = 0, fn = 0;
   if (pz && fz && typeof pz === 'object' && typeof fz === 'object'){
@@ -478,7 +484,7 @@ function vestFeed(o, size, price, next){
   }
   return res;
 }
-var VEST_SEED = { seats: 20, evals: 0, funded: 0, price: 36, paid: 0, recv: 0, pays: 0, evals2: 0, funded2: 0 };
+var VEST_SEED = { seats: 20, evals: 0, funded: 0, price: 49, paid: 0, recv: 0, pays: 0, evals2: 0, funded2: 0 };
 function vestClean(o){
   var fm = BUILDS[0].fundedMax || FUNDED_MAX, em = BUILDS[0].evalMax || EVAL_MAX;      // the planned build's own limits
   var p = {}, lim = { pays: [0, 99], seats: [Math.min(2, fm), Math.min(40, Math.max(fm, FUNDED_MAX))], evals: [0, em], funded: [0, fm], evals2: [0, em], funded2: [0, fm], price: [1, 5000], paid: [0, 1e8], recv: [0, 1e8] };
@@ -519,8 +525,6 @@ var BEST_READ = 'List prices, no promo code: Vest 23 Nov (its price feed) · Hyp
 // Vest's price feed (api-gateway.hz.vestmarkets.com/v3/payments/catalog, 23 Nov 2026): the 1-Step by drawdown 6/7/8%, target
 // 5/10/15/20%, split 70/80/90/95% (in that order), no daily loss limit; the Instant by size
 var BEST_VEST = {"5000":[110,120,150,160,70,75,90,100,60,70,80,85,45,50,60,70,130,150,180,190,90,110,130,140,75,85,110,120,65,70,85,90,160,180,210,220,110,130,150,160,95,110,130,140,80,90,110,120],"10000":[210,230,280,300,140,150,180,200,120,130,160,170,90,95,114,130,260,290,350,370,180,210,250,260,150,170,200,220,120,140,160,170,310,350,420,440,220,250,300,320,190,210,250,270,150,170,200,210],"25000":[510,580,690,730,350,375,450,500,290,330,400,420,230,250,300,340,630,720,860,910,450,510,610,640,380,430,510,540,310,350,420,440,760,870,1040,1100,550,630,750,790,470,530,640,670,380,440,520,550],"50000":[1000,1140,1370,1450,690,745,894,1000,570,660,790,830,460,495,594,660,1250,1420,1710,1800,880,1010,1210,1270,740,850,1020,1070,600,690,820,870,1500,1720,2060,2170,1090,1240,1490,1570,920,1050,1260,1330,760,860,1030,1090],"instant":{"500":10,"5000":200,"10000":400,"25000":1000,"50000":2000}};
-// MFP's list prices of the Elite 3% DLL 80% (its site, 29 Nov 2026: $36, $71, $186, $371 on its limited sale)
-var BEST_MFP = { 5000: 49, 10000: 95, 25000: 249, 50000: 495 };
 function bestProgs(){
   var K = function(x){ return x >= 1000 ? x / 1000 + 'K' : String(x); }, out = [], i, k;
   [5000, 10000, 25000, 50000].forEach(function(size){
@@ -546,7 +550,7 @@ function bestProgs(){
   for (k in BO) [5000, 10000, 25000, 50000, 100000].forEach(function(size, j){ var r = BO[k];
     [0.8, 0.9].forEach(function(sp, m){ out.push({ firm: 'Breakout', name: 'Breakout ' + k + ' ' + K(size) + ' ' + sp * 100 + '%', lev: 10, feeSide: 0.0002, b: { size: size, dd: r[1], dl: 0.03, tg: [r[0]], split: sp, price: r[2][j][m], minClaim: 50 / sp } }); }); });
   // MFP: the page's own Elite builds at their list prices
-  BUILDS.forEach(function(b){ if (/^Elite/.test(b.name) && BEST_MFP[b.size]) out.push({ firm: 'MFP', name: 'MFP ' + b.name.split(' · ')[0] + ' 3% DLL 80%', page: true, b: Object.assign({}, b, { price: BEST_MFP[b.size], next: null }) }); });
+  BUILDS.forEach(function(b){ if (/^Elite/.test(b.name)) out.push({ firm: 'MFP', name: 'MFP ' + b.name.split(' · ')[0] + ' 3% DLL 80%', page: true, b: Object.assign({}, b, { next: null }) }); });
   return out;
 }
 // one program at the bot's stop, n plays: vestBuild's figures (pass, funded, ev, roi)

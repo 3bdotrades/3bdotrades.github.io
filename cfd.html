@@ -442,6 +442,7 @@ function vestPlan(b, st, opp, runs, weeks){
 // the size this page plans with: evals open, funded open, and Paid = evals bought since the feed began x the eval price.
 // Anything not exactly as expected is no feed (null), and the boxes stay typed. MFP's API shows no payouts: Received is typed.
 var FEED_URL = '';                          // '' = no feed (this file); the MFP page has the address
+var SALE_PAID = null;                       // (the MFP page: the evals bought on MFP's sale)
 function vestFeed(o, size, price, next){
   if (!o || o.v !== 1 || !o.counts || typeof o.at !== 'string' || !/^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ$/.test(o.at)) return null;
   var out = {}, ok = true;
@@ -453,7 +454,8 @@ function vestFeed(o, size, price, next){
   if (!ok) return null;
   var rc = o.counts.received, rv = rc && typeof rc === 'object' ? rc[size] : undefined;      // Received: only a feed that reads payouts has it
   if (rv !== undefined && (typeof rv !== 'number' || !isFinite(rv) || rv < 0 || rv > 1e8)) return null;
-  var res = { evals: out.evals, funded: out.funded, paid: Math.round(out.bought * price * 100) / 100, recv: rv === undefined ? null : Math.round(rv * 100) / 100, at: o.at };
+  var sp = SALE_PAID && SALE_PAID[size], paidAll = sp ? Math.min(out.bought, sp.n) * sp.at + Math.max(0, out.bought - sp.n) * price : out.bought * price;
+  var res = { evals: out.evals, funded: out.funded, paid: Math.round(paidAll * 100) / 100, recv: rv === undefined ? null : Math.round(rv * 100) / 100, at: o.at };
   // the evals the bot has finished, every size of the firm (the blend: vestBlend); none where the feed does not count them
   var pz = o.counts.passed, fz = o.counts.failed, pn = 0, fn = 0;
   if (pz && fz && typeof pz === 'object' && typeof fz === 'object'){
