@@ -194,7 +194,7 @@ span.pick{cursor:default}
   <h2 id="jour-h" hidden>Journal</h2>
   <div class="wrap" id="jour" hidden></div>
 
-  <h2><span id="chart-h">Cash by week</span><span class="legend" aria-hidden="true"><span><i style="background:var(--in)"></i>Payouts in</span><span><i style="background:var(--out)"></i>Evals out</span><span><i class="line" style="background:var(--net)"></i>Running total</span><span id="lg-slide" title="The same plan from today with rates that start at the live ones and move a step toward chance each week, at chance alone in the last week" hidden><i class="line dash net"></i>Live to coin flip</span><span id="lg-coin" title="The same plan from today with every trade at chance (what the fleet's trade sizes give with no edge) instead of its live rates" hidden><i class="line dash"></i>Coin flip</span></span><label class="fresh" id="fresh-box" title="A start from nothing (G1: 21 Sep 2026, V2: 2 Nov 2026) at Lucid, FuturesElite, Topstep and Blue Guardian, this many evals kept open, every trade at chance" hidden><i></i>Fresh start, coin flip: evals <input id="fresh-n" type="number" min="1" max="200" step="1" inputmode="numeric"></label></h2>
+  <h2><span id="chart-h">Cash by week</span><span class="legend" aria-hidden="true"><span><i style="background:var(--in)"></i>Payouts in</span><span><i style="background:var(--out)"></i>Evals out</span><span><i class="line" style="background:var(--net)"></i>Running total</span><span id="lg-slide" title="The same plan from today with rates that start at the live ones and move a step toward chance each week, at chance alone in the last week" hidden><i class="line dash net"></i>Live to coin flip</span><span id="lg-coin" title="The same plan from today with every trade at chance (what the fleet's trade sizes give with no edge) instead of its live rates" hidden><i class="line dash"></i>Coin flip</span></span><label class="fresh" id="fresh-box" title="A start from nothing with this many evals kept open, every trade at chance" hidden><i></i>Fresh start, coin flip: evals <input id="fresh-n" type="number" min="1" max="200" step="1" inputmode="numeric"></label></h2>
   <div class="wrap chartcard"><div class="chartbox" id="chart" tabindex="0" role="img" aria-label="Weekly cash in and out with the running total and, for the weeks ahead, the same plan at coin-flip rates and at rates sliding from live to coin flip. Use the left and right arrow keys to read each week."></div></div>
   </div>
 </main>
@@ -1727,13 +1727,12 @@ function cashPast(){
 function itemText(e){ return e.firm + (e.kind === 'payout' ? ' payout +' : ' fee −') + money(e.amt); }
 // The chart's rows: the weeks of the history, then the weeks of the run on top of the cash so far. coin = the same run at
 // Chance rates (see coinFlip): each week of the run also gets its running total, from the same cash so far.
-function withHistory(res, coin, fresh, slide){
+function withHistory(res, coin, slide){
   var n = res.per.length, h = [], w0 = { out: 0, inn: 0, items: [] }, minT = 0, totOut = 0, totIn = 0, past = cashPast();
   function week(s){ var p = s.split('-'), d = new Date(+p[0], +p[1] - 1, +p[2]); return Math.floor(Math.round((d - START) / 864e5) / 7); }
   var ev = past.rows.map(function(a){ return { t: week(a[0]), firm: a[1], kind: a[2], amt: a[3] }; }).filter(function(e){ return e.t <= 0; });
   ev.forEach(function(e){ if (e.t < minT) minT = e.t; });
-  // the fresh start's weeks before the history has any: on the chart with nothing of the fleet's in them (blank)
-  var evT = minT, fw = fresh ? fresh.rows.length - res.rows.length : 0; if (fw > 0 && -fw < minT) minT = -fw;
+  var evT = minT;
   for (var t = minT; t < 0; t++){ var z = []; for (var k = 0; k < n; k++) z.push(0); h.push({ t: t, actual: true, blank: t < evT, items: [], out: 0, inn: 0, buy: 0, buys: z }); }
   ev.forEach(function(e){ var row = e.t < 0 ? h[e.t - minT] : w0; if (e.kind === 'payout'){ row.inn += e.amt; totIn += e.amt; } else { row.out += e.amt; totOut += e.amt; } row.items.push(e); });
   // the correction on the typed history's last day (see cashPast): on its week, no line of its own
@@ -1744,7 +1743,6 @@ function withHistory(res, coin, fresh, slide){
   var cum = past.base; h.forEach(function(r){ cum += r.inn - r.out; r.cum = cum; });
   var base = cum + w0.inn - w0.out;
   var proj = res.rows.map(function(r, i){ var o = {}; for (var key in r) o[key] = r[key]; if (i === 0){ o.out += w0.out; o.inn += w0.inn; o.items = w0.items; } o.cum = r.cum + base; if (coin && coin.rows[i]) o.coin = coin.rows[i].cum + base; if (slide && slide.rows[i]) o.slide = slide.rows[i].cum + base; return o; });
-  if (fw >= 0 && fresh){ var all = h.concat(proj); fresh.rows.forEach(function(r, i){ var row = all[i - fw - minT]; if (row){ row.fresh = r.cum; row.freshIn = r.inn; row.freshOut = r.out; } }); }
   return { rows: h.concat(proj), past: h.length, base: base, totOut: totOut, totIn: totIn, first: minT };
 }
 
@@ -1878,31 +1876,13 @@ function slideFlip(){
   rr.slide = { to: chanceRates(FLEET.key), weeks: WEEKS };
   return runAll(planFirms(rr), rr, WEEKS, seats());
 }
-// The chart's yellow line (the owner, 26 Nov 2026: "run a yellow line in which it shows if normal start since w-9 coin flip how
-// can we perform till today", then "lucid, futs elite, topstep, blue gurdian ... make this number i write it and change the
-// curve by changing it", on both tabs, running on through the 12 weeks). A start from nothing on FRESH_FROM (the Monday of
-// that W-9, the week G1's typed history begins): no accounts, the typed number of evals kept open at those four firms' 50K
-// (shared evenly, not by the fleet's mix), every trade at chance (chanceRates, as the dashed line), today's prices and rules
-// all the way. No slots: with the page's 5 accounts in profit a firm the curve stopped growing above about 20 evals, and the
-// owner chose "No slots limit" (26 Nov 2026). The number is kept in this browser only.
-// V2's starts on 2 Nov, the week its own line begins (the owner, 26 Nov 2026: "make v2 yellow line start from 2 nov like the blue").
-var FRESH_FROM = FLEET.key === 'v2' ? '2026-11-02' : '2026-09-21', FRESH_FIRMS = ['lucid', 'futureselite', 'topstep', 'blueguardian'], FRESH_DEF = 20, FRESH_MAX = 200, FRESH_KEY = 'roadmap-fresh-evals', FRESH_SLOTS = 1e4;
-function freshWeeks(){ var p = FRESH_FROM.split('-'); return Math.max(0, Math.round((START - mondayOf(new Date(+p[0], +p[1] - 1, +p[2]))) / 6048e5)); }
+// The yellow line's typed number of evals: the 5ers tab's (fiveFreshRun), kept in this browser only. G1 and V2 had a yellow
+// line of their own from 26 to 29 Nov 2026 (a start from nothing at coin-flip odds); the owner, 29 Nov 2026: "now delete the
+// yellow one".
+var FRESH_DEF = 20, FRESH_MAX = 200, FRESH_KEY = 'roadmap-fresh-evals';
 function freshKey(){ return FIVE ? FRESH_KEY + '-5ers-' + (PROFILE || 1) : FRESH_KEY; }
 function freshDef(){ var c = FIVE && state.five && state.five.cap; return c ? Math.max(1, c[0] + c[1]) : FRESH_DEF; }
 function freshEvals(){ var v = NaN; try { v = +localStorage.getItem(freshKey()); } catch (e) {} return v >= 1 && v <= FRESH_MAX ? Math.round(v) : freshDef(); }
-function freshStart(){
-  if (FIVE || (FLEET.key !== 'g1' && FLEET.key !== 'v2')) return null;
-  var cr = chanceRates(FLEET.key), firms = [], fp = FRESH_FROM.split('-'), f0 = mondayOf(new Date(+fp[0], +fp[1] - 1, +fp[2])); cr.wd0 = 0; cr.cal = calendar(f0, f0);
-  FRESH_FIRMS.forEach(function(k){
-    var f = state.firms.filter(function(x){ return normFirm(x.firm) === k && sizeNum(x.size) === 50; })[0]; if (!f) return;
-    var x = clone(f); Object.keys(x).forEach(function(q){ if (q.slice(0, 2) === 'g1') delete x[q]; });
-    x.openEvals = 0; x.passedNow = 0; x.fundedNow = 0; x.inProfitNow = 0; x.idle = 0; x.pay1 = payFirst(f); x = boxed(x, cr);
-    x.firmCap = FRESH_SLOTS; x.slots = FRESH_SLOTS; x.dayOn = false; x.lateShare = 0; delete x.skip;
-    firms.push(x);
-  });
-  return firms.length ? runAll(firms, cr, freshWeeks() + WEEKS, freshEvals(), undefined, true) : null;
-}
 // What the n evals a size is to buy are worth. cost = their price. pay = the payouts expected of them: an account in profit
 // comes of an eval as often as the pass rate and the funded win say, and books what perWinning says (the plan asks for no
 // more evals than the firm has places for, so each such account has its place). day = what their seats make a day while
@@ -1991,7 +1971,7 @@ function update(){
   } else skipEl.innerHTML = '';
   skipEl.hidden = !all;
 
-  if (res) drawChart(withHistory(res, coinFlip(), freshStart(), slideFlip()).rows);
+  if (res) drawChart(withHistory(res, coinFlip(), slideFlip()).rows);
   else { lastRows = []; geom = null; chartEl.innerHTML = '<p class="note">' + (keptFail ? 'Live rates not readable right now.' : 'Reading the live rates…') + '</p>'; var lg = document.getElementById('lg-coin'); if (lg) lg.hidden = true; }
 }
 function slotsCell(f, name){
