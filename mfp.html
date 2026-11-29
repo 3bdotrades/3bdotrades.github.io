@@ -233,12 +233,14 @@ var FUNDED_MAX = 10, EVAL_MAX = 100, WEEKS = 48, DAYS = 6, RUNS = 4000, SAFE = 0
 // $158.66 and MFP failed the account. The bot now sizes a trade for a stop 8 points worse (slip: 8: a 5K stop loses $125)
 // and ends an account whose room is under 35% of a full stop (minShare).
 var MFP_PACE = [7,19,19,23,24,15,8,23,14,12,12,13,7,23,24,20,24,18,9,16,19,24,16,18,7,17,11,9,15,6,2,8,10,14,14,14,7,16,21,17,17,11,9,8,14,12,9,11,6,12,8,8,4,5,13,10,15,9,9,6,11,12,13,13,8,7,13,16,16,17,12,3,13,9,12,9,11,5,10,10,21,25,15,6,12,16,18,23,15,12,11,17,14,25,20,8,13,22,24,27,19,11,21,25];
-// Prices: MFP's list prices, read on its site 29 Nov 2026 (the owner: "Yes, list prices"; its sale is limited supply)
+// Prices: MFP's list prices, read on its site 29 Nov 2026 (the owner: "Yes, list prices"; its sale is limited supply), the Elite
+// less the owner's own 20% code, which has no limit of uses (the owner, 29 Nov 2026: "elite mfp 5k is 39$ the discount is unlimted
+// use", then "$76: 20% off every size"): Elite $39 / $76 / $199 / $396. Signature and Select at their list prices.
 var BUILDS = [
-  { name: 'Elite 5K · 10% · 5% · 3% · 80%', size: 5000, dd: 0.05, dl: 0.03, tg: [0.10], split: 0.80, price: 49, tries: 1, frr: 2, pace: MFP_PACE, slip: 8, minShare: 0.35, dlKeep: 0.9429, pick: true, feeSide: 0.000025, maxLev: 40, minClaim: 50, fundedMax: 20, evalMax: 20, twin: { go: true, tries: 2, stat: [0.2388, 177.9, 7.06] }, stat: [0.3198, 183.7, 3.03] },
-  { name: 'Elite 10K · 10% · 5% · 3% · 80%', size: 10000, dd: 0.05, dl: 0.03, tg: [0.10], split: 0.80, price: 95, tries: 1, frr: 2, pace: MFP_PACE, slip: 8, minShare: 0.35, dlKeep: 0.9429, feeSide: 0.000025, maxLev: 40, minClaim: 100, fundedMax: 10, evalMax: 10, stat: [0.3198, 367.5, 3.03] },
-  { name: 'Elite 25K · 10% · 5% · 3% · 80%', size: 25000, dd: 0.05, dl: 0.03, tg: [0.10], split: 0.80, price: 249, tries: 1, slip: 8, minShare: 0.35, dlKeep: 0.9429, feeSide: 0.000025, maxLev: 40, minClaim: 250, fundedMax: 4, evalMax: 4, stat: [0.3196, 858, 3.79] },
-  { name: 'Elite 50K · 10% · 5% · 3% · 80%', size: 50000, dd: 0.05, dl: 0.03, tg: [0.10], split: 0.80, price: 495, tries: 1, slip: 8, minShare: 0.35, dlKeep: 0.9429, feeSide: 0.000025, maxLev: 40, minClaim: 500, fundedMax: 2, evalMax: 2, stat: [0.3196, 1717, 3.79] },
+  { name: 'Elite 5K · 10% · 5% · 3% · 80%', size: 5000, dd: 0.05, dl: 0.03, tg: [0.10], split: 0.80, price: 39, tries: 1, frr: 2, pace: MFP_PACE, slip: 8, minShare: 0.35, dlKeep: 0.9429, pick: true, feeSide: 0.000025, maxLev: 40, minClaim: 50, fundedMax: 20, evalMax: 20, twin: { go: true, tries: 2, stat: [0.2388, 177.9, 7.06] }, stat: [0.3198, 183.7, 3.03] },
+  { name: 'Elite 10K · 10% · 5% · 3% · 80%', size: 10000, dd: 0.05, dl: 0.03, tg: [0.10], split: 0.80, price: 76, tries: 1, frr: 2, pace: MFP_PACE, slip: 8, minShare: 0.35, dlKeep: 0.9429, feeSide: 0.000025, maxLev: 40, minClaim: 100, fundedMax: 10, evalMax: 10, stat: [0.3198, 367.5, 3.03] },
+  { name: 'Elite 25K · 10% · 5% · 3% · 80%', size: 25000, dd: 0.05, dl: 0.03, tg: [0.10], split: 0.80, price: 199, tries: 1, slip: 8, minShare: 0.35, dlKeep: 0.9429, feeSide: 0.000025, maxLev: 40, minClaim: 250, fundedMax: 4, evalMax: 4, stat: [0.3196, 858, 3.79] },
+  { name: 'Elite 50K · 10% · 5% · 3% · 80%', size: 50000, dd: 0.05, dl: 0.03, tg: [0.10], split: 0.80, price: 396, tries: 1, slip: 8, minShare: 0.35, dlKeep: 0.9429, feeSide: 0.000025, maxLev: 40, minClaim: 500, fundedMax: 2, evalMax: 2, stat: [0.3196, 1717, 3.79] },
   { name: 'Signature 10K · 10% · 6% · 3% · 80%', size: 10000, dd: 0.06, dl: 0.03, tg: [0.10], split: 0.80, price: 87, tries: 1, feeSide: 0.00005, lock: true, minClaim: 600, fundedMax: 10, evalMax: 10, stat: [0.3416, 190.4, 3.65] },
   { name: 'Select 10K · 9% · 3% · 3% · 80%', size: 10000, dd: 0.03, dl: 0.03, tg: [0.09], split: 0.80, price: 40, tries: 1, feeSide: 0.00005, lock: true, minClaim: 900, fundedMax: 10, evalMax: 10, stat: [0.225, 116.9, 1.82] }
 ];
@@ -454,8 +456,8 @@ function vestPlan(b, st, opp, runs, weeks){
 // Anything not exactly as expected is no feed (null), and the boxes stay typed. MFP's API shows no payouts: Received is typed.
 var FEED_URL = 'https://raw.githubusercontent.com/3bdotrades/3bdotrades.github.io/track/mfp.json';                          // '' = no feed (this file); the MFP page has the address
 // The owner, 29 Nov 2026: "Yes, list prices" (MFP's sale, $36 / $71 / $186 / $371 for the Elite, is "Limited Supply"): the plan
-// buys at the list prices (BUILDS). The evals bought by then were bought on the sale: Paid counts the first n of a size at that
-// price (the feed had bought 20 5K and one 10K), the rest at the list price.
+// buys at the builds' prices (BUILDS: list, the Elite less his unlimited 20% code). The evals bought by then were bought on the
+// sale: Paid counts the first n of a size at that price (the feed had bought 20 5K and one 10K), the rest at the build's price.
 var SALE_PAID = { 5000: { n: 20, at: 36 }, 10000: { n: 1, at: 71 } };
 function vestFeed(o, size, price, next){
   if (!o || o.v !== 1 || !o.counts || typeof o.at !== 'string' || !/^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ$/.test(o.at)) return null;
@@ -484,7 +486,7 @@ function vestFeed(o, size, price, next){
   }
   return res;
 }
-var VEST_SEED = { seats: 20, evals: 0, funded: 0, price: 49, paid: 0, recv: 0, pays: 0, evals2: 0, funded2: 0 };
+var VEST_SEED = { seats: 20, evals: 0, funded: 0, price: 39, paid: 0, recv: 0, pays: 0, evals2: 0, funded2: 0 };
 function vestClean(o){
   var fm = BUILDS[0].fundedMax || FUNDED_MAX, em = BUILDS[0].evalMax || EVAL_MAX;      // the planned build's own limits
   var p = {}, lim = { pays: [0, 99], seats: [Math.min(2, fm), Math.min(40, Math.max(fm, FUNDED_MAX))], evals: [0, em], funded: [0, fm], evals2: [0, em], funded2: [0, fm], price: [1, 5000], paid: [0, 1e8], recv: [0, 1e8] };
@@ -522,7 +524,7 @@ function vestReal(b, real){
 // Shown: BEST_MIN and up per $1 paid, the BEST_TOP best of each firm, the best first. +50% at first; at list prices and a
 // 25-point stop nothing reached it (Propr Max 5K the nearest, +26%), and the owner, 29 Nov 2026, chose "Yes, +20%".
 var BEST_MIN = 1.2, BEST_TOP = 5, BEST_PX = 26000;
-var BEST_READ = 'List prices, no promo code: Vest 23 Nov (its price feed) · Hypernova (closed beta) and E8 23 Nov (E8 with its 10% code taken out) · Propr and Breakout 25 Nov · MFP 29 Nov (its sale is limited supply)';
+var BEST_READ = 'List prices, no limited-use code: Vest 23 Nov (its price feed) · Hypernova (closed beta) and E8 23 Nov (E8 with its 10% code taken out) · Propr and Breakout 25 Nov · MFP 29 Nov, the Elite with your unlimited 20% code (5K $39)';
 // Vest's price feed (api-gateway.hz.vestmarkets.com/v3/payments/catalog, 23 Nov 2026): the 1-Step by drawdown 6/7/8%, target
 // 5/10/15/20%, split 70/80/90/95% (in that order), no daily loss limit; the Instant by size
 var BEST_VEST = {"5000":[110,120,150,160,70,75,90,100,60,70,80,85,45,50,60,70,130,150,180,190,90,110,130,140,75,85,110,120,65,70,85,90,160,180,210,220,110,130,150,160,95,110,130,140,80,90,110,120],"10000":[210,230,280,300,140,150,180,200,120,130,160,170,90,95,114,130,260,290,350,370,180,210,250,260,150,170,200,220,120,140,160,170,310,350,420,440,220,250,300,320,190,210,250,270,150,170,200,210],"25000":[510,580,690,730,350,375,450,500,290,330,400,420,230,250,300,340,630,720,860,910,450,510,610,640,380,430,510,540,310,350,420,440,760,870,1040,1100,550,630,750,790,470,530,640,670,380,440,520,550],"50000":[1000,1140,1370,1450,690,745,894,1000,570,660,790,830,460,495,594,660,1250,1420,1710,1800,880,1010,1210,1270,740,850,1020,1070,600,690,820,870,1500,1720,2060,2170,1090,1240,1490,1570,920,1050,1260,1330,760,860,1030,1090],"instant":{"500":10,"5000":200,"10000":400,"25000":1000,"50000":2000}};
