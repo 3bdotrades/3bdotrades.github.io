@@ -486,22 +486,27 @@ function vestClean(o){
 // (passed and failed, every size of the firm), so it moves to the real rate as they come in. Its trades keep their odds; an eval
 // trade takes a factor (a lift) found so that the build passes at that rate. Funded accounts keep their kept figures.
 var PASS_PRIOR = 20, liftMemo = {};
-function vestBlend(b, real){ return real && real.done > 0 ? (b.stat[0] * PASS_PRIOR + real.passed) / (PASS_PRIOR + real.done) : b.stat[0]; }
+// What the blend starts from (the owner, 29 Nov 2026: "u sure about pass rate based on long backtest?", then "Yes, the replay's
+// 30.3%"): the bot's own replay of 13 Jul - 10 Nov 2026 on the real G1 / V2 signals at the 25-point stop (trade-alerts-wip
+// out/mfp/replay_20_2026-07-13_stop25_fee025_slip1) passed 150 of the 495 evals it finished, where the coin-flip model kept
+// 32.0%. null: the build's kept rate (a page with no replay).
+var REPLAY_PASS = null;
+function vestBlend(b, real){ var base = REPLAY_PASS !== null && !b.go ? REPLAY_PASS : b.stat[0]; return real && real.done > 0 ? (base * PASS_PRIOR + real.passed) / (PASS_PRIOR + real.done) : base; }
 function vestLiftFor(b, rate){
   var key = b.name + '|' + rate.toFixed(5); if (liftMemo[key]) return liftMemo[key];
   var lo = 0.2, hi = 1.5;
   for (var i = 0; i < 16; i++){ var m = (lo + hi) / 2, r = vestBuild(Object.assign({}, b, { lift: [m, 1], next: null }), 60000).pass; if (r > rate) hi = m; else lo = m; }
   return (liftMemo[key] = (lo + hi) / 2);
 }
-// the build as the plan takes it: with its blended rate (and its bigger build's) where the bot has finished evals
+// the build as the plan takes it: with its blended rate (and its bigger build's), from the replay before the bot has finished evals
 function vestReal(b, real){
-  if (!real || !(real.done > 0) || b.go) return b;
+  if (b.go || Math.abs(vestBlend(b, real) - b.stat[0]) < 1e-9) return b;
   var out = Object.assign({}, b, { lift: [vestLiftFor(b, vestBlend(b, real)), 1] });
   if (b.next) out.next = Object.assign({}, b.next, { lift: [vestLiftFor(b.next, vestBlend(b.next, real)), 1] });
   return out;
 }
 // ---------- VEST ENGINE END ----------
-if (typeof module !== 'undefined') module.exports = { BUILDS: BUILDS, vestFeed: vestFeed, FEED_URL: FEED_URL, vestTwin: vestTwin, JJ_GO: JJ_GO, GO: GO, FRR: FRR, STOP: STOP, vestSpec: vestSpec, vestBuild: vestBuild, vestStat: vestStat, vestPlan: vestPlan, vestClean: vestClean, vestStep: vestStep, vestNew: vestNew, PAIR_OPP: PAIR_OPP, PAIRS: PAIRS, LEAN: LEAN, HOME: HOME, TWO: TWO, LIFT: LIFT, BEST: BEST, SHOW_PROGS: SHOW_PROGS, MARKET: MARKET, FIRM: 'cfd', WEEKS: WEEKS, RUNS: RUNS, VEST_SEED: VEST_SEED, vestBlend: vestBlend, vestLiftFor: vestLiftFor, vestReal: vestReal, PASS_PRIOR: PASS_PRIOR, CLOSED: CLOSED, vCal: vCal, vRunFrom: vRunFrom, DAYS: DAYS };
+if (typeof module !== 'undefined') module.exports = { BUILDS: BUILDS, vestFeed: vestFeed, FEED_URL: FEED_URL, vestTwin: vestTwin, JJ_GO: JJ_GO, GO: GO, FRR: FRR, STOP: STOP, vestSpec: vestSpec, vestBuild: vestBuild, vestStat: vestStat, vestPlan: vestPlan, vestClean: vestClean, vestStep: vestStep, vestNew: vestNew, PAIR_OPP: PAIR_OPP, PAIRS: PAIRS, LEAN: LEAN, HOME: HOME, TWO: TWO, LIFT: LIFT, BEST: BEST, SHOW_PROGS: SHOW_PROGS, MARKET: MARKET, FIRM: 'cfd', WEEKS: WEEKS, RUNS: RUNS, VEST_SEED: VEST_SEED, vestBlend: vestBlend, vestLiftFor: vestLiftFor, vestReal: vestReal, PASS_PRIOR: PASS_PRIOR, REPLAY_PASS: REPLAY_PASS, CLOSED: CLOSED, vCal: vCal, vRunFrom: vRunFrom, DAYS: DAYS };
 if (typeof document !== 'undefined') (function(){
   'use strict';
   if (HOME) { location.replace(HOME); return; }

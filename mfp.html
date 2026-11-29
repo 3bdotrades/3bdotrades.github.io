@@ -106,7 +106,7 @@ html.embed,.embed body{overflow:hidden}
   <h2 id="best-h"></h2>
   <p class="note" id="best-read"></p>
   <div class="wrap"><table>
-    <thead><tr><th>Program</th><th>Price</th><th>Eval pass</th><th>Funded pays</th><th>Per eval bought</th><th>Per $1 paid</th></tr></thead>
+    <thead><tr><th>Program</th><th>Price</th><th>Eval pass</th><th>Funded pays</th><th>Per eval bought</th><th>Per $1 paid</th><th id="best-run-h">Once running</th></tr></thead>
     <tbody id="best"></tbody>
   </table></div>
   </div>
@@ -502,16 +502,21 @@ function vestClean(o){
 // (passed and failed, every size of the firm), so it moves to the real rate as they come in. Its trades keep their odds; an eval
 // trade takes a factor (a lift) found so that the build passes at that rate. Funded accounts keep their kept figures.
 var PASS_PRIOR = 20, liftMemo = {};
-function vestBlend(b, real){ return real && real.done > 0 ? (b.stat[0] * PASS_PRIOR + real.passed) / (PASS_PRIOR + real.done) : b.stat[0]; }
+// What the blend starts from (the owner, 29 Nov 2026: "u sure about pass rate based on long backtest?", then "Yes, the replay's
+// 30.3%"): the bot's own replay of 13 Jul - 10 Nov 2026 on the real G1 / V2 signals at the 25-point stop (trade-alerts-wip
+// out/mfp/replay_20_2026-07-13_stop25_fee025_slip1) passed 150 of the 495 evals it finished, where the coin-flip model kept
+// 32.0%. null: the build's kept rate (a page with no replay).
+var REPLAY_PASS = 150 / 495;
+function vestBlend(b, real){ var base = REPLAY_PASS !== null && !b.go ? REPLAY_PASS : b.stat[0]; return real && real.done > 0 ? (base * PASS_PRIOR + real.passed) / (PASS_PRIOR + real.done) : base; }
 function vestLiftFor(b, rate){
   var key = b.name + '|' + rate.toFixed(5); if (liftMemo[key]) return liftMemo[key];
   var lo = 0.2, hi = 1.5;
   for (var i = 0; i < 16; i++){ var m = (lo + hi) / 2, r = vestBuild(Object.assign({}, b, { lift: [m, 1], next: null }), 60000).pass; if (r > rate) hi = m; else lo = m; }
   return (liftMemo[key] = (lo + hi) / 2);
 }
-// the build as the plan takes it: with its blended rate (and its bigger build's) where the bot has finished evals
+// the build as the plan takes it: with its blended rate (and its bigger build's), from the replay before the bot has finished evals
 function vestReal(b, real){
-  if (!real || !(real.done > 0) || b.go) return b;
+  if (b.go || Math.abs(vestBlend(b, real) - b.stat[0]) < 1e-9) return b;
   var out = Object.assign({}, b, { lift: [vestLiftFor(b, vestBlend(b, real)), 1] });
   if (b.next) out.next = Object.assign({}, b.next, { lift: [vestLiftFor(b.next, vestBlend(b.next, real)), 1] });
   return out;
@@ -558,18 +563,22 @@ function bestProgs(){
 }
 // one program at the bot's stop, n plays: vestBuild's figures (pass, funded, ev, roi)
 function bestAt(p, n, real){
-  if (p.page) return vestBuild(vestReal(p.b, real), n);
+  if (p.page){ var lb = vestReal(p.b, real), xp = vestBuild(lb, n); xp.b = lb; return xp; }
   var b = p.b, d = b.dd * b.size, cap = p.lev * b.size * STOP / BEST_PX, best = null;
   (b.dl ? [1, 2] : [1, 2, 3]).forEach(function(t0){
     var risk = d / t0; if (b.dl) risk = Math.min(risk, b.dl * b.size * 0.97);
-    var x = vestBuild(Object.assign({}, b, { tries: risk > cap ? Math.ceil(d / cap) : t0, feeSide: p.feeSide }), n, STOP);
+    var bb = Object.assign({}, b, { tries: risk > cap ? Math.ceil(d / cap) : t0, feeSide: p.feeSide }), x = vestBuild(bb, n, STOP); x.b = bb;
     if (!best || x.roi > best.roi) best = x;
   });
   return best;
 }
+// What one program makes a month once running (the owner, 29 Nov 2026: "i need tab for once running mo"): seats places of it
+// alone from nothing, at the bot's pace (one position at a time: the first build's pace), the plan's way (vestPlan, runs plays),
+// weeks 24 to 47 as a month.
+function bestRun(p, seats, runs){ return vestPlan(Object.assign({}, p.x.b, { pace: BUILDS[0].pace, next: null }), vestClean({ seats: seats, price: p.b.price }), 0, runs, WEEKS).monthly; }
 // ---------- VEST ENGINE END ----------
 BUILDS[0].next = BUILDS[1];
-if (typeof module !== 'undefined') module.exports = { BUILDS: BUILDS, vestFeed: vestFeed, FEED_URL: FEED_URL, vestTwin: vestTwin, JJ_GO: JJ_GO, GO: GO, FRR: FRR, STOP: STOP, vestSpec: vestSpec, vestBuild: vestBuild, vestStat: vestStat, vestPlan: vestPlan, vestClean: vestClean, vestStep: vestStep, vestNew: vestNew, PAIR_OPP: PAIR_OPP, PAIRS: PAIRS, LEAN: LEAN, HOME: HOME, TWO: TWO, LIFT: LIFT, BEST: BEST, SHOW_PROGS: SHOW_PROGS, MARKET: MARKET, FIRM: 'mfp', WEEKS: WEEKS, RUNS: RUNS, VEST_SEED: VEST_SEED, bestProgs: bestProgs, bestAt: bestAt, BEST_MIN: BEST_MIN, BEST_TOP: BEST_TOP, vestBlend: vestBlend, vestLiftFor: vestLiftFor, vestReal: vestReal, PASS_PRIOR: PASS_PRIOR, CLOSED: CLOSED, vCal: vCal, vRunFrom: vRunFrom, DAYS: DAYS };
+if (typeof module !== 'undefined') module.exports = { BUILDS: BUILDS, vestFeed: vestFeed, FEED_URL: FEED_URL, vestTwin: vestTwin, JJ_GO: JJ_GO, GO: GO, FRR: FRR, STOP: STOP, vestSpec: vestSpec, vestBuild: vestBuild, vestStat: vestStat, vestPlan: vestPlan, vestClean: vestClean, vestStep: vestStep, vestNew: vestNew, PAIR_OPP: PAIR_OPP, PAIRS: PAIRS, LEAN: LEAN, HOME: HOME, TWO: TWO, LIFT: LIFT, BEST: BEST, SHOW_PROGS: SHOW_PROGS, MARKET: MARKET, FIRM: 'mfp', WEEKS: WEEKS, RUNS: RUNS, VEST_SEED: VEST_SEED, bestProgs: bestProgs, bestAt: bestAt, bestRun: bestRun, BEST_MIN: BEST_MIN, BEST_TOP: BEST_TOP, vestBlend: vestBlend, vestLiftFor: vestLiftFor, vestReal: vestReal, PASS_PRIOR: PASS_PRIOR, REPLAY_PASS: REPLAY_PASS, CLOSED: CLOSED, vCal: vCal, vRunFrom: vRunFrom, DAYS: DAYS };
 if (typeof document !== 'undefined') (function(){
   'use strict';
   if (HOME) { location.replace(HOME); return; }
@@ -588,6 +597,7 @@ if (typeof document !== 'undefined') (function(){
   function tone(el, v){ el.className = 'v ' + (v > 0.5 ? 'pos' : v < -0.5 ? 'neg' : ''); }
   BUILDS[0].next = BUILDS[1];
   var PICK = BUILDS[0], stats = BUILDS.map(vestStat), REAL = null, realStat = null;
+  if (REPLAY_PASS !== null){ var pb0 = vestReal(PICK, null); realStat = vestBuild(pb0.next || pb0, 100000); }
 
   // the page's views (BEST: Plan / Best programs) and, with TWO, its two profiles side by side
   // the feed file (null when there is none or it cannot be read)
@@ -605,20 +615,26 @@ if (typeof document !== 'undefined') (function(){
     $('best-h').textContent = 'Best perps programs · ' + STOP + '-point stop · +' + Math.round((BEST_MIN - 1) * 100) + '% per eval and up · worked out ' + td0.getDate() + ' ' + MON[td0.getMonth()] + ' ' + td0.getFullYear();
     $('best-read').textContent = BEST_READ;
     var progs = bestProgs(), at = 0;
-    $('best').innerHTML = '<tr><td colspan="6">Working out ' + progs.length + ' programs…</td></tr>';
-    var row = function(p){ var x = p.x; return '<tr' + (p.page && p.b.size === 5000 ? ' class="pick"' : '') + '><td>' + p.name + '</td><td>' + money(p.b.price) + '</td><td>' + (x.pass * 100).toFixed(1) + '%</td><td>' + money(x.funded) + '</td><td class="' + (x.ev > 0 ? 'pos' : 'neg') + '">' + signed(x.ev) + '</td><td>$' + x.roi.toFixed(2) + '</td></tr>'; };
+    $('best').innerHTML = '<tr><td colspan="7">Working out ' + progs.length + ' programs…</td></tr>';
+    $('best-run-h').title = 'What ' + state.seats + ' places of this program alone make a month once running (weeks 24 to 47 of a run from nothing), at the bot\'s pace: one position at a time';
+    var row = function(p){ var x = p.x; return '<tr' + (p.page && p.b.size === 5000 ? ' class="pick"' : '') + '><td>' + p.name + '</td><td>' + money(p.b.price) + '</td><td>' + (x.pass * 100).toFixed(1) + '%</td><td>' + money(x.funded) + '</td><td class="' + (x.ev > 0 ? 'pos' : 'neg') + '">' + signed(x.ev) + '</td><td>$' + x.roi.toFixed(2) + '</td><td class="best-run">…</td></tr>'; };
     // a quick look at every program, then the ones near the line again with more plays, a few at a time
     var work = function(real){
       var t = Date.now();
       for (; at < progs.length && Date.now() - t < 40; at++) progs[at].x = bestAt(progs[at], 4000, real);
-      if (at < progs.length){ $('best').innerHTML = '<tr><td colspan="6">Working out ' + progs.length + ' programs… ' + Math.round(100 * at / progs.length) + '%</td></tr>'; setTimeout(function(){ work(real); }, 0); return; }
+      if (at < progs.length){ $('best').innerHTML = '<tr><td colspan="7">Working out ' + progs.length + ' programs… ' + Math.round(100 * at / progs.length) + '%</td></tr>'; setTimeout(function(){ work(real); }, 0); return; }
       var near = progs.filter(function(p){ return p.x.roi >= BEST_MIN - 0.2; });
       near.forEach(function(p){ p.x = bestAt(p, 40000, real); });
       var firms = {}, shown = [];
       near.filter(function(p){ return p.x.roi >= BEST_MIN; }).sort(function(a, b){ return b.x.roi - a.x.roi; }).forEach(function(p){ var f = firms[p.firm] = firms[p.firm] || []; if (f.length < BEST_TOP){ f.push(p); shown.push(p); } });
-      if (shown.length){ $('best').innerHTML = shown.map(row).join(''); return; }
+      if (shown.length){
+        $('best').innerHTML = shown.map(row).join('');
+        // each row's month once running, one row at a time
+        var cells = $('best').querySelectorAll('td.best-run'), k = 0, next = function(){ if (k >= shown.length) return; var m = bestRun(shown[k], state.seats, 600); cells[k].textContent = signed(m) + '/mo'; cells[k].className = 'best-run ' + (m > 0.5 ? 'pos' : m < -0.5 ? 'neg' : ''); k++; setTimeout(next, 0); };
+        setTimeout(next, 0); return;
+      }
       var top = progs.slice().sort(function(a, b){ return b.x.roi - a.x.roi; })[0];
-      $('best').innerHTML = '<tr><td colspan="6">No program reaches +' + Math.round((BEST_MIN - 1) * 100) + '% per eval at a ' + STOP + '-point stop and list prices today. The nearest: ' + top.name + ', ' + evPct(top.x.roi) + ' ($' + top.x.roi.toFixed(2) + ' per $1).</td></tr>';
+      $('best').innerHTML = '<tr><td colspan="7">No program reaches +' + Math.round((BEST_MIN - 1) * 100) + '% per eval at a ' + STOP + '-point stop and list prices today. The nearest: ' + top.name + ', ' + evPct(top.x.roi) + ' ($' + top.x.roi.toFixed(2) + ' per $1).</td></tr>';
     };
     // MFP's rows at the bot's own pass rate where the feed has it
     getFeed(function(o){ var f = o ? vestFeed(o, BUILDS[0].size, BUILDS[0].price, BUILDS[0].next) : null; work(f && f.real ? f.real : null); });
@@ -642,7 +658,7 @@ if (typeof document !== 'undefined') (function(){
   function drawStatic(){
     var st = stats[0], s = st.spec, rs = realStat || (PICK.next ? vestStat(PICK.next) : st);      // the rates of the eval bought from now on (with the bot's own evals: realStat)
     $('r-pass').textContent = (rs.pass * 100).toFixed(1);
-    var kb = PICK.next || PICK; $('r-pass').parentNode.title = REAL && REAL.done > 0 ? 'The kept ' + (kb.stat[0] * 100).toFixed(1) + '% counted as ' + PASS_PRIOR + ' evals beside the bot\'s own: ' + REAL.passed + ' passed of ' + REAL.done + ' finished. It moves to the bot\'s own rate as more finish.' : '';
+    $('r-pass').parentNode.title = REPLAY_PASS === null ? '' : 'The bot\'s replay of 13 Jul - 10 Nov 2026 (real G1 / V2 signals, 25-point stop): 150 of 495 evals passed, ' + (REPLAY_PASS * 100).toFixed(1) + '%' + (REAL && REAL.done > 0 ? ', counted as ' + PASS_PRIOR + ' evals beside its live ones: ' + REAL.passed + ' passed of ' + REAL.done + ' finished. It moves to the live rate as more finish.' : '. No live eval finished yet.');
     $('r-fund').textContent = money(rs.funded);
     $('r-ev').textContent = signed(rs.ev); tone($('r-ev'), rs.ev);
     $('r-roi').innerHTML = evPct(rs.roi) + ' <small>$' + rs.roi.toFixed(2) + ' per $1</small>'; tone($('r-roi'), (rs.roi - 1) * 100);
@@ -840,7 +856,7 @@ if (typeof document !== 'undefined') (function(){
     if (!f) return;
     var n = vestClean({ seats: state.seats, evals: f.evals, funded: f.funded, evals2: two ? f.evals2 : state.evals2, funded2: two ? f.funded2 : state.funded2, price: state.price, paid: f.paid, recv: f.recv === null ? state.recv : f.recv, pays: state.pays });
     var moved = n.evals2 !== state.evals2 || n.funded2 !== state.funded2 || n.evals !== state.evals || n.funded !== state.funded || n.paid !== state.paid || n.recv !== state.recv;
-    if (f.real && (!REAL || f.real.passed !== REAL.passed || f.real.done !== REAL.done)){ REAL = f.real.done > 0 ? f.real : null; var pb = vestReal(PICK, REAL); realStat = REAL ? vestBuild(pb.next || pb, 100000) : null; moved = true; }
+    if (f.real && (!REAL || f.real.passed !== REAL.passed || f.real.done !== REAL.done)){ REAL = f.real.done > 0 ? f.real : null; var pb = vestReal(PICK, REAL); realStat = pb === PICK ? null : vestBuild(pb.next || pb, 100000); moved = true; }
     state = n;
     ['evals', 'funded', 'paid'].concat(two ? ['evals2', 'funded2'] : []).concat(f.recv === null ? [] : ['recv']).forEach(function(k){ var el = $('i-' + k); el.value = state[k]; el.disabled = true; el.title = 'From your MFP accounts, read ' + f.at.slice(11, 16) + ' UTC'; });
     if (moved) { try { localStorage.setItem(STORE, JSON.stringify(state)); } catch (e) {} drawStatic(); update(); }
