@@ -104,8 +104,9 @@ html.embed,.embed body{overflow:hidden}
   <div class="profiles" id="two" hidden><iframe id="pf1" title="Profile 1"></iframe><iframe id="pf2" title="Profile 2"></iframe></div>
   <div id="best-box" hidden>
   <h2 id="best-h"></h2>
+  <p class="note" id="best-read"></p>
   <div class="wrap"><table>
-    <thead><tr><th>Program</th><th>Price</th><th>Eval pass</th><th>Funded pays</th><th>Per eval bought</th><th>Per $1 paid</th><th title="The tightest stop the firm's leverage allows, never under the bot's 50 points">Stop</th><th title="The same program at its best stop up to 8 times wider: a smaller fee, but a trade then lasts days and far fewer fit in a month">With a wide stop</th></tr></thead>
+    <thead><tr><th>Program</th><th>Price</th><th>Eval pass</th><th>Funded pays</th><th>Per eval bought</th><th>Per $1 paid</th></tr></thead>
     <tbody id="best"></tbody>
   </table></div>
   </div>
@@ -217,7 +218,7 @@ var TWO = true;                             // two profiles side by side, each t
 var LIFT = { eval: 1.0515, funded: 1.0056, name: 'Our signals\' backtest', says: 'The same plan with every trade at our G1 / V2 signals\' backtest win rates instead of a coin: 18.78% on the eval trade (25 / 115; a coin 17.86%) and 33.52% on the funded trade (25 / 50; 33.33%), 7,860 signals, 6 Oct 2025 – 10 Nov 2026. Not a proven edge' };
 var LIFT_ = null;                            // { eval, funded, name, says }: a second, dashed running total: the same plan with a
                                             // trade's chance times these (a build's lift: [eval, funded])
-var BEST = { title: 'Best perps programs · the five best of every firm · one trade to the target, coin flip, fees in · read 23 – 25 Nov 2026', rows: [["MFP Elite 10K 3% DLL 80%", 71, 0.3198, 367.5, 0, 25, 1.88, 400], ["MFP Elite 5K 3% DLL 80%", 36, 0.3198, 183.7, 1, 25, 1.85, 400], ["MFP Elite 10K 3% DLL 90% (est.)", 85, 0.3255, 419.3, 0, 50, 1.76, 400], ["MFP Elite 5K 3% DLL 90% (est.)", 44, 0.3255, 209.6, 0, 50, 1.7, 400], ["MFP Elite 50K 3% DLL 90% (est.)", 445, 0.3255, 2096.4, 0, 50, 1.68, 400], ["Hypernova Low 200K 80% (closed beta)", 1950, 0.3579, 8281.8, 0, 152, 1.8, 1216], ["Hypernova Low 50K 80% (closed beta)", 500, 0.3579, 2070.4, 0, 152, 1.75, 1216], ["Hypernova Low 100K 80% (closed beta)", 1000, 0.3579, 4140.9, 0, 152, 1.75, 1216], ["Hypernova Medium 50K 80% (closed beta)", 675, 0.3985, 2478.1, 0, 202, 1.69, 1464], ["Hypernova Medium 100K 80% (closed beta)", 1350, 0.3985, 4956.2, 0, 202, 1.69, 1464], ["Propr Classic 50K 80%", 495, 0.3548, 2001.1, 0, 76, 1.76, 608], ["Propr Classic 100K 80%", 999, 0.3548, 4002.3, 0, 76, 1.75, 608], ["Propr Classic 200K 80%", 1998, 0.3548, 8004.5, 0, 76, 1.75, 608], ["Propr Max 5K 80%", 49, 0.331, 196.0, 0, 50, 1.37, 400], ["Propr Max 25K 80%", 249, 0.331, 979.8, 0, 50, 1.35, 400], ["Breakout Classic 50K 80%", 400, 0.3317, 1542.3, 0, 76, 2.11, 608], ["Breakout Classic 100K 80%", 800, 0.3317, 3084.5, 0, 76, 2.11, 608], ["Breakout Classic 10K 80%", 85, 0.3317, 308.5, 0, 76, 1.99, 608], ["Breakout Classic 50K 90%", 480, 0.3317, 1735.1, 0, 76, 1.98, 608], ["Breakout Classic 100K 90%", 960, 0.3317, 3470.1, 0, 76, 1.98, 608], ["Vest 50K 1-Step 10% / 6% / 80%", 745, 0.367, 2293.1, 0, 50, 1.21, 400], ["Vest 25K 1-Step 10% / 6% / 80%", 375, 0.367, 1146.5, 0, 50, 1.2, 400], ["Vest 5K 1-Step 10% / 6% / 80%", 75, 0.367, 229.3, 0, 50, 1.2, 400], ["Vest 10K 1-Step 10% / 6% / 80%", 150, 0.367, 458.6, 0, 50, 1.2, 400], ["Vest 10K 1-Step 20% / 6% / 80%", 95, 0.224, 465.9, 0, 50, 1.18, 400], ["E8 Classic perps 50K 2% daily", 405, 0.29, 955.9, 0, 50, 1.22, 400], ["E8 Classic perps 25K 2% daily", 207, 0.29, 477.9, 0, 50, 1.2, 400], ["E8 Classic perps 50K no daily", 566, 0.2823, 1110.7, 0, 50, 0.9, 400], ["E8 Classic perps 25K no daily", 287, 0.2823, 555.4, 0, 50, 0.89, 400], ["E8 Classic perps 10K no daily", 116, 0.2823, 222.1, 0, 50, 0.88, 400]] };
+var BEST = { title: 'Best perps programs', live: true };      // the page's second view (?view=best): worked out live, see bestProgs
 var BEST_ = null;                            // { title, rows }: the page's second view, the best programs (?view=best)
 var FUNDED_MAX = 10, EVAL_MAX = 100, WEEKS = 48, DAYS = 6, RUNS = 4000, SAFE = 0.99, SEED = 20261123;
 // The owner, 24 Nov 2026, on study/mfp_flip.js ("1:2 or 1:3 idk u choose"): the 5K's funded trade risks its stop for three
@@ -507,9 +508,61 @@ function vestReal(b, real){
   if (b.next) out.next = Object.assign({}, b.next, { lift: [vestLiftFor(b.next, vestBlend(b.next, real)), 1] });
   return out;
 }
+// The Best programs view (?view=best). The owner, 29 Nov 2026: "can you make this update auto + don't apply limited use promo codes
+// lol + don't show firms under 50% ev", then (of which stop) "i need 25 pts stop loss only". Every program of the perps firms read
+// so far, at its list price (no promo code), worked out by this engine each time the view opens: one trade to the target, coin
+// flip, fees in, at the bot's stop (STOP points). A firm whose leverage cannot hold that stop at the trade's full risk takes
+// smaller trades, more of them in its drawdown. MFP's Elite are the page's own builds at the bot's blended pass rate (vestReal).
+// Shown: BEST_MIN and up per $1 paid (+50% per eval), the BEST_TOP best of each firm, the best first.
+var BEST_MIN = 1.5, BEST_TOP = 5, BEST_PX = 26000;
+var BEST_READ = 'List prices, no promo code: Vest 23 Nov (its price feed) · Hypernova (closed beta) and E8 23 Nov (E8 with its 10% code taken out) · Propr and Breakout 25 Nov · MFP 29 Nov (its sale is limited supply)';
+// Vest's price feed (api-gateway.hz.vestmarkets.com/v3/payments/catalog, 23 Nov 2026): the 1-Step by drawdown 6/7/8%, target
+// 5/10/15/20%, split 70/80/90/95% (in that order), no daily loss limit; the Instant by size
+var BEST_VEST = {"5000":[110,120,150,160,70,75,90,100,60,70,80,85,45,50,60,70,130,150,180,190,90,110,130,140,75,85,110,120,65,70,85,90,160,180,210,220,110,130,150,160,95,110,130,140,80,90,110,120],"10000":[210,230,280,300,140,150,180,200,120,130,160,170,90,95,114,130,260,290,350,370,180,210,250,260,150,170,200,220,120,140,160,170,310,350,420,440,220,250,300,320,190,210,250,270,150,170,200,210],"25000":[510,580,690,730,350,375,450,500,290,330,400,420,230,250,300,340,630,720,860,910,450,510,610,640,380,430,510,540,310,350,420,440,760,870,1040,1100,550,630,750,790,470,530,640,670,380,440,520,550],"50000":[1000,1140,1370,1450,690,745,894,1000,570,660,790,830,460,495,594,660,1250,1420,1710,1800,880,1010,1210,1270,740,850,1020,1070,600,690,820,870,1500,1720,2060,2170,1090,1240,1490,1570,920,1050,1260,1330,760,860,1030,1090],"instant":{"500":10,"5000":200,"10000":400,"25000":1000,"50000":2000}};
+// MFP's list prices of the Elite 3% DLL 80% (its site, 29 Nov 2026: $36, $71, $186, $371 on its limited sale)
+var BEST_MFP = { 5000: 49, 10000: 95, 25000: 249, 50000: 495 };
+function bestProgs(){
+  var K = function(x){ return x >= 1000 ? x / 1000 + 'K' : String(x); }, out = [], i, k;
+  [5000, 10000, 25000, 50000].forEach(function(size){
+    i = 0;
+    [0.06, 0.07, 0.08].forEach(function(dd){ [0.05, 0.10, 0.15, 0.20].forEach(function(tg){ [0.70, 0.80, 0.90, 0.95].forEach(function(sp){
+      out.push({ firm: 'Vest', name: 'Vest ' + K(size) + ' 1-Step ' + Math.round(tg * 100) + '% / ' + Math.round(dd * 100) + '% / ' + Math.round(sp * 100) + '%', lev: 1e9, b: { size: size, dd: dd, dl: 0, tg: [tg], split: sp, price: BEST_VEST[size][i++] } });
+    }); }); });
+  });
+  [500, 5000, 10000, 25000, 50000].forEach(function(size){ var p = BEST_VEST.instant[size]; out.push({ firm: 'Vest', name: 'Vest ' + K(size) + ' Instant', lev: 1e9, b: { size: size, dd: p / size, dl: 0, tg: [], split: 0.95, price: p } }); });
+  // Hypernova (closed beta, invite only; rulebook v1.2): 5x leverage, Hyperliquid's maker fee
+  var HN = { Tight: [0.09, 0.03, 0.03, [25, 50, 120, 200, 400, 800]], Low: [0.10, 0.06, 0.03, [60, 110, 275, 500, 1000, 1950]], Medium: [0.10, 0.07, 0.04, [80, 150, 365, 675, 1350, 2700]] };
+  for (k in HN) [5000, 10000, 25000, 50000, 100000, 200000].forEach(function(size, j){ var h = HN[k];
+    [0.8, 0.9].forEach(function(sp){ out.push({ firm: 'Hypernova', name: 'Hypernova ' + k + ' ' + K(size) + ' ' + sp * 100 + '% (closed beta)', lev: 5, feeSide: 0.00015, b: { size: size, dd: h[1], dl: h[2], tg: [h[0]], split: sp, price: sp === 0.9 ? Math.round(h[3][j] * 1.2) : h[3][j] } }); }); });
+  // E8 Classic perps: 30x, its fee not published (Hyperliquid's maker); list prices (the 10% code's prices / 0.9)
+  var E8 = { 2000: [30, 36], 5000: [60, 69], 10000: [120, 129], 25000: [230, 319], 50000: [450, 629] };
+  for (k in E8) [0.02, 0].forEach(function(dl){ out.push({ firm: 'E8', name: 'E8 Classic perps ' + K(+k) + ' ' + (dl ? '2% daily' : 'no daily'), lev: 30, feeSide: 0.00015, b: { size: +k, dd: 0.04, dl: dl, tg: [0.08], split: 0.8, price: E8[k][dl ? 0 : 1], minClaim: 100 } }); });
+  // Propr (rules v1.0.5): 1-Step, 3% daily, 10x on Nasdaq at 0.009% a fill; Max at 40x, 0.001%
+  var PR = { Classic: [0.10, 0.06, [60, 110, 275, 495, 999, 1998]], Turbo: [0.09, 0.03, [25, 50, 125, 245, 450, 899]], Pro: [0.12, 0.05, [45, 85, 185, 355, 699, 1399]] };
+  for (k in PR) [5000, 10000, 25000, 50000, 100000, 200000].forEach(function(size, j){ var r = PR[k]; out.push({ firm: 'Propr', name: 'Propr ' + k + ' ' + K(size) + ' 80%', lev: 10, feeSide: 0.00009, b: { size: size, dd: r[1], dl: 0.03, tg: [r[0]], split: 0.8, price: r[2][j], minClaim: 25 } }); });
+  [[5000, 49], [25000, 249]].forEach(function(x){ out.push({ firm: 'Propr', name: 'Propr Max ' + K(x[0]) + ' 80%', lev: 40, feeSide: 0.00001, b: { size: x[0], dd: 0.05, dl: 0.03, tg: [0.10], split: 0.8, price: x[1], minClaim: 25 } }); });
+  // Breakout (Kraken's): 1-Step, 3% daily, 10x, 0.02% a fill; 80% or 90% (a paid upgrade)
+  var BO = { Classic: [0.10, 0.06, [[45, 54], [85, 102], [215, 258], [400, 480], [800, 960]]], Pro: [0.12, 0.05, [[33, 39], [65, 78], [150, 180], [280, 336], [545, 654]]], Turbo: [0.09, 0.03, [[20, 24], [40, 48], [95, 114], [180, 216], [330, 396]]] };
+  for (k in BO) [5000, 10000, 25000, 50000, 100000].forEach(function(size, j){ var r = BO[k];
+    [0.8, 0.9].forEach(function(sp, m){ out.push({ firm: 'Breakout', name: 'Breakout ' + k + ' ' + K(size) + ' ' + sp * 100 + '%', lev: 10, feeSide: 0.0002, b: { size: size, dd: r[1], dl: 0.03, tg: [r[0]], split: sp, price: r[2][j][m], minClaim: 50 / sp } }); }); });
+  // MFP: the page's own Elite builds at their list prices
+  BUILDS.forEach(function(b){ if (/^Elite/.test(b.name) && BEST_MFP[b.size]) out.push({ firm: 'MFP', name: 'MFP ' + b.name.split(' · ')[0] + ' 3% DLL 80%', page: true, b: Object.assign({}, b, { price: BEST_MFP[b.size], next: null }) }); });
+  return out;
+}
+// one program at the bot's stop, n plays: vestBuild's figures (pass, funded, ev, roi)
+function bestAt(p, n, real){
+  if (p.page) return vestBuild(vestReal(p.b, real), n);
+  var b = p.b, d = b.dd * b.size, cap = p.lev * b.size * STOP / BEST_PX, best = null;
+  (b.dl ? [1, 2] : [1, 2, 3]).forEach(function(t0){
+    var risk = d / t0; if (b.dl) risk = Math.min(risk, b.dl * b.size * 0.97);
+    var x = vestBuild(Object.assign({}, b, { tries: risk > cap ? Math.ceil(d / cap) : t0, feeSide: p.feeSide }), n, STOP);
+    if (!best || x.roi > best.roi) best = x;
+  });
+  return best;
+}
 // ---------- VEST ENGINE END ----------
 BUILDS[0].next = BUILDS[1];
-if (typeof module !== 'undefined') module.exports = { BUILDS: BUILDS, vestFeed: vestFeed, FEED_URL: FEED_URL, vestTwin: vestTwin, JJ_GO: JJ_GO, GO: GO, FRR: FRR, STOP: STOP, vestSpec: vestSpec, vestBuild: vestBuild, vestStat: vestStat, vestPlan: vestPlan, vestClean: vestClean, vestStep: vestStep, vestNew: vestNew, PAIR_OPP: PAIR_OPP, PAIRS: PAIRS, LEAN: LEAN, HOME: HOME, TWO: TWO, LIFT: LIFT, BEST: BEST, SHOW_PROGS: SHOW_PROGS, MARKET: MARKET, FIRM: 'mfp', WEEKS: WEEKS, RUNS: RUNS, VEST_SEED: VEST_SEED, vestBlend: vestBlend, vestLiftFor: vestLiftFor, vestReal: vestReal, PASS_PRIOR: PASS_PRIOR, CLOSED: CLOSED, vCal: vCal, vRunFrom: vRunFrom, DAYS: DAYS };
+if (typeof module !== 'undefined') module.exports = { BUILDS: BUILDS, vestFeed: vestFeed, FEED_URL: FEED_URL, vestTwin: vestTwin, JJ_GO: JJ_GO, GO: GO, FRR: FRR, STOP: STOP, vestSpec: vestSpec, vestBuild: vestBuild, vestStat: vestStat, vestPlan: vestPlan, vestClean: vestClean, vestStep: vestStep, vestNew: vestNew, PAIR_OPP: PAIR_OPP, PAIRS: PAIRS, LEAN: LEAN, HOME: HOME, TWO: TWO, LIFT: LIFT, BEST: BEST, SHOW_PROGS: SHOW_PROGS, MARKET: MARKET, FIRM: 'mfp', WEEKS: WEEKS, RUNS: RUNS, VEST_SEED: VEST_SEED, bestProgs: bestProgs, bestAt: bestAt, BEST_MIN: BEST_MIN, BEST_TOP: BEST_TOP, vestBlend: vestBlend, vestLiftFor: vestLiftFor, vestReal: vestReal, PASS_PRIOR: PASS_PRIOR, CLOSED: CLOSED, vCal: vCal, vRunFrom: vRunFrom, DAYS: DAYS };
 if (typeof document !== 'undefined') (function(){
   'use strict';
   if (HOME) { location.replace(HOME); return; }
@@ -530,16 +583,38 @@ if (typeof document !== 'undefined') (function(){
   var PICK = BUILDS[0], stats = BUILDS.map(vestStat), REAL = null, realStat = null;
 
   // the page's views (BEST: Plan / Best programs) and, with TWO, its two profiles side by side
+  // the feed file (null when there is none or it cannot be read)
+  function getFeed(cb){
+    if (!FEED_URL || typeof fetch !== 'function'){ cb(null); return; }
+    try { fetch(FEED_URL + '?t=' + Date.now(), { cache: 'no-store' }).then(function(r){ if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); }).then(cb).catch(function(){ cb(null); }); } catch (e) { cb(null); }
+  }
   if (BEST) {
     $('views').hidden = false;
     $('views').innerHTML = '<a class="tab" href="' + PAGE + '"' + (VIEW ? '' : ' aria-current="page"') + '>Plan</a><a class="tab" href="' + PAGE + '?view=best"' + (VIEW ? ' aria-current="page"' : '') + '>Best programs</a>';
   }
   if (VIEW) {
     $('one').hidden = true; $('best-box').hidden = false; $('best-h').textContent = BEST.title;
-    $('best').innerHTML = BEST.rows.map(function(r){
-      var ev = r[3] * r[2] - r[1], roi = r[3] * r[2] / r[1];
-      return '<tr' + (r[4] ? ' class="pick"' : '') + '><td>' + r[0] + '</td><td>' + money(r[1]) + '</td><td>' + (r[2] * 100).toFixed(1) + '%</td><td>' + money(r[3]) + '</td><td class="' + (ev > 0 ? 'pos' : 'neg') + '">' + signed(ev) + '</td><td>$' + roi.toFixed(2) + '</td><td>' + r[5] + ' pts</td><td>$' + r[6].toFixed(2) + ' <small>' + r[7].toLocaleString('en-US') + ' pts</small></td></tr>';
-    }).join('');
+    var td0 = new Date(), MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+    $('best-h').textContent = 'Best perps programs · ' + STOP + '-point stop · +' + Math.round((BEST_MIN - 1) * 100) + '% per eval and up · worked out ' + td0.getDate() + ' ' + MON[td0.getMonth()] + ' ' + td0.getFullYear();
+    $('best-read').textContent = BEST_READ;
+    var progs = bestProgs(), at = 0;
+    $('best').innerHTML = '<tr><td colspan="6">Working out ' + progs.length + ' programs…</td></tr>';
+    var row = function(p){ var x = p.x; return '<tr' + (p.page && p.b.size === 5000 ? ' class="pick"' : '') + '><td>' + p.name + '</td><td>' + money(p.b.price) + '</td><td>' + (x.pass * 100).toFixed(1) + '%</td><td>' + money(x.funded) + '</td><td class="' + (x.ev > 0 ? 'pos' : 'neg') + '">' + signed(x.ev) + '</td><td>$' + x.roi.toFixed(2) + '</td></tr>'; };
+    // a quick look at every program, then the ones near the line again with more plays, a few at a time
+    var work = function(real){
+      var t = Date.now();
+      for (; at < progs.length && Date.now() - t < 40; at++) progs[at].x = bestAt(progs[at], 4000, real);
+      if (at < progs.length){ $('best').innerHTML = '<tr><td colspan="6">Working out ' + progs.length + ' programs… ' + Math.round(100 * at / progs.length) + '%</td></tr>'; setTimeout(function(){ work(real); }, 0); return; }
+      var near = progs.filter(function(p){ return p.x.roi >= BEST_MIN - 0.2; });
+      near.forEach(function(p){ p.x = bestAt(p, 40000, real); });
+      var firms = {}, shown = [];
+      near.filter(function(p){ return p.x.roi >= BEST_MIN; }).sort(function(a, b){ return b.x.roi - a.x.roi; }).forEach(function(p){ var f = firms[p.firm] = firms[p.firm] || []; if (f.length < BEST_TOP){ f.push(p); shown.push(p); } });
+      if (shown.length){ $('best').innerHTML = shown.map(row).join(''); return; }
+      var top = progs.slice().sort(function(a, b){ return b.x.roi - a.x.roi; })[0];
+      $('best').innerHTML = '<tr><td colspan="6">No program reaches +' + Math.round((BEST_MIN - 1) * 100) + '% per eval at a ' + STOP + '-point stop and list prices today. The nearest: ' + top.name + ', ' + evPct(top.x.roi) + ' ($' + top.x.roi.toFixed(2) + ' per $1).</td></tr>';
+    };
+    // MFP's rows at the bot's own pass rate where the feed has it
+    getFeed(function(o){ var f = o ? vestFeed(o, BUILDS[0].size, BUILDS[0].price, BUILDS[0].next) : null; work(f && f.real ? f.real : null); });
     return;
   }
   if (TWO && !PROFILE) {
@@ -765,7 +840,7 @@ if (typeof document !== 'undefined') (function(){
   }
   function loadFeed(){
     if (!FEED_URL || PROFILE === 2 || typeof fetch !== 'function') return;      // Profile 2 is typed
-    try { fetch(FEED_URL + '?t=' + Date.now(), { cache: 'no-store' }).then(function(r){ if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); }).then(takeFeed).catch(function(){}); } catch (e) {}
+    getFeed(takeFeed);
   }
   drawStatic(); update();
   loadFeed();
