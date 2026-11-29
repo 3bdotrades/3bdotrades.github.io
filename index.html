@@ -1604,7 +1604,6 @@ function drawChart(rows){
     s += '<circle cx="' + x(n - 1).toFixed(1) + '" cy="' + y(last.slide).toFixed(1) + '" r="4" fill="var(--net)" stroke="var(--card)" stroke-width="2"/>';
     // its total at the right end, a line clear of the other two
     ys = y(last.slide) + 4;
-    var took = c0 >= 0 ? [ya, yb] : [ya]; for (var q2 = 0; q2 < 3; q2++) took.forEach(function(v){ if (Math.abs(ys - v) < 13) ys = v + (ys >= v ? 13 : -13); });
   }
   // the fresh start at coin-flip odds: yellow, from its first week on
   var yf = 0;
@@ -1614,8 +1613,12 @@ function drawChart(rows){
     s += '<circle cx="' + x(n - 1).toFixed(1) + '" cy="' + y(last.fresh).toFixed(1) + '" r="4" fill="var(--warn)" stroke="var(--card)" stroke-width="2"/>';
     // its total at the right end, a line clear of the other two
     yf = y(last.fresh) + 4;
-    var taken = c0 >= 0 ? [ya, yb] : [ya]; if (s0 >= 0) taken.push(ys); for (var q = 0; q < 3; q++) taken.forEach(function(v){ if (Math.abs(yf - v) < 13) yf = v + (yf >= v ? 13 : -13); });
   }
+  // the totals at the right end, each a line clear of the next: two that are closer move apart by the same amount
+  var ends = [{ k: 'a', y: ya }]; if (c0 >= 0) ends.push({ k: 'b', y: yb }); if (s0 >= 0) ends.push({ k: 's', y: ys }); if (f0 >= 0) ends.push({ k: 'f', y: yf });
+  ends.sort(function(p, q){ return p.y - q.y; });
+  for (var it = 0; it < 40; it++) for (var e = 1; e < ends.length; e++){ var gap = 13 - (ends[e].y - ends[e - 1].y); if (gap > 0.01){ ends[e - 1].y -= gap / 2; ends[e].y += gap / 2; } }
+  ends.forEach(function(o){ if (o.k === 'a') ya = o.y; else if (o.k === 'b') yb = o.y; else if (o.k === 's') ys = o.y; else yf = o.y; });
   var d = ''; rows.forEach(function(r, i){ if (!r.blank) d += (d ? 'L' : 'M') + x(i).toFixed(1) + ',' + y(r.cum).toFixed(1); });
   s += '<path d="' + d + '" fill="none" stroke="var(--net)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>';
   rows.forEach(function(r, i){ if (r.blank) return; s += '<circle cx="' + x(i).toFixed(1) + '" cy="' + y(r.cum).toFixed(1) + '" r="' + (i === n - 1 ? 5 : 3.5) + '" fill="var(--net)" stroke="var(--card)" stroke-width="2"/>'; });
