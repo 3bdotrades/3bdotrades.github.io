@@ -519,8 +519,9 @@ function vestReal(b, real){
 // so far, at its list price (no promo code), worked out by this engine each time the view opens: one trade to the target, coin
 // flip, fees in, at the bot's stop (STOP points). A firm whose leverage cannot hold that stop at the trade's full risk takes
 // smaller trades, more of them in its drawdown. MFP's Elite are the page's own builds at the bot's blended pass rate (vestReal).
-// Shown: BEST_MIN and up per $1 paid (+50% per eval), the BEST_TOP best of each firm, the best first.
-var BEST_MIN = 1.5, BEST_TOP = 5, BEST_PX = 26000;
+// Shown: BEST_MIN and up per $1 paid, the BEST_TOP best of each firm, the best first. +50% at first; at list prices and a
+// 25-point stop nothing reached it (Propr Max 5K the nearest, +26%), and the owner, 29 Nov 2026, chose "Yes, +20%".
+var BEST_MIN = 1.2, BEST_TOP = 5, BEST_PX = 26000;
 var BEST_READ = 'List prices, no promo code: Vest 23 Nov (its price feed) · Hypernova (closed beta) and E8 23 Nov (E8 with its 10% code taken out) · Propr and Breakout 25 Nov · MFP 29 Nov (its sale is limited supply)';
 // Vest's price feed (api-gateway.hz.vestmarkets.com/v3/payments/catalog, 23 Nov 2026): the 1-Step by drawdown 6/7/8%, target
 // 5/10/15/20%, split 70/80/90/95% (in that order), no daily loss limit; the Instant by size
