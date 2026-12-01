@@ -630,17 +630,19 @@ function bestPace(x){
 // alone from nothing, at the bot's pace (one position at a time: the first build's pace), the plan's way (vestPlan, runs plays),
 // weeks 24 to 47 as a month.
 function bestRun(p, seats, runs){ return vestPlan(Object.assign({}, p.x.b, { pace: bestPace(p.x), next: null }), vestClean({ seats: seats, price: p.b.price }), 0, runs, WEEKS).monthly; }
-// The other firms in the plan (the owner, 1 Dec 2026: "add breakout and tradeify to the plan too find the best program ev"):
-// of each firm's programs, the one and the stop whose plan makes the most a month for one profile (study\four_firms.js and
-// the runs of that day), a coin flip, fees and holding cost in, one position at a time for each profile.
-// Breakout: Classic 100K at a 200-point stop ($1.65 per $1; its $200,000 funded cap = 2 accounts; 4 accounts a profile in all).
-// Tradeify Perps: 50K with the 3% daily limit at a 100-point stop, 2 stops in the drawdown, at its 40% launch offer of
-// 1 Dec 2026 ($386.40; list $644, where every Tradeify program loses); $100,000 funded cap with that option = 2 accounts.
+// The other firms in the plan (the owner, 1 Dec 2026: "add breakout and tradeify to the plan too find the best program ev",
+// then, of the first pick (Breakout Classic 100K, Tradeify 50K: about $30,000 of cash a profile): "cash needed too huge").
+// So: of each firm's programs and stops, the one that makes the most a month for the cash a profile needs, among those
+// needing about what an MFP profile does (the runs of that day), a coin flip, fees and holding cost in, one position at a
+// time for each profile, 4 accounts a profile.
+// Breakout: Classic 10K at a 100-point stop ($85, about $1.29 per $1; at 200 points $1.50 but half the trades).
+// Tradeify Perps: 10K with the 3% daily limit at a 200-point stop, 2 stops in the drawdown, at its 40% launch offer of
+// 1 Dec 2026 ($77.40; list $129, where every Tradeify program loses).
 var FIRM_PLANS = {
-  breakout: { firm: 'Breakout', title: 'Breakout · Classic 100K', stop: 200, seats: 4,
-    build: { name: 'Classic 100K · 10% · 6% · 3% · 80%', size: 100000, dd: 0.06, dl: 0.03, tg: [0.10], split: 0.80, price: 800, tries: 1, feeSide: 0.0002, minClaim: 62.5, fundedMax: 2, evalMax: 4, pick: true } },
-  tradeify: { firm: 'Tradeify', title: 'Tradeify Perps · 50K, 3% daily · 40% launch offer', stop: 100, seats: 4,
-    build: { name: '50K · 10% · 5% · 3% · 80%', size: 50000, dd: 0.05, dl: 0.03, tg: [0.10], split: 0.80, price: 386.4, tries: 2, feeSide: 0.00015, minClaim: 200, fundedMax: 2, evalMax: 4, pick: true } }
+  breakout: { firm: 'Breakout', title: 'Breakout · Classic 10K', stop: 100, seats: 4,
+    build: { name: 'Classic 10K · 10% · 6% · 3% · 80%', size: 10000, dd: 0.06, dl: 0.03, tg: [0.10], split: 0.80, price: 85, tries: 1, feeSide: 0.0002, minClaim: 62.5, fundedMax: 4, evalMax: 4, pick: true } },
+  tradeify: { firm: 'Tradeify', title: 'Tradeify Perps · 10K, 3% daily · 40% launch offer', stop: 200, seats: 4,
+    build: { name: '10K · 10% · 5% · 3% · 80%', size: 10000, dd: 0.05, dl: 0.03, tg: [0.10], split: 0.80, price: 77.4, tries: 2, feeSide: 0.00015, minClaim: 200, fundedMax: 4, evalMax: 4, pick: true } }
 };
 // a firm's plan as the page's own first build: its fees with the holding cost, its pace, its figures (n plays)
 function firmBuild(key, n){
