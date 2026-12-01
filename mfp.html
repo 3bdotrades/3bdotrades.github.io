@@ -72,6 +72,8 @@ tr.pick td:first-child{color:var(--accent);font-weight:600}
 /* two profiles side by side, each this page for one profile in a frame of its own */
 main.wide{max-width:1560px}
 .profiles{margin-top:22px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 20px}
+.all{margin:18px 0 0;font-size:14px;color:var(--mute)}
+.all b{color:var(--ink);font-weight:600;margin-right:14px}
 .profiles iframe{display:block;width:100%;height:1500px;border:0;background:var(--bg);color-scheme:dark}
 .embed main{max-width:none;padding:0;display:flow-root}
 html.embed,.embed body{overflow:hidden}
@@ -101,7 +103,8 @@ html.embed,.embed body{overflow:hidden}
   <h1 class="sr">Funded Slots Roadmap: My Funded Perpetuals</h1>
   <nav class="tabs" aria-label="Fleet"><a class="tab" href="./?fleet=g1">G1</a><a class="tab" href="./?fleet=v2">V2 fleet</a><a class="tab" href="./?fleet=5ers">5ers</a><a class="tab" href="mfp.html" aria-current="page">Perps</a></nav>
   <nav class="tabs sub" id="views" aria-label="View" hidden></nav>
-  <div class="profiles" id="two" hidden><iframe id="pf1" title="Profile 1"></iframe><iframe id="pf2" title="Profile 2"></iframe></div>
+  <p class="all" id="all" hidden></p>
+  <div class="profiles" id="two" hidden><iframe id="pf1" title="Profile 1"></iframe><iframe id="pf2" title="Profile 2"></iframe><iframe id="pf3" title="Profile 3"></iframe><iframe id="pf4" title="Profile 4"></iframe></div>
   <div id="best-box" hidden>
   <h2 id="best-h"></h2>
   <p class="note" id="best-read"></p>
@@ -627,10 +630,10 @@ if (typeof document !== 'undefined') (function(){
   if (HOME) { location.replace(HOME); return; }
   function tell(){}
   var QS = (window.location && window.location.search) || '', PAGE = ((window.location && window.location.pathname) || '').split('/').pop() || '';
-  var PROFILE = TWO ? +((/[?&]p=([12])(&|$)/.exec(QS) || [])[1] || 0) : 0, VIEW = !!BEST && /[?&]view=best(&|$)/.test(QS);
+  var PROFILE = TWO ? +((/[?&]p=([1-4])(&|$)/.exec(QS) || [])[1] || 0) : 0, VIEW = !!BEST && /[?&]view=best(&|$)/.test(QS);
   var FRAMED = PROFILE > 0 && window.parent !== window;
   var STORE = 'funded-slots-roadmap-mfp-mix', state;
-  if (PROFILE === 2) STORE += '-p2';             // Profile 2 is typed on the page and kept apart; Profile 1 is the page as it was
+  if (PROFILE >= 2) STORE += '-p' + PROFILE;      // Profiles 2 to 4 are typed on the page and kept apart; Profile 1 is the page as it was
   try { state = vestClean(JSON.parse(localStorage.getItem(STORE) || 'null')); } catch (e) { state = vestClean(null); }
   function $(id){ return document.getElementById(id); }
   function money(v){ var s = Math.round(Math.abs(v)).toLocaleString('en-US'); return (v < -0.5 ? '−$' : '$') + s; }
@@ -685,17 +688,29 @@ if (typeof document !== 'undefined') (function(){
   }
   if (TWO && !PROFILE) {
     $('one').hidden = true; $('two').hidden = false; document.querySelector('main').classList.add('wide');
-    [1, 2].forEach(function(n){ $('pf' + n).src = PAGE + '?p=' + n; });
+    // four profiles (the owner, 1 Dec 2026: "consider running 4 profiles at same time", "Yes, four profiles"): each a plan of
+    // its own with its own position, so each trades at the bot's pace; the line above them is their sum
+    var PROFILES = [1, 2, 3, 4], sums = {};
+    PROFILES.forEach(function(n){ $('pf' + n).src = PAGE + '?p=' + n; });
+    var sayAll = function(){
+      var k = ['cost', 'wallet', 'net', 'monthly'], t = { cost: 0, wallet: 0, net: 0, monthly: 0 }, got = 0;
+      PROFILES.forEach(function(n){ if (sums[n]){ got++; k.forEach(function(x){ t[x] += sums[n][x]; }); } });
+      if (got < PROFILES.length) return;
+      $('all').hidden = false;
+      $('all').innerHTML = 'All four profiles, each with its own position · Buy now <b>' + money(t.cost) + '</b>Cash needed <b>' + money(t.wallet) + '</b>Net after 48 weeks <b>' + signed(t.net) + '</b>Once running <b>' + signed(t.monthly) + '/mo</b>';
+    };
     window.addEventListener('message', function(e){      // each frame says how tall it is
       var d = e.data;
-      if (e.origin !== window.location.origin || !d || (d.perps !== 1 && d.perps !== 2) || !(d.h > 0)) return;
+      if (e.origin !== window.location.origin || !d || PROFILES.indexOf(d.perps) < 0 || !(d.h > 0)) return;
       $('pf' + d.perps).style.height = (Math.ceil(d.h) + 4) + 'px';
+      var q = d.plan; if (q && ['cost', 'wallet', 'net', 'monthly'].every(function(x){ return typeof q[x] === 'number' && isFinite(q[x]); })){ sums[d.perps] = q; sayAll(); }
     });
     return;
   }
   if (FRAMED) document.documentElement.classList.add('embed');
   if (PROFILE) { var h0 = document.querySelector('#one h2'); h0.textContent = 'Profile ' + PROFILE + ' · ' + h0.textContent; }
-  function sayHeight(){ if (FRAMED) window.parent.postMessage({ perps: PROFILE, h: document.querySelector('main').offsetHeight }, window.location.origin); }
+  var LAST = null;                               // this profile's plan as last drawn: what the four profiles' total adds up
+  function sayHeight(){ if (FRAMED) window.parent.postMessage({ perps: PROFILE, h: document.querySelector('main').offsetHeight, plan: LAST }, window.location.origin); }
   if (FRAMED) window.addEventListener('resize', sayHeight);
   if (LIFT) { $('lg-alt').hidden = false; $('lg-alt-t').textContent = LIFT.name; $('lg-alt').title = LIFT.says; }
   function drawStatic(){
@@ -838,6 +853,7 @@ if (typeof document !== 'undefined') (function(){
     $('t-need2').innerHTML = '<small>' + money(res.need) + ' expected</small>';
     $('t-net').textContent = signed(res.net); tone($('t-net'), res.net);
     $('t-run').innerHTML = signed(res.monthly) + '<small>/mo</small>'; tone($('t-run'), res.monthly);
+    LAST = { cost: res.cost || 0, wallet: res.wallet, net: res.net, monthly: res.monthly };
     var rf = res.cap ? -1 : vRunFrom(res.rows, res.monthly, res.open), rd = rf >= 0 ? new Date(res.start.getFullYear(), res.start.getMonth(), res.start.getDate() + 7 * rf) : null;
     $('t-run-d').hidden = !rd; $('t-run-d').textContent = rd ? 'From ' + ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'][rd.getDay()] + ' ' + rd.getDate() + ' ' + ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][rd.getMonth()] : '';
     if (res.cap) {
@@ -905,7 +921,7 @@ if (typeof document !== 'undefined') (function(){
     if (moved) { try { localStorage.setItem(STORE, JSON.stringify(state)); } catch (e) {} drawStatic(); update(); }
   }
   function loadFeed(){
-    if (!FEED_URL || PROFILE === 2 || typeof fetch !== 'function') return;      // Profile 2 is typed
+    if (!FEED_URL || PROFILE >= 2 || typeof fetch !== 'function') return;      // Profiles 2 to 4 are typed
     getFeed(takeFeed);
   }
   drawStatic(); update();
