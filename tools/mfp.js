@@ -59,7 +59,9 @@ function clean(answer){
     const size = Math.round(Number(a.starting_balance));
     if (SIZES.indexOf(size) < 0) return;                       // a sandbox or prize account of another size is not part of the plan
     const bal = Number(a.balance);
-    out.push({ id: a.id, stage: a.stage, status: a.status, size: size, balance: isFinite(bal) && Math.abs(bal) < 1e9 ? bal : null });
+    const pr = a.payouts_received && typeof a.payouts_received === 'object' ? Number(a.payouts_received.total) : NaN;
+    out.push({ id: a.id, stage: a.stage, status: a.status, size: size, balance: isFinite(bal) && Math.abs(bal) < 1e9 ? bal : null,
+      paid: isFinite(pr) && pr >= 0 && pr < 1e9 ? pr : null });
   });
   return out;
 }
@@ -108,6 +110,20 @@ function payouts(accounts, fills, state){
   });
   return { bal: bal, out: out };
 }
+// Since 1 Dec 2026 MFP's answer carries each account's own payouts (payouts_received.total: the owner's money, after the
+// split), an ended account's too. Where it does, Received is that, kept per account id so an archived account still counts;
+// the balance reading above stays only for an answer without the field. Returns { pr: { id: [size, dollars] }, got: by size }
+// or null when no funded account carries the field.
+function paidOut(accounts, state){
+  const funded = accounts.filter(function(a){ return a.stage === 'funded'; });
+  if (!funded.length || funded.some(function(a){ return a.paid === null || a.paid === undefined; })) return null;
+  const pr = state && state.v === V && state.pr && typeof state.pr === 'object' ? JSON.parse(JSON.stringify(state.pr)) : {};
+  funded.forEach(function(a){ pr[a.id] = [a.size, a.paid]; });
+  const got = zero();
+  Object.keys(pr).forEach(function(id){ const r = pr[id]; if (Array.isArray(r) && SIZES.indexOf(r[0]) >= 0 && isFinite(r[1]) && r[1] > 0) got[r[0]] += r[1]; });
+  SIZES.forEach(function(s){ got[s] = Math.round(got[s] * 100) / 100; });
+  return { pr: pr, got: got };
+}
 function received(out){ const r = zero(); SIZES.forEach(function(s){ r[s] = Math.round(out[s] * SPLIT * 100) / 100; }); return r; }
 
 function same(a, b){ return JSON.stringify(a) === JSON.stringify(b); }
@@ -140,8 +156,10 @@ async function main(){
     }
   }
   const r = count(accounts, state), pay = payouts(accounts, fills, state);
-  r.counts.received = received(pay.out);
+  const own = paidOut(accounts, state);
+  r.counts.received = own ? own.got : received(pay.out);
   r.state.bal = pay.bal; r.state.out = pay.out;
+  if (own) r.state.pr = own.pr; else if (state && state.v === V && state.pr) r.state.pr = state.pr;
   fs.writeFileSync(stateFile, JSON.stringify(r.state));
   const file = path.join(track, 'mfp.json');
   let old = null;
@@ -153,4 +171,4 @@ async function main(){
 }
 
 if (require.main === module) main().catch(function(e){ console.log('mfp: failed: ' + String(e && e.message).slice(0, 100)); });
-module.exports = { clean: clean, count: count, payouts: payouts, received: received, SIZES: SIZES, V: V };
+module.exports = { clean: clean, count: count, payouts: payouts, paidOut: paidOut, received: received, SIZES: SIZES, V: V };
