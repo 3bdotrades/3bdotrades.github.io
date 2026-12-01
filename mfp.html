@@ -293,6 +293,7 @@ var JJ_GO = 'Every G1 / V2 GO for the entry · at these brackets they won like a
 function vestTwin(b){ return b.twin ? Object.assign({}, b, { go: b.twin.go, tries: b.twin.tries, stat: b.twin.stat, twin: null, next: null }) : null; }
 // a build as the trades see it
 function vestSpec(b, stop){
+  stop = stop || b.stop;                      // a build's own stop (the Best programs view), else the page's
   var d = b.dd * b.size, risk = d / (b.tries || TRIES);       // a build's own number of stops in the drawdown, else 3
   if (b.go) {                                  // our GOs' brackets: a third of the drawdown on the 25-point stop
     var G = b.br || GO;                         // a build's own brackets (stop, targets, odds), else our GOs'
@@ -528,8 +529,17 @@ function vestReal(b, real){
 // smaller trades, more of them in its drawdown. MFP's Elite are the page's own builds at the bot's blended pass rate (vestReal).
 // Shown: BEST_MIN and up per $1 paid, the BEST_TOP best of each firm, the best first. +50% at first; at list prices and a
 // 25-point stop nothing reached it (Propr Max 5K the nearest, +26%), and the owner, 29 Nov 2026, chose "Yes, +20%".
-var BEST_MIN = 1.2, BEST_TOP = 5, BEST_PX = 26000;
-var BEST_READ = 'List prices, no limited-use code: Vest 23 Nov (its price feed) · Hypernova (closed beta) and E8 23 Nov (E8 with its 10% code taken out) · Propr and Breakout 25 Nov · MFP 29 Nov, the Elite with your unlimited 20% code (5K $39)';
+// The owner, 1 Dec 2026: "lets make our one firm be Vest Markets, MyFundedPerps, Tradeify Perps, BreakoutProp - so catch best
+// style of each and ignore -ve ev ... i need at least 50%" (asked which 50%: "EV on fees +50%", every $1 of evals returns
+// $1.50 or more at a coin flip, fees in). So: those four firms only; every program at the best of BEST_STOPS (a wider stop
+// is a smaller position and a smaller fee, but the position is open longer and pays for it: BEST_SWAP of its size a day,
+// a trade of stop s and target t points lasting s x t / BEST_SIGMA^2 days); a coin flip for every firm, MFP too.
+// Holding cost: MFP 0.000625% an hour (the bot's journal), Tradeify the same (its page), Breakout 0.033% at each 00:00 UTC
+// (its page), Vest not published (taken as MFP's). Nasdaq moves about 1.2% a day: 300 points.
+var BEST_MIN = 1.5, BEST_TOP = 5, BEST_PX = 26000;
+var BEST_FIRMS = ['MFP', 'Breakout', 'Tradeify', 'Vest'], BEST_STOPS = [25, 50, 100, 200, 400], BEST_SIGMA = 300;
+var BEST_SWAP = { MFP: 0.00015, Tradeify: 0.00015, Breakout: 0.00033, Vest: 0.00015 };
+var BEST_READ = 'Coin flip, fees and holding cost in · list prices, no limited-use code: Vest 23 Nov · Breakout 25 Nov · Tradeify Perps 1 Dec · MFP 29 Nov, the Elite with your unlimited 20% code (5K $39)';
 // Vest's price feed (api-gateway.hz.vestmarkets.com/v3/payments/catalog, 23 Nov 2026): the 1-Step by drawdown 6/7/8%, target
 // 5/10/15/20%, split 70/80/90/95% (in that order), no daily loss limit; the Instant by size
 var BEST_VEST = {"5000":[110,120,150,160,70,75,90,100,60,70,80,85,45,50,60,70,130,150,180,190,90,110,130,140,75,85,110,120,65,70,85,90,160,180,210,220,110,130,150,160,95,110,130,140,80,90,110,120],"10000":[210,230,280,300,140,150,180,200,120,130,160,170,90,95,114,130,260,290,350,370,180,210,250,260,150,170,200,220,120,140,160,170,310,350,420,440,220,250,300,320,190,210,250,270,150,170,200,210],"25000":[510,580,690,730,350,375,450,500,290,330,400,420,230,250,300,340,630,720,860,910,450,510,610,640,380,430,510,540,310,350,420,440,760,870,1040,1100,550,630,750,790,470,530,640,670,380,440,520,550],"50000":[1000,1140,1370,1450,690,745,894,1000,570,660,790,830,460,495,594,660,1250,1420,1710,1800,880,1010,1210,1270,740,850,1020,1070,600,690,820,870,1500,1720,2060,2170,1090,1240,1490,1570,920,1050,1260,1330,760,860,1030,1090],"instant":{"500":10,"5000":200,"10000":400,"25000":1000,"50000":2000}};
@@ -557,28 +567,61 @@ function bestProgs(){
   var BO = { Classic: [0.10, 0.06, [[45, 54], [85, 102], [215, 258], [400, 480], [800, 960]]], Pro: [0.12, 0.05, [[33, 39], [65, 78], [150, 180], [280, 336], [545, 654]]], Turbo: [0.09, 0.03, [[20, 24], [40, 48], [95, 114], [180, 216], [330, 396]]] };
   for (k in BO) [5000, 10000, 25000, 50000, 100000].forEach(function(size, j){ var r = BO[k];
     [0.8, 0.9].forEach(function(sp, m){ out.push({ firm: 'Breakout', name: 'Breakout ' + k + ' ' + K(size) + ' ' + sp * 100 + '%', lev: 10, feeSide: 0.0002, b: { size: size, dd: r[1], dl: 0.03, tg: [r[0]], split: sp, price: r[2][j][m], minClaim: 50 / sp } }); }); });
+  // Tradeify Perps (help.tradeifyperps.co, 1 Dec 2026): Limitless, target 10%, max loss 5% static, 80% of a payout is the
+  // trader's, smallest payout $200, 0.015% a fill on indices, Nasdaq 30x with the 3% daily limit and 15x without; with the
+  // 50% consistency option an eval needs two winning days (two targets of 5%). Its rules do not allow bots.
+  var TF = [['no daily limit', 0, 15, [113, 217, 540, 1096]], ['no daily limit, 50% consistency', 0, 15, [101, 196, 486, 986]], ['3% daily', 0.03, 30, [66, 129, 318, 644]], ['3% daily, 50% consistency', 0.03, 30, [60, 117, 286, 581]]];
+  TF.forEach(function(t){ [5000, 10000, 25000, 50000].forEach(function(size, j){ out.push({ firm: 'Tradeify', name: 'Tradeify Perps ' + K(size) + ' ' + t[0], lev: t[2], feeSide: 0.00015, b: { size: size, dd: 0.05, dl: t[1], tg: /consistency/.test(t[0]) ? [0.05, 0.05] : [0.10], split: 0.8, price: t[3][j], minClaim: 200 } }); }); });
   // MFP: the page's own Elite builds at their list prices
   BUILDS.forEach(function(b){ if (/^Elite/.test(b.name)) out.push({ firm: 'MFP', name: 'MFP ' + b.name.split(' · ')[0] + ' 3% DLL 80%', page: true, b: Object.assign({}, b, { next: null }) }); });
-  return out;
+  return out.filter(function(p){ return BEST_FIRMS.indexOf(p.firm) >= 0; });
 }
-// one program at the bot's stop, n plays: vestBuild's figures (pass, funded, ev, roi)
-function bestAt(p, n, real){
-  if (p.page){ var lb = vestReal(p.b, real), xp = vestBuild(lb, n); xp.b = lb; return xp; }
-  var b = p.b, d = b.dd * b.size, cap = p.lev * b.size * STOP / BEST_PX, best = null;
-  (b.dl ? [1, 2] : [1, 2, 3]).forEach(function(t0){
-    var risk = d / t0; if (b.dl) risk = Math.min(risk, b.dl * b.size * 0.97);
-    var bb = Object.assign({}, b, { tries: risk > cap ? Math.ceil(d / cap) : t0, feeSide: p.feeSide }), x = vestBuild(bb, n, STOP); x.b = bb;
-    if (!best || x.roi > best.roi) best = x;
+// the holding cost of a trade with a stop of `stop` and a target of `tp` points, as an extra fee a fill
+function bestHold(firm, stop, tp){ return (BEST_SWAP[firm] || 0) * stop * tp / (BEST_SIGMA * BEST_SIGMA) / 2; }
+// one build at one stop, n plays, a coin flip: the eval's trade and the funded trades each with their own holding cost.
+// days: how long the eval's trade and a funded trade last on average
+function bestPlay(firm, b, n, stop){
+  var s0 = vestSpec(b, stop), fee0 = b.feeSide === undefined ? FEE_SIDE : b.feeSide;
+  var tpE = b.tg.length ? stop * b.tg[0] * b.size / s0.risk : 0, tpF = stop * (b.frr || FRR);
+  var be = Object.assign({}, b, { stop: stop, lift: null, feeSide: fee0 + bestHold(firm, stop, tpE) });
+  var f = vestBuild(Object.assign({}, be, { feeSide: fee0 + bestHold(firm, stop, tpF) }), n, stop), e = b.tg.length ? vestBuild(be, n, stop) : f;
+  var x = { pass: e.pass, funded: f.funded, ev: e.pass * f.funded - b.price, roi: e.pass * f.funded / b.price, stop: stop, b: be,
+    days: [stop * tpE / (BEST_SIGMA * BEST_SIGMA), stop * tpF / (BEST_SIGMA * BEST_SIGMA)] };
+  x.rate = bestPerDay(x) * x.ev / e.trades;      // dollars a day with one position at a time
+  return x;
+}
+// Trades a day with one position at a time: a trade, then the wait for the next signal. Fitted to the bot's two replays
+// (13 Jul - 10 Nov 2026): 13.8 trades a day at a 25-point stop, 7.0 at 50, from 17.6 signals a day.
+var BEST_GO = 17.62, BEST_BUSY = 0.8;
+function bestPerDay(x){ return 1 / (1 / BEST_GO + BEST_BUSY * (x.days[0] + x.days[1]) / 2); }
+// the better of two styles of one program: over the bar first, then the more dollars a day; under it, the more per $1
+function bestOf(a, x){ if (!a) return x; var ao = a.roi >= BEST_MIN, xo = x.roi >= BEST_MIN; return ao !== xo ? (xo ? x : a) : (xo ? (x.rate > a.rate ? x : a) : (x.roi > a.roi + 0.005 ? x : a)); }
+// one program at its best stop (or at `only`), n plays: pass, funded, ev, roi, stop, and the build as played (b)
+function bestAt(p, n, real, only){
+  var best = null;
+  (only ? [only] : BEST_STOPS).forEach(function(stop){
+    if (p.page){ var xp = bestPlay(p.firm, Object.assign({}, p.b, { next: null }), n, stop); best = bestOf(best, xp); return; }
+    var b = p.b, d = b.dd * b.size, cap = p.lev * b.size * stop / BEST_PX;
+    (b.dl ? [1, 2] : [1, 2, 3]).forEach(function(t0){
+      var risk = d / t0; if (b.dl) risk = Math.min(risk, b.dl * b.size * 0.97);
+      var x = bestPlay(p.firm, Object.assign({}, b, { tries: risk > cap ? Math.ceil(d / cap) : t0, feeSide: p.feeSide }), n, stop);
+      best = bestOf(best, x);
+    });
   });
   return best;
+}
+// the bot's pace for a trade that lasts longer than its own (25 points to an eval target of about 118, or to a funded 50)
+function bestPace(x){
+  var bot = { days: [25 * 118 / (BEST_SIGMA * BEST_SIGMA), 25 * 50 / (BEST_SIGMA * BEST_SIGMA)] }, k = Math.min(1, bestPerDay(x) / bestPerDay(bot)), acc = 0;
+  return BUILDS[0].pace.map(function(v){ acc += v * k; var n = Math.floor(acc); acc -= n; return n; });
 }
 // What one program makes a month once running (the owner, 29 Nov 2026: "i need tab for once running mo"): seats places of it
 // alone from nothing, at the bot's pace (one position at a time: the first build's pace), the plan's way (vestPlan, runs plays),
 // weeks 24 to 47 as a month.
-function bestRun(p, seats, runs){ return vestPlan(Object.assign({}, p.x.b, { pace: BUILDS[0].pace, next: null }), vestClean({ seats: seats, price: p.b.price }), 0, runs, WEEKS).monthly; }
+function bestRun(p, seats, runs){ return vestPlan(Object.assign({}, p.x.b, { pace: bestPace(p.x), next: null }), vestClean({ seats: seats, price: p.b.price }), 0, runs, WEEKS).monthly; }
 // ---------- VEST ENGINE END ----------
 BUILDS[0].next = BUILDS[1];
-if (typeof module !== 'undefined') module.exports = { BUILDS: BUILDS, vestFeed: vestFeed, FEED_URL: FEED_URL, vestTwin: vestTwin, JJ_GO: JJ_GO, GO: GO, FRR: FRR, STOP: STOP, vestSpec: vestSpec, vestBuild: vestBuild, vestStat: vestStat, vestPlan: vestPlan, vestClean: vestClean, vestStep: vestStep, vestNew: vestNew, PAIR_OPP: PAIR_OPP, PAIRS: PAIRS, LEAN: LEAN, HOME: HOME, TWO: TWO, LIFT: LIFT, BEST: BEST, SHOW_PROGS: SHOW_PROGS, MARKET: MARKET, FIRM: 'mfp', WEEKS: WEEKS, RUNS: RUNS, VEST_SEED: VEST_SEED, bestProgs: bestProgs, bestAt: bestAt, bestRun: bestRun, BEST_MIN: BEST_MIN, BEST_TOP: BEST_TOP, vestBlend: vestBlend, vestLiftFor: vestLiftFor, vestReal: vestReal, PASS_PRIOR: PASS_PRIOR, REPLAY_PASS: REPLAY_PASS, CLOSED: CLOSED, vCal: vCal, vRunFrom: vRunFrom, DAYS: DAYS };
+if (typeof module !== 'undefined') module.exports = { BUILDS: BUILDS, vestFeed: vestFeed, FEED_URL: FEED_URL, vestTwin: vestTwin, JJ_GO: JJ_GO, GO: GO, FRR: FRR, STOP: STOP, vestSpec: vestSpec, vestBuild: vestBuild, vestStat: vestStat, vestPlan: vestPlan, vestClean: vestClean, vestStep: vestStep, vestNew: vestNew, PAIR_OPP: PAIR_OPP, PAIRS: PAIRS, LEAN: LEAN, HOME: HOME, TWO: TWO, LIFT: LIFT, BEST: BEST, SHOW_PROGS: SHOW_PROGS, MARKET: MARKET, FIRM: 'mfp', WEEKS: WEEKS, RUNS: RUNS, VEST_SEED: VEST_SEED, bestProgs: bestProgs, bestAt: bestAt, bestRun: bestRun, bestPlay: bestPlay, bestPace: bestPace, BEST_FIRMS: BEST_FIRMS, BEST_STOPS: BEST_STOPS, BEST_MIN: BEST_MIN, BEST_TOP: BEST_TOP, vestBlend: vestBlend, vestLiftFor: vestLiftFor, vestReal: vestReal, PASS_PRIOR: PASS_PRIOR, REPLAY_PASS: REPLAY_PASS, CLOSED: CLOSED, vCal: vCal, vRunFrom: vRunFrom, DAYS: DAYS };
 if (typeof document !== 'undefined') (function(){
   'use strict';
   if (HOME) { location.replace(HOME); return; }
@@ -612,12 +655,12 @@ if (typeof document !== 'undefined') (function(){
   if (VIEW) {
     $('one').hidden = true; $('best-box').hidden = false; $('best-h').textContent = BEST.title;
     var td0 = new Date(), MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-    $('best-h').textContent = 'Best perps programs · ' + STOP + '-point stop · +' + Math.round((BEST_MIN - 1) * 100) + '% per eval and up · worked out ' + td0.getDate() + ' ' + MON[td0.getMonth()] + ' ' + td0.getFullYear();
+    $('best-h').textContent = 'Best perps programs · Vest, MFP, Tradeify Perps, Breakout · each at the stop that makes the most · +' + Math.round((BEST_MIN - 1) * 100) + '% per eval and up · worked out ' + td0.getDate() + ' ' + MON[td0.getMonth()] + ' ' + td0.getFullYear();
     $('best-read').textContent = BEST_READ;
     var progs = bestProgs(), at = 0;
     $('best').innerHTML = '<tr><td colspan="7">Working out ' + progs.length + ' programs…</td></tr>';
-    $('best-run-h').title = 'What ' + state.seats + ' places of this program alone make a month once running (weeks 24 to 47 of a run from nothing), at the bot\'s pace: one position at a time';
-    var row = function(p){ var x = p.x; return '<tr' + (p.page && p.b.size === 5000 ? ' class="pick"' : '') + '><td>' + p.name + '</td><td>' + money(p.b.price) + '</td><td>' + (x.pass * 100).toFixed(1) + '%</td><td>' + money(x.funded) + '</td><td class="' + (x.ev > 0 ? 'pos' : 'neg') + '">' + signed(x.ev) + '</td><td>$' + x.roi.toFixed(2) + '</td><td class="best-run">…</td></tr>'; };
+    $('best-run-h').title = 'What ' + state.seats + ' places of this program alone make a month once running (weeks 24 to 47 of a run from nothing), one position at a time: the bot\'s pace, slower where the trade lasts longer';
+    var row = function(p){ var x = p.x; return '<tr' + (p.page && p.b.size === 5000 ? ' class="pick"' : '') + '><td>' + p.name + ' · ' + x.stop + '-point stop</td><td>' + money(p.b.price) + '</td><td>' + (x.pass * 100).toFixed(1) + '%</td><td>' + money(x.funded) + '</td><td class="' + (x.ev > 0 ? 'pos' : 'neg') + '">' + signed(x.ev) + '</td><td>$' + x.roi.toFixed(2) + '</td><td class="best-run">…</td></tr>'; };
     // a quick look at every program, then the ones near the line again with more plays, a few at a time
     var work = function(real){
       var t = Date.now();
@@ -634,7 +677,7 @@ if (typeof document !== 'undefined') (function(){
         setTimeout(next, 0); return;
       }
       var top = progs.slice().sort(function(a, b){ return b.x.roi - a.x.roi; })[0];
-      $('best').innerHTML = '<tr><td colspan="7">No program reaches +' + Math.round((BEST_MIN - 1) * 100) + '% per eval at a ' + STOP + '-point stop and list prices today. The nearest: ' + top.name + ', ' + evPct(top.x.roi) + ' ($' + top.x.roi.toFixed(2) + ' per $1).</td></tr>';
+      $('best').innerHTML = '<tr><td colspan="7">No program reaches +' + Math.round((BEST_MIN - 1) * 100) + '% per eval at any stop and list prices today. The nearest: ' + top.name + ', ' + evPct(top.x.roi) + ' ($' + top.x.roi.toFixed(2) + ' per $1).</td></tr>';
     };
     // MFP's rows at the bot's own pass rate where the feed has it
     getFeed(function(o){ var f = o ? vestFeed(o, BUILDS[0].size, BUILDS[0].price, BUILDS[0].next) : null; work(f && f.real ? f.real : null); });
