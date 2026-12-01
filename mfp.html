@@ -312,7 +312,8 @@ function vestSpec(b, stop){
   // (the stop itself then loses less: keep of it); an account whose room is under b.minShare of a full stop is done
   var keep = b.slip ? (stop || STOP) / ((stop || STOP) + b.slip) : 1, minRoom = (b.minShare || 0) * risk;
   risk *= keep;
-  return { d: d, risk: risk, keep: keep, minRoom: minRoom, lift: b.lift || null, frr: b.frr || FRR, fee: risk / (stop || STOP) * NQ_PX * (b.feeSide === undefined ? FEE_SIDE : b.feeSide) * 2, minClaim: b.minClaim || 0, lock: !!b.lock,
+  return { d: d, risk: risk, keep: keep, minRoom: minRoom, lift: b.lift || null, frr: b.frr || FRR, fee: risk / (stop || STOP) * NQ_PX * (b.feeSide === undefined ? FEE_SIDE : b.feeSide) * 2,
+    feeF: b.feeSideF === undefined ? undefined : risk / (stop || STOP) * NQ_PX * b.feeSideF * 2, minClaim: b.minClaim || 0, lock: !!b.lock,
     targets: b.tg.map(function(t){ return t * b.size; }), split: b.split, price: b.price };
 }
 function vestNew(s, funded){ return { stage: funded || !s.targets.length ? -1 : 0, room: s.d, gain: 0, dead: false, wait: false }; }
@@ -342,21 +343,22 @@ function vestStep(a, s, u){
   }
   // the allowance on every trade but the account's last: when the room left after a slipped stop would not fund another
   // real trade, this one takes the whole room (the bot's rule since 25 Nov 2026)
-  var r = Math.min(s.risk, (a.room - s.fee) * (s.keep || 1));
-  if (s.keep && s.keep < 1 && a.room - s.fee - r < s.minRoom) r = Math.min(s.risk / s.keep, a.room - s.fee);
-  if (!(r > 1e-9) || a.room - s.fee < (s.minRoom || 0)) { a.dead = true; return 0; }
+  var fee = a.stage < 0 && s.feeF !== undefined ? s.feeF : s.fee;      // a funded trade's own fee where the build has one
+  var r = Math.min(s.risk, (a.room - fee) * (s.keep || 1));
+  if (s.keep && s.keep < 1 && a.room - fee - r < s.minRoom) r = Math.min(s.risk / s.keep, a.room - fee);
+  if (!(r > 1e-9) || a.room - fee < (s.minRoom || 0)) { a.dead = true; return 0; }
   if (a.stage >= 0) {
-    var T = s.targets[a.stage], win = T - a.gain + s.fee, p = r / (r + win) * (s.lift ? s.lift[0] : 1);
-    var d = (u < p ? win : -r) - s.fee;
+    var T = s.targets[a.stage], win = T - a.gain + fee, p = r / (r + win) * (s.lift ? s.lift[0] : 1);
+    var d = (u < p ? win : -r) - fee;
     a.room += d; a.gain += d;
     if (a.gain >= T - 1e-6) { a.stage = a.stage + 1 < s.targets.length ? a.stage + 1 : -1; a.room = s.d; a.gain = 0; if (a.stage < 0) a.wait = true; }
-    else if (a.room <= s.fee + 1e-9 || a.room - s.fee < (s.minRoom || 0)) a.dead = true;
+    else if (a.room <= fee + 1e-9 || a.room - fee < (s.minRoom || 0)) a.dead = true;
     return 0;
   }
-  var F = s.frr || FRR, e = (u < (s.lift ? s.lift[1] : 1) / (1 + F) ? F * r : -r) - s.fee, pay = 0;      // a build's own funded reward:risk, else the page's
+  var F = s.frr || FRR, e = (u < (s.lift ? s.lift[1] : 1) / (1 + F) ? F * r : -r) - fee, pay = 0;      // a build's own funded reward:risk, else the page's
   a.room += e; a.gain += e;
   if (a.gain > 1e-6 && a.gain >= s.minClaim - 1e-9) { pay = s.split * a.gain; a.room -= a.gain; a.gain = 0; if (s.lock) a.dead = true; }
-  if (a.room <= s.fee + 1e-9 || a.room - s.fee < (s.minRoom || 0)) a.dead = true;
+  if (a.room <= fee + 1e-9 || a.room - fee < (s.minRoom || 0)) a.dead = true;
   return pay;
 }
 // One account bought, played to its end, n times: how often it passes, what it pays, how many trades it takes.
@@ -586,9 +588,15 @@ function bestHold(firm, stop, tp){ return (BEST_SWAP[firm] || 0) * stop * tp / (
 function bestPlay(firm, b, n, stop){
   var s0 = vestSpec(b, stop), fee0 = b.feeSide === undefined ? FEE_SIDE : b.feeSide;
   var tpE = b.tg.length ? stop * b.tg[0] * b.size / s0.risk : 0, tpF = stop * (b.frr || FRR);
+  // a stop with its fee and holding cost stays inside the day's loss limit (a build with its own allowance keeps it)
+  if (b.dl && !b.dlKeep && !b.slip){
+    var part = 2 * NQ_PX * (fee0 + bestHold(firm, stop, tpE)) / stop, keep = Math.min(0.97, 0.99 / (1 + part));
+    if (keep < 0.97){ b = Object.assign({}, b, { dlKeep: keep }); s0 = vestSpec(b, stop); tpE = b.tg.length ? stop * b.tg[0] * b.size / s0.risk : 0; }
+  }
   var be = Object.assign({}, b, { stop: stop, lift: null, feeSide: fee0 + bestHold(firm, stop, tpE) });
   var f = vestBuild(Object.assign({}, be, { feeSide: fee0 + bestHold(firm, stop, tpF) }), n, stop), e = b.tg.length ? vestBuild(be, n, stop) : f;
-  var x = { pass: e.pass, funded: f.funded, ev: e.pass * f.funded - b.price, roi: e.pass * f.funded / b.price, stop: stop, b: be,
+  be = Object.assign({}, be, { feeSideF: fee0 + bestHold(firm, stop, tpF) });      // the build as the plan plays it: both fees
+  var x = { pass: e.pass, funded: f.funded, ev: e.pass * f.funded - b.price, roi: e.pass * f.funded / b.price, stop: stop, b: be, trades: e.trades,
     days: [stop * tpE / (BEST_SIGMA * BEST_SIGMA), stop * tpF / (BEST_SIGMA * BEST_SIGMA)] };
   x.rate = bestPerDay(x) * x.ev / e.trades;      // dollars a day with one position at a time
   return x;
@@ -622,17 +630,42 @@ function bestPace(x){
 // alone from nothing, at the bot's pace (one position at a time: the first build's pace), the plan's way (vestPlan, runs plays),
 // weeks 24 to 47 as a month.
 function bestRun(p, seats, runs){ return vestPlan(Object.assign({}, p.x.b, { pace: bestPace(p.x), next: null }), vestClean({ seats: seats, price: p.b.price }), 0, runs, WEEKS).monthly; }
+// The other firms in the plan (the owner, 1 Dec 2026: "add breakout and tradeify to the plan too find the best program ev"):
+// of each firm's programs, the one and the stop whose plan makes the most a month for one profile (study\four_firms.js and
+// the runs of that day), a coin flip, fees and holding cost in, one position at a time for each profile.
+// Breakout: Classic 100K at a 200-point stop ($1.65 per $1; its $200,000 funded cap = 2 accounts; 4 accounts a profile in all).
+// Tradeify Perps: 50K with the 3% daily limit at a 100-point stop, 2 stops in the drawdown, at its 40% launch offer of
+// 1 Dec 2026 ($386.40; list $644, where every Tradeify program loses); $100,000 funded cap with that option = 2 accounts.
+var FIRM_PLANS = {
+  breakout: { firm: 'Breakout', title: 'Breakout · Classic 100K', stop: 200, seats: 4,
+    build: { name: 'Classic 100K · 10% · 6% · 3% · 80%', size: 100000, dd: 0.06, dl: 0.03, tg: [0.10], split: 0.80, price: 800, tries: 1, feeSide: 0.0002, minClaim: 62.5, fundedMax: 2, evalMax: 4, pick: true } },
+  tradeify: { firm: 'Tradeify', title: 'Tradeify Perps · 50K, 3% daily · 40% launch offer', stop: 100, seats: 4,
+    build: { name: '50K · 10% · 5% · 3% · 80%', size: 50000, dd: 0.05, dl: 0.03, tg: [0.10], split: 0.80, price: 386.4, tries: 2, feeSide: 0.00015, minClaim: 200, fundedMax: 2, evalMax: 4, pick: true } }
+};
+// a firm's plan as the page's own first build: its fees with the holding cost, its pace, its figures (n plays)
+function firmBuild(key, n){
+  var fp = FIRM_PLANS[key], x = bestPlay(fp.firm, fp.build, n, fp.stop);
+  return Object.assign({}, x.b, { pace: bestPace(x), next: null, stat: [x.pass, x.funded, x.trades] });
+}
 // ---------- VEST ENGINE END ----------
 BUILDS[0].next = BUILDS[1];
-if (typeof module !== 'undefined') module.exports = { BUILDS: BUILDS, vestFeed: vestFeed, FEED_URL: FEED_URL, vestTwin: vestTwin, JJ_GO: JJ_GO, GO: GO, FRR: FRR, STOP: STOP, vestSpec: vestSpec, vestBuild: vestBuild, vestStat: vestStat, vestPlan: vestPlan, vestClean: vestClean, vestStep: vestStep, vestNew: vestNew, PAIR_OPP: PAIR_OPP, PAIRS: PAIRS, LEAN: LEAN, HOME: HOME, TWO: TWO, LIFT: LIFT, BEST: BEST, SHOW_PROGS: SHOW_PROGS, MARKET: MARKET, FIRM: 'mfp', WEEKS: WEEKS, RUNS: RUNS, VEST_SEED: VEST_SEED, bestProgs: bestProgs, bestAt: bestAt, bestRun: bestRun, bestPlay: bestPlay, bestPace: bestPace, BEST_FIRMS: BEST_FIRMS, BEST_STOPS: BEST_STOPS, BEST_MIN: BEST_MIN, BEST_TOP: BEST_TOP, vestBlend: vestBlend, vestLiftFor: vestLiftFor, vestReal: vestReal, PASS_PRIOR: PASS_PRIOR, REPLAY_PASS: REPLAY_PASS, CLOSED: CLOSED, vCal: vCal, vRunFrom: vRunFrom, DAYS: DAYS };
+if (typeof module !== 'undefined') module.exports = { BUILDS: BUILDS, vestFeed: vestFeed, FEED_URL: FEED_URL, vestTwin: vestTwin, JJ_GO: JJ_GO, GO: GO, FRR: FRR, STOP: STOP, vestSpec: vestSpec, vestBuild: vestBuild, vestStat: vestStat, vestPlan: vestPlan, vestClean: vestClean, vestStep: vestStep, vestNew: vestNew, PAIR_OPP: PAIR_OPP, PAIRS: PAIRS, LEAN: LEAN, HOME: HOME, TWO: TWO, LIFT: LIFT, BEST: BEST, SHOW_PROGS: SHOW_PROGS, MARKET: MARKET, FIRM: 'mfp', WEEKS: WEEKS, RUNS: RUNS, VEST_SEED: VEST_SEED, bestProgs: bestProgs, bestAt: bestAt, bestRun: bestRun, FIRM_PLANS: FIRM_PLANS, firmBuild: firmBuild, bestPlay: bestPlay, bestPace: bestPace, BEST_FIRMS: BEST_FIRMS, BEST_STOPS: BEST_STOPS, BEST_MIN: BEST_MIN, BEST_TOP: BEST_TOP, vestBlend: vestBlend, vestLiftFor: vestLiftFor, vestReal: vestReal, PASS_PRIOR: PASS_PRIOR, REPLAY_PASS: REPLAY_PASS, CLOSED: CLOSED, vCal: vCal, vRunFrom: vRunFrom, DAYS: DAYS };
 if (typeof document !== 'undefined') (function(){
   'use strict';
   if (HOME) { location.replace(HOME); return; }
   function tell(){}
   var QS = (window.location && window.location.search) || '', PAGE = ((window.location && window.location.pathname) || '').split('/').pop() || '';
   var PROFILE = TWO ? +((/[?&]p=([1-4])(&|$)/.exec(QS) || [])[1] || 0) : 0, VIEW = !!BEST && /[?&]view=best(&|$)/.test(QS);
+  var FIRMQ = TWO ? ((/[?&]firm=(breakout|tradeify)(&|$)/.exec(QS) || [])[1] || '') : '';      // the firm the four profiles are shown for
+  var FIRM = TWO && PROFILE ? ((/[?&]f=(breakout|tradeify)(&|$)/.exec(QS) || [])[1] || '') : '';      // this frame's firm ('' = MFP)
+  if (FIRM) {
+    var fb = firmBuild(FIRM, 200000), fp0 = FIRM_PLANS[FIRM];
+    STOP = fp0.stop; FIRM_NAME = fp0.firm; REPLAY_PASS = null; FEED_URL = ''; LIFT = null; BUILDS = [fb];
+    VEST_SEED = { seats: fp0.seats, evals: 0, funded: 0, price: fb.price, paid: 0, recv: 0, pays: 0, evals2: 0, funded2: 0 };
+    document.querySelector('#one h2').textContent = fp0.title;
+  }
   var FRAMED = PROFILE > 0 && window.parent !== window;
-  var STORE = 'funded-slots-roadmap-mfp-mix', state;
+  var STORE = 'funded-slots-roadmap-mfp-mix' + (FIRM ? '-' + FIRM : ''), state;
   if (PROFILE >= 2) STORE += '-p' + PROFILE;      // Profiles 2 to 4 are typed on the page and kept apart; Profile 1 is the page as it was
   try { state = vestClean(JSON.parse(localStorage.getItem(STORE) || 'null')); } catch (e) { state = vestClean(null); }
   function $(id){ return document.getElementById(id); }
@@ -653,7 +686,8 @@ if (typeof document !== 'undefined') (function(){
   }
   if (BEST) {
     $('views').hidden = false;
-    $('views').innerHTML = '<a class="tab" href="' + PAGE + '"' + (VIEW ? '' : ' aria-current="page"') + '>Plan</a><a class="tab" href="' + PAGE + '?view=best"' + (VIEW ? ' aria-current="page"' : '') + '>Best programs</a>';
+    var vt = function(q, on, name){ return '<a class="tab" href="' + PAGE + q + '"' + (on ? ' aria-current="page"' : '') + '>' + name + '</a>'; };
+    $('views').innerHTML = (TWO ? vt('', !VIEW && !FIRMQ, 'MFP') + vt('?firm=breakout', !VIEW && FIRMQ === 'breakout', 'Breakout') + vt('?firm=tradeify', !VIEW && FIRMQ === 'tradeify', 'Tradeify Perps') : vt('', !VIEW, 'Plan')) + vt('?view=best', VIEW, 'Best programs');
   }
   if (VIEW) {
     $('one').hidden = true; $('best-box').hidden = false; $('best-h').textContent = BEST.title;
@@ -691,7 +725,7 @@ if (typeof document !== 'undefined') (function(){
     // four profiles (the owner, 1 Dec 2026: "consider running 4 profiles at same time", "Yes, four profiles"): each a plan of
     // its own with its own position, so each trades at the bot's pace; the line above them is their sum
     var PROFILES = [1, 2, 3, 4], sums = {};
-    PROFILES.forEach(function(n){ $('pf' + n).src = PAGE + '?p=' + n; });
+    PROFILES.forEach(function(n){ $('pf' + n).src = PAGE + '?p=' + n + (FIRMQ ? '&f=' + FIRMQ : ''); });
     var sayAll = function(){
       var k = ['cost', 'wallet', 'net', 'monthly'], t = { cost: 0, wallet: 0, net: 0, monthly: 0 }, got = 0;
       PROFILES.forEach(function(n){ if (sums[n]){ got++; k.forEach(function(x){ t[x] += sums[n][x]; }); } });
@@ -727,7 +761,7 @@ if (typeof document !== 'undefined') (function(){
     var GG = PICK.br || GO, own = go && !!PICK.br;      // own: fixed brackets of the build's own, at coin-flip odds
     var stop = go ? GG.stop : STOP, units = go ? s.units : r0 / STOP, loss = go ? s.eLoss : r0 + s.fee;
     // an eval win and a funded win after the fee, the points their targets stand at, and how often each wins
-    var F0 = s.frr || FRR, eWin = go ? s.eWin : T, fWin = go ? s.fWin : F0 * r0 - s.fee;
+    var F0 = s.frr || FRR, eWin = go ? s.eWin : T, fWin = go ? s.fWin : F0 * r0 - (s.feeF !== undefined ? s.feeF : s.fee);
     var ePts = go ? GG.evalTarget : (T + s.fee) / units, fPts = go ? GG.fundedTarget : STOP * F0;
     var eP = go ? GG.evalP : r0 / (r0 + T + s.fee), fP = go ? GG.fundedP : 1 / (1 + F0);
     var cost = go ? units * (GG.slip + s.feePts) : s.fee, pts = function(v){ return (Math.round(v * 100) / 100) + ' points'; };
