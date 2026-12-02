@@ -542,7 +542,7 @@ function vestReal(b, real){
 // Holding cost: MFP 0.000625% an hour (the bot's journal), Tradeify the same (its page), Breakout 0.033% at each 00:00 UTC
 // (its page), Vest not published (taken as MFP's). Nasdaq moves about 1.2% a day: 300 points.
 var BEST_MIN = 1.5, BEST_TOP = 5, BEST_PX = 26000;
-var BEST_FIRMS = ['MFP', 'Propr', 'Breakout', 'Tradeify', 'Vest'], BEST_STOPS = [25, 50, 100, 200, 400], BEST_SIGMA = 300;
+var BEST_FIRMS = ['MFP', 'Propr', 'Breakout', 'Tradeify', 'Vest'], BEST_STOPS = [25],      /* the owner, 2 Dec 2026: "i need the 25 sl like i said" (was 25 to 400) */ BEST_SIGMA = 300;
 // The owner, 2 Dec 2026: "https://www.propr.xyz/#pricing this firm too". Propr's holding cost is Hyperliquid's funding, no figure
 // published: taken as MFP's. Its rules allow bots and copy trading between one's own accounts.
 var BEST_SWAP = { MFP: 0.00015, Propr: 0.00015, Tradeify: 0.00015, Breakout: 0.00033, Vest: 0.00015 };
@@ -645,11 +645,11 @@ var FIRM_PLANS = {
     build: { name: 'Classic 10K · 10% · 6% · 3% · 80%', size: 10000, dd: 0.06, dl: 0.03, tg: [0.10], split: 0.80, price: 85, tries: 1, feeSide: 0.0002, minClaim: 62.5, fundedMax: 4, evalMax: 4, pick: true } },
   tradeify: { firm: 'Tradeify', title: 'Tradeify Perps · 10K, 3% daily · 40% launch offer', stop: 200, seats: 4,
     build: { name: '10K · 10% · 5% · 3% · 80%', size: 10000, dd: 0.05, dl: 0.03, tg: [0.10], split: 0.80, price: 77.4, tries: 2, feeSide: 0.00015, minClaim: 200, fundedMax: 4, evalMax: 4, pick: true } },
-  // Propr (the owner, 2 Dec 2026: "this firm too"; its rulebook v1.0.5): the smallest of its programs over the +50% bar,
+  // Propr (the owner, 2 Dec 2026: "this firm too"; its rulebook v1.0.5): at the bot's 25-point stop (his "i need the 25 sl like i said") its Max 5K is the best per $1 ($1.27);
   // Classic 1-Step 50K ($495, 10% target, 6% static, 3% daily, 10x on Nasdaq, 0.009% a fill) at a 200-point stop: $1.55
   // per $1. Its $200,000 caps (evals; funded by its rules article) = 4 accounts each.
-  propr: { firm: 'Propr', title: 'Propr · Classic 50K', stop: 200, seats: 4,
-    build: { name: 'Classic 50K · 10% · 6% · 3% · 80%', size: 50000, dd: 0.06, dl: 0.03, tg: [0.10], split: 0.80, price: 495, tries: 1, feeSide: 0.00009, minClaim: 25, fundedMax: 4, evalMax: 4, pick: true } }
+  propr: { firm: 'Propr', title: 'Propr · Max 5K', stop: 25, seats: 4,
+    build: { name: 'Max 5K · 10% · 5% · 3% · 80%', size: 5000, dd: 0.05, dl: 0.03, tg: [0.10], split: 0.80, price: 49, tries: 1, feeSide: 0.00001, minClaim: 25, fundedMax: 4, evalMax: 4, pick: true } }
 };
 // a firm's plan as the page's own first build: its fees with the holding cost, its pace, its figures (n plays)
 function firmBuild(key, n){
@@ -665,8 +665,8 @@ if (typeof document !== 'undefined') (function(){
   function tell(){}
   var QS = (window.location && window.location.search) || '', PAGE = ((window.location && window.location.pathname) || '').split('/').pop() || '';
   var PROFILE = TWO ? +((/[?&]p=([1-4])(&|$)/.exec(QS) || [])[1] || 0) : 0, VIEW = !!BEST && /[?&]view=best(&|$)/.test(QS);
-  var FIRMQ = TWO ? ((/[?&]firm=(breakout|tradeify|propr)(&|$)/.exec(QS) || [])[1] || '') : '';      // the firm the four profiles are shown for
-  var FIRM = TWO && PROFILE ? ((/[?&]f=(breakout|tradeify|propr)(&|$)/.exec(QS) || [])[1] || '') : '';      // this frame's firm ('' = MFP)
+  var FIRMQ = TWO ? ((/[?&]firm=(propr)(&|$)/.exec(QS) || [])[1] || '') : '';      // the firm the four profiles are shown for
+  var FIRM = TWO && PROFILE ? ((/[?&]f=(propr)(&|$)/.exec(QS) || [])[1] || '') : '';      // this frame's firm ('' = MFP)
   if (FIRM) {
     var fb = firmBuild(FIRM, 200000), fp0 = FIRM_PLANS[FIRM];
     STOP = fp0.stop; FIRM_NAME = fp0.firm; REPLAY_PASS = null; FEED_URL = ''; LIFT = null; BUILDS = [fb];
@@ -696,12 +696,12 @@ if (typeof document !== 'undefined') (function(){
   if (BEST) {
     $('views').hidden = false;
     var vt = function(q, on, name){ return '<a class="tab" href="' + PAGE + q + '"' + (on ? ' aria-current="page"' : '') + '>' + name + '</a>'; };
-    $('views').innerHTML = (TWO ? vt('', !VIEW && !FIRMQ, 'MFP') + vt('?firm=breakout', !VIEW && FIRMQ === 'breakout', 'Breakout') + vt('?firm=tradeify', !VIEW && FIRMQ === 'tradeify', 'Tradeify Perps') + vt('?firm=propr', !VIEW && FIRMQ === 'propr', 'Propr') : vt('', !VIEW, 'Plan')) + vt('?view=best', VIEW, 'Best programs');
+    $('views').innerHTML = (TWO ? vt('', !VIEW && !FIRMQ, 'MFP') + vt('?firm=propr', !VIEW && FIRMQ === 'propr', 'Propr') : vt('', !VIEW, 'Plan')) + vt('?view=best', VIEW, 'Best programs');
   }
   if (VIEW) {
     $('one').hidden = true; $('best-box').hidden = false; $('best-h').textContent = BEST.title;
     var td0 = new Date(), MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-    $('best-h').textContent = 'Best perps programs · Vest, MFP, Propr, Tradeify Perps, Breakout · each at the stop that makes the most · +' + Math.round((BEST_MIN - 1) * 100) + '% per eval and up · worked out ' + td0.getDate() + ' ' + MON[td0.getMonth()] + ' ' + td0.getFullYear();
+    $('best-h').textContent = 'Best perps programs · Vest, MFP, Propr, Tradeify Perps, Breakout · 25-point stop · +' + Math.round((BEST_MIN - 1) * 100) + '% per eval and up · worked out ' + td0.getDate() + ' ' + MON[td0.getMonth()] + ' ' + td0.getFullYear();
     $('best-read').textContent = BEST_READ;
     var progs = bestProgs(), at = 0;
     $('best').innerHTML = '<tr><td colspan="7">Working out ' + progs.length + ' programs…</td></tr>';
@@ -723,7 +723,7 @@ if (typeof document !== 'undefined') (function(){
         setTimeout(next, 0); return;
       }
       var top = progs.slice().sort(function(a, b){ return b.x.roi - a.x.roi; })[0];
-      $('best').innerHTML = '<tr><td colspan="7">No program reaches +' + Math.round((BEST_MIN - 1) * 100) + '% per eval at any stop and list prices today. The nearest: ' + top.name + ', ' + evPct(top.x.roi) + ' ($' + top.x.roi.toFixed(2) + ' per $1).</td></tr>';
+      $('best').innerHTML = '<tr><td colspan="7">No program reaches +' + Math.round((BEST_MIN - 1) * 100) + '% per eval at a 25-point stop and list prices today. The nearest: ' + top.name + ', ' + evPct(top.x.roi) + ' ($' + top.x.roi.toFixed(2) + ' per $1).</td></tr>';
     };
     // MFP's rows at the bot's own pass rate where the feed has it
     getFeed(function(o){ var f = o ? vestFeed(o, BUILDS[0].size, BUILDS[0].price, BUILDS[0].next) : null; work(f && f.real ? f.real : null); });
