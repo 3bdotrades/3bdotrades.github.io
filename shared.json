@@ -1,17 +1,16 @@
 {
  "v": 1,
  "g1": {
-  "n": 182,
-  "t": "2026-12-02T11:57:34.788Z",
+  "n": 184,
+  "t": "2026-12-02T20:23:12.810Z",
   "by": "jbtyloyt",
   "slotsV": 2,
   "skip": [],
   "slots": {
-   "tradeify|25": 1,
    "aqua|50": 3,
    "lucid|25": 1,
-   "tradeify|50": 0,
-   "blueguardian|50": 0
+   "tradeify|50": 1,
+   "tradeify|25": 1
   }
  },
  "v2": {
