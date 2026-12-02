@@ -542,9 +542,11 @@ function vestReal(b, real){
 // Holding cost: MFP 0.000625% an hour (the bot's journal), Tradeify the same (its page), Breakout 0.033% at each 00:00 UTC
 // (its page), Vest not published (taken as MFP's). Nasdaq moves about 1.2% a day: 300 points.
 var BEST_MIN = 1.5, BEST_TOP = 5, BEST_PX = 26000;
-var BEST_FIRMS = ['MFP', 'Breakout', 'Tradeify', 'Vest'], BEST_STOPS = [25, 50, 100, 200, 400], BEST_SIGMA = 300;
-var BEST_SWAP = { MFP: 0.00015, Tradeify: 0.00015, Breakout: 0.00033, Vest: 0.00015 };
-var BEST_READ = 'Coin flip, fees and holding cost in · list prices, no limited-use code: Vest 23 Nov · Breakout 25 Nov · Tradeify Perps 1 Dec · MFP 29 Nov, the Elite with your unlimited 20% code (5K $39)';
+var BEST_FIRMS = ['MFP', 'Propr', 'Breakout', 'Tradeify', 'Vest'], BEST_STOPS = [25, 50, 100, 200, 400], BEST_SIGMA = 300;
+// The owner, 2 Dec 2026: "https://www.propr.xyz/#pricing this firm too". Propr's holding cost is Hyperliquid's funding, no figure
+// published: taken as MFP's. Its rules allow bots and copy trading between one's own accounts.
+var BEST_SWAP = { MFP: 0.00015, Propr: 0.00015, Tradeify: 0.00015, Breakout: 0.00033, Vest: 0.00015 };
+var BEST_READ = 'Coin flip, fees and holding cost in · list prices, no limited-use code: Vest 23 Nov · Breakout 25 Nov · Tradeify Perps 1 Dec · Propr 2 Dec · MFP 29 Nov, the Elite with your unlimited 20% code (5K $39)';
 // Vest's price feed (api-gateway.hz.vestmarkets.com/v3/payments/catalog, 23 Nov 2026): the 1-Step by drawdown 6/7/8%, target
 // 5/10/15/20%, split 70/80/90/95% (in that order), no daily loss limit; the Instant by size
 var BEST_VEST = {"5000":[110,120,150,160,70,75,90,100,60,70,80,85,45,50,60,70,130,150,180,190,90,110,130,140,75,85,110,120,65,70,85,90,160,180,210,220,110,130,150,160,95,110,130,140,80,90,110,120],"10000":[210,230,280,300,140,150,180,200,120,130,160,170,90,95,114,130,260,290,350,370,180,210,250,260,150,170,200,220,120,140,160,170,310,350,420,440,220,250,300,320,190,210,250,270,150,170,200,210],"25000":[510,580,690,730,350,375,450,500,290,330,400,420,230,250,300,340,630,720,860,910,450,510,610,640,380,430,510,540,310,350,420,440,760,870,1040,1100,550,630,750,790,470,530,640,670,380,440,520,550],"50000":[1000,1140,1370,1450,690,745,894,1000,570,660,790,830,460,495,594,660,1250,1420,1710,1800,880,1010,1210,1270,740,850,1020,1070,600,690,820,870,1500,1720,2060,2170,1090,1240,1490,1570,920,1050,1260,1330,760,860,1030,1090],"instant":{"500":10,"5000":200,"10000":400,"25000":1000,"50000":2000}};
@@ -642,7 +644,12 @@ var FIRM_PLANS = {
   breakout: { firm: 'Breakout', title: 'Breakout · Classic 10K', stop: 100, seats: 4,
     build: { name: 'Classic 10K · 10% · 6% · 3% · 80%', size: 10000, dd: 0.06, dl: 0.03, tg: [0.10], split: 0.80, price: 85, tries: 1, feeSide: 0.0002, minClaim: 62.5, fundedMax: 4, evalMax: 4, pick: true } },
   tradeify: { firm: 'Tradeify', title: 'Tradeify Perps · 10K, 3% daily · 40% launch offer', stop: 200, seats: 4,
-    build: { name: '10K · 10% · 5% · 3% · 80%', size: 10000, dd: 0.05, dl: 0.03, tg: [0.10], split: 0.80, price: 77.4, tries: 2, feeSide: 0.00015, minClaim: 200, fundedMax: 4, evalMax: 4, pick: true } }
+    build: { name: '10K · 10% · 5% · 3% · 80%', size: 10000, dd: 0.05, dl: 0.03, tg: [0.10], split: 0.80, price: 77.4, tries: 2, feeSide: 0.00015, minClaim: 200, fundedMax: 4, evalMax: 4, pick: true } },
+  // Propr (the owner, 2 Dec 2026: "this firm too"; its rulebook v1.0.5): the smallest of its programs over the +50% bar,
+  // Classic 1-Step 50K ($495, 10% target, 6% static, 3% daily, 10x on Nasdaq, 0.009% a fill) at a 200-point stop: $1.55
+  // per $1. Its $200,000 caps (evals; funded by its rules article) = 4 accounts each.
+  propr: { firm: 'Propr', title: 'Propr · Classic 50K', stop: 200, seats: 4,
+    build: { name: 'Classic 50K · 10% · 6% · 3% · 80%', size: 50000, dd: 0.06, dl: 0.03, tg: [0.10], split: 0.80, price: 495, tries: 1, feeSide: 0.00009, minClaim: 25, fundedMax: 4, evalMax: 4, pick: true } }
 };
 // a firm's plan as the page's own first build: its fees with the holding cost, its pace, its figures (n plays)
 function firmBuild(key, n){
@@ -658,8 +665,8 @@ if (typeof document !== 'undefined') (function(){
   function tell(){}
   var QS = (window.location && window.location.search) || '', PAGE = ((window.location && window.location.pathname) || '').split('/').pop() || '';
   var PROFILE = TWO ? +((/[?&]p=([1-4])(&|$)/.exec(QS) || [])[1] || 0) : 0, VIEW = !!BEST && /[?&]view=best(&|$)/.test(QS);
-  var FIRMQ = TWO ? ((/[?&]firm=(breakout|tradeify)(&|$)/.exec(QS) || [])[1] || '') : '';      // the firm the four profiles are shown for
-  var FIRM = TWO && PROFILE ? ((/[?&]f=(breakout|tradeify)(&|$)/.exec(QS) || [])[1] || '') : '';      // this frame's firm ('' = MFP)
+  var FIRMQ = TWO ? ((/[?&]firm=(breakout|tradeify|propr)(&|$)/.exec(QS) || [])[1] || '') : '';      // the firm the four profiles are shown for
+  var FIRM = TWO && PROFILE ? ((/[?&]f=(breakout|tradeify|propr)(&|$)/.exec(QS) || [])[1] || '') : '';      // this frame's firm ('' = MFP)
   if (FIRM) {
     var fb = firmBuild(FIRM, 200000), fp0 = FIRM_PLANS[FIRM];
     STOP = fp0.stop; FIRM_NAME = fp0.firm; REPLAY_PASS = null; FEED_URL = ''; LIFT = null; BUILDS = [fb];
@@ -689,12 +696,12 @@ if (typeof document !== 'undefined') (function(){
   if (BEST) {
     $('views').hidden = false;
     var vt = function(q, on, name){ return '<a class="tab" href="' + PAGE + q + '"' + (on ? ' aria-current="page"' : '') + '>' + name + '</a>'; };
-    $('views').innerHTML = (TWO ? vt('', !VIEW && !FIRMQ, 'MFP') + vt('?firm=breakout', !VIEW && FIRMQ === 'breakout', 'Breakout') + vt('?firm=tradeify', !VIEW && FIRMQ === 'tradeify', 'Tradeify Perps') : vt('', !VIEW, 'Plan')) + vt('?view=best', VIEW, 'Best programs');
+    $('views').innerHTML = (TWO ? vt('', !VIEW && !FIRMQ, 'MFP') + vt('?firm=breakout', !VIEW && FIRMQ === 'breakout', 'Breakout') + vt('?firm=tradeify', !VIEW && FIRMQ === 'tradeify', 'Tradeify Perps') + vt('?firm=propr', !VIEW && FIRMQ === 'propr', 'Propr') : vt('', !VIEW, 'Plan')) + vt('?view=best', VIEW, 'Best programs');
   }
   if (VIEW) {
     $('one').hidden = true; $('best-box').hidden = false; $('best-h').textContent = BEST.title;
     var td0 = new Date(), MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-    $('best-h').textContent = 'Best perps programs · Vest, MFP, Tradeify Perps, Breakout · each at the stop that makes the most · +' + Math.round((BEST_MIN - 1) * 100) + '% per eval and up · worked out ' + td0.getDate() + ' ' + MON[td0.getMonth()] + ' ' + td0.getFullYear();
+    $('best-h').textContent = 'Best perps programs · Vest, MFP, Propr, Tradeify Perps, Breakout · each at the stop that makes the most · +' + Math.round((BEST_MIN - 1) * 100) + '% per eval and up · worked out ' + td0.getDate() + ' ' + MON[td0.getMonth()] + ' ' + td0.getFullYear();
     $('best-read').textContent = BEST_READ;
     var progs = bestProgs(), at = 0;
     $('best').innerHTML = '<tr><td colspan="7">Working out ' + progs.length + ' programs…</td></tr>';
