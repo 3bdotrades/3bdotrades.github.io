@@ -16,14 +16,19 @@
   }
  },
  "v2": {
-  "n": 5,
-  "t": "2026-11-24T21:24:06.115Z",
+  "n": 10,
+  "t": "2026-12-06T23:04:41.626Z",
   "by": "vjdccqtw",
   "slotsV": 2,
   "skip": [],
   "slots": {
    "aqua": 2,
-   "lucid|25": 1
+   "lucid|25": 1,
+   "lucid|50": 2,
+   "topstep|50": 1,
+   "tradeify|50": 1,
+   "futureselite|50": 2,
+   "blueguardian|50": 2
   }
  },
  "5ers": {
