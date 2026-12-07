@@ -1981,13 +1981,15 @@ function paidYet(f){
 // by findHolds while its own 12 weeks lose with the buying (his word of that morning).
 function heldAt(f){ var k = normFirm(f.firm); return state.firms.some(function(x){ return normFirm(x.firm) === k && (num(x.openEvals, 0) + num(x.passedNow, 0) + num(x.fundedNow, 0) + num(x.inProfitNow, 0) + num(x.idle, 0) > 0); }); }
 function noNew(f){ return !paidYet(f) && !heldAt(f); }
+var HOLD_NOT = { mffrapid: true };
 function findHolds(rr){
   HOLD = {};
   var cap = seats(), firms = planFirms(rr), res = runAll(firms, rr, WEEKS, cap), out = {};
   function own(r, i){ var n = 0; r.per[i].rows.forEach(function(x){ n += x.inn - x.out; }); return n; }
   firms.forEach(function(f, i){
     var bought = 0; res.per[i].rows.forEach(function(x){ bought += x.buy; });
-    if (f.skip || !(bought > 0) || !(own(res, i) < -TIE)) return;
+    // The owner, 7 Dec 2026 night, of MFF Rapid held at $0: "Force it" (to buy for its 3 slots though its 12 weeks lose).
+    if (f.skip || !(bought > 0) || !(own(res, i) < -TIE) || ownOf(HOLD_NOT, normFirm(f.firm)) === true) return;
     var alone = planFirms(rr); alone[i].skip = true;
     if (own(runAll(alone, rr, WEEKS, cap), i) > own(res, i) + TIE) out[unitKey(f)] = true;
   });
