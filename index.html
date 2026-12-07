@@ -1897,9 +1897,29 @@ function planFirms(rr, all){
     if (Array.isArray(x.g1Flips)) x.g1Flips.forEach(function(z){ if (z){ var p = paidOf(z.tag); if (p !== undefined) z.paid = p; } });
     x.firmCap = slotsAt(normFirm(f.firm)); x.slots = slotsAt(unitKey(f));
     x.idle = idleOf(f); x.dayOn = on; x.lateShare = late;
-    if ((!all && skipped(f)) || !inSet(f)) x.skip = true;
+    if ((!all && skipped(f)) || !inSet(f) || HOLD[unitKey(f)]) x.skip = true;
     return x;
   });
+}
+// A size whose new evals lose gets none (the owner, 7 Dec 2026, of MFF Rapid asking for 5 evals while its 12 weeks read
+// -$470: "fix mff rapid so it doesn't buy when it loses"). A size the plan buys evals for whose own 12 weeks come out
+// below zero is run once more with only that size bought nothing: where its 12 weeks are higher that way, it is held (HOLD,
+// by unit key) and the accounts it has go on as they are. Decided on every load at the plan's rates, for every line of the
+// chart; it buys again by itself once its 12 weeks with the buying are not a loss. (A size in profit is never held: held
+// for merely doing better over 12 weeks without new evals, Tradeify 50K and four of V2's sizes stopped buying too, because
+// evals bought late in the 12 weeks pay after them.)
+var HOLD = {};
+function findHolds(rr){
+  HOLD = {};
+  var cap = seats(), firms = planFirms(rr), res = runAll(firms, rr, WEEKS, cap), out = {};
+  function own(r, i){ var n = 0; r.per[i].rows.forEach(function(x){ n += x.inn - x.out; }); return n; }
+  firms.forEach(function(f, i){
+    var bought = 0; res.per[i].rows.forEach(function(x){ bought += x.buy; });
+    if (f.skip || !(bought > 0) || !(own(res, i) < -TIE)) return;
+    var alone = planFirms(rr); alone[i].skip = true;
+    if (own(runAll(alone, rr, WEEKS, cap), i) > own(res, i) + TIE) out[unitKey(f)] = true;
+  });
+  HOLD = out;
 }
 // 12 weeks from today, plus the average month once the first wave is through (per size and in total); all = with no firm skipped
 function outcome(rr, all){
@@ -1973,7 +1993,8 @@ function gain(v){ return Math.abs(v) <= 0.5 ? quiet('$0') : '<span class="' + (v
 function update(){
   if (FIVE) return updateFive();
   // no rates read yet: the plan is not worked out (its numbers show "–"), the accounts read are shown
-  var rr = fracRates(), res = rr ? outcome(rr) : null, off = state.firms.filter(skipped), all = res && off.length ? outcome(rr, true) : null;
+  var rr = fracRates(); HOLD = {}; if (rr) findHolds(rr);
+  var res = rr ? outcome(rr) : null, off = state.firms.filter(skipped), all = res && off.length ? outcome(rr, true) : null;
   var tk = document.getElementById('t-buy-k'); tk.textContent = NEXT_WEEK ? WEEK_K : BUY_K; if (NEXT_WEEK) tk.title = WEEK_SAID;
   document.getElementById('t-buy').innerHTML = res ? res.buy + ' evals' + (res.buy > 0 ? ' <small>' + money(res.cost) + '</small>' : '') : '–';
   document.getElementById('t-need').textContent = res ? money(res.need) : '–';
