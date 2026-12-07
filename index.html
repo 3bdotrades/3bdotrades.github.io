@@ -1976,9 +1976,11 @@ function paidYet(f){
 // The owner, 7 Dec 2026 night, of the $0 a month at firms that hold flips: "consider the slots number is like to flips ...
 // we need to run what slots have". A size's slots are what he wants kept running there, so the plan buys for them again at Aqua
 // and at a firm that has not paid yet but holds an account in profit (Blue Guardian); 0 slots is still his way to stop a size.
-// Only a firm that has neither paid a payout nor an account in profit today still gets none (FTMO, MFF Rapid: evals only).
-function flipsAt(f){ var k = normFirm(f.firm); return state.firms.some(function(x){ return normFirm(x.firm) === k && (num(x.inProfitNow, 0) > 0 || (Array.isArray(x.g1Flips) && x.g1Flips.length > 0)); }); }
-function noNew(f){ return !paidYet(f) && !flipsAt(f); }
+// Later that night, of FTMO and MFF Rapid at $0: "fix it we need to reach 3 slots in flips keeps being 3 all time". So only
+// a firm the fleet holds no account at and that has never paid still gets none (V2's FTMO row). MFF Rapid is still stopped
+// by findHolds while its own 12 weeks lose with the buying (his word of that morning).
+function heldAt(f){ var k = normFirm(f.firm); return state.firms.some(function(x){ return normFirm(x.firm) === k && (num(x.openEvals, 0) + num(x.passedNow, 0) + num(x.fundedNow, 0) + num(x.inProfitNow, 0) + num(x.idle, 0) > 0); }); }
+function noNew(f){ return !paidYet(f) && !heldAt(f); }
 function findHolds(rr){
   HOLD = {};
   var cap = seats(), firms = planFirms(rr), res = runAll(firms, rr, WEEKS, cap), out = {};
