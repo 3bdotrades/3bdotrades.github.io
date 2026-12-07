@@ -587,7 +587,7 @@ function simulateGroup(units, r, weeks, days){
     var u = { slots: Math.max(0, Math.floor(num(f.slots, 0))), F: F, road: road,
       price: Math.max(0, num(f.evalPrice, 0)), actFee: Math.max(0, num(f.activation, 0)), monthly: Math.max(0, num(f.monthly, 0)), value: w ? w.net : 0, skip: !!f.skip,
       outAt: zeros(), passAt: zeros(), profitAt: zeros(), failAt: zeros(), came: zeros(), payAt: zeros(), held: [], fc: 0, soon: 0, cashIn: 0,
-      queue: 0, waitFunded: 0, waitOne: 0, wait: 0, lateFunded: 0, lateOne: 0, latePass: 0, pending: 0, due: 0, trying: 0, days: [] };
+      waitFunded: 0, waitOne: 0, wait: 0, lateFunded: 0, lateOne: 0, latePass: 0, pending: 0, due: 0, trying: 0, days: [] };
     if (SL){
       // the same size at the rates the run moves to: every row at the odds of its own flip day when those are chance
       var f2 = {}; for (var key in f) f2[key] = f[key]; if (Pc.chance) f2.flip = 100 * flipOdds(f.firm, f.size);
@@ -727,13 +727,7 @@ function simulateGroup(units, r, weeks, days){
       flipDay(u, d);
       // the funded accounts whose try won yesterday are in profit from today (their first flip day is tomorrow)
       var m = u.profitAt[d], fl = u.failAt[d];
-      // The owner, 7 Dec 2026: "funded will be idle means i can have funded but max flips which pay money is capped to 5".
-      // A size's slots are its flipping accounts only (G1's Topstep that day: 4 flipping and 2 funded). A funded account takes
-      // its trade outside them, and one that reaches profit with every slot taken waits (queue) for the next free one.
-      if (m > 0){ u.trying -= m; u.queue += m; }
-      var tk = Math.min(u.queue, Math.max(0, u.slots - u.fc));
-      if (tk > 1e-12){ u.queue -= tk; u.came[d] = tk; u.fc += tk; u.soon += tk * (SL ? u.freshGo : 1 - u.fresh.alive[H]); }
-      if (u.queue < 1e-9) u.queue = 0;
+      if (m > 0){ u.trying -= m; u.came[d] = m; u.fc += m; u.soon += m * (SL ? u.freshGo : 1 - u.fresh.alive[H]); }
       if (fl > 0) u.trying -= fl;
       if (Math.abs(u.trying) < 1e-9) u.trying = 0;
       if (Math.abs(u.wait) < 1e-9) u.wait = 0;
@@ -742,8 +736,7 @@ function simulateGroup(units, r, weeks, days){
     });
     var free = Math.max(0, cap - trading());
     order.forEach(function(j){
-      // as many funded accounts trade as it takes to fill the slots that are free or soon will be (c: the chance one reaches profit)
-      var u = U[j], room = Math.max(0, (Math.max(0, u.slots - (u.fc - u.soon)) - u.queue - u.trying * c) / (c > 0 ? c : 1));
+      var u = U[j], room = Math.max(0, u.slots - u.trying - u.fc);
       var a0 = Math.min(u.waitOne, free, room); free -= a0; room -= a0;
       var a1 = Math.min(u.waitFunded, free, room); free -= a1; room -= a1;
       var a2 = Math.min(u.wait, free, room); free -= a2;
@@ -762,9 +755,9 @@ function simulateGroup(units, r, weeks, days){
     if (pc > 0 && cap > 0){
       var covered = 0, idleWait = 0, rowNeed = 0;
       U.forEach(function(u){
-        var occupied = Math.max(0, u.fc - u.soon);
+        var occupied = Math.max(0, u.fc - u.soon) + u.trying;
         var room = Math.max(0, u.slots - occupied);
-        var pipeline = Math.min(room, u.queue + u.trying * c + u.waitOne * c1 + (u.waitFunded + u.wait + u.due) * c);
+        var pipeline = Math.min(room, u.waitOne * c1 + (u.waitFunded + u.wait + u.due) * c);
         covered += occupied + pipeline;
         idleWait += Math.min(u.waitFunded + u.waitOne, u.slots);
         u.need = !u.skip && u.value > 0 ? room - pipeline : 0;
