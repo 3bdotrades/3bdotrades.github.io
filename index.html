@@ -1900,7 +1900,7 @@ function planFirms(rr, all){
     if (Array.isArray(x.g1Flips)) x.g1Flips.forEach(function(z){ if (z){ var p = paidOf(z.tag); if (p !== undefined) z.paid = p; } });
     x.firmCap = slotsAt(normFirm(f.firm)); x.slots = slotsAt(unitKey(f));
     x.idle = idleOf(f); x.dayOn = on; x.lateShare = late;
-    if ((!all && skipped(f)) || !inSet(f) || HOLD[unitKey(f)]) x.skip = true;
+    if ((!all && skipped(f)) || !inSet(f) || HOLD[unitKey(f)] || noNew(f)) x.skip = true;
     // 0 slots = buy nothing new there (the owner, 7 Dec 2026, of FTMO and MFF Rapid at 0 with 7 evals held: "Buy nothing
     // new"): the accounts the size already holds keep their places and go on to their payouts.
     if (x.slots === 0 && inSet(f)){
@@ -1918,6 +1918,21 @@ function planFirms(rr, all){
 // for merely doing better over 12 weeks without new evals, Tradeify 50K and four of V2's sizes stopped buying too, because
 // evals bought late in the 12 weeks pay after them.)
 var HOLD = {};
+// Firms the plan buys no new evals at, whatever their slots (the owner, 7 Dec 2026, of what the review left soft: "fix the
+// soft ones too"); the accounts held there go on and are counted like any firm's (his word the same day: by the eval pass
+// and the funded win, like the other firms).
+// - NO_NEW: a firm the fleets have stopped buying at. Aqua: "winding down" and "no Aqua" on the fleet dashboard, its last
+//   evals bought on 4 Nov 2026.
+// - a firm that has not paid either fleet a payout yet (the counter's pk.pool, both fleets): Blue Guardian on 7 Dec 2026
+//   (held on the dashboard that day "until its payouts resolve", 67 evals bought and none paid), FTMO and MFF Rapid. It
+//   buys again by itself from its first payout on. With no counter read, no firm is held for this.
+var NO_NEW = { aqua: true };
+function paidYet(f){
+  var p = state.g1 && state.g1.kp, k = normFirm(f.firm) + '|';
+  if (!p || !p.pay || !Object.keys(p.pay).length) return true;
+  return Object.keys(p.pay).some(function(u){ return u.indexOf(k) === 0 && p.pay[u].n > 0; });
+}
+function noNew(f){ return ownOf(NO_NEW, normFirm(f.firm)) === true || !paidYet(f); }
 function findHolds(rr){
   HOLD = {};
   var cap = seats(), firms = planFirms(rr), res = runAll(firms, rr, WEEKS, cap), out = {};
@@ -2008,7 +2023,7 @@ function update(){
   document.getElementById('t-buy').innerHTML = res ? res.buy + ' evals' + (res.buy > 0 ? ' <small>' + money(res.cost) + '</small>' : '') : '–';
   document.getElementById('t-need').textContent = res ? money(res.need) : '–';
   var tn = document.getElementById('t-net'); tn.textContent = res ? signed(res.net) : '–'; tn.className = 'v' + (res ? (res.net >= 0 ? ' pos' : ' neg') : '');
-  var trd = document.getElementById('t-run-d'), rf = res && res.runFrom >= 0 ? weekStart(res.runFrom) : null; trd.hidden = !rf; trd.textContent = rf ? 'From ' + ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'][rf.getDay()] + ' ' + dShort(rf) : '';
+  var trd = document.getElementById('t-run-d'), rf = res && res.runFrom >= 0 && res.runFrom < WEEKS ? weekStart(res.runFrom) : null;   // a start beyond the 12 weeks shown is not dated (it read "From Mon 23 Aug", of 2027) trd.hidden = !rf; trd.textContent = rf ? 'From ' + ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'][rf.getDay()] + ' ' + dShort(rf) : '';
   var tr = document.getElementById('t-run'); tr.innerHTML = res ? signed(res.run) + '<small>/mo</small>' : '–'; tr.className = 'v' + (res ? (res.run >= 0 ? ' pos' : ' neg') : '');
 
   // a tick box per firm: unticked, the plan buys no new evals there (the accounts already held keep running). Locked
