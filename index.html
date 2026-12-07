@@ -349,6 +349,12 @@ var KEEP_ROOM = 1000, KEEP_ROOM_25 = 500, RE_RISK = 500, RE_LOSS = 511, RE_TARGE
 // the account's first win of a trade it was used again for (what the rule would still change after that is under $12 an
 // account at the fleets' rates).
 var NET_FIRMS = { tradeify: true }, NET_MIN = 1;
+// The owner, 7 Dec 2026, of G1's rows at "Pa 1/4" with a total below zero: "in 2nd payout the net should be +ve so he will
+// take 1:1 trade ... this account may blown". So on G1 and V2 the rule holds at every firm (NET_ALL), and the trade for what
+// is missing risks as much as it is after (1:1), not $500. V2's dashboard shows it: Topstep ...9853 at 5/5 days and -$514
+// lost $564, then won $1,096 and was paid; Lucid ...0002 at -$506 lost $548, and at 4/5 days and -$470 won $486 and was
+// paid. A lost one books what it was after plus about $45 (SHORT_COST).
+var NET_ALL = { g1: true, v2: true }, SHORT_COST = 45;
 // the most room an account is followed with: twice what the biggest one starts with (a dashboard row that shows more is read
 // as this much, so that no row can make the page slow)
 var ROOM_MAX = 10000;
@@ -361,7 +367,7 @@ function flipOf(f, P){
   var F = { q: fq > 0 ? clamp01(fq / 100) : P.q, s: s, g: dayWin(f.firm, f.size), room: Math.min(ROOM_MAX, num(f.room, 0) > 0 ? num(f.room, 0) : P.L * s), D1: P.D1, D: P.D,
             req1: Math.max(0, num(f.pay1, 0)) / SPLIT, req2: Math.max(0, num(f.pay2, 0)) / SPLIT, cut: fixed > 0 ? 0 : PAY_FEE, fee: fixed,
             keep: small ? KEEP_ROOM_25 : KEEP_ROOM, again: small ? RE_WIN_25 : RE_WIN,
-            net: NET_FIRMS[normFirm(f.firm)] === true, win: P.win, ref: P.odds > 0 && P.odds < 1 ? P.odds : FUNDED_ODDS, chance: P.chance };
+            net: NET_FIRMS[normFirm(f.firm)] === true || NET_ALL[FLEET.key] === true, win: P.win, ref: P.odds > 0 && P.odds < 1 ? P.odds : FUNDED_ODDS, chance: P.chance };
   F.re = tryWin(F, small ? RE_TARGET_25 : RE_TARGET);
   return F;
 }
@@ -369,8 +375,8 @@ function flipOf(f, P){
 // fleet's own funded win per trade, which it has on its usual funded trade (odds F.ref: 20% at G1, 1 in 6 at V2, see
 // fundedOdds), moved by as much as these odds differ from that (on the log-odds scale, so a trade with the same odds wins
 // exactly as often as the fleet's).
-function tryWin(F, target){
-  var odds = RE_RISK / (RE_RISK + target);
+function tryWin(F, target, risk){
+  var odds = (risk > 0 ? risk : RE_RISK) / ((risk > 0 ? risk : RE_RISK) + target);
   if (F.chance) return odds;
   if (!(F.win > 0)) return 0;
   if (F.win >= 1) return 1;
@@ -418,8 +424,8 @@ function lifeRoad(F){
     if (!(room > TIE)) return -1;
     var key = 'N|' + k + '|' + rk(room) + '|' + round + '|' + rk(aim), i = R.at[key];
     if (i !== undefined) return i;
-    var lo = short(k, room - RE_LOSS, round, aim + RE_LOSS), x = paid(k, room + aim, round);
-    return add(key, tryWin(F, aim), x[1], lo, x[0], aim);
+    var lose = aim + SHORT_COST, lo = short(k, room - lose, round, aim + lose), x = paid(k, room + aim, round);
+    return add(key, tryWin(F, aim, aim), x[1], lo, x[0], aim);
   }
   // The states an account can be found in (each: its number, or -1 when it is done):
   // flipping in cycle k with rem winning days to go, its room and what the cycle has made so far
@@ -439,7 +445,7 @@ function lifeRoad(F){
   return R;
 }
 // The chance of each state of a road with another size's flip numbers (the same road, other odds): for a run whose rates move.
-function roadP(R, F2){ var o = new Float64Array(R.S); for (var i = 0; i < R.S; i++){ var a = R.aim[i]; o[i] = a === 0 ? F2.q : a < 0 ? F2.re : tryWin(F2, a); } return o; }
+function roadP(R, F2){ var o = new Float64Array(R.S); for (var i = 0; i < R.S; i++){ var a = R.aim[i]; o[i] = a === 0 ? F2.q : a < 0 ? F2.re : tryWin(F2, a, a); } return o; }
 // The trading days between a payout being due and its cash arriving. The owner, 25 Nov 2026: "fix the payouts too so v2 net
 // matches". Lucid and Topstep pay the same or the next day (every payout on the dashboard's builds of 5 to 25 Nov 2026), so
 // nothing waits there. Aqua does not: G1's two were "payout requested" from 16 Nov and counted as received on 24 Nov, and
