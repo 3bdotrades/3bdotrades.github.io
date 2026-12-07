@@ -695,7 +695,7 @@ function simulateGroup(units, r, weeks, days){
       // row's last trade (ago: the trading days since; not read, the whole wait is still ahead), and the account goes on from there.
       // back: its last trade lost, so it has traded since it asked (a request follows a winning day): the firm has let it trade
       // again, the payout is out. G1's three Aqua rows showed this on the morning of 24 Nov and were paid that day.
-      if (x.req){ var left = wait > 0 ? (x.back ? 1 : Math.max(1, wait - Math.max(0, Math.round(num(x.ago, 0))))) : 0; if (left < LD) u.payAt[left] += road.due(k0, room); hold(u, road.paid(k0, room, x.net), 1, left); return; }
+      if (x.req){ var left = wait > 0 ? (x.back ? 1 : Math.max(1, wait - Math.max(0, Math.round(num(x.ago, 0))))) : 0; u.payAt[0] += road.due(k0, room); hold(u, road.paid(k0, room, x.net), 1, left); return; }
       hold(u, rem > 0 ? road.flip(k0, rem, room, x.net) : road.paid(k0, room, x.net), 1, on && !!x.done);
     });
     if (ip > known.length) hold(u, u.first, ip - known.length);
@@ -779,7 +779,9 @@ function simulateGroup(units, r, weeks, days){
       // an eval bought on the first day: the share of today's eval trades that is behind it already starts tomorrow
       if (u.buy > 0 && d === 0 && late0 > 0){ if (late0 < 1) evals(u, 0, freshOn(0), u.buy * (1 - late0)); evals(u, 1, freshOn(1), u.buy * late0); }
       else if (u.buy > 0) evals(u, d, freshOn(d), u.buy);
-      u.payAt[d + wait] += u.cashIn;                             // a payout's cash arrives `wait` trading days after it is due
+      // The owner, 7 Dec 2026: "i need at day of requested". A payout's cash is counted on the day it is asked for, not the
+      // day the firm sends it (a requested row's: today). The account still waits out the firm's days before it trades again.
+      u.payAt[d] += u.cashIn;
       var bought = u.buy + (d === 0 ? u.start0 : 0), evalCost = bought * u.price, actCost = u.act * u.actFee;
       // a monthly fee builds up a day at a time on every account held, trading or waiting
       var feeCost = u.monthly > 0 ? u.monthly * 12 / 260 * (u.trying + u.fc + u.pending + u.wait + u.waitFunded + u.waitOne + u.queue) : 0;
@@ -1061,15 +1063,17 @@ var OWNER_SETS = { g1: [
   { firm: 'FTMO', size: '50K', evalPrice: 97.3, activation: 0, pay1: 1800, pay2: 900, room: 3895 },
   { firm: 'MFF Rapid', size: '50K', evalPrice: 120, activation: 0, pay1: 1800, pay2: 900, room: 3895 }
 ],
-// V2 fleet: G1's prices and payouts, its own rooms; no idle accounts
+// V2 fleet: its own rooms; no idle accounts. 7 Dec 2026: prices as V2's ledger last paid them (Lucid $90, Topstep $102,
+// Tradeify $110, FuturesElite $89) and its FTMO Pro 50K ($97.30), ruled as on G1.
 v2: [
-  { firm: 'Lucid', size: '50K', evalPrice: 90.3, activation: 0, pay1: 1800, pay2: 900, room: 3895 },
+  { firm: 'Lucid', size: '50K', evalPrice: 90, activation: 0, pay1: 1800, pay2: 900, room: 3895 },
   { firm: 'Lucid', size: '25K', evalPrice: 50.4, activation: 0, pay1: 900, pay2: 450, room: 1993 },
-  { firm: 'Topstep', size: '50K', evalPrice: 85, activation: 0, pay1: 1800, pay2: 900, room: 3992 },
+  { firm: 'Topstep', size: '50K', evalPrice: 102, activation: 0, pay1: 1800, pay2: 900, room: 3992 },
   { firm: 'Aqua', size: '50K', evalPrice: 88.425, activation: 0, pay1: 1800, pay2: 900, room: 3912 },
-  { firm: 'Tradeify', size: '50K', evalPrice: 109.62, activation: 0, pay1: 2250, pay2: 1125, room: 4889 },
-  { firm: 'FuturesElite', size: '50K', evalPrice: 84.56, activation: 0, pay1: 1800, pay2: 900, room: 3895 },
-  { firm: 'Blue Guardian', size: '50K', evalPrice: 88.75, activation: 0, pay1: 1800, pay2: 900, room: 3895 }
+  { firm: 'Tradeify', size: '50K', evalPrice: 110, activation: 0, pay1: 2250, pay2: 1125, room: 4889 },
+  { firm: 'FuturesElite', size: '50K', evalPrice: 89, activation: 0, pay1: 1800, pay2: 900, room: 3895 },
+  { firm: 'Blue Guardian', size: '50K', evalPrice: 88.75, activation: 0, pay1: 1800, pay2: 900, room: 3895 },
+  { firm: 'FTMO', size: '50K', evalPrice: 97.3, activation: 0, pay1: 1800, pay2: 900, room: 3895 }
 ] };
 var OWNER = OWNER_SETS[FLEET.key] || [];
 // the names of firms the dashboard lists by a code ("LUCID_DAILY": Lucid Daily, a firm of V2 since 20 Nov 2026 that the
