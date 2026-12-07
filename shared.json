@@ -1,13 +1,13 @@
 {
  "v": 1,
  "g1": {
-  "n": 230,
-  "t": "2026-12-07T17:49:27.544Z",
+  "n": 234,
+  "t": "2026-12-07T18:42:01.084Z",
   "by": "jbtyloyt",
   "slotsV": 2,
   "skip": [],
   "slots": {
-   "lucid|25": 1,
+   "lucid|25": 0,
    "tradeify|25": 1,
    "blueguardian|50": 3,
    "tradeify|50": 1,
