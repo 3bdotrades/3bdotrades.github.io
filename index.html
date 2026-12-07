@@ -222,21 +222,33 @@ function params(r){
 // the dashboard's builds of 5 to 25 Nov 2026 the 148 evals of G1 and V2 seen from start to end were open 2.53 trading days
 // on average (G1 2.72, V2 2.35) and 62 of the 118 that did not pass had traded on one day only; with two losing days always
 // needed the model's eval lasted 3.2 days and none ended on its first. 0.3 gives 2.57 days at G1's pass rate of that time.
-var EVAL_WIN = 1508 / 3000, EVAL_WIN_AT = { tradeify: 1198 / 3000 }, EVAL_LOSS = 0.345, EVAL_MAX = 16, EVAL_SNAP = 0.3;
+var EVAL_WIN = 1508 / 3000, EVAL_WIN_AT = { tradeify: 1198 / 3000 }, EVAL_LOSS = 0.345, EVAL_MAX = 30, EVAL_SNAP = 0.3;
 function ownOf(o, k){ return Object.prototype.hasOwnProperty.call(o, k) ? o[k] : undefined; }      // o[k], never something every object has
-function evalWin(firm){ return ownOf(EVAL_WIN_AT, normFirm(firm)) || EVAL_WIN; }
+// Firms whose eval trade and drawdown are their own (7 Dec 2026, from the firms' pages and the rows of G1's and V2's dashboards):
+// - FTMO Pro 50K: $3,000 target, $3,000 end-of-day drawdown, a hard $1,000 daily loss, no day over 50% of the profit. The
+//   fleet's day there books +$1,489 or -$831 (a stop of about $800). Two winning days are $2,978, short of the target, so
+//   it takes three. V2's three evals of 30 Nov each lost three days running and were dropped with $546 to $586 of room.
+// - MyFundedFutures Rapid EOD 50K: $3,000 target, $2,000 end-of-day drawdown, no day over 30% of the profit, 4 days at
+//   least. The fleet's day there books +$889 or -$516 (a stop of about $500): four winning days pass it.
+// win, loss = what a day books, stop = what it risks, room = the drawdown, each as a share of the target. A winning day
+// gives room back up to the drawdown (it trails the best close); the eval is finished once its room is less than a losing
+// day. No losing day ends one at once there (no EVAL_SNAP: none of V2's three did).
+var EVAL_AT = { ftmo: { win: 1489 / 3000, loss: 831 / 3000, stop: 800 / 3000, room: 1 }, mffrapid: { win: 889 / 3000, loss: 516 / 3000, stop: 500 / 3000, room: 2000 / 3000 } };
+function evalOwn(firm){ return ownOf(EVAL_AT, normFirm(firm)); }
+function evalWin(firm){ var E = evalOwn(firm); return E ? E.win : ownOf(EVAL_WIN_AT, normFirm(firm)) || EVAL_WIN; }
 // Chance: with no edge a trade wins stop / (stop + target) of the time, counted on the price moves themselves (fees change
 // what a day books, not how often it wins). What the fleets' trades risk and aim for, from what they book on the dashboards:
 // an eval day risks $1,000 (EVAL_STOP; stops book $988 to $1,142 with fees and slippage) for $1,520, which books $1,508
 // after about $12 of fees (EVAL_FEE; Topstep, with lower fees, books $1,512): 39.7% a day. At Tradeify the target is $1,210
 // for its $1,198: 45.2% a day. A 25K eval is the same trade at half size.
 var EVAL_STOP = 1000 / 3000, EVAL_FEE = 12 / 3000;
-function evalOdds(firm){ return EVAL_STOP / (EVAL_STOP + evalWin(firm) + EVAL_FEE); }
+function evalOdds(firm){ var E = evalOwn(firm), stop = E ? E.stop : EVAL_STOP; return stop / (stop + evalWin(firm) + EVAL_FEE); }
 // The days an eval still has to go from a known point: `at` = its profit so far as a share of its target, `hurt` = it is
 // down to one losing day (the next one ends it). With a win rate of p a day: pass[j] = the chance it passes on its j-th day
 // from now, out[j] = the chance it is finished that day, passed or not; rate = the chance it passes at all; days = how long
 // it lasts on average. An eval still going after EVAL_MAX days is counted as finished without a pass on that day.
-function evalRoad(win, p, at, hurt){
+function evalRoad(win, p, at, hurt, E, rm){
+  if (E) return evalRoadOwn(E, p, at, rm);
   var pass = new Float64Array(EVAL_MAX + 1), out = new Float64Array(EVAL_MAX + 1), cur = {}, q = 1 - p, rate = 0, days = 0, j, k;
   function put(set, u, h, m){ if (!(m > 0)) return; var key = Math.round(u * 1e6) + (h ? 'h' : ''); if (set[key]) set[key][2] += m; else set[key] = [u, h, m]; }
   put(cur, at, !!hurt, 1);
@@ -246,6 +258,26 @@ function evalRoad(win, p, at, hurt){
       var s = cur[keys[k]], m = s[2];
       if (s[0] + win >= 1 - 1e-9){ pass[j] += m * p; out[j] += m * p; } else put(nx, s[0] + win, false, m * p);
       if (s[1]) out[j] += m * q; else { out[j] += m * q * EVAL_SNAP; put(nx, s[0] - EVAL_LOSS, true, m * q * (1 - EVAL_SNAP)); }
+    }
+    cur = nx;
+  }
+  Object.keys(cur).forEach(function(key){ out[EVAL_MAX] += cur[key][2]; });
+  for (j = 1; j <= EVAL_MAX; j++){ rate += pass[j]; days += j * out[j]; }
+  return { pass: pass, out: out, rate: rate, days: days };
+}
+// The same for a firm of EVAL_AT: rm = the room the eval has now as a share of its target (not given: all of it).
+function evalRoadOwn(E, p, at, rm){
+  var pass = new Float64Array(EVAL_MAX + 1), out = new Float64Array(EVAL_MAX + 1), cur = {}, q = 1 - p, rate = 0, days = 0, j, k;
+  function put(set, u, r, m){ if (!(m > 0)) return; var key = Math.round(u * 1e6) + '|' + Math.round(r * 1e6); if (set[key]) set[key][2] += m; else set[key] = [u, r, m]; }
+  var r0 = rm > 0 ? Math.min(E.room, rm) : E.room;
+  if (r0 < E.loss - 1e-9){ out[1] = 1; return { pass: pass, out: out, rate: 0, days: 1 }; }
+  put(cur, at, r0, 1);
+  for (j = 1; j <= EVAL_MAX; j++){
+    var nx = {}, keys = Object.keys(cur);
+    for (k = 0; k < keys.length; k++){
+      var s = cur[keys[k]], m = s[2], left = s[1] - E.loss;
+      if (s[0] + E.win >= 1 - 1e-9){ pass[j] += m * p; out[j] += m * p; } else put(nx, s[0] + E.win, Math.min(E.room, s[1] + E.win), m * p);
+      if (left < E.loss - 1e-9) out[j] += m * q; else put(nx, s[0] - E.loss, left, m * q);
     }
     cur = nx;
   }
@@ -272,7 +304,8 @@ function evalP(pass){
 // On chance alone (P.chance) the win rate per day is the firm's odds themselves.
 function evalOf(f, P){
   var win = evalWin(f.firm), odds = evalOdds(f.firm), p = P.chance ? odds : Math.min(1, evalP(P.pass) * odds / evalOdds(''));
-  return { win: win, p: p, fresh: evalRoad(win, p, 0, false) };
+  var E = evalOwn(f.firm);
+  return { win: win, p: p, own: E, fresh: evalRoad(win, p, 0, false, E) };
 }
 // ----- the flip stage -----
 // A flip account trades one day at a time. A losing day takes `loss` dollars of its room (the distance to the firm's floor),
@@ -525,7 +558,7 @@ function simulateGroup(units, r, weeks, days){
   function wk(d){
     var a = mixOn(d), key = String(a), o = WK[key];
     if (!o){
-      var p = (1 - a) * ev.p + a * evc.p, win = (1 - a) * P.win + a * Pc.win, fresh = evalRoad(ev.win, p, 0, false), cc = fundedToProfit(win, P.tries);
+      var p = (1 - a) * ev.p + a * evc.p, win = (1 - a) * P.win + a * Pc.win, fresh = evalRoad(ev.win, p, 0, false, ev.own), cc = fundedToProfit(win, P.tries);
       o = WK[key] = { a: a, p: p, win: win, fresh: fresh, c: cc, c1: fundedToProfit(win, triesLeft), pc: fresh.rate * cc, H: Math.max(1, Math.round(fresh.days)) };
     }
     return o;
@@ -668,7 +701,7 @@ function simulateGroup(units, r, weeks, days){
     if (ip > known.length) hold(u, u.first, ip - known.length);
     // evals the dashboard reported go on from where they stand (profit so far, room down to one losing day or not); any others are new
     var here = Array.isArray(f.g1Evals) && oe > 0 ? f.g1Evals.slice(0, Math.floor(oe)) : [];
-    here.forEach(function(x){ x = x || {}; evals(u, on && x.done && !x.gone ? 1 : 0, x.gone ? EVAL_GONE : evalRoad(ev.win, SL ? wk(0).p : ev.p, Math.max(-1, Math.min(1.5, num(x.at, 0))), !!x.hurt), 1); });
+    here.forEach(function(x){ x = x || {}; evals(u, on && x.done && !x.gone ? 1 : 0, x.gone ? EVAL_GONE : evalRoad(ev.win, SL ? wk(0).p : ev.p, Math.max(-1, Math.min(1.5, num(x.at, 0))), !!x.hurt, ev.own, num(x.rm, 0)), 1); });
     if (oe > here.length) evals(u, 0, freshOn(0), oe - here.length);
   });
   var pick = -1;
@@ -1020,7 +1053,11 @@ var OWNER_SETS = { g1: [
   { firm: 'Blue Guardian', size: '50K', evalPrice: 88.75, activation: 0, pay1: 1800, pay2: 900, room: 3895 },
   { firm: 'FuturesElite', size: '50K', evalPrice: 84.56, activation: 0, pay1: 1800, pay2: 900, room: 3895 },
   { firm: 'Tradeify', size: '25K', evalPrice: 72.38, activation: 0, pay1: 1125, pay2: 562.5, room: 1896 },
-  { firm: 'Tradeify', size: '50K', evalPrice: 109.62, activation: 0, pay1: 2250, pay2: 1125, room: 4889 }
+  { firm: 'Tradeify', size: '50K', evalPrice: 109.62, activation: 0, pay1: 2250, pay2: 1125, room: 4889 },
+  // 7 Dec 2026: FTMO Pro 50K and MyFundedFutures Rapid EOD 50K, at the prices of G1's ledger ($97.30 and $120). Both pay 90%
+  // and neither has a funded or flip account yet, so their accounts in profit start like Lucid's (see `room` above).
+  { firm: 'FTMO', size: '50K', evalPrice: 97.3, activation: 0, pay1: 1800, pay2: 900, room: 3895 },
+  { firm: 'MFF Rapid', size: '50K', evalPrice: 120, activation: 0, pay1: 1800, pay2: 900, room: 3895 }
 ],
 // V2 fleet: G1's prices and payouts, its own rooms; no idle accounts
 v2: [
@@ -1035,7 +1072,7 @@ v2: [
 var OWNER = OWNER_SETS[FLEET.key] || [];
 // the names of firms the dashboard lists by a code ("LUCID_DAILY": Lucid Daily, a firm of V2 since 20 Nov 2026 that the
 // fleet has no rules for yet); see firmLabel
-var FIRM_NAMES = { luciddaily: 'Lucid Daily' };
+var FIRM_NAMES = { luciddaily: 'Lucid Daily', ftmo: 'FTMO', mffrapid: 'MFF Rapid' };
 var OWNER_KEYS = ['evalPrice', 'activation', 'pay1', 'pay2', 'idle', 'room'];
 var COUNT_KEYS = ['openEvals', 'passedNow', 'fundedNow', 'inProfitNow'];
 // Each row sets a limit of 0 to 5 for that account size. The firm can still have at most 5 trading across all sizes.
@@ -1046,10 +1083,13 @@ function cleanSlots(o){
   if (o && typeof o === 'object' && !Array.isArray(o)) Object.keys(o).slice(0, 40).forEach(function(k){ var v = o[k], n = Math.round(v); if ((KEY_RX.test(k) || FIRM_RX.test(k)) && typeof v === 'number' && n >= 0 && n < SLOTS_MAX) p[k] = n; });
   return p;
 }
+// A firm that lets fewer accounts trade at once (SLOTS_AT: FTMO and MyFundedFutures Rapid allow 3 funded accounts) has that many.
+var SLOTS_AT = { ftmo: 3, mffrapid: 3 };
+function slotsTop(k){ return ownOf(SLOTS_AT, String(k).split('|')[0]) || SLOTS_MAX; }
 function slotsAt(k){
   var v = state.slots[k];
   if (v === undefined) v = state.slots[k.split('|')[0]];
-  return typeof v === 'number' ? v : SLOTS_MAX;
+  return typeof v === 'number' ? Math.min(v, slotsTop(k)) : slotsTop(k);
 }
 var NEW_FIRM = { firm: 'Firm', size: '', firmCap: SLOTS_MAX, slots: SLOTS_MAX, openEvals: 0, passedNow: 0, fundedNow: 0, inProfitNow: 0, idle: 0, evalPrice: 0, activation: 0, monthly: 0, pay1: 0, pay2: 0, flip: 0, room: 0 };
 function clone(o){ return JSON.parse(JSON.stringify(o)); }
@@ -1977,12 +2017,12 @@ function update(){
 function slotsCell(f, name){
   var k = esc(unitKey(f));
   if (FLEET_LOCK && !SLOTS_OPEN) return '<td class="slots">' + slotsAt(k) + '</td>';
-  return '<td class="slots"><input class="box s" type="number" inputmode="numeric" min="0" max="' + SLOTS_MAX + '" step="1" value="' + slotsAt(k) + '" id="slot-' + k + '" data-s="' + k + '" aria-label="Slots at ' + name + '" title="Limit for this size: 0 to ' + SLOTS_MAX + '. ' + esc(f.firm) + ' can trade up to ' + SLOTS_MAX + ' across all sizes."></td>';
+  return '<td class="slots"><input class="box s" type="number" inputmode="numeric" min="0" max="' + slotsTop(k) + '" step="1" value="' + slotsAt(k) + '" id="slot-' + k + '" data-s="' + k + '" aria-label="Slots at ' + name + '" title="Limit for this size: 0 to ' + slotsTop(k) + '. ' + esc(f.firm) + ' can trade up to ' + slotsTop(k) + ' across all sizes."></td>';
 }
 // a size's slots typed in its box (emptied to type a new number: nothing yet)
 firmsEl.addEventListener('input', function(e){
   var el = e.target, k = el && el.getAttribute ? el.getAttribute('data-s') : null; if (!k || String(el.value).trim() === '') return;
-  var v = Math.min(SLOTS_MAX, Math.max(0, Math.round(num(el.value, SLOTS_MAX))));
+  var v = Math.min(slotsTop(k), Math.max(0, Math.round(num(el.value, SLOTS_MAX))));
   if (String(v) !== String(el.value)) el.value = v;
   if (v === slotsAt(k)) return;
   var firm = k.split('|')[0], legacy = state.slots[firm];
@@ -1993,7 +2033,7 @@ firmsEl.addEventListener('input', function(e){
     });
     delete state.slots[firm];
   }
-  if (v < SLOTS_MAX) state.slots[k] = v; else delete state.slots[k];
+  if (v < slotsTop(k)) state.slots[k] = v; else delete state.slots[k];
   save(); update(); shareEdit();
 });
 firmsEl.addEventListener('focusout', function(e){
@@ -2804,6 +2844,7 @@ function parseG1(html, K){
       o.at = Math.round(1e4 * pnl / target) / 1e4;
       if (room !== null && room <= 1.05 * Math.max(last !== null && last < 0 ? -last : 0, EVAL_LOSS * target)) o.hurt = 1;
       if (room !== null && room <= 0) o.gone = 1;
+      if (room !== null && room > 0 && evalOwn(c[1])) o.rm = Math.round(1e4 * room / target) / 1e4;
     }
     if (traded(c)) o.done = 1;
     u.evals++; u.evalsAt.push(o);
