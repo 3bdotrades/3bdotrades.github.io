@@ -847,13 +847,31 @@ function monthlyUnits(firms, r, seats){
 // on single weeks put the date anywhere from December to next September with the same plan.) Weeks are taken a trading day at
 // a time (open: a week's trading days): a week with a market holiday nets a fifth less without being any less running.
 // -1: none, or nothing to reach.
-var RUN_HOLD = 0.9, RUN_SPAN = 4;
+// 7 Dec 2026 (the owner: "why once running miss the expecting running date?"): the rule asked every later RUN_SPAN weeks to
+// hold as well, and with firms that get no new evals the weeks come in waves (G1: $1,949 to $5,027 a week around $3,211), so
+// one thin month a year out moved the date past the 12 weeks shown and it was left blank. Now: the first full week that
+// reaches the pace with the RUN_SPAN weeks from it at RUN_HOLD of the pace or more on average. A fleet whose accounts already
+// pay more than the long run is running from this week.
+var RUN_HOLD = 0.9, RUN_SPAN = 8;
 function runningFrom(weeks, run, wd0, open){
-  var pace = run * 12 / 52, ok = -1, n = weeks ? weeks.length : 0; if (!(pace > 0) || n < RUN_SPAN) return -1;
+  var pace = run * 12 / 52, n = weeks ? weeks.length : 0; if (!(pace > 0) || n < RUN_SPAN) return -1;
   weeks = weeks.map(function(v, t){ var o = open && open[t] > 0 ? open[t] : 5; return v * 5 / o; });
-  for (var t = n - RUN_SPAN; t >= (wd0 > 0 ? 1 : 0); t--){
+  for (var t = wd0 > 0 ? 1 : 0; t <= n - RUN_SPAN; t++){
+    if (!(weeks[t] >= pace)) continue;
     var s = 0; for (var u = t; u < t + RUN_SPAN; u++) s += weeks[u];
-    if (s / RUN_SPAN < RUN_HOLD * pace) break;
+    if (s / RUN_SPAN >= RUN_HOLD * pace) return t;
+  }
+  return -1;
+}
+
+// The 5ers tab (locked since 20 Nov 2026) keeps the rule of 28 Nov: no RUN_SPAN5 weeks from that week on under RUN_HOLD.
+var RUN_SPAN5 = 4;
+function runningFrom5(weeks, run, wd0, open){
+  var pace = run * 12 / 52, ok = -1, n = weeks ? weeks.length : 0; if (!(pace > 0) || n < RUN_SPAN5) return -1;
+  weeks = weeks.map(function(v, t){ var o = open && open[t] > 0 ? open[t] : 5; return v * 5 / o; });
+  for (var t = n - RUN_SPAN5; t >= (wd0 > 0 ? 1 : 0); t--){
+    var s = 0; for (var u = t; u < t + RUN_SPAN5; u++) s += weeks[u];
+    if (s / RUN_SPAN5 < RUN_HOLD * pace) break;
     if (weeks[t] >= pace) ok = t;
   }
   return ok;
@@ -2033,7 +2051,9 @@ function update(){
   document.getElementById('t-buy').innerHTML = res ? res.buy + ' evals' + (res.buy > 0 ? ' <small>' + money(res.cost) + '</small>' : '') : '–';
   document.getElementById('t-need').textContent = res ? money(res.need) : '–';
   var tn = document.getElementById('t-net'); tn.textContent = res ? signed(res.net) : '–'; tn.className = 'v' + (res ? (res.net >= 0 ? ' pos' : ' neg') : '');
-  var trd = document.getElementById('t-run-d'), rf = res && res.runFrom >= 0 && res.runFrom < WEEKS ? weekStart(res.runFrom) : null;   // a start beyond the 12 weeks shown is not dated (it read "From Mon 23 Aug", of 2027) trd.hidden = !rf; trd.textContent = rf ? 'From ' + ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'][rf.getDay()] + ' ' + dShort(rf) : '';
+  var trd = document.getElementById('t-run-d'), rf = res && res.runFrom >= 0 && res.runFrom < WEEKS ? weekStart(res.runFrom) : null;
+  // a start beyond the 12 weeks shown is not dated (it read "From Mon 23 Aug", of 2027)
+  trd.hidden = !rf; trd.textContent = rf ? 'From ' + ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'][rf.getDay()] + ' ' + dShort(rf) : '';
   var tr = document.getElementById('t-run'); tr.innerHTML = res ? signed(res.run) + '<small>/mo</small>' : '–'; tr.className = 'v' + (res ? (res.run >= 0 ? ' pos' : ' neg') : '');
 
   // a tick box per firm: unticked, the plan buys no new evals there (the accounts already held keep running). Locked
@@ -2690,7 +2710,7 @@ function updateFive(){
   tn2.title = "The plan's own running total (payouts in less evals bought) at its lowest";
   var tn = document.getElementById('t-net'); tn.textContent = signed(res.net); tn.className = 'v ' + (res.net >= 0 ? 'pos' : 'neg');
   var tr = document.getElementById('t-run'); tr.innerHTML = signed(run) + '<small>/mo</small>'; tr.className = 'v ' + (run >= 0 ? 'pos' : 'neg');
-  var rf5 = runningFrom(runs.weeks, run, WD0, runs.open), trd5 = document.getElementById('t-run-d'), rd5 = rf5 >= 0 ? weekStart(rf5) : null;
+  var rf5 = runningFrom5(runs.weeks, run, WD0, runs.open), trd5 = document.getElementById('t-run-d'), rd5 = rf5 >= 0 ? weekStart(rf5) : null;
   trd5.hidden = !rd5; trd5.textContent = rd5 ? 'From ' + WEEKDAY[rd5.getDay()] + ' ' + dShort(rd5) : '';
   // the money so far: counted from the journal, not typed
   var m = fiveMoney(f), base = Math.round((m.out - m.paid) * 100) / 100;
