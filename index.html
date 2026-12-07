@@ -1973,7 +1973,12 @@ function paidYet(f){
   if (!p || !p.pay || !Object.keys(p.pay).length) return true;
   return Object.keys(p.pay).some(function(u){ return u.indexOf(k) === 0 && p.pay[u].n > 0; });
 }
-function noNew(f){ return ownOf(NO_NEW, normFirm(f.firm)) === true || !paidYet(f); }
+// The owner, 7 Dec 2026 night, of the $0 a month at firms that hold flips: "consider the slots number is like to flips ...
+// we need to run what slots have". A size's slots are what he wants kept running there, so the plan buys for them again at Aqua
+// and at a firm that has not paid yet but holds an account in profit (Blue Guardian); 0 slots is still his way to stop a size.
+// Only a firm that has neither paid a payout nor an account in profit today still gets none (FTMO, MFF Rapid: evals only).
+function flipsAt(f){ var k = normFirm(f.firm); return state.firms.some(function(x){ return normFirm(x.firm) === k && (num(x.inProfitNow, 0) > 0 || (Array.isArray(x.g1Flips) && x.g1Flips.length > 0)); }); }
+function noNew(f){ return !paidYet(f) && !flipsAt(f); }
 function findHolds(rr){
   HOLD = {};
   var cap = seats(), firms = planFirms(rr), res = runAll(firms, rr, WEEKS, cap), out = {};
