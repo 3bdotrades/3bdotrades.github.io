@@ -1,20 +1,20 @@
 {
  "v": 1,
  "g1": {
-  "n": 212,
-  "t": "2026-12-07T16:47:04.794Z",
+  "n": 217,
+  "t": "2026-12-07T17:23:55.257Z",
   "by": "jbtyloyt",
   "slotsV": 2,
   "skip": [],
   "slots": {
    "aqua|50": 2,
-   "lucid|25": 2,
+   "lucid|25": 1,
    "tradeify|25": 1,
-   "blueguardian|50": 4,
-   "tradeify|50": 2,
-   "lucid|50": 3,
-   "mffrapid|50": 1,
-   "ftmo|50": 1
+   "blueguardian|50": 3,
+   "tradeify|50": 1,
+   "mffrapid|50": 0,
+   "ftmo|50": 0,
+   "lucid|50": 3
   }
  },
  "v2": {
