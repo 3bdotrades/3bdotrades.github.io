@@ -149,7 +149,7 @@ span.pick{cursor:default}
 <body>
 <main>
   <h1 class="sr">Funded Slots Roadmap</h1>
-  <nav class="tabs" aria-label="Fleet"><a class="tab" id="fleet-g1" href="?fleet=g1">G1</a><a class="tab" id="fleet-v2" href="?fleet=v2">V2 fleet</a><a class="tab" id="fleet-5ers" href="?fleet=5ers">5ers</a><a class="tab" id="fleet-perps" href="mfp.html">Perps</a></nav>
+  <nav class="tabs" aria-label="Fleet"><a class="tab" id="fleet-g1" href="?fleet=g1">G1</a><a class="tab" id="fleet-v2" href="?fleet=v2">V2 fleet</a><a class="tab" id="fleet-e3" href="?fleet=e3">3rd engine</a><a class="tab" id="fleet-5ers" href="?fleet=5ers">5ers</a><a class="tab" id="fleet-perps" href="mfp.html">Perps</a></nav>
   <div id="split" hidden>
     <h2 id="sigw-h"></h2>
     <div class="wrap cells" id="sigw"></div>
@@ -354,7 +354,7 @@ var NET_FIRMS = { tradeify: true }, NET_MIN = 1;
 // is missing risks as much as it is after (1:1), not $500. V2's dashboard shows it: Topstep ...9853 at 5/5 days and -$514
 // lost $564, then won $1,096 and was paid; Lucid ...0002 at -$506 lost $548, and at 4/5 days and -$470 won $486 and was
 // paid. A lost one books what it was after plus about $45 (SHORT_COST).
-var NET_ALL = { g1: true, v2: true }, SHORT_COST = 45;
+var NET_ALL = { g1: true, v2: true, e3: true }, SHORT_COST = 45;
 // the most room an account is followed with: twice what the biggest one starts with (a dashboard row that shows more is read
 // as this much, so that no row can make the page slow)
 var ROOM_MAX = 10000;
@@ -896,9 +896,13 @@ var FIVE_WEEKS = 48;
 // ?fleet=5ers is one firm with rules of its own, not on the dashboard: its accounts, record and money are typed there (see FIVE_SIZES)
 // (The Simulation tab, ?fleet=sim, was taken off on 17 Nov 2026, the owner's word: an old link to it opens G1.)
 var FLEETS = { g1: { key: 'g1', label: 'G1', store: 'funded-slots-roadmap-v1' }, v2: { key: 'v2', label: 'V2 fleet', store: 'funded-slots-roadmap-v2fleet' },
-               '5ers': { key: '5ers', label: '5ers', store: 'funded-slots-roadmap-5ers' } };
-var FLEET = FLEETS[((/[?&]fleet=(v2|5ers)(&|$)/i.exec((window.location && window.location.search) || '') || [])[1] || 'g1').toLowerCase()];
-var FIVE = FLEET.key === '5ers';
+               '5ers': { key: '5ers', label: '5ers', store: 'funded-slots-roadmap-5ers' },
+               // The owner, 7 Dec 2026: a tab behind V2 for the third engine ("#3 is built, waits on funds" on the dashboard), and of
+               // what it shows: "Fresh start, coin rates". No accounts, no dashboard rows: G1's firms and prices, every trade at
+               // chance, as many evals at a time as typed (FRESH_N to start). To be wired to the dashboard when it lists the engine.
+               e3: { key: 'e3', label: '3rd engine', store: 'funded-slots-roadmap-e3' } };
+var FLEET = FLEETS[((/[?&]fleet=(v2|5ers|e3)(&|$)/i.exec((window.location && window.location.search) || '') || [])[1] || 'g1').toLowerCase()];
+var FIVE = FLEET.key === '5ers', FRESH = FLEET.key === 'e3', FRESH_N = 20, FRESH_MAX = 200;
 // The 5ers tab holds two profiles at the same time (the owner, 19 Nov 2026: "split the page into 2 profiles at same time";
 // asked, "Profile 1 / Profile 2" and the second one "Empty"): Profile 1 is his, everything the tab held until then, and the
 // only one his bot feeds; Profile 2 is his friend's, typed on the page. ?fleet=5ers shows both side by side (one under the
@@ -1099,6 +1103,8 @@ v2: [
   { firm: 'Blue Guardian', size: '50K', evalPrice: 88.75, activation: 0, pay1: 1800, pay2: 900, room: 3895 },
   { firm: 'FTMO', size: '50K', evalPrice: 97.3, activation: 0, pay1: 1800, pay2: 900, room: 3895 }
 ] };
+// the third engine starts with G1's firms and prices and no idle accounts
+OWNER_SETS.e3 = OWNER_SETS.g1.map(function(f){ var o = {}; Object.keys(f).forEach(function(k){ if (k !== 'idle') o[k] = f[k]; }); return o; });
 var OWNER = OWNER_SETS[FLEET.key] || [];
 // the names of firms the dashboard lists by a code ("LUCID_DAILY": Lucid Daily, a firm of V2 since 20 Nov 2026 that the
 // fleet has no rules for yet); see firmLabel
@@ -1353,6 +1359,7 @@ function liveRates(){ var c = liveCounts(), o = {}; if (!c) return null; RATE_KE
   // is dropped, with its version
   var fresh = FIVE && !(s.five && s.five.v === FIVE_V);
   if (FIVE) state.five = cleanFive(s.five);
+  else if (FRESH){ state.n = Math.max(1, Math.min(FRESH_MAX, Math.round(num(s.n, FRESH_N)) || FRESH_N)); state.g1 = { life: {}, came: cameOf(null), ko: state.n }; }
   else if (s.g1 && s.g1.total && typeof s.g1.total === 'object'){ state.g1 = s.g1; state.g1.life = lifeOf(s.g1.life); state.g1.came = cameOf(s.g1.came); state.g1.kc = cashOf(s.g1.kc); state.g1.ko = num(s.g1.ko, 0) > 0 ? Math.round(s.g1.ko) : 0; state.g1.km = mixOf(s.g1.km); state.g1.kp = payKept(s.g1.kp); }
   // for the edits shared by every browser (see shareEdit): a name for this browser, and the version of this view's part it holds
   state.dev = typeof s.dev === 'string' && /^[a-z0-9]{6,16}$/.test(s.dev) ? s.dev : (Math.random().toString(36) + '00000000').slice(2, 10);
@@ -1531,6 +1538,7 @@ var BACKTEST = { g1: { pass: 21.16, win: 33.8, flip: 43.87, flip25: 51.53, days:
 function backRates(){ return ownOf(BACKTEST, FLEET.key) || null; }
 function planRates(){ var r = liveRates(); return r ? backRates() || r : null; }
 function fracRates(live){
+  if (FRESH) return live ? null : chanceRates('g1');
   var r = live ? liveRates() : planRates(), f = {};
   if (!r) return null;
   RATE_KEYS.forEach(function(k){ f[k] = r[k] / 100; });
@@ -1834,7 +1842,12 @@ function syncRates(){
   if (FIVE) return;                                    // the 5ers tab has its own two rates (see buildFive)
   var rr = fracRates();
   var B = backRates();
-  document.getElementById('rates-h').textContent = B ? 'Backtest rates' : 'Live rates';
+  document.getElementById('rates-h').textContent = FRESH ? 'Coin-flip rates' : B ? 'Backtest rates' : 'Live rates';
+  if (FRESH){
+    var cf = { pass: rr.pass, win: 1 - Math.pow(1 - rr.win, rr.tries), flip: rr.flip, flip25: rr.flip25 };
+    RATE_KEYS.forEach(function(k){ document.getElementById('r-' + k).textContent = (100 * cf[k]).toFixed(1); document.getElementById('c-' + k).title = 'What the trade sizes give with no edge'; });
+    return;
+  }
   if (!rr){ RATE_KEYS.forEach(function(k){ document.getElementById('r-' + k).textContent = '–'; document.getElementById('c-' + k).title = 'Not read yet'; }); return; }
   var three = (100 * evalOf({ firm: 'Tradeify' }, params(rr)).fresh.rate).toFixed(1) + '%', c = liveCounts(), r = liveRates();
   RATE_KEYS.forEach(function(k){
@@ -2051,9 +2064,9 @@ function update(){
   document.getElementById('t-buy').innerHTML = res ? res.buy + ' evals' + (res.buy > 0 ? ' <small>' + money(res.cost) + '</small>' : '') : '–';
   document.getElementById('t-need').textContent = res ? money(res.need) : '–';
   var tn = document.getElementById('t-net'); tn.textContent = res ? signed(res.net) : '–'; tn.className = 'v' + (res ? (res.net >= 0 ? ' pos' : ' neg') : '');
-  var trd = document.getElementById('t-run-d'), rf = res && res.runFrom >= 0 && res.runFrom < WEEKS ? weekStart(res.runFrom) : null;
-  // a start beyond the 12 weeks shown is not dated (it read "From Mon 23 Aug", of 2027)
-  trd.hidden = !rf; trd.textContent = rf ? 'From ' + ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'][rf.getDay()] + ' ' + dShort(rf) : '';
+  var trd = document.getElementById('t-run-d'), rf = res && res.runFrom >= 0 ? weekStart(res.runFrom) : null;
+  // a start in another year says so (it read "From Mon 23 Aug", of 2027)
+  trd.hidden = !rf; trd.textContent = rf ? 'From ' + ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'][rf.getDay()] + ' ' + dShort(rf) + (rf.getFullYear() !== new Date().getFullYear() ? ' ' + rf.getFullYear() : '') : '';
   var tr = document.getElementById('t-run'); tr.innerHTML = res ? signed(res.run) + '<small>/mo</small>' : '–'; tr.className = 'v' + (res ? (res.run >= 0 ? ' pos' : ' neg') : '');
 
   // a tick box per firm: unticked, the plan buys no new evals there (the accounts already held keep running). Locked
@@ -3050,6 +3063,14 @@ if (FIVE){
   // Signals a day and the backtest it carries: each profile's frame reads it too, for the plan and My record
   loadSig();
   if (EMBED && window.ResizeObserver && document.querySelector('main')) new ResizeObserver(tellParent).observe(document.querySelector('main'));
+}
+else if (FRESH){
+  syncRates(); update();
+  g1El.innerHTML = 'No accounts yet. Evals at a time <input type="number" id="e3n" min="1" max="' + FRESH_MAX + '" step="1" value="' + state.n + '" aria-label="Evals at a time">';
+  document.getElementById('e3n').onchange = function(){
+    var n = Math.round(num(this.value, NaN)); if (!(n >= 1)) n = FRESH_N; n = Math.min(FRESH_MAX, n);
+    this.value = n; state.n = n; state.g1.ko = n; save(); update();
+  };
 }
 else {
   syncRates(); update(); drawG1(false); syncG1();
