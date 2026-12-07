@@ -1045,15 +1045,17 @@ var FIXED = { tries: 2, payDays1: 4, payDays: 5, lossDays: 20 };
 // idle: funded accounts held that are not on the dashboard: the passes that had no funded account at the firm yet in G1's
 // ledger on 10 Nov 2026, 19:00 UTC (4 at Lucid, two of each size, and 1 at Topstep). See idleOf for the ones that have come on since.
 var IDLE_AT = '2026-11-10T19:00';
+// 7 Dec 2026: G1's prices as its ledger on the dashboard last paid them: Lucid 50K $90.00 (2 Dec; was $90.30), FuturesElite
+// $74.88 (29 Nov; was $84.56), Tradeify 50K $121.80 (6 Dec; was $109.62). Topstep $85 and Blue Guardian $88.75 as before.
 var OWNER_SETS = { g1: [
-  { firm: 'Lucid', size: '50K', evalPrice: 90.3, activation: 0, pay1: 1800, pay2: 900, idle: 2, room: 3895 },
+  { firm: 'Lucid', size: '50K', evalPrice: 90, activation: 0, pay1: 1800, pay2: 900, idle: 2, room: 3895 },
   { firm: 'Lucid', size: '25K', evalPrice: 50.4, activation: 0, pay1: 900, pay2: 450, idle: 2, room: 1896 },
   { firm: 'Topstep', size: '50K', evalPrice: 85, activation: 0, pay1: 1800, pay2: 900, idle: 1, room: 3992 },
   { firm: 'Aqua', size: '50K', evalPrice: 88.425, activation: 0, pay1: 1800, pay2: 900, room: 3989 },
   { firm: 'Blue Guardian', size: '50K', evalPrice: 88.75, activation: 0, pay1: 1800, pay2: 900, room: 3895 },
-  { firm: 'FuturesElite', size: '50K', evalPrice: 84.56, activation: 0, pay1: 1800, pay2: 900, room: 3895 },
+  { firm: 'FuturesElite', size: '50K', evalPrice: 74.88, activation: 0, pay1: 1800, pay2: 900, room: 3895 },
   { firm: 'Tradeify', size: '25K', evalPrice: 72.38, activation: 0, pay1: 1125, pay2: 562.5, room: 1896 },
-  { firm: 'Tradeify', size: '50K', evalPrice: 109.62, activation: 0, pay1: 2250, pay2: 1125, room: 4889 },
+  { firm: 'Tradeify', size: '50K', evalPrice: 121.8, activation: 0, pay1: 2250, pay2: 1125, room: 4889 },
   // 7 Dec 2026: FTMO Pro 50K and MyFundedFutures Rapid EOD 50K, at the prices of G1's ledger ($97.30 and $120). Both pay 90%
   // and neither has a funded or flip account yet, so their accounts in profit start like Lucid's (see `room` above).
   { firm: 'FTMO', size: '50K', evalPrice: 97.3, activation: 0, pay1: 1800, pay2: 900, room: 3895 },
@@ -1880,7 +1882,8 @@ function payFirst(f){
   var own = Math.max(0, num(f.pay1, 0)), p = state.g1 && state.g1.kp, m = p && p.pay ? p.pay[normFirm(f.firm) + '|' + sizeNum(f.size)] : null;
   if (!m || m.n < PAY_MIN || !(own > 0)) return own;
   var fee = Math.max(0, num(PAY_FIXED[normFirm(f.firm)], 0)), cut = fee > 0 ? 0 : PAY_FEE, plan = (1 - cut) * own - fee;
-  return Math.abs(m.mean - plan) <= PAY_BAND * plan ? own : Math.max(0, (m.mean + fee) / (1 - cut));
+  // (until 7 Dec 2026 a real average within PAY_BAND of the plan's was left out: Aqua's four payouts of $1,770 read as $1,782)
+  return Math.max(0, (m.mean + fee) / (1 - cut));
 }
 function payRule(){ var p = state.g1 && state.g1.kp; return { d1: p && p.d1 ? p.d1 : FIXED.payDays1, d: p && p.d ? p.d : FIXED.payDays }; }
 // (an account the counter has not listed yet came into the flips since its last read: it has just won its funded trade)
@@ -1898,6 +1901,12 @@ function planFirms(rr, all){
     x.firmCap = slotsAt(normFirm(f.firm)); x.slots = slotsAt(unitKey(f));
     x.idle = idleOf(f); x.dayOn = on; x.lateShare = late;
     if ((!all && skipped(f)) || !inSet(f) || HOLD[unitKey(f)]) x.skip = true;
+    // 0 slots = buy nothing new there (the owner, 7 Dec 2026, of FTMO and MFF Rapid at 0 with 7 evals held: "Buy nothing
+    // new"): the accounts the size already holds keep their places and go on to their payouts.
+    if (x.slots === 0 && inSet(f)){
+      var held = Math.round(num(x.openEvals, 0) + num(x.passedNow, 0) + num(x.fundedNow, 0) + num(x.inProfitNow, 0) + num(x.idle, 0));
+      if (held > 0){ x.skip = true; x.slots = Math.min(slotsTop(unitKey(f)), held); x.firmCap = Math.max(x.firmCap, x.slots); }
+    }
     return x;
   });
 }
