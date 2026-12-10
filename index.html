@@ -221,7 +221,7 @@ function params(r){
 function firmParams(f, r){
   var p = params(r), firm = normFirm(f.firm);
   var multiple = firm === 'topstep' ? [6, 6] : firm === 'tradeify' ? [5, 6]
-    : r.fleet === 'g1' || ['aqua', 'blueguardian', 'futureselite'].indexOf(firm) >= 0 ? [4, 5] : [5, 6];
+    : r.fleet === 'g1' || ['lucid', 'aqua', 'blueguardian', 'futureselite'].indexOf(firm) >= 0 ? [4, 5] : [5, 6];
   if (r.replay){
     var pair = ownOf(r.replay.funded, firm) || r.replay.funded.default;
     p.win = ratio(pair[0]) * r.replayScale;
@@ -768,6 +768,11 @@ function simulateGroup(units, r, weeks, days){
     rowsF.forEach(function(x){
       x = x || {};
       var aim = num(x.aim, 0), pnl = num(x.pnl, 0), room = num(x.room, NaN), own = small ? FUNDED_ROOM_25 : FUNDED_ROOM, lost = pnl < -TIE, was = on && !!x.done;
+      if (fnProgram){
+        // A funded Flex row has no confirmed benchmark count until it appears in the flips pane.
+        hold(u, road.flip(1, F.D1, isFinite(room) ? room : F.room, pnl), 1, was);
+        return;
+      }
       if (aim > 0 && pnl >= aim - TIE){
         // It has reached its aim: in profit from today. One that was sent back from the flips (little room: V2's dashboard shows
         // the room from before the win) starts over with that room and the win.
@@ -1661,7 +1666,7 @@ var FLEET_REPLAY = {
     flip: [153, 345], flip25: [181, 345], fn: [182, 345] },
   v2: { evals: { default: [295, 791], tradeify: [345, 791], fundednext: [250, 791], ftmo: [255, 790], mffrapid: [265, 791] },
     funded: { default: [[73, 431], [58, 428]], topstep: [[57, 428], [57, 428]],
-      aqua: V2_STANDARD_FUNDED, blueguardian: V2_STANDARD_FUNDED, futureselite: V2_STANDARD_FUNDED },
+      lucid: V2_STANDARD_FUNDED, aqua: V2_STANDARD_FUNDED, blueguardian: V2_STANDARD_FUNDED, futureselite: V2_STANDARD_FUNDED },
     flip: [427, 867], flip25: [508, 868], fn: [512, 869] }
 };
 function backRates(){ return ownOf(FLEET_REPLAY, FLEET.key) || null; }
@@ -1669,13 +1674,17 @@ function planRates(){
   var live = liveRates(), B = backRates();
   if (!live || !B) return live;
   var first = ratio(B.funded.default[0]), retry = ratio(B.funded.default[1]), lo = 0, hi = 1;
-  // Reduce the replay's execution assumptions when real funded accounts convert less often.
+  var pairs = Object.keys(B.funded).map(function(firm){ return B.funded[firm].map(ratio); });
+  // The tracker has only a fleet-wide conversion count. Use it as a ceiling for every firm.
+  function withinLive(scale){
+    return pairs.every(function(p){ return fundedToProfit(p[0] * scale, FIXED.tries, p[1] * scale) <= live.win / 100; });
+  }
   for (var i = 0; i < 24; i++){
     var mid = (lo + hi) / 2;
-    if (fundedToProfit(first * mid, FIXED.tries, retry * mid) <= live.win / 100) lo = mid;
+    if (withinLive(mid)) lo = mid;
     else hi = mid;
   }
-  var scale = fundedToProfit(first, FIXED.tries, retry) <= live.win / 100 ? 1 : lo;
+  var scale = withinLive(1) ? 1 : lo;
   return { pass: 100 * evalRoad(EVAL_WIN, ratio(B.evals.default), 0, false).rate,
     win: 100 * fundedToProfit(first * scale, FIXED.tries, retry * scale),
     flip: Math.min(100 * ratio(B.flip), live.flip), flip25: Math.min(100 * ratio(B.flip25), live.flip25),
@@ -2158,7 +2167,7 @@ function findHolds(rr){
   firms.forEach(function(f, i){
     var bought = 0; res.per[i].rows.forEach(function(x){ bought += x.buy; });
     // The owner, 7 Dec 2026 night, of MFF Rapid held at $0: "Force it" (to buy for its 3 slots though its 12 weeks lose).
-    if (f.skip || !(bought > 0) || !(own(res, i) < -TIE) || ownOf(HOLD_NOT, normFirm(f.firm)) === true) return;
+    if (f.skip || !(bought > 0) || !(own(res, i) < -TIE) || (FLEET.key === 'g1' && ownOf(HOLD_NOT, normFirm(f.firm)) === true)) return;
     var alone = planFirms(rr); alone[i].skip = true;
     if (own(runAll(alone, rr, WEEKS, cap), i) > own(res, i) + TIE) out[unitKey(f)] = true;
   });
@@ -2321,7 +2330,8 @@ firmsEl.addEventListener('input', function(e){
   var el = e.target, k = el && el.getAttribute ? el.getAttribute('data-s') : null; if (!k || String(el.value).trim() === '') return;
   var v = Math.min(SLOTS_MAX, Math.max(0, Math.round(num(el.value, slotsDefault(k)))));
   if (String(v) !== String(el.value)) el.value = v;
-  if (v === slotsAt(k)) return;
+  var separateCap = ownOf(FUNDED_CAP, k.split('|')[0]);
+  if (v === slotsAt(k) && !(separateCap && v > 0 && ownOf(state.slots, k) === undefined)) return;
   var firm = k.split('|')[0], legacy = state.slots[firm];
   if (legacy !== undefined){
     OWNER.forEach(function(f){
@@ -2330,7 +2340,7 @@ firmsEl.addEventListener('input', function(e){
     });
     delete state.slots[firm];
   }
-  if (v !== slotsDefault(k)) state.slots[k] = v; else delete state.slots[k];
+  if (separateCap || v !== slotsDefault(k)) state.slots[k] = v; else delete state.slots[k];
   save(); update(); shareEdit();
 });
 firmsEl.addEventListener('focusout', function(e){

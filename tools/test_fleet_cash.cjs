@@ -182,3 +182,18 @@ test('FundedNext holds extra passes until the issuance month rolls', () => {
   assert.equal(plan.days.slice(0, 21).reduce((total, day) => total + day.act, 0), 10);
   assert.equal(plan.days[21].act, 5);
 });
+
+test('funded conversion uses the first attempt and the separate retry probability', () => {
+  const { fundedToProfit } = loadModel();
+  assert.ok(Math.abs(fundedToProfit(0.2, 2, 0.1) - 0.28) < 0.000001);
+});
+
+test('an existing FundedNext funded row with reduced room enters the benchmark stage', () => {
+  const context = loadModel();
+  const [plan] = context.simulateAll([{
+    firm: 'fundednext', size: '50K', slots: 5, firmCap: 5, fundedNow: 1, fnFlip: 1,
+    g1Funded: [{ pnl: 100, room: 1300 }], evalPrice: 84.99, pay1: 1425, pay2: 1425, skip: true,
+  }], { pass: 0, win: 0, flip: 0 }, 2);
+  assert.ok(plan.days.slice(0, 4).every(day => day.inn === 0));
+  assert.ok(Math.abs(plan.days[4].inn - 1125 * 0.5 * 0.95) < 0.000001);
+});

@@ -22,9 +22,9 @@ Three weeks beginning November 16, 23, and 30 had pre-week archived holdings, se
 | Fleet | Replay receipts | Replay spend | Replay net | Actual receipts | Actual spend | Actual net |
 |---|---:|---:|---:|---:|---:|---:|
 | G1 | $17,861.80 | $10,142.46 | +$7,719.34 | $18,821.18 | $10,861.98 | +$7,959.20 |
-| V2 | $16,127.70 | $5,835.56 | +$10,292.14 | $12,858.80 | $13,882.29 | −$1,023.49 |
+| V2 | $16,015.79 | $5,809.83 | +$10,205.96 | $12,858.80 | $13,882.29 | −$1,023.49 |
 
-V2's $11,315.63 net error included $8,046.73 in extra actual spending and $3,268.90 in excess modeled receipts. The roadmap shows an additional spending scenario using the prior four completed weeks' actual weekly spend and the same projected payouts. The error and the short validation window limit confidence in the 12-week forecast. [Frozen actual ledger](https://github.com/3bdotrades/3bdotrades.github.io/tree/837738b55ca3908459558d7931cbc414a4e4dafd)
+V2's $11,229.45 net error included $8,072.46 in extra actual spending and $3,156.99 in excess modeled receipts. The tracker supplies fleet-wide funded conversion, so the forecast uses that observed conversion as a ceiling on each firm's replay estimate while keeping different first-attempt and retry rates. The roadmap shows an additional spending scenario using the prior four completed weeks' actual weekly spend and the same projected payouts. The error and the short validation window limit confidence in the 12-week forecast. [Frozen actual ledger](https://github.com/3bdotrades/3bdotrades.github.io/tree/837738b55ca3908459558d7931cbc414a4e4dafd)
 
 ## Programs
 
