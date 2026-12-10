@@ -138,3 +138,47 @@ test('an eligible unrequested final payout books once and closes the account', (
   assert.deepEqual(Array.from(lifeRun(road, state, 3).cash), [0, 891, 0, 0]);
   assert.equal(road.win[state], -1);
 });
+
+test('five pipeline slots do not permit four active FTMO or MFF funded accounts', () => {
+  const context = loadModel();
+  for (const firm of ['ftmo', 'mffrapid']) {
+    const [plan] = context.simulateAll([{
+      firm, size: '50K', slots: 5, firmCap: 3, pipelineCap: 5, evalCap: firm === 'mffrapid' ? 10 : undefined,
+      openEvals: 7, passedNow: 6, evalPrice: 100, pay1: 1800, pay2: 900, room: 3800,
+    }], { pass: 1, win: 1, retry: 1, flip: 1 }, 3);
+    assert.ok(plan.days.every(day => day.occupied <= 3));
+    assert.equal(plan.days[0].occupied, 3);
+  }
+});
+
+test('shared settings retain an explicit target of five and a disabled target of zero', () => {
+  const { cleanSlots } = require('./share.js');
+  assert.deepEqual(cleanSlots({ 'ftmo|50': 5, 'mffrapid|50': 5, 'fundednext|50': 0, 'aqua|50': 6 }),
+    { 'ftmo|50': 5, 'mffrapid|50': 5, 'fundednext|50': 0 });
+});
+
+test('FundedNext Flex first payout follows five benchmarks, half profit, and the 95% split', () => {
+  const context = loadModel();
+  const terms = context.flipOf({ firm: 'fundednext', size: '50K', fnFlip: 1 }, context.params({ win: 1, flip: 1 }));
+  const road = context.lifeRoad(terms);
+  const start = road.flip(1, terms.D1, terms.room, 0);
+  const cash = Array.from(context.lifeRun(road, start, 30).cash);
+  assert.equal(cash.slice(0, 5).reduce((total, value) => total + value, 0), 0);
+  assert.ok(Math.abs(cash[5] - 1025 * 0.5 * 0.95) < 0.000001);
+  assert.equal(cash.filter(value => value > 0).length, 5);
+  assert.equal(road.due(1, 1500, 400), 0);
+  assert.equal(road.due(2, 3900, 500), 1425);
+});
+
+test('FundedNext holds extra passes until the issuance month rolls', () => {
+  const context = loadModel();
+  const calendar = Array.from({ length: 35 }, (_, i) => Math.floor(i / 5));
+  calendar.months = calendar.map((_, i) => i < 21 ? 0 : 1);
+  const [plan] = context.simulateAll([{
+    firm: 'fundednext', size: '50K', slots: 5, firmCap: 5, passedNow: 15,
+    fnFlip: 0, evalPrice: 84.99, pay1: 1425, pay2: 1425, skip: true,
+  }], { pass: 1, win: 1, flip: 0, cal: calendar }, 7);
+  assert.ok(plan.days.every(day => day.occupied <= 5));
+  assert.equal(plan.days.slice(0, 21).reduce((total, day) => total + day.act, 0), 10);
+  assert.equal(plan.days[21].act, 5);
+});

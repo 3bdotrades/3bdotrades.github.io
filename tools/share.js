@@ -84,7 +84,7 @@ function cleanFive(o, second){
 // Rows below the default 5, plus legacy firm defaults still waiting to be edited.
 function cleanSlots(o){
   const p = {};
-  if (o && typeof o === 'object' && !Array.isArray(o)) Object.keys(o).slice(0, 40).forEach(k => { const v = o[k], n = Math.round(v); if ((KEY_RX.test(k) || FIRM_RX.test(k)) && typeof v === 'number' && n >= 0 && n < SLOTS_MAX) p[k] = n; });
+  if (o && typeof o === 'object' && !Array.isArray(o)) Object.keys(o).slice(0, 40).forEach(k => { const v = o[k], n = Math.round(v); if ((KEY_RX.test(k) || FIRM_RX.test(k)) && typeof v === 'number' && n >= 0 && n <= SLOTS_MAX) p[k] = n; });
   return p;
 }
 function cleanKeys(a){ const o = []; (Array.isArray(a) ? a : []).forEach(k => { if (typeof k === 'string' && KEY_RX.test(k) && o.indexOf(k) < 0 && o.length < 40) o.push(k); }); return o; }

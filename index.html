@@ -158,6 +158,7 @@ span.pick{cursor:default}
   <div id="one">
   <h2 class="prof" id="prof-h" hidden></h2>
   <p class="note" id="g1"></p>
+  <p class="note" id="fleet-actuals" hidden></p>
 
   <div class="top">
     <div>
@@ -196,7 +197,7 @@ span.pick{cursor:default}
 
   <h2><span id="chart-h">Cash by week</span><span class="legend" aria-hidden="true"><span><i style="background:var(--in)"></i>Payouts in</span><span><i style="background:var(--out)"></i>Evals out</span><span><i class="line" style="background:var(--net)"></i>Running total</span><span id="lg-slide" title="The same plan from today with rates that start at the live ones and move a step toward chance each week, at chance alone in the last week" hidden><i class="line dash net"></i><b id="lg-slide-t" style="font-weight:inherit">Live to coin flip</b></span><span id="lg-coin" title="The same plan from today with every trade at chance (what the fleet's trade sizes give with no edge) instead of its live rates" hidden><i class="line dash"></i>Coin flip</span></span><label class="fresh" id="fresh-box" title="A start from nothing with this many evals kept open, every trade at chance" hidden><i></i>Fresh start, coin flip: evals <input id="fresh-n" type="number" min="1" max="200" step="1" inputmode="numeric"></label></h2>
   <div class="wrap chartcard"><div class="chartbox" id="chart" tabindex="0" role="img" aria-label="Weekly cash in and out with the running total and, for the weeks ahead, the same plan at coin-flip rates and at rates sliding from live to coin flip. Use the left and right arrow keys to read each week."></div></div>
-  <p class="note" id="fleet-chart-note" hidden>History shows payouts received. The forecast books payouts on request day. FTMO and MFF Rapid EOD use estimated payout terms.</p>
+  <p class="note" id="fleet-chart-note" hidden>History shows payouts received. The forecast books payouts on request day. FTMO and MFF Rapid EOD use estimated payout terms. FundedNext Flex funded results model a benchmark-day strategy.</p>
   </div>
 </main>
 
@@ -206,12 +207,31 @@ span.pick{cursor:default}
 // ---------- MODEL START ----------
 function num(v, d){ v = Number(v); return isFinite(v) ? v : d; }
 function clamp01(v){ v = Number(v); return isFinite(v) ? Math.min(1, Math.max(0, v)) : 0; }
-function fundedToProfit(win, tries){ return 1 - Math.pow(1 - clamp01(win), Math.min(10, Math.max(1, Math.round(num(tries, 1))))); }
+function ratio(count){ return count[0] / count[1]; }
+function fundedToProfit(win, tries, retry){
+  var n = Math.min(10, Math.max(1, Math.round(num(tries, 1))));
+  return 1 - (1 - clamp01(win)) * Math.pow(1 - clamp01(num(retry, win)), n - 1);
+}
 function params(r){
   var D = Math.min(30, Math.max(1, Math.round(num(r.payDays, 5))));
-  return { pass: clamp01(r.pass), win: clamp01(r.win), tries: Math.min(10, Math.max(1, Math.round(num(r.tries, 2)))), q: clamp01(r.flip),
+  return { pass: clamp01(r.pass), win: clamp01(r.win), retry: clamp01(num(r.retry, r.win)), tries: Math.min(10, Math.max(1, Math.round(num(r.tries, 2)))), q: clamp01(r.flip), replay: r.replay || null,
     D: D, D1: Math.min(30, Math.max(1, Math.round(num(r.payDays1, D)))), L: Math.min(60, Math.max(1, Math.round(num(r.lossDays, 20)))),
     wd0: Math.max(0, Math.min(5, Math.round(num(r.wd0, 0)))), cal: Array.isArray(r.cal) && r.cal.length ? r.cal : null, chance: !!r.chance, odds: r.odds > 0 && r.odds < 1 ? Number(r.odds) : FUNDED_ODDS };
+}
+function firmParams(f, r){
+  var p = params(r), firm = normFirm(f.firm);
+  var multiple = firm === 'topstep' ? [6, 6] : firm === 'tradeify' ? [5, 6]
+    : r.fleet === 'g1' || ['aqua', 'blueguardian', 'futureselite'].indexOf(firm) >= 0 ? [4, 5] : [5, 6];
+  if (r.replay){
+    var pair = ownOf(r.replay.funded, firm) || r.replay.funded.default;
+    p.win = ratio(pair[0]) * r.replayScale;
+    p.retry = ratio(pair[1]) * r.replayScale;
+    p.odds = 1 / (1 + multiple[0]);
+  }
+  if (r.chance && (r.fleet === 'g1' || r.fleet === 'v2')){
+    p.win = p.odds = 1 / (1 + multiple[0]); p.retry = 1 / (1 + multiple[1]);
+  }
+  return p;
 }
 // ----- the eval stage -----
 // An eval trades one day at a time. A winning day is worth just over half of its target, because no day may be more than 50%
@@ -234,7 +254,11 @@ function ownOf(o, k){ return Object.prototype.hasOwnProperty.call(o, k) ? o[k] :
 // win, loss = what a day books, stop = what it risks, room = the drawdown, each as a share of the target. A winning day
 // gives room back up to the drawdown (it trails the best close); the eval is finished once its room is less than a losing
 // day. No losing day ends one at once there (no EVAL_SNAP: none of V2's three did).
-var EVAL_AT = { ftmo: { win: 1489 / 3000, loss: 831 / 3000, stop: 800 / 3000, room: 1 }, mffrapid: { win: 889 / 3000, loss: 516 / 3000, stop: 500 / 3000, room: 2000 / 3000 } };
+var EVAL_AT = {
+  ftmo: { win: 1489 / 3000, loss: 831 / 3000, stop: 800 / 3000, room: 1 },
+  mffrapid: { win: 889 / 3000, loss: 516 / 3000, stop: 500 / 3000, room: 2000 / 3000 },
+  fundednext: { win: 989.24 / 2500, loss: 505.76 / 2500, stop: 500 / 2500, room: 1500 / 2500, lock: 100 / 2500 }
+};
 function evalOwn(firm){ return ownOf(EVAL_AT, normFirm(firm)); }
 function evalWin(firm){ var E = evalOwn(firm); return E ? E.win : ownOf(EVAL_WIN_AT, normFirm(firm)) || EVAL_WIN; }
 // Chance: with no edge a trade wins stop / (stop + target) of the time, counted on the price moves themselves (fees change
@@ -270,14 +294,15 @@ function evalRoad(win, p, at, hurt, E, rm){
 function evalRoadOwn(E, p, at, rm){
   var pass = new Float64Array(EVAL_MAX + 1), out = new Float64Array(EVAL_MAX + 1), cur = {}, q = 1 - p, rate = 0, days = 0, j, k;
   function put(set, u, r, m){ if (!(m > 0)) return; var key = Math.round(u * 1e6) + '|' + Math.round(r * 1e6); if (set[key]) set[key][2] += m; else set[key] = [u, r, m]; }
-  var r0 = rm > 0 ? Math.min(E.room, rm) : E.room;
+  var r0 = rm > 0 ? Math.min(Math.max(E.room, at - num(E.lock, Infinity)), rm) : E.room;
   if (r0 < E.loss - 1e-9){ out[1] = 1; return { pass: pass, out: out, rate: 0, days: 1 }; }
   put(cur, at, r0, 1);
   for (j = 1; j <= EVAL_MAX; j++){
     var nx = {}, keys = Object.keys(cur);
     for (k = 0; k < keys.length; k++){
       var s = cur[keys[k]], m = s[2], left = s[1] - E.loss;
-      if (s[0] + E.win >= 1 - 1e-9){ pass[j] += m * p; out[j] += m * p; } else put(nx, s[0] + E.win, Math.min(E.room, s[1] + E.win), m * p);
+      var gain = s[0] + E.win, limit = Math.max(E.room, gain - num(E.lock, Infinity));
+      if (gain >= 1 - 1e-9){ pass[j] += m * p; out[j] += m * p; } else put(nx, gain, Math.min(limit, s[1] + E.win), m * p);
       if (left < E.loss - 1e-9) out[j] += m * q; else put(nx, s[0] - E.loss, left, m * q);
     }
     cur = nx;
@@ -304,7 +329,10 @@ function evalP(pass){
 // days win 45.2 / 39.7 times as often, and it still passes less often because it needs three of them.
 // On chance alone (P.chance) the win rate per day is the firm's odds themselves.
 function evalOf(f, P){
-  var win = evalWin(f.firm), odds = evalOdds(f.firm), p = P.chance ? odds : Math.min(1, evalP(P.pass) * odds / evalOdds(''));
+  var firm = normFirm(f.firm), win = evalWin(firm), odds = evalOdds(firm);
+  var empirical = P.replay && ownOf(P.replay.evals, firm);
+  var standard = P.replay ? ratio(P.replay.evals.default) : evalP(P.pass);
+  var p = P.chance ? odds : empirical ? ratio(empirical) : Math.min(1, standard * odds / evalOdds(''));
   var E = evalOwn(f.firm);
   return { win: win, p: p, own: E, fresh: evalRoad(win, p, 0, false, E) };
 }
@@ -359,6 +387,10 @@ var NET_ALL = { g1: true, v2: true, e3: true }, SHORT_COST = 45;
 // LucidFlex and Select Flex lock the drawdown floor at starting balance + $100.
 // In those flip states, total profit equals the remaining drawdown room plus $100.
 var FLEX_PAYOUT = { lucid: { min: 500, cap25: 1000, cap50: 2000 }, tradeify: { min: 250, cap25: 1250, cap50: 2500 } };
+// FundedNext Flex 50K provider terms and a modeled benchmark-capable trade (one NQ, 15/10.5 points).
+var FN_FLEX = { firm: 'fundednext', room: 1500, lock: 100, days: 5, cycleNet: 500, min: 250, max: 1500,
+  split: 0.95, limit: 5, issuedPerMonth: 10, win: 205, loss: 310, odds: 15 / 25.5 };
+function isFnFlex(f){ return normFirm(f.firm) === FN_FLEX.firm && sizeNum(f.size) === 50; }
 // the most room an account is followed with: twice what the biggest one starts with (a dashboard row that shows more is read
 // as this much, so that no row can make the page slow)
 var ROOM_MAX = 10000;
@@ -374,6 +406,12 @@ function flipOf(f, P){
             minimum: flex ? flex.min : 0, maximum: flex ? flex[small ? 'cap25' : 'cap50'] : 0,
             keep: small ? KEEP_ROOM_25 : KEEP_ROOM, again: small ? RE_WIN_25 : RE_WIN,
             net: NET_FIRMS[firm] === true || NET_ALL[FLEET.key] === true, win: P.win, ref: P.odds > 0 && P.odds < 1 ? P.odds : FUNDED_ODDS, chance: P.chance };
+  if (isFnFlex(f)){
+    F.q = P.chance ? FN_FLEX.odds : num(f.fnFlip, FN_FLEX.odds);
+    F.s = FN_FLEX.loss; F.g = FN_FLEX.win; F.room = FN_FLEX.room;
+    F.D1 = F.D = FN_FLEX.days; F.req1 = F.req2 = F.maximum = FN_FLEX.max;
+    F.minimum = FN_FLEX.min; F.cut = F.fee = 0; F.program = FN_FLEX;
+  }
   F.re = tryWin(F, small ? RE_TARGET_25 : RE_TARGET);
   return F;
 }
@@ -394,8 +432,9 @@ function tryWin(F, target, risk){
 // chance its day is won, win[i] and loss[i] = the state after a day won or lost (-1: the account is done, or lost),
 // pay[i] = what a day won books. A state is made after the states it leads to, so those always have a lower number.
 function lifeRoad(F){
-  var R = { F: F, S: 0, p: [], win: [], loss: [], pay: [], aim: [], at: {}, V: [], runs: {} }, KEEP = SPLIT * (1 - F.cut);
-  var defaultLimit = F.minimum ? 4 : 3 * (RE_ROUNDS + 1);
+  var R = { F: F, S: 0, p: [], win: [], loss: [], pay: [], aim: [], at: {}, V: [], runs: {} };
+  var program = F.program, KEEP = (program ? program.split : SPLIT) * (1 - F.cut);
+  var defaultLimit = program ? program.limit : F.minimum ? 4 : 3 * (RE_ROUNDS + 1);
   // aim[i] = where the state's chance comes from: -2 a payout wait, 0 a flip day, -1 the funded trade it is used again for, above 0 a funded
   // trade for that many dollars (see roadP)
   function add(key, p, win, loss, pay, aim){ var i = R.S++; R.p[i] = p; R.win[i] = win; R.loss[i] = loss; R.pay[i] = pay; R.aim[i] = aim || 0; R.at[key] = i; return i; }
@@ -409,24 +448,27 @@ function lifeRoad(F){
     }
     return next;
   }
-  function gross(k, room){
-    var target = k === 1 ? F.req1 : k === 2 ? F.req2 : room / 2;
+  function gross(k, room, net){
+    var target = program || k === 1 ? F.req1 : k === 2 ? F.req2 : room / 2;
     if (!F.minimum || !(target > 0)) return Math.max(0, Math.min(target, room));
     if (k <= 2) target = Math.max(F.minimum, target);
-    var take = Math.min(target, F.maximum, (room + 100) / 2, room);
+    var profit = program && k === 1 ? num(net, 0) : room + 100;
+    var take = Math.min(target, F.maximum, profit / 2, room);
     return take < F.minimum - TIE ? 0 : take;
   }
   function balanceGap(k, room){
+    if (program) return k === 1 ? 0 : Math.max(0, 2 * F.minimum - program.lock - room);
     if (!F.minimum) return 0;
     var threshold = Math.max(F.minimum, 2 * F.minimum - (k <= 2 ? 100 : 0));
     return Math.max(0, threshold - room);
   }
   // The payout of cycle k and the room remaining once the request is made.
-  function paid(k, room, round, remaining){
-    var take = gross(k, room), left = room - take, next = -1;
+  function paid(k, room, round, remaining, net){
+    if (program && k === 1) room = Math.min(room, net - program.lock);
+    var take = gross(k, room, net), left = room - take, next = -1;
     if (!(take > 0)) return [0, -1];
     if (remaining > 1){
-      if (k === 1){ if (F.req2 > 0 && left > TIE) next = flip(2, F.D, left, round, 0, remaining - 1); }
+      if (program || k === 1){ if (F.req2 > 0 && left > TIE) next = flip(2, F.D, left, round, 0, remaining - 1); }
       else if (k === 2 && left >= F.keep - TIE) next = flip(3, F.D, left, round, 0, remaining - 1);
       else next = again(left, round, remaining - 1);
     }
@@ -441,24 +483,26 @@ function lifeRoad(F){
   // flipping; net = what the flips of this cycle have made so far, followed only where the payout depends on it
   function flip(k, rem, room, round, net, remaining){
     if (!(room > TIE)) return -1;
-    var tr = F.net && k >= 2 && round === 0; if (!tr) net = 0;
+    var tr = program || (F.net && k >= 2 && round === 0); if (!tr) net = 0;
     var key = k + '|' + rem + '|' + rk(room) + '|' + round + '|' + remaining + (tr ? '|' + rk(net) : ''), i = R.at[key];
     if (i !== undefined) return i;
     var lo = flip(k, rem, room - F.s, round, net - F.s, remaining), up, cash = 0, r = room + F.g, n = net + F.g;
+    if (program && k === 1) r = Math.min(r, Math.max(program.room, n - program.lock));
     if (rem > 1) up = flip(k, rem - 1, r, round, n, remaining);
     else {
-      var gap = Math.max(balanceGap(k, r), tr ? NET_MIN - n : 0);
-      if (gap > TIE) up = short(k, r, round, gap, remaining);
-      else { var x = paid(k, r, round, remaining); cash = x[0]; up = afterRequest(x[1]); }
+      var gap = Math.max(balanceGap(k, r), tr ? (program ? program.cycleNet : NET_MIN) - n : 0);
+      if (gap > TIE) up = short(k, r, round, gap, remaining, n);
+      else { var x = paid(k, r, round, remaining, n); cash = x[0]; up = afterRequest(x[1]); }
     }
     return add(key, F.q, up, lo, cash);
   }
   // winning days in, the cycle `aim` dollars short of what its payout needs: a funded trade for that much
-  function short(k, room, round, aim, remaining){
+  function short(k, room, round, aim, remaining, net){
     if (!(room > TIE)) return -1;
-    var key = 'N|' + k + '|' + rk(room) + '|' + round + '|' + rk(aim) + '|' + remaining, i = R.at[key];
+    var key = 'N|' + k + '|' + rk(room) + '|' + round + '|' + rk(aim) + '|' + remaining + (program && k === 1 ? '|' + rk(net) : ''), i = R.at[key];
     if (i !== undefined) return i;
-    var lose = aim + SHORT_COST, lo = short(k, room - lose, round, aim + lose, remaining), x = paid(k, room + aim, round, remaining);
+    var lose = aim + SHORT_COST, lo = short(k, room - lose, round, aim + lose, remaining, net - lose);
+    var x = paid(k, room + aim, round, remaining, net + aim);
     return add(key, tryWin(F, aim, aim), afterRequest(x[1]), lo, x[0], aim);
   }
   // The states an account can be found in (each: its number, or -1 when it is done):
@@ -467,26 +511,27 @@ function lifeRoad(F){
   // every winning day of cycle k in. Its payout was booked when it was due, so only what follows it is ahead; where the cycle
   // is short of what the payout needs, the payout is still ahead.
   R.paid = function(k, room, net, remaining){
-    room = Math.min(room, ROOM_MAX);
+    room = Math.min(room, ROOM_MAX); net = num(net, 0);
+    if (program) return R.ready(k, room, net, remaining);
     var gap = Math.max(balanceGap(k, room), F.net && k >= 2 ? NET_MIN - num(net, 0) : 0);
     if (gap > TIE) return short(k, room, 0, gap, remaining || defaultLimit);
     return paid(k, room, 0, remaining || defaultLimit)[1];
   };
   // An explicit payout count identifies the current cycle. Its completed winning days don't count as a receipt.
   R.ready = function(k, room, net, remaining){
-    room = Math.min(room, ROOM_MAX);
+    room = Math.min(room, ROOM_MAX); net = num(net, 0);
     if (!(room > TIE)) return -1;
     remaining = remaining || defaultLimit;
-    var gap = Math.max(balanceGap(k, room), F.net && k >= 2 ? NET_MIN - num(net, 0) : 0);
-    if (gap > TIE) return short(k, room, 0, gap, remaining);
-    var key = 'P|' + k + '|' + rk(room) + '|' + remaining, i = R.at[key];
+    var gap = Math.max(balanceGap(k, room), program ? program.cycleNet - net : F.net && k >= 2 ? NET_MIN - net : 0);
+    if (gap > TIE) return short(k, room, 0, gap, remaining, net);
+    var key = 'P|' + k + '|' + rk(room) + '|' + remaining + (program && k === 1 ? '|' + rk(net) : ''), i = R.at[key];
     if (i !== undefined) return i;
-    var x = paid(k, room, 0, remaining);
+    var x = paid(k, room, 0, remaining, net);
     return add(key, 1, afterRequest(x[1]), -1, x[0], -2);
   };
-  R.afterPending = function(k, room, remaining){ return paid(k, Math.min(room, ROOM_MAX), 0, remaining || defaultLimit)[1]; };
+  R.afterPending = function(k, room, remaining, net){ return paid(k, Math.min(room, ROOM_MAX), 0, remaining || defaultLimit, net)[1]; };
   // what the payout of cycle k books with that room
-  R.due = function(k, room){ var take = gross(k, Math.min(room, ROOM_MAX)); return Math.max(0, KEEP * take - F.fee); };
+  R.due = function(k, room, net){ var take = gross(k, Math.min(room, ROOM_MAX), net); return Math.max(0, KEEP * take - F.fee); };
   // sent back to the funded table with its one trade still to take, or with a trade for what its cycle is short of
   R.again = function(room){ return again(Math.min(room, ROOM_MAX), 0, defaultLimit); };
   R.short = function(k, room, aim){ room = Math.min(room, ROOM_MAX); return short(k, room, 0, Math.max(TIE, aim, balanceGap(k, room)), defaultLimit); };
@@ -518,7 +563,7 @@ function payWait(firm){
 // One road per set of flip numbers, kept: the pages' sizes share them from run to run.
 var ROADS = {}, ROADS_N = 0;
 function roadFor(F){
-  var key = [F.q, F.s, F.g, F.D, F.wait, F.req1, F.req2, F.cut, F.fee, F.minimum, F.maximum, F.keep, F.again, F.net ? 1 : 0, F.chance ? 'c' : F.win + '@' + F.ref].join('|');
+  var key = [F.q, F.s, F.g, F.D, F.wait, F.req1, F.req2, F.cut, F.fee, F.minimum, F.maximum, F.program ? F.program.firm : '', F.keep, F.again, F.net ? 1 : 0, F.chance ? 'c' : F.win + '@' + F.ref].join('|');
   if (!ROADS[key]){ if (ROADS_N >= 16){ ROADS = {}; ROADS_N = 0; } ROADS[key] = lifeRoad(F); ROADS_N++; }
   return ROADS[key];
 }
@@ -595,25 +640,26 @@ function simulateAll(firms, r, weeks, seats, days, plain){
 // open(d) runs a day up to the evals the firm wants, close(d, n) buys n of them and books the day. A size marked skip gets no new evals.
 function simulateGroup(units, r, weeks, days){
   // the firm's evals: its pass rate (lower where three winning days are needed) and how long an eval lasts on average
-  var P = params(r), c = fundedToProfit(P.win, P.tries), ev = evalOf(units[0], P), pc = ev.fresh.rate * c, H = Math.max(1, Math.round(ev.fresh.days));
+  var fnProgram = isFnFlex(units[0]), P = firmParams(units[0], r), c = fnProgram ? 1 : fundedToProfit(P.win, P.tries, P.retry), ev = evalOf(units[0], P), pc = ev.fresh.rate * c, H = Math.max(1, Math.round(ev.fresh.days));
   // the run's trading days: from its calendar (P.cal: the week of each, market holidays left out), else 5 a week from P.wd0
   var all = P.cal ? P.cal.filter(function(w){ return w < weeks; }).length : weeks * 5 - P.wd0;
   var nDays = Math.max(1, days > 0 ? Math.min(Math.round(days), all) : all), LD = nDays + EVAL_MAX + P.tries + 8, capSum = 0;
   // a funded account that has lost a try already has one fewer left
-  var triesLeft = Math.max(1, P.tries - 1), c1 = fundedToProfit(P.win, triesLeft), M = nDays + H + 2;
+  var triesLeft = Math.max(1, P.tries - 1), c1 = fnProgram ? 1 : fundedToProfit(P.retry, triesLeft), M = nDays + H + 2;
   // Rates that move (r.slide = { to: the rates they move to, weeks: over how many, fix: a set share instead }): every trade of
   // week t is taken at its own odds, the share mix(t) of the way from this run's rates to those (week 0: none of it, the last
   // week: all of it). An eval goes its whole road (2 to 3 days) at the odds of the day it starts; a funded try and a flip day
   // at the odds of their own day. No slide: nothing below changes.
-  var SL = r.slide || null, Pc = SL ? params(SL.to) : null, evc = SL ? evalOf(units[0], Pc) : null, WK = {};
+  var SL = r.slide || null, Pc = SL ? firmParams(units[0], SL.to) : null, evc = SL ? evalOf(units[0], Pc) : null, WK = {};
   function weekOn(d){ return P.cal ? P.cal[Math.min(d, P.cal.length - 1)] : Math.floor((P.wd0 + d) / 5); }
   function mixOn(d){ return !SL ? 0 : SL.fix !== undefined ? SL.fix : Math.min(1, Math.max(0, weekOn(d) / Math.max(1, SL.weeks - 1))); }
   // the eval and funded numbers of a day's week
   function wk(d){
     var a = mixOn(d), key = String(a), o = WK[key];
     if (!o){
-      var p = (1 - a) * ev.p + a * evc.p, win = (1 - a) * P.win + a * Pc.win, fresh = evalRoad(ev.win, p, 0, false, ev.own), cc = fundedToProfit(win, P.tries);
-      o = WK[key] = { a: a, p: p, win: win, fresh: fresh, c: cc, c1: fundedToProfit(win, triesLeft), pc: fresh.rate * cc, H: Math.max(1, Math.round(fresh.days)) };
+      var p = (1 - a) * ev.p + a * evc.p, win = (1 - a) * P.win + a * Pc.win, retry = (1 - a) * P.retry + a * Pc.retry;
+      var fresh = evalRoad(ev.win, p, 0, false, ev.own), cc = fnProgram ? 1 : fundedToProfit(win, P.tries, retry);
+      o = WK[key] = { a: a, p: p, win: win, retry: retry, fresh: fresh, c: cc, c1: fnProgram ? 1 : fundedToProfit(retry, triesLeft), pc: fresh.rate * cc, H: Math.max(1, Math.round(fresh.days)) };
     }
     return o;
   }
@@ -641,13 +687,17 @@ function simulateGroup(units, r, weeks, days){
       var w2 = perWinning(f2, SL.to); u.Fc = flipOf(f2, Pc); u.value0 = u.value; u.value1 = w2 ? w2.net : 0;
     }
     // an account that has just reached profit starts its first cycle with the size's full room
-    u.first = road.flip(1, P.D1, F.room, 0); u.fresh = lifeRun(road, u.first, M);
+    u.first = road.flip(1, F.D1, F.room, 0); u.fresh = lifeRun(road, u.first, M);
     // evals the run starts with: paid for on its first day, trading once they have a seat
     u.queue = u.start0 = Math.max(0, Math.round(num(f.start, 0)));
     capSum += u.slots;
     return u;
   });
   var cap = Math.min(capSum, Math.max(0, Math.floor(num(units[0].firmCap, capSum))));
+  var purchaseCap = Math.min(capSum, Math.max(cap, num(units[0].pipelineCap, cap)));
+  var evalCap = num(units[0].evalCap, Infinity);
+  var month = null, monthlyLimit = fnProgram ? FN_FLEX.issuedPerMonth : Infinity;
+  var issued = fnProgram ? units.reduce(function(n, f){ return n + num(f.fundedNow, 0) + num(f.inProfitNow, 0); }, 0) : 0;
   var order = U.map(function(u, j){ return j; }).sort(function(a, b){ return (U[b].value - U[a].value) || (a - b); });
   function trading(){ var s = 0; U.forEach(function(u){ s += u.trying + u.fc; }); return s; }
   // n accounts the run starts with in state i of their size's road (-1: done, nothing to follow). late: they have traded
@@ -657,7 +707,11 @@ function simulateGroup(units, r, weeks, days){
   // n funded accounts start their tries on day d, one a day, `left` of them each
   function tries(u, d, n, left){
     u.trying += n;
-    for (var tr = 1; tr <= left; tr++){ var w = n * (SL ? wk(d + tr - 1).win : P.win); u.profitAt[d + tr] += w; n -= w; }
+    if (fnProgram){ u.profitAt[d + 1] += n; return; }
+    for (var tr = 1; tr <= left; tr++){
+      var rates = SL ? wk(d + tr - 1) : P, first = left === P.tries && tr === 1;
+      var w = n * (first ? rates.win : rates.retry); u.profitAt[d + tr] += w; n -= w;
+    }
     u.failAt[d + left] += n;
   }
   // One flip day for every account of a size. The accounts the run started with are on their (d + 1)-th day, the ones that
@@ -737,7 +791,7 @@ function simulateGroup(units, r, weeks, days){
       // which payout it is on: one more than the payouts the counter has seen it make (paid), else as its count of days says
       // (4 before the first payout, 5 after: the dashboards until 26 Nov 2026)
       var pd = x.paid !== undefined ? Math.max(0, Math.round(num(x.paid, 0))) : -1;
-      var k0 = !(F.req2 > 0) ? 1 : pd >= 0 ? Math.min(4, pd + 1) : num(x.cycle, 1) >= 2 ? 2 : 1, top = k0 === 1 ? P.D1 : P.D;
+      var k0 = !(F.req2 > 0) ? 1 : pd >= 0 ? Math.min(F.program ? 2 : 4, pd + 1) : num(x.cycle, 1) >= 2 ? 2 : 1, top = k0 === 1 ? F.D1 : F.D;
       var remaining = Number.isInteger(x.payoutLimit) && pd >= 0 ? Math.max(1, x.payoutLimit - pd) : undefined;
       var rem = Number.isInteger(x.rem) && x.rem >= 0 && x.rem <= 30 ? x.rem : top;
       // its room as the dashboard shows it, this cycle's winning days included. (A count kept by an older page has losing days
@@ -750,7 +804,7 @@ function simulateGroup(units, r, weeks, days){
       // row's last trade (ago: the trading days since; not read, the whole wait is still ahead), and the account goes on from there.
       // back: its last trade lost, so it has traded since it asked (a request follows a winning day): the firm has let it trade
       // again, the payout is out. G1's three Aqua rows showed this on the morning of 24 Nov and were paid that day.
-      if (x.req){ var left = F.wait > 0 ? (x.back ? 1 : Math.max(1, F.wait - Math.max(0, Math.round(num(x.ago, 0))))) : 0; u.payAt[0] += road.due(k0, room); hold(u, road.afterPending(k0, room, remaining), 1, left); return; }
+      if (x.req){ var left = F.wait > 0 ? (x.back ? 1 : Math.max(1, F.wait - Math.max(0, Math.round(num(x.ago, 0))))) : 0; u.payAt[0] += road.due(k0, room, x.net); hold(u, road.afterPending(k0, room, remaining, x.net), 1, left); return; }
       var next = rem > 0 ? road.flip(k0, rem, room, x.net, remaining)
         : F.minimum && remaining !== undefined ? road.ready(k0, room, x.net, remaining) : road.paid(k0, room, x.net, remaining);
       hold(u, next, 1, on && !!x.done && road.aim[next] !== -2);
@@ -763,6 +817,11 @@ function simulateGroup(units, r, weeks, days){
   });
   var pick = -1;
   function open(d){
+    if (fnProgram){
+      var currentMonth = P.cal && P.cal.months ? P.cal.months[d] : Math.floor(d / 21);
+      if (month !== null && month !== currentMonth) issued = 0;
+      month = currentMonth;
+    }
     // with rates that move, the day's own numbers: what an eval is worth, and so which size comes first
     if (SL){
       var k = wk(d); pc = k.pc; c = k.c; c1 = k.c1;
@@ -790,7 +849,8 @@ function simulateGroup(units, r, weeks, days){
       var u = U[j], room = Math.max(0, u.slots - u.trying - u.fc);
       var a0 = Math.min(u.waitOne, free, room); free -= a0; room -= a0;
       var a1 = Math.min(u.waitFunded, free, room); free -= a1; room -= a1;
-      var a2 = Math.min(u.wait, free, room); free -= a2;
+      var a2 = Math.min(u.wait, free, room, Math.max(0, monthlyLimit - issued)); free -= a2;
+      if (fnProgram) issued += a2;
       // On the first day the ones that have not traded today get their place first; of those that have, the ones that get
       // a place too (l0, l1, l2) take their first try tomorrow. From the second day on there is no such difference.
       var l0 = d === 0 ? Math.max(0, a0 - (u.waitOne - u.lateOne)) : 0, l1 = d === 0 ? Math.max(0, a1 - (u.waitFunded - u.lateFunded)) : 0, l2 = d === 0 ? Math.max(0, a2 - (u.wait - u.latePass)) : 0;
@@ -815,7 +875,7 @@ function simulateGroup(units, r, weeks, days){
         if (u.need >= 0.5) rowNeed += u.need;
       });
       // no new evals while the firm is full and an idle funded account is still waiting for a slot
-      need = free < 1e-9 && idleWait >= 0.5 ? -1 : Math.min(cap - covered, rowNeed);
+      need = free < 1e-9 && idleWait >= 0.5 ? -1 : Math.min(purchaseCap - covered, rowNeed);
       if (need >= 0.5){
         var maxBatch = trading() >= 0.6 * cap - 1e-6 ? cap : 5 * cap;
         // prefer projected demand with room for the accounts that are already waiting
@@ -828,6 +888,7 @@ function simulateGroup(units, r, weeks, days){
         if (pick >= 0) total = Math.min(maxBatch, Math.max(1, Math.round(Math.min(need, U[pick].need) / pc)));
       }
     }
+    total = Math.min(total, Math.max(0, Math.floor(evalCap - held() - waiting() + 1e-9)));
     return { n: pick >= 0 ? total : 0, need: need, pc: pc, value: U[pick >= 0 ? pick : order[0]].value };
   }
   function close(d, n){
@@ -938,7 +999,7 @@ function runningFrom5(weeks, run, wd0, open){
 
 // What one account that reaches profit is expected to book over its flips, and what it costs in evals to get one.
 function perWinning(f, r){
-  var P = params(r), c = fundedToProfit(P.win, P.tries), pc = evalOf(f, P).fresh.rate * c;
+  var P = firmParams(f, r), c = isFnFlex(f) ? 1 : fundedToProfit(P.win, P.tries, P.retry), pc = evalOf(f, P).fresh.rate * c;
   if (!(pc > 0)) return null;
   var F = flipOf(f, P), road = roadFor(F), cash = lifeValue(road, road.flip(1, F.D1, F.room, 0));
   var evals = 1 / pc, cost = evals * Math.max(0, num(f.evalPrice, 0)) + Math.max(0, num(f.activation, 0)) / c;
@@ -1148,7 +1209,8 @@ var OWNER_SETS = { g1: [
   // 7 Dec 2026: FTMO Pro 50K and MyFundedFutures Rapid EOD 50K, at the prices of G1's ledger ($97.30 and $120). Both pay 90%
   // and neither has a funded or flip account yet, so their accounts in profit start like Lucid's (see `room` above).
   { firm: 'FTMO', size: '50K', evalPrice: 97.3, activation: 0, pay1: 1800, pay2: 900, room: 3895 },
-  { firm: 'MFF Rapid', size: '50K', evalPrice: 120, activation: 0, pay1: 1800, pay2: 900, room: 3895 }
+  { firm: 'MFF Rapid', size: '50K', evalPrice: 120, activation: 0, pay1: 1800, pay2: 900, room: 3895 },
+  { firm: 'FundedNext Flex', size: '50K', evalPrice: 84.99, activation: 0, pay1: 1425, pay2: 1425, room: 1500 }
 ],
 // V2 fleet: its own rooms; no idle accounts. 7 Dec 2026: prices as V2's ledger last paid them (Lucid $90, Topstep $102,
 // Tradeify $110, FuturesElite $89) and its FTMO Pro 50K ($97.30), ruled as on G1.
@@ -1160,14 +1222,16 @@ v2: [
   { firm: 'Tradeify', size: '50K', evalPrice: 110, activation: 0, pay1: 2250, pay2: 1125, room: 4889 },
   { firm: 'FuturesElite', size: '50K', evalPrice: 89, activation: 0, pay1: 1800, pay2: 900, room: 3895 },
   { firm: 'Blue Guardian', size: '50K', evalPrice: 88.75, activation: 0, pay1: 1800, pay2: 900, room: 3895 },
-  { firm: 'FTMO', size: '50K', evalPrice: 97.3, activation: 0, pay1: 1800, pay2: 900, room: 3895 }
+  { firm: 'FTMO', size: '50K', evalPrice: 97.3, activation: 0, pay1: 1800, pay2: 900, room: 3895 },
+  { firm: 'MFF Rapid', size: '50K', evalPrice: 120, activation: 0, pay1: 1800, pay2: 900, room: 3895 },
+  { firm: 'FundedNext Flex', size: '50K', evalPrice: 84.99, activation: 0, pay1: 1425, pay2: 1425, room: 1500 }
 ] };
 // the third engine starts with G1's firms and prices and no idle accounts
-OWNER_SETS.e3 = OWNER_SETS.g1.map(function(f){ var o = {}; Object.keys(f).forEach(function(k){ if (k !== 'idle') o[k] = f[k]; }); return o; });
+OWNER_SETS.e3 = OWNER_SETS.g1.filter(function(f){ return !isFnFlex(f); }).map(function(f){ var o = {}; Object.keys(f).forEach(function(k){ if (k !== 'idle') o[k] = f[k]; }); return o; });
 var OWNER = OWNER_SETS[FLEET.key] || [];
 // the names of firms the dashboard lists by a code ("LUCID_DAILY": Lucid Daily, a firm of V2 since 20 Nov 2026 that the
 // fleet has no rules for yet); see firmLabel
-var FIRM_NAMES = { luciddaily: 'Lucid Daily', ftmo: 'FTMO', mffrapid: 'MFF Rapid' };
+var FIRM_NAMES = { luciddaily: 'Lucid Daily', ftmo: 'FTMO', mffrapid: 'MFF Rapid', fundednext: 'FundedNext Flex' };
 var OWNER_KEYS = ['evalPrice', 'activation', 'pay1', 'pay2', 'idle', 'room'];
 var COUNT_KEYS = ['openEvals', 'passedNow', 'fundedNow', 'inProfitNow'];
 // Each row sets a limit of 0 to 5 for that account size. The firm can still have at most 5 trading across all sizes.
@@ -1175,16 +1239,19 @@ var COUNT_KEYS = ['openEvals', 'passedNow', 'fundedNow', 'inProfitNow'];
 var SLOTS_MAX = 5, FIRM_RX = /^[a-z]{1,40}$/, KEY_RX = /^[a-z]{1,40}\|\d{1,4}$/;
 function cleanSlots(o){
   var p = {};
-  if (o && typeof o === 'object' && !Array.isArray(o)) Object.keys(o).slice(0, 40).forEach(function(k){ var v = o[k], n = Math.round(v); if ((KEY_RX.test(k) || FIRM_RX.test(k)) && typeof v === 'number' && n >= 0 && n < SLOTS_MAX) p[k] = n; });
+  if (o && typeof o === 'object' && !Array.isArray(o)) Object.keys(o).slice(0, 40).forEach(function(k){ var v = o[k], n = Math.round(v); if ((KEY_RX.test(k) || FIRM_RX.test(k)) && typeof v === 'number' && n >= 0 && n <= SLOTS_MAX) p[k] = n; });
   return p;
 }
-// A firm that lets fewer accounts trade at once (SLOTS_AT: FTMO and MyFundedFutures Rapid allow 3 funded accounts) has that many.
-var SLOTS_AT = { ftmo: 3, mffrapid: 3 };
-function slotsTop(k){ return ownOf(SLOTS_AT, String(k).split('|')[0]) || SLOTS_MAX; }
+// A target can include the eval pipeline. Provider caps still control funded activation.
+var FUNDED_CAP = { ftmo: 3, mffrapid: 3 }, EVAL_CAP = { mffrapid: 10, fundednext: 15 };
+function slotsDefault(k){
+  if (k === 'fundednext|50') return 0;
+  return ownOf(FUNDED_CAP, k.split('|')[0]) || SLOTS_MAX;
+}
 function slotsAt(k){
   var v = state.slots[k];
   if (v === undefined) v = state.slots[k.split('|')[0]];
-  return typeof v === 'number' ? Math.min(v, slotsTop(k)) : slotsTop(k);
+  return typeof v === 'number' ? Math.min(v, SLOTS_MAX) : slotsDefault(k);
 }
 var NEW_FIRM = { firm: 'Firm', size: '', firmCap: SLOTS_MAX, slots: SLOTS_MAX, openEvals: 0, passedNow: 0, fundedNow: 0, inProfitNow: 0, idle: 0, evalPrice: 0, activation: 0, monthly: 0, pay1: 0, pay2: 0, flip: 0, room: 0 };
 function clone(o){ return JSON.parse(JSON.stringify(o)); }
@@ -1582,31 +1649,50 @@ function shareEdit(){
 // fleet: whose funded trade (see fundedOdds).
 function chanceRates(fleet){
   var odds = fundedOdds(fleet);
-  return { pass: evalRoad(EVAL_WIN, evalOdds(''), 0, false).rate, win: odds, odds: odds, flip: flipOdds('', '50K'), flip25: flipOdds('', '25K'), chance: true,
+  return { pass: evalRoad(EVAL_WIN, evalOdds(''), 0, false).rate, win: odds, odds: odds, flip: flipOdds('', '50K'), flip25: flipOdds('', '25K'), chance: true, fleet: fleet,
     tries: FIXED.tries, payDays1: payRule().d1, payDays: payRule().d, lossDays: FIXED.lossDays, wd0: WD0, cal: planCal() };
 }
-// The rates a run takes: the live ones, as the page shows them. Funded win becomes the chance per trade p:
-// an account with FIXED.tries trades at it reaches profit with 1 - (1 - p)^tries. odds = the odds of the funded trade that
-// rate was earned on.
-// The owner, 7 Dec 2026, of G1's +$33,538 a month at the live rates against about $10,300 a month of real cash: "fix the
-// page so it shows realistic numbers", and of which rates: "Backtest rates". BACKTEST = what G1's own signals did on the real
-// bars of 100 trading days (13 Jul to 30 Nov 2026) at the fleet's trade sizes, in percent: an eval day of 38.32% (a pass rate
-// of 21.16% on the page's eval road), a funded trade of 18.61% (33.8% of accounts over two tries), flip days of 43.87% on a
-// 50K and 51.53% on a 25K. A fleet listed here plans at these, not at its live rates: the tiles, the firm table and the blue
-// line. Its dashed blue line is then the same plan at the live rates. Refreshed by hand when the backtest is extended.
-var BACKTEST = { g1: { pass: 21.16, win: 33.8, flip: 43.87, flip25: 51.53, days: 100, span: '13 Jul to 30 Nov 2026' } };
-function backRates(){ return ownOf(BACKTEST, FLEET.key) || null; }
-function planRates(){ var r = liveRates(); return r ? backRates() || r : null; }
+// Closed-bar replay counts. Each pair is [wins, decided], with funded pairs in first-attempt/retry order.
+// See tools/fleet_stage_replay.py.
+var V2_STANDARD_FUNDED = [[93, 433], [73, 431]];
+var FLEET_REPLAY = {
+  g1: { evals: { default: [390, 1017], tradeify: [461, 1018], fundednext: [323, 1019], ftmo: [318, 996], mffrapid: [349, 1019] },
+    funded: { default: [[141, 729], [119, 726]], topstep: [[104, 729], [104, 729]], tradeify: [[119, 726], [103, 723]] },
+    flip: [153, 345], flip25: [181, 345], fn: [182, 345] },
+  v2: { evals: { default: [295, 791], tradeify: [345, 791], fundednext: [250, 791], ftmo: [255, 790], mffrapid: [265, 791] },
+    funded: { default: [[73, 431], [58, 428]], topstep: [[57, 428], [57, 428]],
+      aqua: V2_STANDARD_FUNDED, blueguardian: V2_STANDARD_FUNDED, futureselite: V2_STANDARD_FUNDED },
+    flip: [427, 867], flip25: [508, 868], fn: [512, 869] }
+};
+function backRates(){ return ownOf(FLEET_REPLAY, FLEET.key) || null; }
+function planRates(){
+  var live = liveRates(), B = backRates();
+  if (!live || !B) return live;
+  var first = ratio(B.funded.default[0]), retry = ratio(B.funded.default[1]), lo = 0, hi = 1;
+  // Reduce the replay's execution assumptions when real funded accounts convert less often.
+  for (var i = 0; i < 24; i++){
+    var mid = (lo + hi) / 2;
+    if (fundedToProfit(first * mid, FIXED.tries, retry * mid) <= live.win / 100) lo = mid;
+    else hi = mid;
+  }
+  var scale = fundedToProfit(first, FIXED.tries, retry) <= live.win / 100 ? 1 : lo;
+  return { pass: 100 * evalRoad(EVAL_WIN, ratio(B.evals.default), 0, false).rate,
+    win: 100 * fundedToProfit(first * scale, FIXED.tries, retry * scale),
+    flip: Math.min(100 * ratio(B.flip), live.flip), flip25: Math.min(100 * ratio(B.flip25), live.flip25),
+    replay: B, replayScale: scale };
+}
 function fracRates(live){
   if (FRESH) return live ? null : chanceRates('g1');
   var r = live ? liveRates() : planRates(), f = {};
   if (!r) return null;
   RATE_KEYS.forEach(function(k){ f[k] = r[k] / 100; });
   return { pass: f.pass, win: 1 - Math.pow(1 - clamp01(f.win), 1 / FIXED.tries), odds: fundedOdds(FLEET.key), flip: f.flip, flip25: f.flip25,
+    fleet: FLEET.key, replay: r.replay, replayScale: r.replayScale,
     tries: FIXED.tries, payDays1: payRule().d1, payDays: payRule().d, lossDays: FIXED.lossDays, wd0: WD0, cal: planCal() };
 }
 // a 25K account flips the 25K box: its row takes that rate. On chance alone every row has the odds of its own flip day.
 function boxed(f, rr){
+  if (isFnFlex(f) && rr.replay) f.fnFlip = ratio(rr.replay.fn);
   if (rr.chance) f.flip = 100 * flipOdds(f.firm, f.size);
   else if (sizeNum(f.size) === 25) f.flip = Math.max(1e-9, rr.flip25 * 100);
   return f;
@@ -1635,7 +1721,11 @@ var CALS = {}, CAL_WEEKS = 80;
 function calendar(from, first){
   var key = dayKeyOf(from) + '|' + dayKeyOf(first); if (CALS[key]) return CALS[key];
   var out = [], d = new Date(first.getFullYear(), first.getMonth(), first.getDate()), end = new Date(from.getFullYear(), from.getMonth(), from.getDate() + 7 * CAL_WEEKS);
-  for (; d < end; d.setDate(d.getDate() + 1)) if (isOpen(d)) out.push(Math.floor(Math.round((new Date(d.getFullYear(), d.getMonth(), d.getDate()) - from) / 864e5) / 7));
+  out.months = [];
+  for (; d < end; d.setDate(d.getDate() + 1)) if (isOpen(d)){
+    out.push(Math.floor(Math.round((new Date(d.getFullYear(), d.getMonth(), d.getDate()) - from) / 864e5) / 7));
+    out.months.push(d.getFullYear() * 12 + d.getMonth());
+  }
   return (CALS[key] = out);
 }
 // at a weekend or on a day the market is shut the plan starts on the next trading day (WD0 = 5: as at a weekend)
@@ -1862,18 +1952,31 @@ function cashOf(c){
 function cashPast(){
   var kc = state.g1 && state.g1.kc, dc = state.g1 && state.g1.cash, typed = ACTUALS.length > 0, o = { rows: ACTUALS.slice(), base: 0, fix: null };
   var today = ymd(new Date()), cut = typed ? CASH_CUT : kc ? kc.open : '', before = [0, 0];
-  function add(d, inn, out){ if (inn >= 1) o.rows.push([d, 'Dashboard', 'payout', inn]); if (out >= 1) o.rows.push([d, 'Dashboard', 'fee', out]); }
+  function add(d, inn, out){ if (Math.abs(inn) >= 0.01) o.rows.push([d, 'Dashboard', 'payout', inn]); if (Math.abs(out) >= 0.01) o.rows.push([d, 'Dashboard', 'fee', out]); }
   if (kc){
     kc.days.forEach(function(r){ if (r[0] > cut) add(r[0], r[1], r[2]); else { before[0] += r[1]; before[1] += r[2]; } });
     if (typed){ var ti = 0, to = 0; ACTUALS.forEach(function(a){ if (a[2] === 'payout') ti += a[3]; else to += a[3]; }); o.fix = { d: cut, inn: before[0] - ti, out: before[1] - to }; }
     else o.base = before[0] - before[1];
-    if (dc) add(today, dc.inn - kc.sum[0], dc.out - kc.sum[1]);
+    if (dc) {
+      // The public dashboard totals are whole dollars. Preserve the tracker's cents when they agree after rounding.
+      var extraIn = dc.inn - kc.sum[0], extraOut = dc.out - kc.sum[1];
+      add(today, Math.abs(extraIn) >= 1 ? extraIn : 0, Math.abs(extraOut) >= 1 ? extraOut : 0);
+    }
   } else if (dc){
     if (typed) add(today, dc.inn - CASH0.inn, dc.out - CASH0.out); else o.base = dc.inn - dc.out;
   }
   return o;
 }
-function itemText(e){ return e.firm + (e.kind === 'payout' ? ' payout +' : ' fee −') + money(e.amt); }
+function itemText(e){ return e.firm + (e.kind === 'payout' ? ' payout ' : ' fee ') + signed(e.kind === 'payout' ? e.amt : -e.amt); }
+function recentCash(){
+  var kc = state.g1 && state.g1.kc;
+  if (!kc) return null;
+  var from = weekStart(-4), to = weekStart(0), first = dayKeyOf(from), last = dayKeyOf(to), previous = dayKeyOf(weekStart(-1));
+  if (kc.open > first || kc.days[kc.days.length - 1][0] < previous) return null;
+  var total = { inn: 0, out: 0, from: from, to: new Date(to.getFullYear(), to.getMonth(), to.getDate() - 1) };
+  kc.days.forEach(function(r){ if (r[0] >= first && r[0] < last){ total.inn += r[1]; total.out += r[2]; } });
+  return total;
+}
 // The chart's rows: the weeks of the history, then the weeks of the run on top of the cash so far. coin = the same run at
 // Chance rates (see coinFlip): each week of the run also gets its running total, from the same cash so far.
 function withHistory(res, coin, slide){
@@ -1904,17 +2007,17 @@ function syncRates(){
   if (FIVE) return;                                    // the 5ers tab has its own two rates (see buildFive)
   var rr = fracRates();
   var B = backRates();
-  document.getElementById('rates-h').textContent = FRESH ? 'Coin-flip rates' : B ? 'Backtest rates' : 'Live rates';
+  document.getElementById('rates-h').textContent = FRESH ? 'Coin-flip rates' : B ? 'Replay-calibrated rates' : 'Live rates';
   if (FRESH){
     var cf = { pass: rr.pass, win: 1 - Math.pow(1 - rr.win, rr.tries), flip: rr.flip, flip25: rr.flip25 };
     RATE_KEYS.forEach(function(k){ document.getElementById('r-' + k).textContent = (100 * cf[k]).toFixed(1); document.getElementById('c-' + k).title = 'What the trade sizes give with no edge'; });
     return;
   }
   if (!rr){ RATE_KEYS.forEach(function(k){ document.getElementById('r-' + k).textContent = '–'; document.getElementById('c-' + k).title = 'Not read yet'; }); return; }
-  var three = (100 * evalOf({ firm: 'Tradeify' }, params(rr)).fresh.rate).toFixed(1) + '%', c = liveCounts(), r = liveRates();
+  var three = (100 * evalOf({ firm: 'Tradeify' }, params(rr)).fresh.rate).toFixed(1) + '%', c = liveCounts(), r = liveRates(), shown = B ? planRates() : r;
   RATE_KEYS.forEach(function(k){
-    document.getElementById('r-' + k).textContent = (B ? B[k] : r[k]).toFixed(1);
-    document.getElementById('c-' + k).title = (B ? 'Backtest: ' + B[k] + '% on the real bars of ' + B.days + ' trading days, ' + B.span + '. ' : '') + 'Live: ' + c[k][0] + ' of ' + c[k][1] + ' ' + RATE_WORDS[k] + ' = ' + (100 * c[k][0] / c[k][1]).toFixed(2) + '%' +
+    document.getElementById('r-' + k).textContent = shown[k].toFixed(1);
+    document.getElementById('c-' + k).title = (B ? 'Forecast rate from the 13 Jul to 8 Dec 2026 market replay and the live counts. Funded odds vary by firm. ' : '') + 'Live: ' + c[k][0] + ' of ' + c[k][1] + ' ' + RATE_WORDS[k] + ' = ' + (100 * c[k][0] / c[k][1]).toFixed(2) + '%' +
       (k === 'pass' ? '. At Tradeify, where an eval needs 3 winning days: ' + three : '');
   });
 }
@@ -2000,14 +2103,19 @@ function planFirms(rr, all){
     var x = boxed(clone(f), rr);
     x.pay1 = payFirst(f);
     if (Array.isArray(x.g1Flips)) x.g1Flips.forEach(function(z){ if (z && z.paid === undefined){ var p = paidOf(z.tag); if (p !== undefined) z.paid = p; } });
-    x.firmCap = slotsAt(normFirm(f.firm)); x.slots = slotsAt(unitKey(f));
+    var firm = normFirm(f.firm), key = unitKey(f), providerCap = ownOf(FUNDED_CAP, firm) || SLOTS_MAX;
+    x.slots = slotsAt(key);
+    x.pipelineCap = ownOf(FUNDED_CAP, firm) ? x.slots : slotsAt(firm);
+    x.firmCap = Math.min(x.pipelineCap, providerCap);
+    x.evalCap = ownOf(EVAL_CAP, firm);
+    var optedIn = (ownOf(FUNDED_CAP, firm) || firm === 'fundednext') && ownOf(state.slots, key) > 0;
     x.idle = idleOf(f); x.dayOn = on; x.lateShare = late;
-    if ((!all && skipped(f)) || !inSet(f) || HOLD[unitKey(f)] || noNew(f)) x.skip = true;
+    if ((!all && skipped(f)) || !inSet(f) || HOLD[key] || (!optedIn && noNew(f))) x.skip = true;
     // 0 slots = buy nothing new there (the owner, 7 Dec 2026, of FTMO and MFF Rapid at 0 with 7 evals held: "Buy nothing
     // new"): the accounts the size already holds keep their places and go on to their payouts.
     if (x.slots === 0 && inSet(f)){
       var held = Math.round(num(x.openEvals, 0) + num(x.passedNow, 0) + num(x.fundedNow, 0) + num(x.inProfitNow, 0) + num(x.idle, 0));
-      if (held > 0){ x.skip = true; x.slots = Math.min(slotsTop(unitKey(f)), held); x.firmCap = Math.max(x.firmCap, x.slots); }
+      if (held > 0){ x.skip = true; x.slots = Math.min(providerCap, held); x.firmCap = Math.max(x.firmCap, x.slots); }
     }
     return x;
   });
@@ -2132,6 +2240,13 @@ function update(){
   var rr = haveFleet && !waitFleetSettings ? fracRates() : null; HOLD = {}; if (rr) findHolds(rr);
   document.getElementById('fleet-chart-note').hidden = FRESH || !rr;
   var res = rr ? outcome(rr) : null, off = state.firms.filter(skipped), all = res && off.length ? outcome(rr, true) : null;
+  var actual = FRESH ? null : recentCash(), actualEl = document.getElementById('fleet-actuals');
+  actualEl.hidden = !actual;
+  if (actual){
+    var spread = res && res.per.length ? res.per[0].days.length / 5 * actual.out / 4 : 0;
+    actualEl.textContent = 'Actual ' + dShort(actual.from) + '–' + dShort(actual.to) + ' · ' + money(actual.inn) + ' received · ' + money(actual.out) +
+      ' spent · ' + signed(actual.inn - actual.out) + ' net' + (res ? ' · 12-week net at that spend pace ' + signed(res.totIn - spread) : '');
+  }
   var tk = document.getElementById('t-buy-k'); tk.textContent = NEXT_WEEK ? WEEK_K : BUY_K; if (NEXT_WEEK) tk.title = WEEK_SAID;
   document.getElementById('t-buy').innerHTML = res ? res.buy + ' evals' + (res.buy > 0 ? ' <small>' + money(res.cost) + '</small>' : '') : '–';
   var nk = document.getElementById('t-need-k');
@@ -2198,12 +2313,13 @@ function update(){
 function slotsCell(f, name){
   var k = esc(unitKey(f));
   if (FLEET_LOCK && !SLOTS_OPEN) return '<td class="slots">' + slotsAt(k) + '</td>';
-  return '<td class="slots"><input class="box s" type="number" inputmode="numeric" min="0" max="' + slotsTop(k) + '" step="1" value="' + slotsAt(k) + '" id="slot-' + k + '" data-s="' + k + '"' + (waitFleetSettings ? ' disabled' : '') + ' aria-label="Slots at ' + name + '" title="Limit for this size: 0 to ' + slotsTop(k) + '. ' + esc(f.firm) + ' can trade up to ' + slotsTop(k) + ' across all sizes."></td>';
+  var fundedCap = ownOf(FUNDED_CAP, normFirm(f.firm)) || SLOTS_MAX;
+  return '<td class="slots"><input class="box s" type="number" inputmode="numeric" min="0" max="' + SLOTS_MAX + '" step="1" value="' + slotsAt(k) + '" id="slot-' + k + '" data-s="' + k + '"' + (waitFleetSettings ? ' disabled' : '') + ' aria-label="Slots at ' + name + '" title="Set the eval pipeline target from 0 to ' + SLOTS_MAX + '. Up to ' + fundedCap + ' funded accounts may be active across all sizes."></td>';
 }
 // a size's slots typed in its box (emptied to type a new number: nothing yet)
 firmsEl.addEventListener('input', function(e){
   var el = e.target, k = el && el.getAttribute ? el.getAttribute('data-s') : null; if (!k || String(el.value).trim() === '') return;
-  var v = Math.min(slotsTop(k), Math.max(0, Math.round(num(el.value, SLOTS_MAX))));
+  var v = Math.min(SLOTS_MAX, Math.max(0, Math.round(num(el.value, slotsDefault(k)))));
   if (String(v) !== String(el.value)) el.value = v;
   if (v === slotsAt(k)) return;
   var firm = k.split('|')[0], legacy = state.slots[firm];
@@ -2214,7 +2330,7 @@ firmsEl.addEventListener('input', function(e){
     });
     delete state.slots[firm];
   }
-  if (v < slotsTop(k)) state.slots[k] = v; else delete state.slots[k];
+  if (v !== slotsDefault(k)) state.slots[k] = v; else delete state.slots[k];
   save(); update(); shareEdit();
 });
 firmsEl.addEventListener('focusout', function(e){
