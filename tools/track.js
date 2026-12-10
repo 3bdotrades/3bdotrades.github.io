@@ -82,9 +82,11 @@ function pane(sec, k, name){
   if (!h || h.length < 6 || h[0] !== 'Account' || !/day/i.test(h[2]) || !/total/i.test(h[3]) || !/room/i.test(h[4]) || !/last trade/i.test(h[5])) return null;
   return rows.slice(1).filter(c => c.length >= 6 && c[0]).map(c => {
     const total = c[3], d = /^(\d\d-\d\d)\b/.exec(c[5]), of = /of \$([\d,]+)/.exec(total);
+    const paid = /\bPa\s+(\d+)\s*\/\s*(\d+)\b/i.exec(total);
     return { id: c[0], firm: firmName(c[1]), passed: /PASSED/i.test(total), dead: /LIQUIDATED|RETIRED/i.test(total),
       dayPnl: money(c[2]), pnl: money(total), target: of ? int(of[1]) : null, room: money(c[4]), day: d ? d[1] : '',
-      days: (x => x ? [int(x[1]), int(x[2])] : null)(/(\d+)\s*\/\s*(\d+)\s*days/i.exec(total)), req: /payout requested/i.test(total) };
+      days: (x => x ? [int(x[1]), int(x[2])] : null)(/(\d+)\s*\/\s*(\d+)\s*days/i.exec(total)), req: /payout requested/i.test(total),
+      paid: paid && +paid[2] > 0 && +paid[1] <= +paid[2] ? +paid[1] : null };
   });
 }
 
@@ -178,8 +180,9 @@ function buyStep(O, snap, day){
 // after one. Since 26 Nov 2026 both dashboards show "n/5 days" before every payout (FuturesElite did from its first accounts on
 // 23 Nov), so the count no longer tells it, and an account still before its first payout was taken for one after it.
 // pk.a = { tagOf(account): [days won so far, days its payout needs, 1 while "payout requested", payouts seen, the New York date
-// it was last listed] }. A payout: its count falls (the dashboard starts a new count after each payout). Not the end of
-// "payout requested": a row can go back to its full count ("5/5 days") until the money is out, or show the request after
+// it was last listed] }. Use the explicit "Pa n/4" count when the dashboard shows it. In older builds a fall in winning
+// days inferred a payout (the dashboard starts a new count after each payout). The request can disappear while a row
+// goes back to its full count ("5/5 days") until the money is out, or it can show the request after
 // its new count has started (V2's Lucid on 18 Nov 2026, G1's Aqua on 15 to 24 Nov). At the change of 26 Nov counts rose, none fell.
 // An account new in the flips has had none (it has just won its funded trade); only on the first build read (pk.s = 0) are
 // they older accounts, told by the count of then (4 before the first payout, 5 after). pk.d1, pk.d = the count most accounts
@@ -198,12 +201,16 @@ function payNew(){ return { d1: 4, d: 5, s: 0, a: {} }; }
 // How long a payout takes (the owner, 28 Nov 2026: "Yes, fix them", of the page's fixed 7 trading days for Aqua): each account
 // also keeps a[8] = the day its payout came due (the last trade of the cycle's last winning day: when its count is full, or when
 // it shows "payout requested" first) and a[9] = a payout seen ([due, paid, 1 once "payout requested" followed it]) until it is
-// settled. Paid = the day the dashboard started its new count; where "payout requested" came after that (G1's Aqua, 15 to 24 Nov
+// settled. a[10] is the last explicit payout count. Paid = the day the dashboard increased that count or started its new cycle;
+// where "payout requested" came after a cycle reset (G1's Aqua, 15 to 24 Nov
 // 2026), the day that ended. pk.w = { firm|size: [due, paid] of the last PAY_KEEP payouts }, pk.wpool = both fleets' together.
 function lastTradeOn(r, day){
   const m = /^(\d\d)-(\d\d)$/.exec(r.day || ''); if (!m) return '';
   // (the dashboard's trading day rolls at 18:00 ET, so in the evening it is a day or three ahead of New York's date)
-  const y = Number(day.slice(0, 4)); let d = y + '-' + m[1] + '-' + m[2]; if (dayNo(d) - dayNo(day) > 7) d = (y - 1) + d.slice(4);
+  const y = Number(day.slice(0, 4)), md = '-' + m[1] + '-' + m[2];
+  let d = y + md;
+  if (dayNo(d) - dayNo(day) > 7) d = (y - 1) + md;
+  else if (dayNo(d) < dayNo(day) && dayNo((y + 1) + md) - dayNo(day) <= 7) d = (y + 1) + md;
   return d;
 }
 function waitPush(P, u, due, paid){ const w = P.w[u] || (P.w[u] = []); w.push([due, paid]); if (w.length > PAY_KEEP) w.shift(); }
@@ -216,8 +223,26 @@ function payStep(P, snap, day, cash){
   const tday = lastTradeOn({ day: snap.date }, day) || day;
   snap.flip.forEach(r => {
     const t = tagOf(r.id), n = r.days ? r.days[0] : null, m = r.days ? r.days[1] : null, a = P.a[t], lt = lastTradeOn(r, day);
-    if (!a){ const k0 = seed && m !== null && m > 4 ? 1 : 0; P.a[t] = [n, m, r.req ? 1 : 0, k0, day, k0, unit(r, false), 0, r.req || (n !== null && n >= m) ? lt || day : '', 0]; return; }
+    const explicit = Number.isInteger(r.paid);
+    if (!a){
+      const k0 = explicit ? r.paid : seed && m !== null && m > 4 ? 1 : 0;
+      P.a[t] = [n, m, r.req ? 1 : 0, k0, day, k0, unit(r, false), 0, r.req || (n !== null && n >= m) ? lt || tday : '', 0, explicit ? r.paid : null];
+      return;
+    }
     a[4] = day;
+    const prior = a[10], known = Number.isInteger(prior);
+    if (explicit || known){
+      const paid = explicit ? r.paid : prior;
+      const changed = known && paid !== prior;
+      if (changed && paid === prior + 1 && a[8]) waitPush(P, a[6], a[8], tday);
+      if (changed || a[3] !== paid) a[8] = '';
+      const requested = r.req && (!known || !a[2]);
+      const full = n !== null && n >= m && (a[0] === null || a[0] < m || !known);
+      if (!changed && !a[8] && (requested || full)) a[8] = lt || tday;
+      if (n !== null){ a[0] = n; a[1] = m; }
+      a[2] = r.req ? 1 : 0; a[3] = paid; a[9] = 0; a[10] = paid;
+      return;
+    }
     if (r.req){ if (a[9]) a[9][2] = 1; else if (!a[8]) a[8] = lt || day; a[2] = 1; return; }
     if (n === null) return;
     if (a[0] !== null && n < a[0]){
