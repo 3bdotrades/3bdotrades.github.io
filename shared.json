@@ -1,8 +1,8 @@
 {
  "v": 1,
  "g1": {
-  "n": 250,
-  "t": "2026-12-10T08:58:47.406Z",
+  "n": 252,
+  "t": "2026-12-10T13:23:15.644Z",
   "by": "jbtyloyt",
   "slotsV": 2,
   "skip": [],
@@ -10,7 +10,9 @@
    "lucid|25": 0,
    "tradeify|25": 0,
    "aqua|50": 3,
-   "futureselite|50": 0
+   "futureselite|50": 0,
+   "mffrapid|50": 5,
+   "ftmo|50": 5
   }
  },
  "v2": {
