@@ -1439,6 +1439,7 @@ function save(){ try { localStorage.setItem(STORE, JSON.stringify(state)); } cat
 // Each view's part (g1, v2, 5ers) has a version: n counts its edits; t (when) and by (which browser) settle a tie.
 // A copy of the page somewhere else (a preview on a PC) talks to a relay topic of its own.
 var LIVE_SITE = /^3bdotrades\.github\.io$/i.test(String((window.location && window.location.hostname) || ''));
+var waitFleetSettings = LIVE_SITE && !FIVE && !FRESH;
 var SHARE_URL = 'https://ntfy.sh/funded-slots-roadmap-edits-7c41f9' + (LIVE_SITE ? '' : '-dev'), SHARE_KEY = FLEET.key + (P2 ? '2' : '');
 function cleanKeys(a){ var o = []; (Array.isArray(a) ? a : []).forEach(function(k){ if (typeof k === 'string' && KEY_RX.test(k) && o.indexOf(k) < 0 && o.length < 40) o.push(k); }); return o; }
 function cleanVersion(o){
@@ -2128,7 +2129,7 @@ function gain(v){ return Math.abs(v) <= 0.5 ? quiet('$0') : '<span class="' + (v
 function update(){
   if (FIVE) return updateFive();
   var haveFleet = FRESH || !!(state.g1 && state.g1.total);
-  var rr = haveFleet ? fracRates() : null; HOLD = {}; if (rr) findHolds(rr);
+  var rr = haveFleet && !waitFleetSettings ? fracRates() : null; HOLD = {}; if (rr) findHolds(rr);
   document.getElementById('fleet-chart-note').hidden = FRESH || !rr;
   var res = rr ? outcome(rr) : null, off = state.firms.filter(skipped), all = res && off.length ? outcome(rr, true) : null;
   var tk = document.getElementById('t-buy-k'); tk.textContent = NEXT_WEEK ? WEEK_K : BUY_K; if (NEXT_WEEK) tk.title = WEEK_SAID;
@@ -2186,12 +2187,18 @@ function update(){
   skipEl.hidden = !all;
 
   if (res) drawChart(withHistory(res, coinFlip(), slideFlip()).rows);
-  else { lastRows = []; geom = null; chartEl.innerHTML = '<p class="note">' + (!haveFleet ? (g1Fail ? 'Fleet accounts unavailable.' : 'Reading fleet accounts…') : keptFail ? 'Live rates not readable right now.' : 'Reading the live rates…') + '</p>'; var lg = document.getElementById('lg-coin'); if (lg) lg.hidden = true; }
+  else {
+    lastRows = []; geom = null;
+    var status = waitFleetSettings ? 'Reading saved slot settings…' : keptFail ? 'Live rates not readable right now.' : 'Reading the live rates…';
+    if (!haveFleet) status = g1Fail ? 'Fleet accounts unavailable.' : 'Reading fleet accounts…';
+    chartEl.innerHTML = '<p class="note">' + status + '</p>';
+    var lg = document.getElementById('lg-coin'); if (lg) lg.hidden = true;
+  }
 }
 function slotsCell(f, name){
   var k = esc(unitKey(f));
   if (FLEET_LOCK && !SLOTS_OPEN) return '<td class="slots">' + slotsAt(k) + '</td>';
-  return '<td class="slots"><input class="box s" type="number" inputmode="numeric" min="0" max="' + slotsTop(k) + '" step="1" value="' + slotsAt(k) + '" id="slot-' + k + '" data-s="' + k + '" aria-label="Slots at ' + name + '" title="Limit for this size: 0 to ' + slotsTop(k) + '. ' + esc(f.firm) + ' can trade up to ' + slotsTop(k) + ' across all sizes."></td>';
+  return '<td class="slots"><input class="box s" type="number" inputmode="numeric" min="0" max="' + slotsTop(k) + '" step="1" value="' + slotsAt(k) + '" id="slot-' + k + '" data-s="' + k + '"' + (waitFleetSettings ? ' disabled' : '') + ' aria-label="Slots at ' + name + '" title="Limit for this size: 0 to ' + slotsTop(k) + '. ' + esc(f.firm) + ' can trade up to ' + slotsTop(k) + ' across all sizes."></td>';
 }
 // a size's slots typed in its box (emptied to type a new number: nothing yet)
 firmsEl.addEventListener('input', function(e){
@@ -3179,7 +3186,11 @@ else {
   if (document.addEventListener) document.addEventListener('visibilitychange', function(){ if (document.visibilityState !== 'hidden' && Date.now() - lastSync > g1Every) syncG1(); });
 }
 // edits made in other browsers: now, whenever this tab is shown again, and every two minutes while it is
-pullShared(true);
+pullShared(true).finally(function(){
+  if (!waitFleetSettings) return;
+  waitFleetSettings = false;
+  update();
+});
 // A tab left open past midnight would go on planning from the day it was opened on ("Buy today", the weeks, who has traded
 // today). Once the date has changed it loads itself again, unless an edit is on its way or a number is being typed.
 function newDay(){
