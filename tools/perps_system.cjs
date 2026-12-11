@@ -277,7 +277,7 @@ function replay(view, indices, plan, policy) {
         }
       }
       const availableRisk = policy.guard ? (balance - Math.max(currentFloor, dailyFloor)) * policy.guard : risk;
-      if (availableRisk < risk * .25) break;
+      if (availableRisk < risk * (policy.minRiskFraction ?? .25)) break;
       const notional = Math.min(Math.min(balance, 1) * leverage, plan.maxOrder);
       const units = Math.min(risk / trade.loss, availableRisk / trade.loss, notional / trade.price);
       if (units <= EPSILON) break;

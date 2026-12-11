@@ -1,7 +1,7 @@
 const assert = require('node:assert/strict');
 const test = require('node:test');
 const { liveTrade, replay, rules, walk, withinConsistency } = require('./perps_system.cjs');
-const { catalog, customOffers, paths, policies, priceOffers } = require('./perps_optimize.cjs');
+const { catalog, customOffers, fullMetrics, paths, policies, priceOffers } = require('./perps_optimize.cjs');
 
 const policy = { risk: [.01, .01], entries: 3, guard: 0, reserve: 0 };
 const session = (...trades) => trades.map(([net, worst = Math.max(0, -net), best = Math.max(0, net)], i) => {
@@ -106,6 +106,7 @@ test('discount computation keeps add-ons and eligibility plan-specific', () => {
   assert.equal(priced[4].fee, 566.6);
   assert.equal(priced[4].promotion.firstTwoFee, 530.8);
   assert.equal(priced[5].fee, 749);
+  assert.equal(priced[5].firstOrder.fee, 524.30);
 });
 
 test('an eligible MFP extension activates before an order and charges only once', () => {
@@ -133,22 +134,53 @@ test('custom prices and unquoted configurations stay distinct', () => {
   assert.equal(one.dailyLoss, .092);
   assert.equal(one.fee, 2230);
   assert.equal(one.listFee, 4460);
-  assert.equal(repriced.find(({ id }) => id === 'e8-one-500k-10-90').quoteOnly, true);
+  assert.equal(repriced.find(({ id }) => id === 'e8-one-500k-10-90').fee, 1566.5);
+  assert.equal(repriced.find(({ id }) => id === 'e8-pro-500k-10-80').fee, 1429);
+  const classic = repriced.find(({ id }) => id.startsWith('e8-classic-5k-') && id.endsWith('-90'));
+  assert.equal(classic.staticLoss, .05);
+  assert.equal(classic.standardStaticLoss, .04);
+  assert.equal(classic.payoutGross, 112);
+  assert.equal(repriced.filter(({ firmId }) => firmId === 'e8').length, 188);
+  assert.equal(repriced.filter(({ quoteOnly }) => quoteOnly).length, 0);
   assert.equal(repriced.filter(({ extension }) => extension).length, 32);
 });
 
+test('cash EV reconciles payout frequency, conditional cash and extra fees', () => {
+  const metrics = fullMetrics([
+    { grossCash: .02, extraCost: 0, status: 'funded open' },
+    { grossCash: .04, extraCost: 0, status: 'funded open' },
+    { grossCash: 0, extraCost: .004, status: 'funded breach' },
+    { grossCash: 0, extraCost: .004, status: 'funded breach' },
+  ], { phases: [], capital: 500, split: 1, fee: 9.5 });
+  assert.equal(metrics.payout, .5);
+  assert.equal(metrics.payoutCashIfPaid, 15);
+  assert.equal(metrics.cash, 7.5);
+  assert.equal(metrics.extraFee, 1);
+  assert.equal(metrics.ev, -3);
+});
+
 test('published geometry uses both funded streams and deducts the quoted fee from EV', () => {
-  const { model, rows } = require('../data/perps-funded-geometry.json');
+  const { model, rows, streamAudits } = require('../data/perps-funded-geometry.json');
   assert.equal(model.fundedGeometry, true);
   assert.ok(model.forwardG1 > 0 && model.forwardV2 > 0);
   assert.equal(rows.length, 5);
-  for (const { policy, plan, base, listEv, comparisons } of rows) {
+  for (const { policy, plan, base, listEv, comparisons, alternatives } of rows) {
     assert.equal(policy.engine, 'Both');
     assert.ok(['levels', 'distances', 'adaptive', 'multiples'].includes(policy.geometry));
     assert.ok(plan.fee <= plan.listFee);
-    assert.ok(Math.abs(listEv - (base.cash - (base.extraFee ?? 0) - plan.listFee)) < .016);
+    if (plan.standardStaticLoss) assert.equal(listEv, alternatives.find(({ fee }) => fee === plan.listFee).ev);
+    else assert.ok(Math.abs(listEv - (base.cash - (base.extraFee ?? 0) - plan.listFee)) < .016);
     assert.ok(comparisons.some(({ label }) => label === 'G1 funded signals alone'));
     assert.ok(comparisons.some(({ label }) => label === 'V2 funded signals alone'));
+  }
+  const ids = rows.flatMap(({ variants }) => variants.map(({ id }) => id)).sort();
+  assert.deepEqual(streamAudits.map(({ engine }) => engine), ['G1', 'V2']);
+  assert.equal(ids.length, model.variants);
+  for (const { engine, winners, variants } of streamAudits) {
+    assert.deepEqual(Object.keys(variants).sort(), ids);
+    assert.equal(winners.length, rows.length);
+    assert.ok(winners.every(({ policy }) => policy.engine === engine));
+    assert.ok(ids.every((id) => Number.isFinite(variants[id].forwardEv) && Number.isFinite(variants[id].actualNet)));
   }
 });
 

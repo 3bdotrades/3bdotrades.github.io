@@ -80,6 +80,9 @@ td { white-space: nowrap; }
 .variants td:last-child { min-width: 11em; white-space: normal; }
 .variants th[scope=row] { min-width: 12em; }
 .variants .winner > * { background: var(--raised); }
+.variant-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 10px 0; }
+.variant-controls :is(input, select) { font: inherit; }
+#signal-audit td:nth-child(2) { min-width: 13em; white-space: normal; text-align: left; }
 .note { margin-top: 9px; color: var(--muted); }
 .notes { margin: 9px 0 0; padding-left: 18px; color: var(--muted); font-size: .86rem; }
 .notes li + li { margin-top: 5px; }
@@ -109,7 +112,7 @@ td { white-space: nowrap; }
   .card .metric dd { font-size: 1.45rem; }
 }
 </style>
-<script src="perps.js?v=4" defer></script>
+<script src="perps.js?v=5" defer></script>
 </head>
 <body>
 <a class="skip" href="#content">Skip to comparison</a>
@@ -125,7 +128,7 @@ td { white-space: nowrap; }
   <header class="intro" id="content" tabindex="-1">
     <div>
       <h1>Perps</h1>
-      <p id="page-description">Five firms ranked by forward net cash EV from G1 and V2 funded signals.</p>
+      <p id="page-description">Five firms tested with mixed, G1-only, and V2-only funded signals.</p>
     </div>
     <nav class="intro-links" aria-label="Account planners">
       <a href="mfp.html?view=plan">MFP planner</a>
@@ -142,6 +145,8 @@ td { white-space: nowrap; }
     </nav>
     <dl id="snapshot" class="snapshot" aria-label="Replay settings"></dl>
 
+    <section id="ev-math" class="panel holdout" aria-labelledby="ev-math-title" hidden></section>
+
     <section aria-labelledby="comparison-title">
       <div class="section-head">
         <h2 id="comparison-title">Forward EV ranking</h2>
@@ -151,7 +156,17 @@ td { white-space: nowrap; }
       <p id="ranking-summary" class="note"></p>
     </section>
 
+    <details class="extra panel" id="signal-audit" hidden>
+      <summary>G1-only and V2-only tests</summary>
+      <div id="signal-audit-body"></div>
+    </details>
+
     <section id="firm-details" class="detail" aria-labelledby="firm-title"></section>
+
+    <details class="extra panel" id="code-audit" hidden>
+      <summary>Discount coverage by firm</summary>
+      <div id="code-audit-body"></div>
+    </details>
 
     <details class="extra panel" id="tape" hidden>
       <summary>Vest tape check</summary>
