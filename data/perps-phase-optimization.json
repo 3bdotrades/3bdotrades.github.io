@@ -1,0 +1,4714 @@
+{
+  "model": {
+    "days": 20,
+    "forwardStart": "2026-11-11",
+    "forwardEnd": "2026-12-08",
+    "trainStart": "2026-07-13",
+    "trainEnd": "2026-09-30",
+    "selectionStart": "2026-10-01",
+    "selectionEnd": "2026-11-10",
+    "trials": 6000,
+    "horizon": 20,
+    "orderedHorizon": 15,
+    "standaloneCandidates": 78624,
+    "pairedCandidates": 2328,
+    "shortlistPerEngine": 12,
+    "firstCash": 250,
+    "matchedDays": 8,
+    "recordedAlerts": {
+      "G1": 139,
+      "V2": 70
+    }
+  },
+  "rows": [
+    {
+      "firmId": "tradeify",
+      "id": "tradeify-5k-3-cons-standard",
+      "name": "Tradeify Perps",
+      "program": "$5K Limitless · 3% daily pause · 50% eval consistency · Standard fees",
+      "fee": 39,
+      "code": "LAUNCH",
+      "chosen": {
+        "evaluation": {
+          "engine": "G1",
+          "window": [
+            570,
+            690
+          ],
+          "windowLabel": "09:30–11:30",
+          "geometry": "multiples",
+          "multiples": 1.5,
+          "risk": 0.025,
+          "entries": 1,
+          "guard": 0,
+          "reserve": 0
+        },
+        "funded": {
+          "engine": "V2",
+          "window": [
+            480,
+            870
+          ],
+          "windowLabel": "08:00–14:30",
+          "geometry": "multiples",
+          "multiples": 6,
+          "risk": 0.025,
+          "entries": 1,
+          "guard": 0,
+          "reserve": 0.02
+        },
+        "calibratedEv": 107.48,
+        "forward": {
+          "sampled": {
+            "ev": -39,
+            "cash": 0,
+            "extraFee": 0,
+            "payoutCashIfPaid": 0,
+            "pass": 0,
+            "payout": 0,
+            "breach": 0.99733,
+            "active": 0.00267,
+            "profit": 0,
+            "p10": -39,
+            "p90": -39,
+            "fundedStarted": 0,
+            "evalTrades": 3.32,
+            "fundedTrades": 0,
+            "firstCashAtLeast250": 0,
+            "inactivityBreach": 0
+          },
+          "actual": {
+            "pass": false,
+            "fundedStarted": false,
+            "evalTrades": 2,
+            "fundedTrades": 0,
+            "cash": 0,
+            "firstCash": 0,
+            "pending": 0,
+            "net": -39,
+            "status": "evaluation breach",
+            "softPauses": 0
+          },
+          "stress": {
+            "ev": -39,
+            "cash": 0,
+            "extraFee": 0,
+            "payoutCashIfPaid": 0,
+            "pass": 0,
+            "payout": 0,
+            "breach": 0.99817,
+            "active": 0.00183,
+            "profit": 0,
+            "p10": -39,
+            "p90": -39,
+            "fundedStarted": 0,
+            "evalTrades": 3,
+            "fundedTrades": 0,
+            "firstCashAtLeast250": 0,
+            "inactivityBreach": 0
+          },
+          "ordered": {
+            "ev": -39,
+            "cash": 0,
+            "extraFee": 0,
+            "payoutCashIfPaid": 0,
+            "pass": 0,
+            "payout": 0,
+            "breach": 1,
+            "active": 0,
+            "profit": 0,
+            "p10": -39,
+            "p90": -39,
+            "fundedStarted": 0,
+            "evalTrades": 2,
+            "fundedTrades": 0,
+            "firstCashAtLeast250": 0,
+            "inactivityBreach": 0
+          }
+        },
+        "firstTarget": {
+          "sampled": {
+            "ev": -39,
+            "cash": 0,
+            "extraFee": 0,
+            "payoutCashIfPaid": 0,
+            "pass": 0,
+            "payout": 0,
+            "breach": 0.99733,
+            "active": 0.00267,
+            "profit": 0,
+            "p10": -39,
+            "p90": -39,
+            "fundedStarted": 0,
+            "evalTrades": 3.32,
+            "fundedTrades": 0,
+            "firstCashAtLeast250": 0,
+            "inactivityBreach": 0
+          },
+          "actual": {
+            "pass": false,
+            "fundedStarted": false,
+            "evalTrades": 2,
+            "fundedTrades": 0,
+            "cash": 0,
+            "firstCash": 0,
+            "pending": 0,
+            "net": -39,
+            "status": "evaluation breach",
+            "softPauses": 0
+          }
+        },
+        "fundedOnly": {
+          "sampled": {
+            "ev": 157.06,
+            "cash": 157.06,
+            "extraFee": 0,
+            "payoutCashIfPaid": 356.42,
+            "pass": null,
+            "payout": 0.44067,
+            "breach": 1,
+            "active": 0,
+            "profit": 0.44067,
+            "p10": 0,
+            "p90": 390.52,
+            "fundedStarted": 1,
+            "evalTrades": 0,
+            "fundedTrades": 3.23,
+            "firstCashAtLeast250": 0.44067,
+            "inactivityBreach": 0
+          },
+          "actual": {
+            "pass": null,
+            "fundedStarted": true,
+            "evalTrades": 0,
+            "fundedTrades": 5,
+            "cash": 286.18,
+            "firstCash": 286.18,
+            "pending": 0,
+            "net": 286.18,
+            "status": "funded breach",
+            "softPauses": 0
+          }
+        }
+      },
+      "matchups": [
+        {
+          "evaluation": {
+            "engine": "G1",
+            "window": [
+              570,
+              690
+            ],
+            "windowLabel": "09:30–11:30",
+            "geometry": "multiples",
+            "multiples": 1.5,
+            "risk": 0.025,
+            "entries": 1,
+            "guard": 0,
+            "reserve": 0
+          },
+          "funded": {
+            "engine": "V2",
+            "window": [
+              480,
+              870
+            ],
+            "windowLabel": "08:00–14:30",
+            "geometry": "multiples",
+            "multiples": 6,
+            "risk": 0.025,
+            "entries": 1,
+            "guard": 0,
+            "reserve": 0.02
+          },
+          "calibratedEv": 107.48,
+          "forward": {
+            "sampled": {
+              "ev": -39,
+              "cash": 0,
+              "extraFee": 0,
+              "payoutCashIfPaid": 0,
+              "pass": 0,
+              "payout": 0,
+              "breach": 0.99733,
+              "active": 0.00267,
+              "profit": 0,
+              "p10": -39,
+              "p90": -39,
+              "fundedStarted": 0,
+              "evalTrades": 3.32,
+              "fundedTrades": 0,
+              "firstCashAtLeast250": 0,
+              "inactivityBreach": 0
+            },
+            "actual": {
+              "pass": false,
+              "fundedStarted": false,
+              "evalTrades": 2,
+              "fundedTrades": 0,
+              "cash": 0,
+              "firstCash": 0,
+              "pending": 0,
+              "net": -39,
+              "status": "evaluation breach",
+              "softPauses": 0
+            },
+            "stress": {
+              "ev": -39,
+              "cash": 0,
+              "extraFee": 0,
+              "payoutCashIfPaid": 0,
+              "pass": 0,
+              "payout": 0,
+              "breach": 0.99817,
+              "active": 0.00183,
+              "profit": 0,
+              "p10": -39,
+              "p90": -39,
+              "fundedStarted": 0,
+              "evalTrades": 3,
+              "fundedTrades": 0,
+              "firstCashAtLeast250": 0,
+              "inactivityBreach": 0
+            },
+            "ordered": {
+              "ev": -39,
+              "cash": 0,
+              "extraFee": 0,
+              "payoutCashIfPaid": 0,
+              "pass": 0,
+              "payout": 0,
+              "breach": 1,
+              "active": 0,
+              "profit": 0,
+              "p10": -39,
+              "p90": -39,
+              "fundedStarted": 0,
+              "evalTrades": 2,
+              "fundedTrades": 0,
+              "firstCashAtLeast250": 0,
+              "inactivityBreach": 0
+            }
+          },
+          "firstTarget": {
+            "sampled": {
+              "ev": -39,
+              "cash": 0,
+              "extraFee": 0,
+              "payoutCashIfPaid": 0,
+              "pass": 0,
+              "payout": 0,
+              "breach": 0.99733,
+              "active": 0.00267,
+              "profit": 0,
+              "p10": -39,
+              "p90": -39,
+              "fundedStarted": 0,
+              "evalTrades": 3.32,
+              "fundedTrades": 0,
+              "firstCashAtLeast250": 0,
+              "inactivityBreach": 0
+            },
+            "actual": {
+              "pass": false,
+              "fundedStarted": false,
+              "evalTrades": 2,
+              "fundedTrades": 0,
+              "cash": 0,
+              "firstCash": 0,
+              "pending": 0,
+              "net": -39,
+              "status": "evaluation breach",
+              "softPauses": 0
+            }
+          },
+          "fundedOnly": {
+            "sampled": {
+              "ev": 157.06,
+              "cash": 157.06,
+              "extraFee": 0,
+              "payoutCashIfPaid": 356.42,
+              "pass": null,
+              "payout": 0.44067,
+              "breach": 1,
+              "active": 0,
+              "profit": 0.44067,
+              "p10": 0,
+              "p90": 390.52,
+              "fundedStarted": 1,
+              "evalTrades": 0,
+              "fundedTrades": 3.23,
+              "firstCashAtLeast250": 0.44067,
+              "inactivityBreach": 0
+            },
+            "actual": {
+              "pass": null,
+              "fundedStarted": true,
+              "evalTrades": 0,
+              "fundedTrades": 5,
+              "cash": 286.18,
+              "firstCash": 286.18,
+              "pending": 0,
+              "net": 286.18,
+              "status": "funded breach",
+              "softPauses": 0
+            }
+          }
+        },
+        {
+          "evaluation": {
+            "engine": "V2",
+            "window": [
+              480,
+              870
+            ],
+            "windowLabel": "08:00–14:30",
+            "geometry": "multiples",
+            "multiples": 5,
+            "risk": 0.0125,
+            "entries": 2,
+            "guard": 0,
+            "reserve": 0
+          },
+          "funded": {
+            "engine": "G1",
+            "window": [
+              570,
+              690
+            ],
+            "windowLabel": "09:30–11:30",
+            "geometry": "multiples",
+            "multiples": 3,
+            "risk": 0.025,
+            "entries": 3,
+            "guard": 0,
+            "reserve": 0
+          },
+          "calibratedEv": 37.22,
+          "forward": {
+            "sampled": {
+              "ev": -38.92,
+              "cash": 0.08,
+              "extraFee": 0,
+              "payoutCashIfPaid": 464.96,
+              "pass": 0.00017,
+              "payout": 0.00017,
+              "breach": 0.95933,
+              "active": 0.04067,
+              "profit": 0.00017,
+              "p10": -39,
+              "p90": -39,
+              "fundedStarted": 0.00017,
+              "evalTrades": 11,
+              "fundedTrades": 0,
+              "firstCashAtLeast250": 0.00017,
+              "inactivityBreach": 0
+            },
+            "actual": {
+              "pass": false,
+              "fundedStarted": false,
+              "evalTrades": 14,
+              "fundedTrades": 0,
+              "cash": 0,
+              "firstCash": 0,
+              "pending": 0,
+              "net": -39,
+              "status": "evaluation breach",
+              "softPauses": 0
+            },
+            "stress": {
+              "ev": -39,
+              "cash": 0,
+              "extraFee": 0,
+              "payoutCashIfPaid": 0,
+              "pass": 0,
+              "payout": 0,
+              "breach": 0.9835,
+              "active": 0.0165,
+              "profit": 0,
+              "p10": -39,
+              "p90": -39,
+              "fundedStarted": 0,
+              "evalTrades": 10.34,
+              "fundedTrades": 0,
+              "firstCashAtLeast250": 0,
+              "inactivityBreach": 0
+            },
+            "ordered": {
+              "ev": -39,
+              "cash": 0,
+              "extraFee": 0,
+              "payoutCashIfPaid": 0,
+              "pass": 0,
+              "payout": 0,
+              "breach": 1,
+              "active": 0,
+              "profit": 0,
+              "p10": -39,
+              "p90": -39,
+              "fundedStarted": 0,
+              "evalTrades": 10.67,
+              "fundedTrades": 0,
+              "firstCashAtLeast250": 0,
+              "inactivityBreach": 0
+            }
+          },
+          "firstTarget": {
+            "sampled": {
+              "ev": -38.92,
+              "cash": 0.08,
+              "extraFee": 0,
+              "payoutCashIfPaid": 464.96,
+              "pass": 0.00017,
+              "payout": 0.00017,
+              "breach": 0.95917,
+              "active": 0.04067,
+              "profit": 0.00017,
+              "p10": -39,
+              "p90": -39,
+              "fundedStarted": 0.00017,
+              "evalTrades": 11,
+              "fundedTrades": 0,
+              "firstCashAtLeast250": 0.00017,
+              "inactivityBreach": 0
+            },
+            "actual": {
+              "pass": false,
+              "fundedStarted": false,
+              "evalTrades": 14,
+              "fundedTrades": 0,
+              "cash": 0,
+              "firstCash": 0,
+              "pending": 0,
+              "net": -39,
+              "status": "evaluation breach",
+              "softPauses": 0
+            }
+          },
+          "fundedOnly": {
+            "sampled": {
+              "ev": 48.82,
+              "cash": 48.82,
+              "extraFee": 0,
+              "payoutCashIfPaid": 417.23,
+              "pass": null,
+              "payout": 0.117,
+              "breach": 1,
+              "active": 0,
+              "profit": 0.117,
+              "p10": 0,
+              "p90": 363.12,
+              "fundedStarted": 1,
+              "evalTrades": 0,
+              "fundedTrades": 3.74,
+              "firstCashAtLeast250": 0.117,
+              "inactivityBreach": 0
+            },
+            "actual": {
+              "pass": null,
+              "fundedStarted": true,
+              "evalTrades": 0,
+              "fundedTrades": 2,
+              "cash": 0,
+              "firstCash": 0,
+              "pending": 0,
+              "net": 0,
+              "status": "funded breach",
+              "softPauses": 0
+            }
+          }
+        },
+        {
+          "evaluation": {
+            "engine": "V2",
+            "window": [
+              480,
+              870
+            ],
+            "windowLabel": "08:00–14:30",
+            "geometry": "multiples",
+            "multiples": 6,
+            "risk": 0.015,
+            "entries": 2,
+            "guard": 0,
+            "reserve": 0
+          },
+          "funded": {
+            "engine": "V2",
+            "window": [
+              480,
+              870
+            ],
+            "windowLabel": "08:00–14:30",
+            "geometry": "levels",
+            "risk": 0.015,
+            "entries": 2,
+            "guard": 0,
+            "reserve": 0.01
+          },
+          "calibratedEv": 26.56,
+          "forward": {
+            "sampled": {
+              "ev": -38.94,
+              "cash": 0.06,
+              "extraFee": 0,
+              "payoutCashIfPaid": 84.76,
+              "pass": 0.02333,
+              "payout": 0.00067,
+              "breach": 0.90883,
+              "active": 0.09117,
+              "profit": 0.00067,
+              "p10": -39,
+              "p90": -39,
+              "fundedStarted": 0.02283,
+              "evalTrades": 11.64,
+              "fundedTrades": 0.13,
+              "firstCashAtLeast250": 0,
+              "inactivityBreach": 0
+            },
+            "actual": {
+              "pass": false,
+              "fundedStarted": false,
+              "evalTrades": 15,
+              "fundedTrades": 0,
+              "cash": 0,
+              "firstCash": 0,
+              "pending": 0,
+              "net": -39,
+              "status": "evaluation breach",
+              "softPauses": 4
+            },
+            "stress": {
+              "ev": -38.94,
+              "cash": 0.06,
+              "extraFee": 0,
+              "payoutCashIfPaid": 83.58,
+              "pass": 0.01017,
+              "payout": 0.00067,
+              "breach": 0.93817,
+              "active": 0.06183,
+              "profit": 0.00067,
+              "p10": -39,
+              "p90": -39,
+              "fundedStarted": 0.00983,
+              "evalTrades": 10.72,
+              "fundedTrades": 0.06,
+              "firstCashAtLeast250": 0,
+              "inactivityBreach": 0
+            },
+            "ordered": {
+              "ev": -39,
+              "cash": 0,
+              "extraFee": 0,
+              "payoutCashIfPaid": 0,
+              "pass": 0,
+              "payout": 0,
+              "breach": 0.83333,
+              "active": 0.16667,
+              "profit": 0,
+              "p10": -39,
+              "p90": -39,
+              "fundedStarted": 0,
+              "evalTrades": 12,
+              "fundedTrades": 0,
+              "firstCashAtLeast250": 0,
+              "inactivityBreach": 0
+            }
+          },
+          "firstTarget": {
+            "sampled": {
+              "ev": -39,
+              "cash": 0,
+              "extraFee": 0,
+              "payoutCashIfPaid": 0,
+              "pass": 0.02333,
+              "payout": 0,
+              "breach": 0.90883,
+              "active": 0.09117,
+              "profit": 0,
+              "p10": -39,
+              "p90": -39,
+              "fundedStarted": 0.02283,
+              "evalTrades": 11.64,
+              "fundedTrades": 0.13,
+              "firstCashAtLeast250": 0,
+              "inactivityBreach": 0
+            },
+            "actual": {
+              "pass": false,
+              "fundedStarted": false,
+              "evalTrades": 15,
+              "fundedTrades": 0,
+              "cash": 0,
+              "firstCash": 0,
+              "pending": 0,
+              "net": -39,
+              "status": "evaluation breach",
+              "softPauses": 4
+            }
+          },
+          "fundedOnly": {
+            "sampled": {
+              "ev": 47.53,
+              "cash": 47.53,
+              "extraFee": 0,
+              "payoutCashIfPaid": 123.77,
+              "pass": null,
+              "payout": 0.384,
+              "breach": 0.98917,
+              "active": 0.01083,
+              "profit": 0.384,
+              "p10": 0,
+              "p90": 128.02,
+              "fundedStarted": 1,
+              "evalTrades": 0,
+              "fundedTrades": 9.49,
+              "firstCashAtLeast250": 0,
+              "inactivityBreach": 0
+            },
+            "actual": {
+              "pass": null,
+              "fundedStarted": true,
+              "evalTrades": 0,
+              "fundedTrades": 7,
+              "cash": 0,
+              "firstCash": 0,
+              "pending": 0,
+              "net": 0,
+              "status": "funded breach",
+              "softPauses": 0
+            }
+          }
+        },
+        {
+          "evaluation": {
+            "engine": "G1",
+            "window": [
+              480,
+              660
+            ],
+            "windowLabel": "08:00–11:00",
+            "geometry": "multiples",
+            "multiples": 1.5,
+            "risk": 0.025,
+            "entries": 1,
+            "guard": 0,
+            "reserve": 0
+          },
+          "funded": {
+            "engine": "G1",
+            "window": [
+              570,
+              690
+            ],
+            "windowLabel": "09:30–11:30",
+            "geometry": "multiples",
+            "multiples": 3,
+            "risk": 0.025,
+            "entries": 3,
+            "guard": 0,
+            "reserve": 0
+          },
+          "calibratedEv": 25.55,
+          "forward": {
+            "sampled": {
+              "ev": -39,
+              "cash": 0,
+              "extraFee": 0,
+              "payoutCashIfPaid": 0,
+              "pass": 0,
+              "payout": 0,
+              "breach": 0.99717,
+              "active": 0.00283,
+              "profit": 0,
+              "p10": -39,
+              "p90": -39,
+              "fundedStarted": 0,
+              "evalTrades": 3.76,
+              "fundedTrades": 0,
+              "firstCashAtLeast250": 0,
+              "inactivityBreach": 0
+            },
+            "actual": {
+              "pass": false,
+              "fundedStarted": false,
+              "evalTrades": 2,
+              "fundedTrades": 0,
+              "cash": 0,
+              "firstCash": 0,
+              "pending": 0,
+              "net": -39,
+              "status": "evaluation breach",
+              "softPauses": 0
+            },
+            "stress": {
+              "ev": -39,
+              "cash": 0,
+              "extraFee": 0,
+              "payoutCashIfPaid": 0,
+              "pass": 0,
+              "payout": 0,
+              "breach": 0.99817,
+              "active": 0.00183,
+              "profit": 0,
+              "p10": -39,
+              "p90": -39,
+              "fundedStarted": 0,
+              "evalTrades": 3.31,
+              "fundedTrades": 0,
+              "firstCashAtLeast250": 0,
+              "inactivityBreach": 0
+            },
+            "ordered": {
+              "ev": -39,
+              "cash": 0,
+              "extraFee": 0,
+              "payoutCashIfPaid": 0,
+              "pass": 0,
+              "payout": 0,
+              "breach": 1,
+              "active": 0,
+              "profit": 0,
+              "p10": -39,
+              "p90": -39,
+              "fundedStarted": 0,
+              "evalTrades": 3,
+              "fundedTrades": 0,
+              "firstCashAtLeast250": 0,
+              "inactivityBreach": 0
+            }
+          },
+          "firstTarget": {
+            "sampled": {
+              "ev": -39,
+              "cash": 0,
+              "extraFee": 0,
+              "payoutCashIfPaid": 0,
+              "pass": 0,
+              "payout": 0,
+              "breach": 0.99717,
+              "active": 0.00283,
+              "profit": 0,
+              "p10": -39,
+              "p90": -39,
+              "fundedStarted": 0,
+              "evalTrades": 3.76,
+              "fundedTrades": 0,
+              "firstCashAtLeast250": 0,
+              "inactivityBreach": 0
+            },
+            "actual": {
+              "pass": false,
+              "fundedStarted": false,
+              "evalTrades": 2,
+              "fundedTrades": 0,
+              "cash": 0,
+              "firstCash": 0,
+              "pending": 0,
+              "net": -39,
+              "status": "evaluation breach",
+              "softPauses": 0
+            }
+          },
+          "fundedOnly": {
+            "sampled": {
+              "ev": 48.82,
+              "cash": 48.82,
+              "extraFee": 0,
+              "payoutCashIfPaid": 417.23,
+              "pass": null,
+              "payout": 0.117,
+              "breach": 1,
+              "active": 0,
+              "profit": 0.117,
+              "p10": 0,
+              "p90": 363.12,
+              "fundedStarted": 1,
+              "evalTrades": 0,
+              "fundedTrades": 3.74,
+              "firstCashAtLeast250": 0.117,
+              "inactivityBreach": 0
+            },
+            "actual": {
+              "pass": null,
+              "fundedStarted": true,
+              "evalTrades": 0,
+              "fundedTrades": 2,
+              "cash": 0,
+              "firstCash": 0,
+              "pending": 0,
+              "net": 0,
+              "status": "funded breach",
+              "softPauses": 0
+            }
+          }
+        }
+      ],
+      "standalone": {
+        "evaluation": [
+          {
+            "policy": {
+              "engine": "G1",
+              "window": [
+                480,
+                660
+              ],
+              "windowLabel": "08:00–11:00",
+              "geometry": "multiples",
+              "multiples": 4,
+              "risk": 0.02,
+              "entries": 1,
+              "guard": 0,
+              "reserve": 0
+            },
+            "calibratedPass": 0.3984375,
+            "calibratedCash": 0
+          },
+          {
+            "policy": {
+              "engine": "V2",
+              "window": [
+                480,
+                870
+              ],
+              "windowLabel": "08:00–14:30",
+              "geometry": "multiples",
+              "multiples": 5,
+              "risk": 0.0125,
+              "entries": 2,
+              "guard": 0.65,
+              "minRiskFraction": 0,
+              "reserve": 0
+            },
+            "calibratedPass": 0.453125,
+            "calibratedCash": 0
+          }
+        ],
+        "funded": [
+          {
+            "policy": {
+              "engine": "G1",
+              "window": [
+                570,
+                690
+              ],
+              "windowLabel": "09:30–11:30",
+              "geometry": "multiples",
+              "multiples": 4,
+              "risk": 0.025,
+              "entries": 3,
+              "guard": 0,
+              "reserve": 0
+            },
+            "calibratedPass": 0,
+            "calibratedCash": 378.65524670232094
+          },
+          {
+            "policy": {
+              "engine": "V2",
+              "window": [
+                480,
+                870
+              ],
+              "windowLabel": "08:00–14:30",
+              "geometry": "multiples",
+              "multiples": 6,
+              "risk": 0.025,
+              "entries": 1,
+              "guard": 0,
+              "reserve": 0.02
+            },
+            "calibratedPass": 0,
+            "calibratedCash": 622.1156964902954
+          }
+        ]
+      },
+      "native": [
+        {
+          "engine": "G1",
+          "forward": {
+            "sampled": {
+              "ev": -39,
+              "cash": 0,
+              "extraFee": 0,
+              "payoutCashIfPaid": 0,
+              "pass": 0.00033,
+              "payout": 0,
+              "breach": 0.99483,
+              "active": 0.00517,
+              "profit": 0,
+              "p10": -39,
+              "p90": -39,
+              "fundedStarted": 0.00033,
+              "evalTrades": 7.73,
+              "fundedTrades": 0,
+              "firstCashAtLeast250": 0,
+              "inactivityBreach": 0
+            },
+            "actual": {
+              "pass": false,
+              "fundedStarted": false,
+              "evalTrades": 3,
+              "fundedTrades": 0,
+              "cash": 0,
+              "firstCash": 0,
+              "pending": 0,
+              "net": -39,
+              "status": "evaluation breach",
+              "softPauses": 0
+            }
+          }
+        },
+        {
+          "engine": "V2",
+          "forward": {
+            "sampled": {
+              "ev": -39,
+              "cash": 0,
+              "extraFee": 0,
+              "payoutCashIfPaid": 0,
+              "pass": 0.00017,
+              "payout": 0,
+              "breach": 0.97917,
+              "active": 0.02083,
+              "profit": 0,
+              "p10": -39,
+              "p90": -39,
+              "fundedStarted": 0.00017,
+              "evalTrades": 9.36,
+              "fundedTrades": 0,
+              "firstCashAtLeast250": 0,
+              "inactivityBreach": 0
+            },
+            "actual": {
+              "pass": false,
+              "fundedStarted": false,
+              "evalTrades": 14,
+              "fundedTrades": 0,
+              "cash": 0,
+              "firstCash": 0,
+              "pending": 0,
+              "net": -39,
+              "status": "evaluation breach",
+              "softPauses": 4
+            }
+          }
+        }
+      ]
+    },
+    {
+      "firmId": "mfp",
+      "id": "mfp-select-10000-80-standard",
+      "name": "MyFundedPerps",
+      "program": "$10K Select · 80% split · Standard fees",
+      "fee": 30,
+      "code": "SMART",
+      "chosen": {
+        "evaluation": {
+          "engine": "G1",
+          "window": [
+            480,
+            660
+          ],
+          "windowLabel": "08:00–11:00",
+          "geometry": "multiples",
+          "multiples": 3,
+          "risk": 0.0125,
+          "entries": 3,
+          "guard": 0.65,
+          "dailyPause": true,
+          "reserve": 0
+        },
+        "funded": {
+          "engine": "V2",
+          "window": [
+            480,
+            870
+          ],
+          "windowLabel": "08:00–14:30",
+          "geometry": "multiples",
+          "multiples": 6,
+          "risk": 0.0125,
+          "entries": 2,
+          "guard": 0,
+          "reserve": 0.02
+        },
+        "calibratedEv": 83.68,
+        "forward": {
+          "sampled": {
+            "ev": -16.41,
+            "cash": 13.59,
+            "extraFee": 0,
+            "payoutCashIfPaid": 253.15,
+            "pass": 0.344,
+            "payout": 0.05367,
+            "breach": 0.34183,
+            "active": 0.65817,
+            "profit": 0.05367,
+            "p10": -30,
+            "p90": -30,
+            "fundedStarted": 0.343,
+            "evalTrades": 7.1,
+            "fundedTrades": 1.08,
+            "firstCashAtLeast250": 0.02217,
+            "inactivityBreach": 0
+          },
+          "actual": {
+            "pass": false,
+            "fundedStarted": false,
+            "evalTrades": 3,
+            "fundedTrades": 0,
+            "cash": 0,
+            "firstCash": 0,
+            "pending": 0,
+            "net": -30,
+            "status": "evaluation open",
+            "softPauses": 0
+          },
+          "stress": {
+            "ev": -19.11,
+            "cash": 10.89,
+            "extraFee": 0,
+            "payoutCashIfPaid": 241.07,
+            "pass": 0.203,
+            "payout": 0.04517,
+            "breach": 0.19933,
+            "active": 0.80067,
+            "profit": 0.04517,
+            "p10": -30,
+            "p90": -30,
+            "fundedStarted": 0.20083,
+            "evalTrades": 7.77,
+            "fundedTrades": 0.65,
+            "firstCashAtLeast250": 0.02167,
+            "inactivityBreach": 0
+          },
+          "ordered": {
+            "ev": -30,
+            "cash": 0,
+            "extraFee": 0,
+            "payoutCashIfPaid": 0,
+            "pass": 0,
+            "payout": 0,
+            "breach": 0,
+            "active": 1,
+            "profit": 0,
+            "p10": -30,
+            "p90": -30,
+            "fundedStarted": 0,
+            "evalTrades": 7.17,
+            "fundedTrades": 0,
+            "firstCashAtLeast250": 0,
+            "inactivityBreach": 0
+          }
+        },
+        "firstTarget": {
+          "sampled": {
+            "ev": -13.28,
+            "cash": 16.72,
+            "extraFee": 0,
+            "payoutCashIfPaid": 398.13,
+            "pass": 0.344,
+            "payout": 0.042,
+            "breach": 0.2985,
+            "active": 0.6595,
+            "profit": 0.042,
+            "p10": -30,
+            "p90": -30,
+            "fundedStarted": 0.343,
+            "evalTrades": 7.1,
+            "fundedTrades": 1.14,
+            "firstCashAtLeast250": 0.042,
+            "inactivityBreach": 0
+          },
+          "actual": {
+            "pass": false,
+            "fundedStarted": false,
+            "evalTrades": 3,
+            "fundedTrades": 0,
+            "cash": 0,
+            "firstCash": 0,
+            "pending": 0,
+            "net": -30,
+            "status": "evaluation open",
+            "softPauses": 0
+          }
+        },
+        "fundedOnly": {
+          "sampled": {
+            "ev": 114.67,
+            "cash": 114.67,
+            "extraFee": 0,
+            "payoutCashIfPaid": 263.81,
+            "pass": null,
+            "payout": 0.43467,
+            "breach": 1,
+            "active": 0,
+            "profit": 0.43467,
+            "p10": 0,
+            "p90": 361.81,
+            "fundedStarted": 1,
+            "evalTrades": 0,
+            "fundedTrades": 3.43,
+            "firstCashAtLeast250": 0.25417,
+            "inactivityBreach": 0
+          },
+          "actual": {
+            "pass": null,
+            "fundedStarted": true,
+            "evalTrades": 0,
+            "fundedTrades": 3,
+            "cash": 0,
+            "firstCash": 0,
+            "pending": 0,
+            "net": 0,
+            "status": "funded breach",
+            "softPauses": 0
+          }
+        }
+      },
+      "matchups": [
+        {
+          "evaluation": {
+            "engine": "G1",
+            "window": [
+              480,
+              660
+            ],
+            "windowLabel": "08:00–11:00",
+            "geometry": "multiples",
+            "multiples": 3,
+            "risk": 0.0125,
+            "entries": 3,
+            "guard": 0.65,
+            "dailyPause": true,
+            "reserve": 0
+          },
+          "funded": {
+            "engine": "V2",
+            "window": [
+              480,
+              870
+            ],
+            "windowLabel": "08:00–14:30",
+            "geometry": "multiples",
+            "multiples": 6,
+            "risk": 0.0125,
+            "entries": 2,
+            "guard": 0,
+            "reserve": 0.02
+          },
+          "calibratedEv": 83.68,
+          "forward": {
+            "sampled": {
+              "ev": -16.41,
+              "cash": 13.59,
+              "extraFee": 0,
+              "payoutCashIfPaid": 253.15,
+              "pass": 0.344,
+              "payout": 0.05367,
+              "breach": 0.34183,
+              "active": 0.65817,
+              "profit": 0.05367,
+              "p10": -30,
+              "p90": -30,
+              "fundedStarted": 0.343,
+              "evalTrades": 7.1,
+              "fundedTrades": 1.08,
+              "firstCashAtLeast250": 0.02217,
+              "inactivityBreach": 0
+            },
+            "actual": {
+              "pass": false,
+              "fundedStarted": false,
+              "evalTrades": 3,
+              "fundedTrades": 0,
+              "cash": 0,
+              "firstCash": 0,
+              "pending": 0,
+              "net": -30,
+              "status": "evaluation open",
+              "softPauses": 0
+            },
+            "stress": {
+              "ev": -19.11,
+              "cash": 10.89,
+              "extraFee": 0,
+              "payoutCashIfPaid": 241.07,
+              "pass": 0.203,
+              "payout": 0.04517,
+              "breach": 0.19933,
+              "active": 0.80067,
+              "profit": 0.04517,
+              "p10": -30,
+              "p90": -30,
+              "fundedStarted": 0.20083,
+              "evalTrades": 7.77,
+              "fundedTrades": 0.65,
+              "firstCashAtLeast250": 0.02167,
+              "inactivityBreach": 0
+            },
+            "ordered": {
+              "ev": -30,
+              "cash": 0,
+              "extraFee": 0,
+              "payoutCashIfPaid": 0,
+              "pass": 0,
+              "payout": 0,
+              "breach": 0,
+              "active": 1,
+              "profit": 0,
+              "p10": -30,
+              "p90": -30,
+              "fundedStarted": 0,
+              "evalTrades": 7.17,
+              "fundedTrades": 0,
+              "firstCashAtLeast250": 0,
+              "inactivityBreach": 0
+            }
+          },
+          "firstTarget": {
+            "sampled": {
+              "ev": -13.28,
+              "cash": 16.72,
+              "extraFee": 0,
+              "payoutCashIfPaid": 398.13,
+              "pass": 0.344,
+              "payout": 0.042,
+              "breach": 0.2985,
+              "active": 0.6595,
+              "profit": 0.042,
+              "p10": -30,
+              "p90": -30,
+              "fundedStarted": 0.343,
+              "evalTrades": 7.1,
+              "fundedTrades": 1.14,
+              "firstCashAtLeast250": 0.042,
+              "inactivityBreach": 0
+            },
+            "actual": {
+              "pass": false,
+              "fundedStarted": false,
+              "evalTrades": 3,
+              "fundedTrades": 0,
+              "cash": 0,
+              "firstCash": 0,
+              "pending": 0,
+              "net": -30,
+              "status": "evaluation open",
+              "softPauses": 0
+            }
+          },
+          "fundedOnly": {
+            "sampled": {
+              "ev": 114.67,
+              "cash": 114.67,
+              "extraFee": 0,
+              "payoutCashIfPaid": 263.81,
+              "pass": null,
+              "payout": 0.43467,
+              "breach": 1,
+              "active": 0,
+              "profit": 0.43467,
+              "p10": 0,
+              "p90": 361.81,
+              "fundedStarted": 1,
+              "evalTrades": 0,
+              "fundedTrades": 3.43,
+              "firstCashAtLeast250": 0.25417,
+              "inactivityBreach": 0
+            },
+            "actual": {
+              "pass": null,
+              "fundedStarted": true,
+              "evalTrades": 0,
+              "fundedTrades": 3,
+              "cash": 0,
+              "firstCash": 0,
+              "pending": 0,
+              "net": 0,
+              "status": "funded breach",
+              "softPauses": 0
+            }
+          }
+        },
+        {
+          "evaluation": {
+            "engine": "V2",
+            "window": [
+              480,
+              870
+            ],
+            "windowLabel": "08:00–14:30",
+            "geometry": "multiples",
+            "multiples": 6,
+            "risk": 0.0125,
+            "entries": 2,
+            "guard": 0,
+            "reserve": 0
+          },
+          "funded": {
+            "engine": "V2",
+            "window": [
+              480,
+              870
+            ],
+            "windowLabel": "08:00–14:30",
+            "geometry": "adaptive",
+            "risk": 0.0075,
+            "entries": 2,
+            "guard": 0,
+            "reserve": 0.02
+          },
+          "calibratedEv": 81.65,
+          "forward": {
+            "sampled": {
+              "ev": -28.83,
+              "cash": 1.17,
+              "extraFee": 0,
+              "payoutCashIfPaid": 101.63,
+              "pass": 0.09133,
+              "payout": 0.0115,
+              "breach": 0.966,
+              "active": 0.034,
+              "profit": 0.0115,
+              "p10": -30,
+              "p90": -30,
+              "fundedStarted": 0.09083,
+              "evalTrades": 7.57,
+              "fundedTrades": 0.62,
+              "firstCashAtLeast250": 0,
+              "inactivityBreach": 0
+            },
+            "actual": {
+              "pass": false,
+              "fundedStarted": false,
+              "evalTrades": 3,
+              "fundedTrades": 0,
+              "cash": 0,
+              "firstCash": 0,
+              "pending": 0,
+              "net": -30,
+              "status": "evaluation breach",
+              "softPauses": 0
+            },
+            "stress": {
+              "ev": -29.73,
+              "cash": 0.27,
+              "extraFee": 0,
+              "payoutCashIfPaid": 61.48,
+              "pass": 0.0645,
+              "payout": 0.00433,
+              "breach": 0.983,
+              "active": 0.017,
+              "profit": 0.00433,
+              "p10": -30,
+              "p90": -30,
+              "fundedStarted": 0.06367,
+              "evalTrades": 6.91,
+              "fundedTrades": 0.4,
+              "firstCashAtLeast250": 0,
+              "inactivityBreach": 0
+            },
+            "ordered": {
+              "ev": -30,
+              "cash": 0,
+              "extraFee": 0,
+              "payoutCashIfPaid": 0,
+              "pass": 0,
+              "payout": 0,
+              "breach": 0.83333,
+              "active": 0.16667,
+              "profit": 0,
+              "p10": -30,
+              "p90": -30,
+              "fundedStarted": 0,
+              "evalTrades": 7.67,
+              "fundedTrades": 0,
+              "firstCashAtLeast250": 0,
+              "inactivityBreach": 0
+            }
+          },
+          "firstTarget": {
+            "sampled": {
+              "ev": -29.96,
+              "cash": 0.04,
+              "extraFee": 0,
+              "payoutCashIfPaid": 262.23,
+              "pass": 0.09133,
+              "payout": 0.00017,
+              "breach": 0.958,
+              "active": 0.04183,
+              "profit": 0.00017,
+              "p10": -30,
+              "p90": -30,
+              "fundedStarted": 0.09083,
+              "evalTrades": 7.57,
+              "fundedTrades": 0.67,
+              "firstCashAtLeast250": 0.00017,
+              "inactivityBreach": 0
+            },
+            "actual": {
+              "pass": false,
+              "fundedStarted": false,
+              "evalTrades": 3,
+              "fundedTrades": 0,
+              "cash": 0,
+              "firstCash": 0,
+              "pending": 0,
+              "net": -30,
+              "status": "evaluation breach",
+              "softPauses": 0
+            }
+          },
+          "fundedOnly": {
+            "sampled": {
+              "ev": 37.57,
+              "cash": 37.57,
+              "extraFee": 0,
+              "payoutCashIfPaid": 83.36,
+              "pass": null,
+              "payout": 0.45067,
+              "breach": 0.99433,
+              "active": 0.00567,
+              "profit": 0.45067,
+              "p10": 0,
+              "p90": 100.61,
+              "fundedStarted": 1,
+              "evalTrades": 0,
+              "fundedTrades": 8.22,
+              "firstCashAtLeast250": 0.00783,
+              "inactivityBreach": 0
+            },
+            "actual": {
+              "pass": null,
+              "fundedStarted": true,
+              "evalTrades": 0,
+              "fundedTrades": 16,
+              "cash": 0,
+              "firstCash": 0,
+              "pending": 0,
+              "net": 0,
+              "status": "funded breach",
+              "softPauses": 0
+            }
+          }
+        },
+        {
+          "evaluation": {
+            "engine": "V2",
+            "window": [
+              480,
+              870
+            ],
+            "windowLabel": "08:00–14:30",
+            "geometry": "multiples",
+            "multiples": 5,
+            "risk": 0.0125,
+            "entries": 2,
+            "guard": 0,
+            "reserve": 0
+          },
+          "funded": {
+            "engine": "G1",
+            "window": [
+              480,
+              660
+            ],
+            "windowLabel": "08:00–11:00",
+            "geometry": "multiples",
+            "multiples": 6,
+            "risk": 0.01,
+            "entries": 3,
+            "guard": 0.65,
+            "dailyPause": true,
+            "reserve": 0
+          },
+          "calibratedEv": 55.69,
+          "forward": {
+            "sampled": {
+              "ev": -25.95,
+              "cash": 4.05,
+              "extraFee": 0,
+              "payoutCashIfPaid": 419.1,
+              "pass": 0.02067,
+              "payout": 0.00967,
+              "breach": 0.9755,
+              "active": 0.0245,
+              "profit": 0.00967,
+              "p10": -30,
+              "p90": -30,
+              "fundedStarted": 0.02033,
+              "evalTrades": 7.08,
+              "fundedTrades": 0.06,
+              "firstCashAtLeast250": 0.00433,
+              "inactivityBreach": 0.01317
+            },
+            "actual": {
+              "pass": false,
+              "fundedStarted": false,
+              "evalTrades": 3,
+              "fundedTrades": 0,
+              "cash": 0,
+              "firstCash": 0,
+              "pending": 0,
+              "net": -30,
+              "status": "evaluation breach",
+              "softPauses": 0
+            },
+            "stress": {
+              "ev": -29.09,
+              "cash": 0.91,
+              "extraFee": 0,
+              "payoutCashIfPaid": 603.42,
+              "pass": 0.00433,
+              "payout": 0.0015,
+              "breach": 0.98767,
+              "active": 0.01233,
+              "profit": 0.0015,
+              "p10": -30,
+              "p90": -30,
+              "fundedStarted": 0.00417,
+              "evalTrades": 6.43,
+              "fundedTrades": 0.01,
+              "firstCashAtLeast250": 0.00117,
+              "inactivityBreach": 0.00083
+            },
+            "ordered": {
+              "ev": -30,
+              "cash": 0,
+              "extraFee": 0,
+              "payoutCashIfPaid": 0,
+              "pass": 0,
+              "payout": 0,
+              "breach": 1,
+              "active": 0,
+              "profit": 0,
+              "p10": -30,
+              "p90": -30,
+              "fundedStarted": 0,
+              "evalTrades": 5.83,
+              "fundedTrades": 0,
+              "firstCashAtLeast250": 0,
+              "inactivityBreach": 0
+            }
+          },
+          "firstTarget": {
+            "sampled": {
+              "ev": -24.9,
+              "cash": 5.1,
+              "extraFee": 0,
+              "payoutCashIfPaid": 651.34,
+              "pass": 0.02067,
+              "payout": 0.00783,
+              "breach": 0.96833,
+              "active": 0.02383,
+              "profit": 0.00783,
+              "p10": -30,
+              "p90": -30,
+              "fundedStarted": 0.02033,
+              "evalTrades": 7.08,
+              "fundedTrades": 0.08,
+              "firstCashAtLeast250": 0.00783,
+              "inactivityBreach": 0.006
+            },
+            "actual": {
+              "pass": false,
+              "fundedStarted": false,
+              "evalTrades": 3,
+              "fundedTrades": 0,
+              "cash": 0,
+              "firstCash": 0,
+              "pending": 0,
+              "net": -30,
+              "status": "evaluation breach",
+              "softPauses": 0
+            }
+          },
+          "fundedOnly": {
+            "sampled": {
+              "ev": 303.3,
+              "cash": 303.3,
+              "extraFee": 0,
+              "payoutCashIfPaid": 512.77,
+              "pass": null,
+              "payout": 0.5915,
+              "breach": 1,
+              "active": 0,
+              "profit": 0.5915,
+              "p10": 0,
+              "p90": 819.37,
+              "fundedStarted": 1,
+              "evalTrades": 0,
+              "fundedTrades": 3.87,
+              "firstCashAtLeast250": 0.45083,
+              "inactivityBreach": 1
+            },
+            "actual": {
+              "pass": null,
+              "fundedStarted": true,
+              "evalTrades": 0,
+              "fundedTrades": 8,
+              "cash": 0,
+              "firstCash": 0,
+              "pending": 0,
+              "net": 0,
+              "status": "funded inactivity breach",
+              "softPauses": 0
+            }
+          }
+        },
+        {
+          "evaluation": {
+            "engine": "G1",
+            "window": [
+              480,
+              660
+            ],
+            "windowLabel": "08:00–11:00",
+            "geometry": "multiples",
+            "multiples": 3,
+            "risk": 0.0125,
+            "entries": 3,
+            "guard": 0.65,
+            "dailyPause": true,
+            "reserve": 0
+          },
+          "funded": {
+            "engine": "G1",
+            "window": [
+              570,
+              690
+            ],
+            "windowLabel": "09:30–11:30",
+            "geometry": "multiples",
+            "multiples": 6,
+            "risk": 0.0125,
+            "entries": 3,
+            "guard": 0.65,
+            "dailyPause": true,
+            "reserve": 0
+          },
+          "calibratedEv": 21.2,
+          "forward": {
+            "sampled": {
+              "ev": 38.06,
+              "cash": 68.06,
+              "extraFee": 0,
+              "payoutCashIfPaid": 838.55,
+              "pass": 0.344,
+              "payout": 0.08117,
+              "breach": 0.33183,
+              "active": 0.66817,
+              "profit": 0.08117,
+              "p10": -30,
+              "p90": -30,
+              "fundedStarted": 0.343,
+              "evalTrades": 7.1,
+              "fundedTrades": 1.05,
+              "firstCashAtLeast250": 0.0745,
+              "inactivityBreach": 0.33183
+            },
+            "actual": {
+              "pass": false,
+              "fundedStarted": false,
+              "evalTrades": 3,
+              "fundedTrades": 0,
+              "cash": 0,
+              "firstCash": 0,
+              "pending": 0,
+              "net": -30,
+              "status": "evaluation open",
+              "softPauses": 0
+            },
+            "stress": {
+              "ev": 0.96,
+              "cash": 30.96,
+              "extraFee": 0,
+              "payoutCashIfPaid": 687.91,
+              "pass": 0.203,
+              "payout": 0.045,
+              "breach": 0.183,
+              "active": 0.817,
+              "profit": 0.045,
+              "p10": -30,
+              "p90": -30,
+              "fundedStarted": 0.20083,
+              "evalTrades": 7.77,
+              "fundedTrades": 0.65,
+              "firstCashAtLeast250": 0.0395,
+              "inactivityBreach": 0.183
+            },
+            "ordered": {
+              "ev": -30,
+              "cash": 0,
+              "extraFee": 0,
+              "payoutCashIfPaid": 0,
+              "pass": 0,
+              "payout": 0,
+              "breach": 0,
+              "active": 1,
+              "profit": 0,
+              "p10": -30,
+              "p90": -30,
+              "fundedStarted": 0,
+              "evalTrades": 7.17,
+              "fundedTrades": 0,
+              "firstCashAtLeast250": 0,
+              "inactivityBreach": 0
+            }
+          },
+          "firstTarget": {
+            "sampled": {
+              "ev": 39.21,
+              "cash": 69.21,
+              "extraFee": 0,
+              "payoutCashIfPaid": 887.25,
+              "pass": 0.344,
+              "payout": 0.078,
+              "breach": 0.25467,
+              "active": 0.66733,
+              "profit": 0.078,
+              "p10": -30,
+              "p90": -30,
+              "fundedStarted": 0.343,
+              "evalTrades": 7.1,
+              "fundedTrades": 1.09,
+              "firstCashAtLeast250": 0.078,
+              "inactivityBreach": 0.25467
+            },
+            "actual": {
+              "pass": false,
+              "fundedStarted": false,
+              "evalTrades": 3,
+              "fundedTrades": 0,
+              "cash": 0,
+              "firstCash": 0,
+              "pending": 0,
+              "net": -30,
+              "status": "evaluation open",
+              "softPauses": 0
+            }
+          },
+          "fundedOnly": {
+            "sampled": {
+              "ev": 258.98,
+              "cash": 258.98,
+              "extraFee": 0,
+              "payoutCashIfPaid": 593.3,
+              "pass": null,
+              "payout": 0.4365,
+              "breach": 1,
+              "active": 0,
+              "profit": 0.4365,
+              "p10": 0,
+              "p90": 925.17,
+              "fundedStarted": 1,
+              "evalTrades": 0,
+              "fundedTrades": 3.55,
+              "firstCashAtLeast250": 0.37467,
+              "inactivityBreach": 1
+            },
+            "actual": {
+              "pass": null,
+              "fundedStarted": true,
+              "evalTrades": 0,
+              "fundedTrades": 3,
+              "cash": 0,
+              "firstCash": 0,
+              "pending": 0,
+              "net": 0,
+              "status": "funded inactivity breach",
+              "softPauses": 0
+            }
+          }
+        }
+      ],
+      "standalone": {
+        "evaluation": [
+          {
+            "policy": {
+              "engine": "G1",
+              "window": [
+                480,
+                660
+              ],
+              "windowLabel": "08:00–11:00",
+              "geometry": "multiples",
+              "multiples": 3,
+              "risk": 0.0125,
+              "entries": 3,
+              "guard": 0.65,
+              "dailyPause": true,
+              "reserve": 0
+            },
+            "calibratedPass": 0.2760416666666667,
+            "calibratedCash": 0
+          },
+          {
+            "policy": {
+              "engine": "V2",
+              "window": [
+                480,
+                870
+              ],
+              "windowLabel": "08:00–14:30",
+              "geometry": "multiples",
+              "multiples": 5,
+              "risk": 0.0125,
+              "entries": 2,
+              "guard": 0,
+              "reserve": 0
+            },
+            "calibratedPass": 0.4739583333333333,
+            "calibratedCash": 0
+          }
+        ],
+        "funded": [
+          {
+            "policy": {
+              "engine": "G1",
+              "window": [
+                570,
+                690
+              ],
+              "windowLabel": "09:30–11:30",
+              "geometry": "multiples",
+              "multiples": 6,
+              "risk": 0.0125,
+              "entries": 3,
+              "guard": 0.65,
+              "dailyPause": true,
+              "reserve": 0
+            },
+            "calibratedPass": 0,
+            "calibratedCash": 269.10885438532523
+          },
+          {
+            "policy": {
+              "engine": "V2",
+              "window": [
+                480,
+                870
+              ],
+              "windowLabel": "08:00–14:30",
+              "geometry": "multiples",
+              "multiples": 6,
+              "risk": 0.0125,
+              "entries": 2,
+              "guard": 0,
+              "reserve": 0.02
+            },
+            "calibratedPass": 0,
+            "calibratedCash": 382.814320012252
+          }
+        ]
+      },
+      "native": [
+        {
+          "engine": "G1",
+          "forward": {
+            "sampled": {
+              "ev": -30,
+              "cash": 0,
+              "extraFee": 0,
+              "payoutCashIfPaid": 0,
+              "pass": 0.00117,
+              "payout": 0,
+              "breach": 0,
+              "active": 1,
+              "profit": 0,
+              "p10": -30,
+              "p90": -30,
+              "fundedStarted": 0.00117,
+              "evalTrades": 28.78,
+              "fundedTrades": 0.01,
+              "firstCashAtLeast250": 0,
+              "inactivityBreach": 0
+            },
+            "actual": {
+              "pass": false,
+              "fundedStarted": false,
+              "evalTrades": 23,
+              "fundedTrades": 0,
+              "cash": 0,
+              "firstCash": 0,
+              "pending": 0,
+              "net": -30,
+              "status": "evaluation open",
+              "softPauses": 0
+            }
+          }
+        },
+        {
+          "engine": "V2",
+          "forward": {
+            "sampled": {
+              "ev": -30,
+              "cash": 0,
+              "extraFee": 0,
+              "payoutCashIfPaid": 0,
+              "pass": 0.00283,
+              "payout": 0,
+              "breach": 0,
+              "active": 1,
+              "profit": 0,
+              "p10": -30,
+              "p90": -30,
+              "fundedStarted": 0.00267,
+              "evalTrades": 22.5,
+              "fundedTrades": 0.02,
+              "firstCashAtLeast250": 0,
+              "inactivityBreach": 0
+            },
+            "actual": {
+              "pass": false,
+              "fundedStarted": false,
+              "evalTrades": 24,
+              "fundedTrades": 0,
+              "cash": 0,
+              "firstCash": 0,
+              "pending": 0,
+              "net": -30,
+              "status": "evaluation open",
+              "softPauses": 0
+            }
+          }
+        }
+      ]
+    },
+    {
+      "firmId": "e8",
+      "id": "e8-pro-10k-10-80",
+      "name": "E8 Markets Perpetuals",
+      "program": "$10K Pro · 10% static · 80% split",
+      "fee": 39,
+      "code": "E8BF",
+      "chosen": {
+        "evaluation": {
+          "engine": "V2",
+          "window": [
+            480,
+            870
+          ],
+          "windowLabel": "08:00–14:30",
+          "geometry": "multiples",
+          "multiples": 6,
+          "risk": 0.015,
+          "entries": 1,
+          "guard": 0.65,
+          "minRiskFraction": 0,
+          "reserve": 0
+        },
+        "funded": {
+          "engine": "V2",
+          "window": [
+            480,
+            870
+          ],
+          "windowLabel": "08:00–14:30",
+          "geometry": "multiples",
+          "multiples": 5,
+          "risk": 0.005,
+          "entries": 2,
+          "guard": 0.65,
+          "minRiskFraction": 0,
+          "reserve": 0
+        },
+        "calibratedEv": 81.12,
+        "forward": {
+          "sampled": {
+            "ev": -37.08,
+            "cash": 1.92,
+            "extraFee": 0,
+            "payoutCashIfPaid": 60.51,
+            "pass": 0.16833,
+            "payout": 0.03167,
+            "breach": 0,
+            "active": 1,
+            "profit": 0.03167,
+            "p10": -39,
+            "p90": -39,
+            "fundedStarted": 0.16783,
+            "evalTrades": 15.69,
+            "fundedTrades": 2.74,
+            "firstCashAtLeast250": 0,
+            "inactivityBreach": 0
+          },
+          "actual": {
+            "pass": false,
+            "fundedStarted": false,
+            "evalTrades": 17,
+            "fundedTrades": 0,
+            "cash": 0,
+            "firstCash": 0,
+            "pending": 0,
+            "net": -39,
+            "status": "evaluation open",
+            "softPauses": 0
+          },
+          "stress": {
+            "ev": -38.38,
+            "cash": 0.62,
+            "extraFee": 0,
+            "payoutCashIfPaid": 52.82,
+            "pass": 0.12933,
+            "payout": 0.01183,
+            "breach": 0,
+            "active": 1,
+            "profit": 0.01183,
+            "p10": -39,
+            "p90": -39,
+            "fundedStarted": 0.12717,
+            "evalTrades": 16.16,
+            "fundedTrades": 1.89,
+            "firstCashAtLeast250": 0,
+            "inactivityBreach": 0
+          },
+          "ordered": {
+            "ev": -39,
+            "cash": 0,
+            "extraFee": 0,
+            "payoutCashIfPaid": 0,
+            "pass": 0,
+            "payout": 0,
+            "breach": 0,
+            "active": 1,
+            "profit": 0,
+            "p10": -39,
+            "p90": -39,
+            "fundedStarted": 0,
+            "evalTrades": 12.83,
+            "fundedTrades": 0,
+            "firstCashAtLeast250": 0,
+            "inactivityBreach": 0
+          }
+        },
+        "firstTarget": {
+          "sampled": {
+            "ev": -39,
+            "cash": 0,
+            "extraFee": 0,
+            "payoutCashIfPaid": 0,
+            "pass": 0.16833,
+            "payout": 0,
+            "breach": 0,
+            "active": 1,
+            "profit": 0,
+            "p10": -39,
+            "p90": -39,
+            "fundedStarted": 0.16783,
+            "evalTrades": 15.69,
+            "fundedTrades": 2.74,
+            "firstCashAtLeast250": 0,
+            "inactivityBreach": 0
+          },
+          "actual": {
+            "pass": false,
+            "fundedStarted": false,
+            "evalTrades": 17,
+            "fundedTrades": 0,
+            "cash": 0,
+            "firstCash": 0,
+            "pending": 0,
+            "net": -39,
+            "status": "evaluation open",
+            "softPauses": 0
+          }
+        },
+        "fundedOnly": {
+          "sampled": {
+            "ev": 39.55,
+            "cash": 39.55,
+            "extraFee": 0,
+            "payoutCashIfPaid": 62.68,
+            "pass": null,
+            "payout": 0.631,
+            "breach": 0,
+            "active": 1,
+            "profit": 0.631,
+            "p10": 0,
+            "p90": 80,
+            "fundedStarted": 1,
+            "evalTrades": 0,
+            "fundedTrades": 24.38,
+            "firstCashAtLeast250": 0,
+            "inactivityBreach": 0
+          },
+          "actual": {
+            "pass": null,
+            "fundedStarted": true,
+            "evalTrades": 0,
+            "fundedTrades": 24,
+            "cash": 54.52,
+            "firstCash": 54.52,
+            "pending": 0,
+            "net": 54.52,
+            "status": "funded open",
+            "softPauses": 0
+          }
+        }
+      },
+      "matchups": [
+        {
+          "evaluation": {
+            "engine": "V2",
+            "window": [
+              480,
+              870
+            ],
+            "windowLabel": "08:00–14:30",
+            "geometry": "multiples",
+            "multiples": 6,
+            "risk": 0.015,
+            "entries": 1,
+            "guard": 0.65,
+            "minRiskFraction": 0,
+            "reserve": 0
+          },
+          "funded": {
+            "engine": "V2",
+            "window": [
+              480,
+              870
+            ],
+            "windowLabel": "08:00–14:30",
+            "geometry": "multiples",
+            "multiples": 5,
+            "risk": 0.005,
+            "entries": 2,
+            "guard": 0.65,
+            "minRiskFraction": 0,
+            "reserve": 0
+          },
+          "calibratedEv": 81.12,
+          "forward": {
+            "sampled": {
+              "ev": -37.08,
+              "cash": 1.92,
+              "extraFee": 0,
+              "payoutCashIfPaid": 60.51,
+              "pass": 0.16833,
+              "payout": 0.03167,
+              "breach": 0,
+              "active": 1,
+              "profit": 0.03167,
+              "p10": -39,
+              "p90": -39,
+              "fundedStarted": 0.16783,
+              "evalTrades": 15.69,
+              "fundedTrades": 2.74,
+              "firstCashAtLeast250": 0,
+              "inactivityBreach": 0
+            },
+            "actual": {
+              "pass": false,
+              "fundedStarted": false,
+              "evalTrades": 17,
+              "fundedTrades": 0,
+              "cash": 0,
+              "firstCash": 0,
+              "pending": 0,
+              "net": -39,
+              "status": "evaluation open",
+              "softPauses": 0
+            },
+            "stress": {
+              "ev": -38.38,
+              "cash": 0.62,
+              "extraFee": 0,
+              "payoutCashIfPaid": 52.82,
+              "pass": 0.12933,
+              "payout": 0.01183,
+              "breach": 0,
+              "active": 1,
+              "profit": 0.01183,
+              "p10": -39,
+              "p90": -39,
+              "fundedStarted": 0.12717,
+              "evalTrades": 16.16,
+              "fundedTrades": 1.89,
+              "firstCashAtLeast250": 0,
+              "inactivityBreach": 0
+            },
+            "ordered": {
+              "ev": -39,
+              "cash": 0,
+              "extraFee": 0,
+              "payoutCashIfPaid": 0,
+              "pass": 0,
+              "payout": 0,
+              "breach": 0,
+              "active": 1,
+              "profit": 0,
+              "p10": -39,
+              "p90": -39,
+              "fundedStarted": 0,
+              "evalTrades": 12.83,
+              "fundedTrades": 0,
+              "firstCashAtLeast250": 0,
+              "inactivityBreach": 0
+            }
+          },
+          "firstTarget": {
+            "sampled": {
+              "ev": -39,
+              "cash": 0,
+              "extraFee": 0,
+              "payoutCashIfPaid": 0,
+              "pass": 0.16833,
+              "payout": 0,
+              "breach": 0,
+              "active": 1,
+              "profit": 0,
+              "p10": -39,
+              "p90": -39,
+              "fundedStarted": 0.16783,
+              "evalTrades": 15.69,
+              "fundedTrades": 2.74,
+              "firstCashAtLeast250": 0,
+              "inactivityBreach": 0
+            },
+            "actual": {
+              "pass": false,
+              "fundedStarted": false,
+              "evalTrades": 17,
+              "fundedTrades": 0,
+              "cash": 0,
+              "firstCash": 0,
+              "pending": 0,
+              "net": -39,
+              "status": "evaluation open",
+              "softPauses": 0
+            }
+          },
+          "fundedOnly": {
+            "sampled": {
+              "ev": 39.55,
+              "cash": 39.55,
+              "extraFee": 0,
+              "payoutCashIfPaid": 62.68,
+              "pass": null,
+              "payout": 0.631,
+              "breach": 0,
+              "active": 1,
+              "profit": 0.631,
+              "p10": 0,
+              "p90": 80,
+              "fundedStarted": 1,
+              "evalTrades": 0,
+              "fundedTrades": 24.38,
+              "firstCashAtLeast250": 0,
+              "inactivityBreach": 0
+            },
+            "actual": {
+              "pass": null,
+              "fundedStarted": true,
+              "evalTrades": 0,
+              "fundedTrades": 24,
+              "cash": 54.52,
+              "firstCash": 54.52,
+              "pending": 0,
+              "net": 54.52,
+              "status": "funded open",
+              "softPauses": 0
+            }
+          }
+        },
+        {
+          "evaluation": {
+            "engine": "V2",
+            "window": [
+              480,
+              870
+            ],
+            "windowLabel": "08:00–14:30",
+            "geometry": "multiples",
+            "multiples": 6,
+            "risk": 0.015,
+            "entries": 1,
+            "guard": 0.65,
+            "minRiskFraction": 0,
+            "reserve": 0
+          },
+          "funded": {
+            "engine": "G1",
+            "window": [
+              480,
+              660
+            ],
+            "windowLabel": "08:00–11:00",
+            "geometry": "multiples",
+            "multiples": 1.5,
+            "risk": 0.02,
+            "entries": 1,
+            "guard": 0.65,
+            "minRiskFraction": 0,
+            "reserve": 0
+          },
+          "calibratedEv": 67.92,
+          "forward": {
+            "sampled": {
+              "ev": -31.28,
+              "cash": 7.72,
+              "extraFee": 0,
+              "payoutCashIfPaid": 79.97,
+              "pass": 0.16833,
+              "payout": 0.0965,
+              "breach": 0,
+              "active": 1,
+              "profit": 0.0965,
+              "p10": -39,
+              "p90": -39,
+              "fundedStarted": 0.16783,
+              "evalTrades": 15.69,
+              "fundedTrades": 1.56,
+              "firstCashAtLeast250": 0,
+              "inactivityBreach": 0
+            },
+            "actual": {
+              "pass": false,
+              "fundedStarted": false,
+              "evalTrades": 17,
+              "fundedTrades": 0,
+              "cash": 0,
+              "firstCash": 0,
+              "pending": 0,
+              "net": -39,
+              "status": "evaluation open",
+              "softPauses": 0
+            },
+            "stress": {
+              "ev": -32.7,
+              "cash": 6.3,
+              "extraFee": 0,
+              "payoutCashIfPaid": 73.49,
+              "pass": 0.12933,
+              "payout": 0.08567,
+              "breach": 0,
+              "active": 1,
+              "profit": 0.08567,
+              "p10": -39,
+              "p90": -39,
+              "fundedStarted": 0.12717,
+              "evalTrades": 16.16,
+              "fundedTrades": 1.08,
+              "firstCashAtLeast250": 0,
+              "inactivityBreach": 0
+            },
+            "ordered": {
+              "ev": -39,
+              "cash": 0,
+              "extraFee": 0,
+              "payoutCashIfPaid": 0,
+              "pass": 0,
+              "payout": 0,
+              "breach": 0,
+              "active": 1,
+              "profit": 0,
+              "p10": -39,
+              "p90": -39,
+              "fundedStarted": 0,
+              "evalTrades": 12.83,
+              "fundedTrades": 0,
+              "firstCashAtLeast250": 0,
+              "inactivityBreach": 0
+            }
+          },
+          "firstTarget": {
+            "sampled": {
+              "ev": -38.91,
+              "cash": 0.09,
+              "extraFee": 0,
+              "payoutCashIfPaid": 270,
+              "pass": 0.16833,
+              "payout": 0.00033,
+              "breach": 0,
+              "active": 0.99967,
+              "profit": 0.00033,
+              "p10": -39,
+              "p90": -39,
+              "fundedStarted": 0.16783,
+              "evalTrades": 15.69,
+              "fundedTrades": 1.56,
+              "firstCashAtLeast250": 0.00033,
+              "inactivityBreach": 0
+            },
+            "actual": {
+              "pass": false,
+              "fundedStarted": false,
+              "evalTrades": 17,
+              "fundedTrades": 0,
+              "cash": 0,
+              "firstCash": 0,
+              "pending": 0,
+              "net": -39,
+              "status": "evaluation open",
+              "softPauses": 0
+            }
+          },
+          "fundedOnly": {
+            "sampled": {
+              "ev": 16.17,
+              "cash": 16.17,
+              "extraFee": 0,
+              "payoutCashIfPaid": 77.3,
+              "pass": null,
+              "payout": 0.20917,
+              "breach": 0,
+              "active": 1,
+              "profit": 0.20917,
+              "p10": 0,
+              "p90": 80,
+              "fundedStarted": 1,
+              "evalTrades": 0,
+              "fundedTrades": 17.38,
+              "firstCashAtLeast250": 0,
+              "inactivityBreach": 0
+            },
+            "actual": {
+              "pass": null,
+              "fundedStarted": true,
+              "evalTrades": 0,
+              "fundedTrades": 18,
+              "cash": 0,
+              "firstCash": 0,
+              "pending": 0,
+              "net": 0,
+              "status": "funded open",
+              "softPauses": 0
+            }
+          }
+        },
+        {
+          "evaluation": {
+            "engine": "G1",
+            "window": [
+              480,
+              660
+            ],
+            "windowLabel": "08:00–11:00",
+            "geometry": "multiples",
+            "multiples": 6,
+            "risk": 0.025,
+            "entries": 3,
+            "guard": 0.65,
+            "dailyPause": true,
+            "reserve": 0
+          },
+          "funded": {
+            "engine": "V2",
+            "window": [
+              180,
+              480
+            ],
+            "windowLabel": "03:00–08:00",
+            "geometry": "multiples",
+            "multiples": 1.5,
+            "risk": 0.015,
+            "entries": 1,
+            "guard": 0,
+            "reserve": 0
+          },
+          "calibratedEv": 41.93,
+          "forward": {
+            "sampled": {
+              "ev": -2.98,
+              "cash": 36.02,
+              "extraFee": 0,
+              "payoutCashIfPaid": 74.53,
+              "pass": 0.63517,
+              "payout": 0.48333,
+              "breach": 0.57067,
+              "active": 0.42933,
+              "profit": 0.48333,
+              "p10": -39,
+              "p90": 35.53,
+              "fundedStarted": 0.62717,
+              "evalTrades": 10.6,
+              "fundedTrades": 1.95,
+              "firstCashAtLeast250": 0,
+              "inactivityBreach": 0
+            },
+            "actual": {
+              "pass": false,
+              "fundedStarted": false,
+              "evalTrades": 17,
+              "fundedTrades": 0,
+              "cash": 0,
+              "firstCash": 0,
+              "pending": 0,
+              "net": -39,
+              "status": "evaluation open",
+              "softPauses": 0
+            },
+            "stress": {
+              "ev": -9.07,
+              "cash": 29.93,
+              "extraFee": 0,
+              "payoutCashIfPaid": 65.54,
+              "pass": 0.596,
+              "payout": 0.45667,
+              "breach": 0.53717,
+              "active": 0.46283,
+              "profit": 0.45667,
+              "p10": -39,
+              "p90": 26.54,
+              "fundedStarted": 0.58933,
+              "evalTrades": 10.43,
+              "fundedTrades": 1.8,
+              "firstCashAtLeast250": 0,
+              "inactivityBreach": 0
+            },
+            "ordered": {
+              "ev": -26.58,
+              "cash": 12.42,
+              "extraFee": 0,
+              "payoutCashIfPaid": 74.53,
+              "pass": 0.5,
+              "payout": 0.16667,
+              "breach": 0.16667,
+              "active": 0.83333,
+              "profit": 0.16667,
+              "p10": -39,
+              "p90": -39,
+              "fundedStarted": 0.33333,
+              "evalTrades": 14.17,
+              "fundedTrades": 0.5,
+              "firstCashAtLeast250": 0,
+              "inactivityBreach": 0
+            }
+          },
+          "firstTarget": {
+            "sampled": {
+              "ev": -39,
+              "cash": 0,
+              "extraFee": 0,
+              "payoutCashIfPaid": 0,
+              "pass": 0.63517,
+              "payout": 0,
+              "breach": 0.3775,
+              "active": 0.6225,
+              "profit": 0,
+              "p10": -39,
+              "p90": -39,
+              "fundedStarted": 0.62717,
+              "evalTrades": 10.6,
+              "fundedTrades": 5.42,
+              "firstCashAtLeast250": 0,
+              "inactivityBreach": 0
+            },
+            "actual": {
+              "pass": false,
+              "fundedStarted": false,
+              "evalTrades": 17,
+              "fundedTrades": 0,
+              "cash": 0,
+              "firstCash": 0,
+              "pending": 0,
+              "net": -39,
+              "status": "evaluation open",
+              "softPauses": 0
+            }
+          },
+          "fundedOnly": {
+            "sampled": {
+              "ev": 0,
+              "cash": 0,
+              "extraFee": 0,
+              "payoutCashIfPaid": 0,
+              "pass": null,
+              "payout": 0,
+              "breach": 1,
+              "active": 0,
+              "profit": 0,
+              "p10": 0,
+              "p90": 0,
+              "fundedStarted": 1,
+              "evalTrades": 0,
+              "fundedTrades": 8.24,
+              "firstCashAtLeast250": 0,
+              "inactivityBreach": 0
+            },
+            "actual": {
+              "pass": null,
+              "fundedStarted": true,
+              "evalTrades": 0,
+              "fundedTrades": 7,
+              "cash": 0,
+              "firstCash": 0,
+              "pending": 0,
+              "net": 0,
+              "status": "funded breach",
+              "softPauses": 0
+            }
+          }
+        },
+        {
+          "evaluation": {
+            "engine": "G1",
+            "window": [
+              480,
+              660
+            ],
+            "windowLabel": "08:00–11:00",
+            "geometry": "multiples",
+            "multiples": 6,
+            "risk": 0.025,
+            "entries": 3,
+            "guard": 0.65,
+            "dailyPause": true,
+            "reserve": 0
+          },
+          "funded": {
+            "engine": "G1",
+            "window": [
+              480,
+              660
+            ],
+            "windowLabel": "08:00–11:00",
+            "geometry": "multiples",
+            "multiples": 1.5,
+            "risk": 0.02,
+            "entries": 1,
+            "guard": 0.65,
+            "minRiskFraction": 0,
+            "reserve": 0
+          },
+          "calibratedEv": 37.79,
+          "forward": {
+            "sampled": {
+              "ev": -31.7,
+              "cash": 7.3,
+              "extraFee": 0,
+              "payoutCashIfPaid": 72.47,
+              "pass": 0.63517,
+              "payout": 0.10067,
+              "breach": 0,
+              "active": 1,
+              "profit": 0.10067,
+              "p10": -39,
+              "p90": 6,
+              "fundedStarted": 0.62717,
+              "evalTrades": 10.6,
+              "fundedTrades": 7.37,
+              "firstCashAtLeast250": 0,
+              "inactivityBreach": 0
+            },
+            "actual": {
+              "pass": false,
+              "fundedStarted": false,
+              "evalTrades": 17,
+              "fundedTrades": 0,
+              "cash": 0,
+              "firstCash": 0,
+              "pending": 0,
+              "net": -39,
+              "status": "evaluation open",
+              "softPauses": 0
+            },
+            "stress": {
+              "ev": -34.22,
+              "cash": 4.78,
+              "extraFee": 0,
+              "payoutCashIfPaid": 78.35,
+              "pass": 0.596,
+              "payout": 0.061,
+              "breach": 0,
+              "active": 1,
+              "profit": 0.061,
+              "p10": -39,
+              "p90": -39,
+              "fundedStarted": 0.58933,
+              "evalTrades": 10.43,
+              "fundedTrades": 7.08,
+              "firstCashAtLeast250": 0,
+              "inactivityBreach": 0
+            },
+            "ordered": {
+              "ev": -39,
+              "cash": 0,
+              "extraFee": 0,
+              "payoutCashIfPaid": 0,
+              "pass": 0.5,
+              "payout": 0,
+              "breach": 0,
+              "active": 1,
+              "profit": 0,
+              "p10": -39,
+              "p90": -39,
+              "fundedStarted": 0.33333,
+              "evalTrades": 14.17,
+              "fundedTrades": 0.83,
+              "firstCashAtLeast250": 0,
+              "inactivityBreach": 0
+            }
+          },
+          "firstTarget": {
+            "sampled": {
+              "ev": -38.92,
+              "cash": 0.08,
+              "extraFee": 0,
+              "payoutCashIfPaid": 250,
+              "pass": 0.63517,
+              "payout": 0.00033,
+              "breach": 0,
+              "active": 0.99967,
+              "profit": 0.00033,
+              "p10": -39,
+              "p90": -39,
+              "fundedStarted": 0.62717,
+              "evalTrades": 10.6,
+              "fundedTrades": 7.37,
+              "firstCashAtLeast250": 0.00033,
+              "inactivityBreach": 0
+            },
+            "actual": {
+              "pass": false,
+              "fundedStarted": false,
+              "evalTrades": 17,
+              "fundedTrades": 0,
+              "cash": 0,
+              "firstCash": 0,
+              "pending": 0,
+              "net": -39,
+              "status": "evaluation open",
+              "softPauses": 0
+            }
+          },
+          "fundedOnly": {
+            "sampled": {
+              "ev": 16.17,
+              "cash": 16.17,
+              "extraFee": 0,
+              "payoutCashIfPaid": 77.3,
+              "pass": null,
+              "payout": 0.20917,
+              "breach": 0,
+              "active": 1,
+              "profit": 0.20917,
+              "p10": 0,
+              "p90": 80,
+              "fundedStarted": 1,
+              "evalTrades": 0,
+              "fundedTrades": 17.38,
+              "firstCashAtLeast250": 0,
+              "inactivityBreach": 0
+            },
+            "actual": {
+              "pass": null,
+              "fundedStarted": true,
+              "evalTrades": 0,
+              "fundedTrades": 18,
+              "cash": 0,
+              "firstCash": 0,
+              "pending": 0,
+              "net": 0,
+              "status": "funded open",
+              "softPauses": 0
+            }
+          }
+        }
+      ],
+      "standalone": {
+        "evaluation": [
+          {
+            "policy": {
+              "engine": "G1",
+              "window": [
+                480,
+                660
+              ],
+              "windowLabel": "08:00–11:00",
+              "geometry": "multiples",
+              "multiples": 6,
+              "risk": 0.025,
+              "entries": 3,
+              "guard": 0.65,
+              "dailyPause": true,
+              "reserve": 0
+            },
+            "calibratedPass": 0.5807291666666666,
+            "calibratedCash": 0
+          },
+          {
+            "policy": {
+              "engine": "V2",
+              "window": [
+                480,
+                870
+              ],
+              "windowLabel": "08:00–14:30",
+              "geometry": "multiples",
+              "multiples": 6,
+              "risk": 0.015,
+              "entries": 1,
+              "guard": 0.65,
+              "minRiskFraction": 0,
+              "reserve": 0
+            },
+            "calibratedPass": 0.84375,
+            "calibratedCash": 0
+          }
+        ],
+        "funded": [
+          {
+            "policy": {
+              "engine": "G1",
+              "window": [
+                570,
+                690
+              ],
+              "windowLabel": "09:30–11:30",
+              "geometry": "multiples",
+              "multiples": 2,
+              "risk": 0.0125,
+              "entries": 1,
+              "guard": 0,
+              "reserve": 0
+            },
+            "calibratedPass": 0,
+            "calibratedCash": 235.60181935628273
+          },
+          {
+            "policy": {
+              "engine": "V2",
+              "window": [
+                180,
+                480
+              ],
+              "windowLabel": "03:00–08:00",
+              "geometry": "multiples",
+              "multiples": 2,
+              "risk": 0.0125,
+              "entries": 1,
+              "guard": 0,
+              "reserve": 0
+            },
+            "calibratedPass": 0,
+            "calibratedCash": 221.98532104492202
+          }
+        ]
+      },
+      "native": [
+        {
+          "engine": "G1",
+          "forward": {
+            "sampled": {
+              "ev": -39,
+              "cash": 0,
+              "extraFee": 0,
+              "payoutCashIfPaid": 0,
+              "pass": 0.00217,
+              "payout": 0,
+              "breach": 0.57633,
+              "active": 0.42367,
+              "profit": 0,
+              "p10": -39,
+              "p90": -39,
+              "fundedStarted": 0.00217,
+              "evalTrades": 13.5,
+              "fundedTrades": 0.01,
+              "firstCashAtLeast250": 0,
+              "inactivityBreach": 0
+            },
+            "actual": {
+              "pass": false,
+              "fundedStarted": false,
+              "evalTrades": 7,
+              "fundedTrades": 0,
+              "cash": 0,
+              "firstCash": 0,
+              "pending": 0,
+              "net": -39,
+              "status": "evaluation breach",
+              "softPauses": 0
+            }
+          }
+        },
+        {
+          "engine": "V2",
+          "forward": {
+            "sampled": {
+              "ev": -39,
+              "cash": 0,
+              "extraFee": 0,
+              "payoutCashIfPaid": 0,
+              "pass": 0.00083,
+              "payout": 0,
+              "breach": 0,
+              "active": 1,
+              "profit": 0,
+              "p10": -39,
+              "p90": -39,
+              "fundedStarted": 0.00083,
+              "evalTrades": 29.61,
+              "fundedTrades": 0,
+              "firstCashAtLeast250": 0,
+              "inactivityBreach": 0
+            },
+            "actual": {
+              "pass": false,
+              "fundedStarted": false,
+              "evalTrades": 30,
+              "fundedTrades": 0,
+              "cash": 0,
+              "firstCash": 0,
+              "pending": 0,
+              "net": -39,
+              "status": "evaluation open",
+              "softPauses": 0
+            }
+          }
+        }
+      ]
+    },
+    {
+      "firmId": "propr",
+      "id": "propr-classic-5000",
+      "name": "Propr",
+      "program": "$5K Classic 1-Step",
+      "fee": 42,
+      "code": "EVALSAVER",
+      "chosen": {
+        "evaluation": {
+          "engine": "V2",
+          "window": [
+            480,
+            870
+          ],
+          "windowLabel": "08:00–14:30",
+          "geometry": "multiples",
+          "multiples": 6,
+          "risk": 0.0125,
+          "entries": 2,
+          "guard": 0,
+          "reserve": 0
+        },
+        "funded": {
+          "engine": "G1",
+          "window": [
+            480,
+            660
+          ],
+          "windowLabel": "08:00–11:00",
+          "geometry": "multiples",
+          "multiples": 6,
+          "risk": 0.0125,
+          "entries": 1,
+          "guard": 0,
+          "reserve": 0
+        },
+        "calibratedEv": 82.07,
+        "forward": {
+          "sampled": {
+            "ev": -36.05,
+            "cash": 5.95,
+            "extraFee": 0,
+            "payoutCashIfPaid": 266.36,
+            "pass": 0.03567,
+            "payout": 0.02233,
+            "breach": 0.76517,
+            "active": 0.23483,
+            "profit": 0.02067,
+            "p10": -42,
+            "p90": -42,
+            "fundedStarted": 0.035,
+            "evalTrades": 17.22,
+            "fundedTrades": 0.22,
+            "firstCashAtLeast250": 0,
+            "inactivityBreach": 0
+          },
+          "actual": {
+            "pass": false,
+            "fundedStarted": false,
+            "evalTrades": 28,
+            "fundedTrades": 0,
+            "cash": 0,
+            "firstCash": 0,
+            "pending": 0,
+            "net": -42,
+            "status": "evaluation breach",
+            "softPauses": 0
+          },
+          "stress": {
+            "ev": -40.85,
+            "cash": 1.15,
+            "extraFee": 0,
+            "payoutCashIfPaid": 208.5,
+            "pass": 0.01067,
+            "payout": 0.0055,
+            "breach": 0.845,
+            "active": 0.155,
+            "profit": 0.00517,
+            "p10": -42,
+            "p90": -42,
+            "fundedStarted": 0.0105,
+            "evalTrades": 15.8,
+            "fundedTrades": 0.05,
+            "firstCashAtLeast250": 0,
+            "inactivityBreach": 0
+          },
+          "ordered": {
+            "ev": -42,
+            "cash": 0,
+            "extraFee": 0,
+            "payoutCashIfPaid": 0,
+            "pass": 0,
+            "payout": 0,
+            "breach": 0.33333,
+            "active": 0.66667,
+            "profit": 0,
+            "p10": -42,
+            "p90": -42,
+            "fundedStarted": 0,
+            "evalTrades": 18.33,
+            "fundedTrades": 0,
+            "firstCashAtLeast250": 0,
+            "inactivityBreach": 0
+          }
+        },
+        "firstTarget": {
+          "sampled": {
+            "ev": -38.92,
+            "cash": 3.08,
+            "extraFee": 0,
+            "payoutCashIfPaid": 342.28,
+            "pass": 0.03567,
+            "payout": 0.009,
+            "breach": 0.7635,
+            "active": 0.2275,
+            "profit": 0.009,
+            "p10": -42,
+            "p90": -42,
+            "fundedStarted": 0.035,
+            "evalTrades": 17.22,
+            "fundedTrades": 0.19,
+            "firstCashAtLeast250": 0.009,
+            "inactivityBreach": 0
+          },
+          "actual": {
+            "pass": false,
+            "fundedStarted": false,
+            "evalTrades": 28,
+            "fundedTrades": 0,
+            "cash": 0,
+            "firstCash": 0,
+            "pending": 0,
+            "net": -42,
+            "status": "evaluation breach",
+            "softPauses": 0
+          }
+        },
+        "fundedOnly": {
+          "sampled": {
+            "ev": 347.47,
+            "cash": 347.47,
+            "extraFee": 0,
+            "payoutCashIfPaid": 413.66,
+            "pass": null,
+            "payout": 0.84,
+            "breach": 0.69983,
+            "active": 0.30017,
+            "profit": 0.84,
+            "p10": 0,
+            "p90": 828.91,
+            "fundedStarted": 1,
+            "evalTrades": 0,
+            "fundedTrades": 12.16,
+            "firstCashAtLeast250": 0,
+            "inactivityBreach": 0
+          },
+          "actual": {
+            "pass": null,
+            "fundedStarted": true,
+            "evalTrades": 0,
+            "fundedTrades": 9,
+            "cash": 127.96,
+            "firstCash": 127.96,
+            "pending": 0,
+            "net": 127.96,
+            "status": "funded breach",
+            "softPauses": 0
+          }
+        }
+      },
+      "matchups": [
+        {
+          "evaluation": {
+            "engine": "V2",
+            "window": [
+              480,
+              870
+            ],
+            "windowLabel": "08:00–14:30",
+            "geometry": "multiples",
+            "multiples": 6,
+            "risk": 0.0125,
+            "entries": 2,
+            "guard": 0,
+            "reserve": 0
+          },
+          "funded": {
+            "engine": "G1",
+            "window": [
+              480,
+              660
+            ],
+            "windowLabel": "08:00–11:00",
+            "geometry": "multiples",
+            "multiples": 6,
+            "risk": 0.0125,
+            "entries": 1,
+            "guard": 0,
+            "reserve": 0
+          },
+          "calibratedEv": 82.07,
+          "forward": {
+            "sampled": {
+              "ev": -36.05,
+              "cash": 5.95,
+              "extraFee": 0,
+              "payoutCashIfPaid": 266.36,
+              "pass": 0.03567,
+              "payout": 0.02233,
+              "breach": 0.76517,
+              "active": 0.23483,
+              "profit": 0.02067,
+              "p10": -42,
+              "p90": -42,
+              "fundedStarted": 0.035,
+              "evalTrades": 17.22,
+              "fundedTrades": 0.22,
+              "firstCashAtLeast250": 0,
+              "inactivityBreach": 0
+            },
+            "actual": {
+              "pass": false,
+              "fundedStarted": false,
+              "evalTrades": 28,
+              "fundedTrades": 0,
+              "cash": 0,
+              "firstCash": 0,
+              "pending": 0,
+              "net": -42,
+              "status": "evaluation breach",
+              "softPauses": 0
+            },
+            "stress": {
+              "ev": -40.85,
+              "cash": 1.15,
+              "extraFee": 0,
+              "payoutCashIfPaid": 208.5,
+              "pass": 0.01067,
+              "payout": 0.0055,
+              "breach": 0.845,
+              "active": 0.155,
+              "profit": 0.00517,
+              "p10": -42,
+              "p90": -42,
+              "fundedStarted": 0.0105,
+              "evalTrades": 15.8,
+              "fundedTrades": 0.05,
+              "firstCashAtLeast250": 0,
+              "inactivityBreach": 0
+            },
+            "ordered": {
+              "ev": -42,
+              "cash": 0,
+              "extraFee": 0,
+              "payoutCashIfPaid": 0,
+              "pass": 0,
+              "payout": 0,
+              "breach": 0.33333,
+              "active": 0.66667,
+              "profit": 0,
+              "p10": -42,
+              "p90": -42,
+              "fundedStarted": 0,
+              "evalTrades": 18.33,
+              "fundedTrades": 0,
+              "firstCashAtLeast250": 0,
+              "inactivityBreach": 0
+            }
+          },
+          "firstTarget": {
+            "sampled": {
+              "ev": -38.92,
+              "cash": 3.08,
+              "extraFee": 0,
+              "payoutCashIfPaid": 342.28,
+              "pass": 0.03567,
+              "payout": 0.009,
+              "breach": 0.7635,
+              "active": 0.2275,
+              "profit": 0.009,
+              "p10": -42,
+              "p90": -42,
+              "fundedStarted": 0.035,
+              "evalTrades": 17.22,
+              "fundedTrades": 0.19,
+              "firstCashAtLeast250": 0.009,
+              "inactivityBreach": 0
+            },
+            "actual": {
+              "pass": false,
+              "fundedStarted": false,
+              "evalTrades": 28,
+              "fundedTrades": 0,
+              "cash": 0,
+              "firstCash": 0,
+              "pending": 0,
+              "net": -42,
+              "status": "evaluation breach",
+              "softPauses": 0
+            }
+          },
+          "fundedOnly": {
+            "sampled": {
+              "ev": 347.47,
+              "cash": 347.47,
+              "extraFee": 0,
+              "payoutCashIfPaid": 413.66,
+              "pass": null,
+              "payout": 0.84,
+              "breach": 0.69983,
+              "active": 0.30017,
+              "profit": 0.84,
+              "p10": 0,
+              "p90": 828.91,
+              "fundedStarted": 1,
+              "evalTrades": 0,
+              "fundedTrades": 12.16,
+              "firstCashAtLeast250": 0,
+              "inactivityBreach": 0
+            },
+            "actual": {
+              "pass": null,
+              "fundedStarted": true,
+              "evalTrades": 0,
+              "fundedTrades": 9,
+              "cash": 127.96,
+              "firstCash": 127.96,
+              "pending": 0,
+              "net": 127.96,
+              "status": "funded breach",
+              "softPauses": 0
+            }
+          }
+        },
+        {
+          "evaluation": {
+            "engine": "V2",
+            "window": [
+              480,
+              870
+            ],
+            "windowLabel": "08:00–14:30",
+            "geometry": "multiples",
+            "multiples": 6,
+            "risk": 0.0125,
+            "entries": 2,
+            "guard": 0,
+            "reserve": 0
+          },
+          "funded": {
+            "engine": "V2",
+            "window": [
+              480,
+              870
+            ],
+            "windowLabel": "08:00–14:30",
+            "geometry": "distances",
+            "risk": 0.0125,
+            "entries": 2,
+            "guard": 0,
+            "reserve": 0
+          },
+          "calibratedEv": 43.28,
+          "forward": {
+            "sampled": {
+              "ev": -41.86,
+              "cash": 0.14,
+              "extraFee": 0,
+              "payoutCashIfPaid": 92.91,
+              "pass": 0.03567,
+              "payout": 0.0015,
+              "breach": 0.78033,
+              "active": 0.21967,
+              "profit": 0.0015,
+              "p10": -42,
+              "p90": -42,
+              "fundedStarted": 0.035,
+              "evalTrades": 17.22,
+              "fundedTrades": 0.23,
+              "firstCashAtLeast250": 0,
+              "inactivityBreach": 0
+            },
+            "actual": {
+              "pass": false,
+              "fundedStarted": false,
+              "evalTrades": 28,
+              "fundedTrades": 0,
+              "cash": 0,
+              "firstCash": 0,
+              "pending": 0,
+              "net": -42,
+              "status": "evaluation breach",
+              "softPauses": 0
+            },
+            "stress": {
+              "ev": -41.98,
+              "cash": 0.02,
+              "extraFee": 0,
+              "payoutCashIfPaid": 130.93,
+              "pass": 0.01067,
+              "payout": 0.00017,
+              "breach": 0.84967,
+              "active": 0.15033,
+              "profit": 0.00017,
+              "p10": -42,
+              "p90": -42,
+              "fundedStarted": 0.0105,
+              "evalTrades": 15.8,
+              "fundedTrades": 0.06,
+              "firstCashAtLeast250": 0,
+              "inactivityBreach": 0
+            },
+            "ordered": {
+              "ev": -42,
+              "cash": 0,
+              "extraFee": 0,
+              "payoutCashIfPaid": 0,
+              "pass": 0,
+              "payout": 0,
+              "breach": 0.33333,
+              "active": 0.66667,
+              "profit": 0,
+              "p10": -42,
+              "p90": -42,
+              "fundedStarted": 0,
+              "evalTrades": 18.33,
+              "fundedTrades": 0,
+              "firstCashAtLeast250": 0,
+              "inactivityBreach": 0
+            }
+          },
+          "firstTarget": {
+            "sampled": {
+              "ev": -42,
+              "cash": 0,
+              "extraFee": 0,
+              "payoutCashIfPaid": 0,
+              "pass": 0.03567,
+              "payout": 0,
+              "breach": 0.78017,
+              "active": 0.21983,
+              "profit": 0,
+              "p10": -42,
+              "p90": -42,
+              "fundedStarted": 0.035,
+              "evalTrades": 17.22,
+              "fundedTrades": 0.23,
+              "firstCashAtLeast250": 0,
+              "inactivityBreach": 0
+            },
+            "actual": {
+              "pass": false,
+              "fundedStarted": false,
+              "evalTrades": 28,
+              "fundedTrades": 0,
+              "cash": 0,
+              "firstCash": 0,
+              "pending": 0,
+              "net": -42,
+              "status": "evaluation breach",
+              "softPauses": 0
+            }
+          },
+          "fundedOnly": {
+            "sampled": {
+              "ev": 46.1,
+              "cash": 46.1,
+              "extraFee": 0,
+              "payoutCashIfPaid": 92.94,
+              "pass": null,
+              "payout": 0.496,
+              "breach": 0.99783,
+              "active": 0.00217,
+              "profit": 0.496,
+              "p10": 0,
+              "p90": 139.11,
+              "fundedStarted": 1,
+              "evalTrades": 0,
+              "fundedTrades": 10.18,
+              "firstCashAtLeast250": 0,
+              "inactivityBreach": 0
+            },
+            "actual": {
+              "pass": null,
+              "fundedStarted": true,
+              "evalTrades": 0,
+              "fundedTrades": 14,
+              "cash": 0,
+              "firstCash": 0,
+              "pending": 0,
+              "net": 0,
+              "status": "funded breach",
+              "softPauses": 0
+            }
+          }
+        },
+        {
+          "evaluation": {
+            "engine": "G1",
+            "window": [
+              480,
+              660
+            ],
+            "windowLabel": "08:00–11:00",
+            "geometry": "multiples",
+            "multiples": 6,
+            "risk": 0.0125,
+            "entries": 3,
+            "guard": 0,
+            "reserve": 0
+          },
+          "funded": {
+            "engine": "V2",
+            "window": [
+              480,
+              870
+            ],
+            "windowLabel": "08:00–14:30",
+            "geometry": "multiples",
+            "multiples": 6,
+            "risk": 0.0125,
+            "entries": 2,
+            "guard": 0,
+            "reserve": 0
+          },
+          "calibratedEv": 11.11,
+          "forward": {
+            "sampled": {
+              "ev": -40.51,
+              "cash": 1.49,
+              "extraFee": 0,
+              "payoutCashIfPaid": 51.93,
+              "pass": 0.18783,
+              "payout": 0.02867,
+              "breach": 0.99933,
+              "active": 0.00067,
+              "profit": 0.01467,
+              "p10": -42,
+              "p90": -42,
+              "fundedStarted": 0.18783,
+              "evalTrades": 4.21,
+              "fundedTrades": 1.33,
+              "firstCashAtLeast250": 0,
+              "inactivityBreach": 0
+            },
+            "actual": {
+              "pass": false,
+              "fundedStarted": false,
+              "evalTrades": 4,
+              "fundedTrades": 0,
+              "cash": 0,
+              "firstCash": 0,
+              "pending": 0,
+              "net": -42,
+              "status": "evaluation breach",
+              "softPauses": 0
+            },
+            "stress": {
+              "ev": -41.19,
+              "cash": 0.81,
+              "extraFee": 0,
+              "payoutCashIfPaid": 55.21,
+              "pass": 0.18783,
+              "payout": 0.01467,
+              "breach": 0.99983,
+              "active": 0.00017,
+              "profit": 0.01033,
+              "p10": -42,
+              "p90": -42,
+              "fundedStarted": 0.18783,
+              "evalTrades": 4.04,
+              "fundedTrades": 1.32,
+              "firstCashAtLeast250": 0,
+              "inactivityBreach": 0
+            },
+            "ordered": {
+              "ev": -42,
+              "cash": 0,
+              "extraFee": 0,
+              "payoutCashIfPaid": 0,
+              "pass": 0,
+              "payout": 0,
+              "breach": 1,
+              "active": 0,
+              "profit": 0,
+              "p10": -42,
+              "p90": -42,
+              "fundedStarted": 0,
+              "evalTrades": 4.67,
+              "fundedTrades": 0,
+              "firstCashAtLeast250": 0,
+              "inactivityBreach": 0
+            }
+          },
+          "firstTarget": {
+            "sampled": {
+              "ev": -41.9,
+              "cash": 0.1,
+              "extraFee": 0,
+              "payoutCashIfPaid": 287.43,
+              "pass": 0.18783,
+              "payout": 0.00033,
+              "breach": 0.99633,
+              "active": 0.00333,
+              "profit": 0.00033,
+              "p10": -42,
+              "p90": -42,
+              "fundedStarted": 0.18783,
+              "evalTrades": 4.21,
+              "fundedTrades": 1.39,
+              "firstCashAtLeast250": 0.00033,
+              "inactivityBreach": 0
+            },
+            "actual": {
+              "pass": false,
+              "fundedStarted": false,
+              "evalTrades": 4,
+              "fundedTrades": 0,
+              "cash": 0,
+              "firstCash": 0,
+              "pending": 0,
+              "net": -42,
+              "status": "evaluation breach",
+              "softPauses": 0
+            }
+          },
+          "fundedOnly": {
+            "sampled": {
+              "ev": 135.25,
+              "cash": 135.25,
+              "extraFee": 0,
+              "payoutCashIfPaid": 179.3,
+              "pass": null,
+              "payout": 0.75433,
+              "breach": 0.9865,
+              "active": 0.0135,
+              "profit": 0.75433,
+              "p10": 0,
+              "p90": 247.55,
+              "fundedStarted": 1,
+              "evalTrades": 0,
+              "fundedTrades": 10.64,
+              "firstCashAtLeast250": 0,
+              "inactivityBreach": 0
+            },
+            "actual": {
+              "pass": null,
+              "fundedStarted": true,
+              "evalTrades": 0,
+              "fundedTrades": 14,
+              "cash": 149.51,
+              "firstCash": 70.68,
+              "pending": 0,
+              "net": 149.51,
+              "status": "funded breach",
+              "softPauses": 0
+            }
+          }
+        },
+        {
+          "evaluation": {
+            "engine": "G1",
+            "window": [
+              480,
+              660
+            ],
+            "windowLabel": "08:00–11:00",
+            "geometry": "multiples",
+            "multiples": 6,
+            "risk": 0.0125,
+            "entries": 3,
+            "guard": 0,
+            "reserve": 0
+          },
+          "funded": {
+            "engine": "G1",
+            "window": [
+              570,
+              690
+            ],
+            "windowLabel": "09:30–11:30",
+            "geometry": "multiples",
+            "multiples": 3,
+            "risk": 0.01,
+            "entries": 3,
+            "guard": 0.65,
+            "dailyPause": true,
+            "reserve": 0
+          },
+          "calibratedEv": -30.62,
+          "forward": {
+            "sampled": {
+              "ev": -21.56,
+              "cash": 20.44,
+              "extraFee": 0,
+              "payoutCashIfPaid": 179,
+              "pass": 0.18783,
+              "payout": 0.11417,
+              "breach": 0.81217,
+              "active": 0.18783,
+              "profit": 0.10433,
+              "p10": -42,
+              "p90": 28.4,
+              "fundedStarted": 0.18783,
+              "evalTrades": 4.21,
+              "fundedTrades": 2.61,
+              "firstCashAtLeast250": 0,
+              "inactivityBreach": 0
+            },
+            "actual": {
+              "pass": false,
+              "fundedStarted": false,
+              "evalTrades": 4,
+              "fundedTrades": 0,
+              "cash": 0,
+              "firstCash": 0,
+              "pending": 0,
+              "net": -42,
+              "status": "evaluation breach",
+              "softPauses": 0
+            },
+            "stress": {
+              "ev": -25.08,
+              "cash": 16.92,
+              "extraFee": 0,
+              "payoutCashIfPaid": 161.13,
+              "pass": 0.18783,
+              "payout": 0.105,
+              "breach": 0.81217,
+              "active": 0.18783,
+              "profit": 0.09917,
+              "p10": -42,
+              "p90": -10.8,
+              "fundedStarted": 0.18783,
+              "evalTrades": 4.04,
+              "fundedTrades": 2.61,
+              "firstCashAtLeast250": 0,
+              "inactivityBreach": 0
+            },
+            "ordered": {
+              "ev": -42,
+              "cash": 0,
+              "extraFee": 0,
+              "payoutCashIfPaid": 0,
+              "pass": 0,
+              "payout": 0,
+              "breach": 1,
+              "active": 0,
+              "profit": 0,
+              "p10": -42,
+              "p90": -42,
+              "fundedStarted": 0,
+              "evalTrades": 4.67,
+              "fundedTrades": 0,
+              "firstCashAtLeast250": 0,
+              "inactivityBreach": 0
+            }
+          },
+          "firstTarget": {
+            "sampled": {
+              "ev": -33.25,
+              "cash": 8.75,
+              "extraFee": 0,
+              "payoutCashIfPaid": 296.59,
+              "pass": 0.18783,
+              "payout": 0.0295,
+              "breach": 0.81217,
+              "active": 0.15833,
+              "profit": 0.0295,
+              "p10": -42,
+              "p90": -42,
+              "fundedStarted": 0.18783,
+              "evalTrades": 4.21,
+              "fundedTrades": 2.55,
+              "firstCashAtLeast250": 0.0295,
+              "inactivityBreach": 0
+            },
+            "actual": {
+              "pass": false,
+              "fundedStarted": false,
+              "evalTrades": 4,
+              "fundedTrades": 0,
+              "cash": 0,
+              "firstCash": 0,
+              "pending": 0,
+              "net": -42,
+              "status": "evaluation breach",
+              "softPauses": 0
+            }
+          },
+          "fundedOnly": {
+            "sampled": {
+              "ev": 91.04,
+              "cash": 91.04,
+              "extraFee": 0,
+              "payoutCashIfPaid": 211.72,
+              "pass": null,
+              "payout": 0.43,
+              "breach": 0,
+              "active": 1,
+              "profit": 0.43,
+              "p10": 0,
+              "p90": 300.61,
+              "fundedStarted": 1,
+              "evalTrades": 0,
+              "fundedTrades": 12.7,
+              "firstCashAtLeast250": 0,
+              "inactivityBreach": 0
+            },
+            "actual": {
+              "pass": null,
+              "fundedStarted": true,
+              "evalTrades": 0,
+              "fundedTrades": 6,
+              "cash": 0,
+              "firstCash": 0,
+              "pending": 0,
+              "net": 0,
+              "status": "funded open",
+              "softPauses": 0
+            }
+          }
+        }
+      ],
+      "standalone": {
+        "evaluation": [
+          {
+            "policy": {
+              "engine": "G1",
+              "window": [
+                480,
+                660
+              ],
+              "windowLabel": "08:00–11:00",
+              "geometry": "multiples",
+              "multiples": 4,
+              "risk": 0.0125,
+              "entries": 1,
+              "guard": 0.65,
+              "minRiskFraction": 0,
+              "reserve": 0
+            },
+            "calibratedPass": 0.4479166666666667,
+            "calibratedCash": 0
+          },
+          {
+            "policy": {
+              "engine": "V2",
+              "window": [
+                480,
+                870
+              ],
+              "windowLabel": "08:00–14:30",
+              "geometry": "multiples",
+              "multiples": 6,
+              "risk": 0.0125,
+              "entries": 2,
+              "guard": 0,
+              "reserve": 0
+            },
+            "calibratedPass": 0.5729166666666666,
+            "calibratedCash": 0
+          }
+        ],
+        "funded": [
+          {
+            "policy": {
+              "engine": "G1",
+              "window": [
+                480,
+                660
+              ],
+              "windowLabel": "08:00–11:00",
+              "geometry": "multiples",
+              "multiples": 4,
+              "risk": 0.0125,
+              "entries": 1,
+              "guard": 0,
+              "reserve": 0
+            },
+            "calibratedPass": 0,
+            "calibratedCash": 345.72513929135266
+          },
+          {
+            "policy": {
+              "engine": "V2",
+              "window": [
+                480,
+                870
+              ],
+              "windowLabel": "08:00–14:30",
+              "geometry": "multiples",
+              "multiples": 6,
+              "risk": 0.0125,
+              "entries": 2,
+              "guard": 0,
+              "reserve": 0
+            },
+            "calibratedPass": 0,
+            "calibratedCash": 435.47337177655214
+          }
+        ]
+      },
+      "native": [
+        {
+          "engine": "G1",
+          "forward": {
+            "sampled": {
+              "ev": -42,
+              "cash": 0,
+              "extraFee": 0,
+              "payoutCashIfPaid": 0,
+              "pass": 0,
+              "payout": 0,
+              "breach": 0,
+              "active": 1,
+              "profit": 0,
+              "p10": -42,
+              "p90": -42,
+              "fundedStarted": 0,
+              "evalTrades": 30.93,
+              "fundedTrades": 0,
+              "firstCashAtLeast250": 0,
+              "inactivityBreach": 0
+            },
+            "actual": {
+              "pass": false,
+              "fundedStarted": false,
+              "evalTrades": 30,
+              "fundedTrades": 0,
+              "cash": 0,
+              "firstCash": 0,
+              "pending": 0,
+              "net": -42,
+              "status": "evaluation open",
+              "softPauses": 0
+            }
+          }
+        },
+        {
+          "engine": "V2",
+          "forward": {
+            "sampled": {
+              "ev": -42,
+              "cash": 0,
+              "extraFee": 0,
+              "payoutCashIfPaid": 0,
+              "pass": 0,
+              "payout": 0,
+              "breach": 0.922,
+              "active": 0.078,
+              "profit": 0,
+              "p10": -42,
+              "p90": -42,
+              "fundedStarted": 0,
+              "evalTrades": 14.24,
+              "fundedTrades": 0,
+              "firstCashAtLeast250": 0,
+              "inactivityBreach": 0
+            },
+            "actual": {
+              "pass": false,
+              "fundedStarted": false,
+              "evalTrades": 15,
+              "fundedTrades": 0,
+              "cash": 0,
+              "firstCash": 0,
+              "pending": 0,
+              "net": -42,
+              "status": "evaluation breach",
+              "softPauses": 0
+            }
+          }
+        }
+      ]
+    },
+    {
+      "firmId": "vest",
+      "id": "vest-instant-500",
+      "name": "Vest",
+      "program": "Instant · $500 · 2% max drawdown · 95% split",
+      "fee": 9.5,
+      "code": "LAB",
+      "chosen": {
+        "evaluation": null,
+        "funded": {
+          "engine": "V2",
+          "window": [
+            480,
+            870
+          ],
+          "windowLabel": "08:00–14:30",
+          "geometry": "multiples",
+          "multiples": 6,
+          "risk": 0.005,
+          "entries": 1,
+          "guard": 0,
+          "reserve": 0
+        },
+        "calibratedEv": 28.6,
+        "forward": {
+          "sampled": {
+            "ev": -2.6,
+            "cash": 6.9,
+            "extraFee": 0,
+            "payoutCashIfPaid": 13.51,
+            "pass": null,
+            "payout": 0.511,
+            "breach": 0.99217,
+            "active": 0.00783,
+            "profit": 0.47417,
+            "p10": -9.5,
+            "p90": 8.61,
+            "fundedStarted": 1,
+            "evalTrades": 0,
+            "fundedTrades": 6.46,
+            "firstCashAtLeast250": 0,
+            "inactivityBreach": 0
+          },
+          "actual": {
+            "pass": null,
+            "fundedStarted": true,
+            "evalTrades": 0,
+            "fundedTrades": 7,
+            "cash": 10.08,
+            "firstCash": 10.08,
+            "pending": 0,
+            "net": 0.58,
+            "status": "funded breach",
+            "softPauses": 0
+          },
+          "stress": {
+            "ev": -2.97,
+            "cash": 6.53,
+            "extraFee": 0,
+            "payoutCashIfPaid": 12.77,
+            "pass": null,
+            "payout": 0.511,
+            "breach": 0.99467,
+            "active": 0.00533,
+            "profit": 0.47417,
+            "p10": -9.5,
+            "p90": 7.58,
+            "fundedStarted": 1,
+            "evalTrades": 0,
+            "fundedTrades": 5.74,
+            "firstCashAtLeast250": 0,
+            "inactivityBreach": 0
+          },
+          "ordered": {
+            "ev": -4.08,
+            "cash": 5.42,
+            "extraFee": 0,
+            "payoutCashIfPaid": 10.85,
+            "pass": null,
+            "payout": 0.5,
+            "breach": 1,
+            "active": 0,
+            "profit": 0.5,
+            "p10": -9.5,
+            "p90": 0.58,
+            "fundedStarted": 1,
+            "evalTrades": 0,
+            "fundedTrades": 5.83,
+            "firstCashAtLeast250": 0,
+            "inactivityBreach": 0
+          }
+        },
+        "firstTarget": {
+          "sampled": {
+            "ev": -9.5,
+            "cash": 0,
+            "extraFee": 0,
+            "payoutCashIfPaid": 0,
+            "pass": null,
+            "payout": 0,
+            "breach": 0.7295,
+            "active": 0.2705,
+            "profit": 0,
+            "p10": -9.5,
+            "p90": -9.5,
+            "fundedStarted": 1,
+            "evalTrades": 0,
+            "fundedTrades": 9.97,
+            "firstCashAtLeast250": 0,
+            "inactivityBreach": 0
+          },
+          "actual": {
+            "pass": null,
+            "fundedStarted": true,
+            "evalTrades": 0,
+            "fundedTrades": 11,
+            "cash": 0,
+            "firstCash": 0,
+            "pending": 0,
+            "net": -9.5,
+            "status": "funded breach",
+            "softPauses": 0
+          }
+        },
+        "fundedOnly": {
+          "sampled": {
+            "ev": 6.9,
+            "cash": 6.9,
+            "extraFee": 0,
+            "payoutCashIfPaid": 13.51,
+            "pass": null,
+            "payout": 0.511,
+            "breach": 0.99217,
+            "active": 0.00783,
+            "profit": 0.511,
+            "p10": 0,
+            "p90": 18.11,
+            "fundedStarted": 1,
+            "evalTrades": 0,
+            "fundedTrades": 6.46,
+            "firstCashAtLeast250": 0,
+            "inactivityBreach": 0
+          },
+          "actual": {
+            "pass": null,
+            "fundedStarted": true,
+            "evalTrades": 0,
+            "fundedTrades": 7,
+            "cash": 10.08,
+            "firstCash": 10.08,
+            "pending": 0,
+            "net": 10.08,
+            "status": "funded breach",
+            "softPauses": 0
+          }
+        },
+        "matched": {
+          "venue": {
+            "sampled": {
+              "ev": -9.5,
+              "cash": 0,
+              "extraFee": 0,
+              "payoutCashIfPaid": 0,
+              "pass": null,
+              "payout": 0,
+              "breach": 1,
+              "active": 0,
+              "profit": 0,
+              "p10": -9.5,
+              "p90": -9.5,
+              "fundedStarted": 1,
+              "evalTrades": 0,
+              "fundedTrades": 5,
+              "firstCashAtLeast250": 0,
+              "inactivityBreach": 0
+            },
+            "actual": {
+              "pass": null,
+              "fundedStarted": true,
+              "evalTrades": 0,
+              "fundedTrades": 5,
+              "cash": 0,
+              "firstCash": 0,
+              "pending": 0,
+              "net": -9.5,
+              "status": "funded breach",
+              "softPauses": 0
+            }
+          },
+          "cme": {
+            "sampled": {
+              "ev": -0.15,
+              "cash": 9.35,
+              "extraFee": 0,
+              "payoutCashIfPaid": 12.46,
+              "pass": null,
+              "payout": 0.7505,
+              "breach": 0.74817,
+              "active": 0.25183,
+              "profit": 0.7505,
+              "p10": -9.5,
+              "p90": 5.96,
+              "fundedStarted": 1,
+              "evalTrades": 0,
+              "fundedTrades": 6.25,
+              "firstCashAtLeast250": 0,
+              "inactivityBreach": 0
+            },
+            "actual": {
+              "pass": null,
+              "fundedStarted": true,
+              "evalTrades": 0,
+              "fundedTrades": 7,
+              "cash": 10.08,
+              "firstCash": 10.08,
+              "pending": 0,
+              "net": 0.58,
+              "status": "funded breach",
+              "softPauses": 0
+            }
+          }
+        }
+      },
+      "matchups": [
+        {
+          "evaluation": null,
+          "funded": {
+            "engine": "V2",
+            "window": [
+              480,
+              870
+            ],
+            "windowLabel": "08:00–14:30",
+            "geometry": "multiples",
+            "multiples": 6,
+            "risk": 0.005,
+            "entries": 1,
+            "guard": 0,
+            "reserve": 0
+          },
+          "calibratedEv": 28.6,
+          "forward": {
+            "sampled": {
+              "ev": -2.6,
+              "cash": 6.9,
+              "extraFee": 0,
+              "payoutCashIfPaid": 13.51,
+              "pass": null,
+              "payout": 0.511,
+              "breach": 0.99217,
+              "active": 0.00783,
+              "profit": 0.47417,
+              "p10": -9.5,
+              "p90": 8.61,
+              "fundedStarted": 1,
+              "evalTrades": 0,
+              "fundedTrades": 6.46,
+              "firstCashAtLeast250": 0,
+              "inactivityBreach": 0
+            },
+            "actual": {
+              "pass": null,
+              "fundedStarted": true,
+              "evalTrades": 0,
+              "fundedTrades": 7,
+              "cash": 10.08,
+              "firstCash": 10.08,
+              "pending": 0,
+              "net": 0.58,
+              "status": "funded breach",
+              "softPauses": 0
+            },
+            "stress": {
+              "ev": -2.97,
+              "cash": 6.53,
+              "extraFee": 0,
+              "payoutCashIfPaid": 12.77,
+              "pass": null,
+              "payout": 0.511,
+              "breach": 0.99467,
+              "active": 0.00533,
+              "profit": 0.47417,
+              "p10": -9.5,
+              "p90": 7.58,
+              "fundedStarted": 1,
+              "evalTrades": 0,
+              "fundedTrades": 5.74,
+              "firstCashAtLeast250": 0,
+              "inactivityBreach": 0
+            },
+            "ordered": {
+              "ev": -4.08,
+              "cash": 5.42,
+              "extraFee": 0,
+              "payoutCashIfPaid": 10.85,
+              "pass": null,
+              "payout": 0.5,
+              "breach": 1,
+              "active": 0,
+              "profit": 0.5,
+              "p10": -9.5,
+              "p90": 0.58,
+              "fundedStarted": 1,
+              "evalTrades": 0,
+              "fundedTrades": 5.83,
+              "firstCashAtLeast250": 0,
+              "inactivityBreach": 0
+            }
+          },
+          "firstTarget": {
+            "sampled": {
+              "ev": -9.5,
+              "cash": 0,
+              "extraFee": 0,
+              "payoutCashIfPaid": 0,
+              "pass": null,
+              "payout": 0,
+              "breach": 0.7295,
+              "active": 0.2705,
+              "profit": 0,
+              "p10": -9.5,
+              "p90": -9.5,
+              "fundedStarted": 1,
+              "evalTrades": 0,
+              "fundedTrades": 9.97,
+              "firstCashAtLeast250": 0,
+              "inactivityBreach": 0
+            },
+            "actual": {
+              "pass": null,
+              "fundedStarted": true,
+              "evalTrades": 0,
+              "fundedTrades": 11,
+              "cash": 0,
+              "firstCash": 0,
+              "pending": 0,
+              "net": -9.5,
+              "status": "funded breach",
+              "softPauses": 0
+            }
+          },
+          "fundedOnly": {
+            "sampled": {
+              "ev": 6.9,
+              "cash": 6.9,
+              "extraFee": 0,
+              "payoutCashIfPaid": 13.51,
+              "pass": null,
+              "payout": 0.511,
+              "breach": 0.99217,
+              "active": 0.00783,
+              "profit": 0.511,
+              "p10": 0,
+              "p90": 18.11,
+              "fundedStarted": 1,
+              "evalTrades": 0,
+              "fundedTrades": 6.46,
+              "firstCashAtLeast250": 0,
+              "inactivityBreach": 0
+            },
+            "actual": {
+              "pass": null,
+              "fundedStarted": true,
+              "evalTrades": 0,
+              "fundedTrades": 7,
+              "cash": 10.08,
+              "firstCash": 10.08,
+              "pending": 0,
+              "net": 10.08,
+              "status": "funded breach",
+              "softPauses": 0
+            }
+          },
+          "matched": {
+            "venue": {
+              "sampled": {
+                "ev": -9.5,
+                "cash": 0,
+                "extraFee": 0,
+                "payoutCashIfPaid": 0,
+                "pass": null,
+                "payout": 0,
+                "breach": 1,
+                "active": 0,
+                "profit": 0,
+                "p10": -9.5,
+                "p90": -9.5,
+                "fundedStarted": 1,
+                "evalTrades": 0,
+                "fundedTrades": 5,
+                "firstCashAtLeast250": 0,
+                "inactivityBreach": 0
+              },
+              "actual": {
+                "pass": null,
+                "fundedStarted": true,
+                "evalTrades": 0,
+                "fundedTrades": 5,
+                "cash": 0,
+                "firstCash": 0,
+                "pending": 0,
+                "net": -9.5,
+                "status": "funded breach",
+                "softPauses": 0
+              }
+            },
+            "cme": {
+              "sampled": {
+                "ev": -0.15,
+                "cash": 9.35,
+                "extraFee": 0,
+                "payoutCashIfPaid": 12.46,
+                "pass": null,
+                "payout": 0.7505,
+                "breach": 0.74817,
+                "active": 0.25183,
+                "profit": 0.7505,
+                "p10": -9.5,
+                "p90": 5.96,
+                "fundedStarted": 1,
+                "evalTrades": 0,
+                "fundedTrades": 6.25,
+                "firstCashAtLeast250": 0,
+                "inactivityBreach": 0
+              },
+              "actual": {
+                "pass": null,
+                "fundedStarted": true,
+                "evalTrades": 0,
+                "fundedTrades": 7,
+                "cash": 10.08,
+                "firstCash": 10.08,
+                "pending": 0,
+                "net": 0.58,
+                "status": "funded breach",
+                "softPauses": 0
+              }
+            }
+          }
+        },
+        {
+          "evaluation": null,
+          "funded": {
+            "engine": "G1",
+            "window": [
+              480,
+              660
+            ],
+            "windowLabel": "08:00–11:00",
+            "geometry": "multiples",
+            "multiples": 6,
+            "risk": 0.0075,
+            "entries": 1,
+            "guard": 0,
+            "reserve": 0
+          },
+          "calibratedEv": 8.88,
+          "forward": {
+            "sampled": {
+              "ev": 8.38,
+              "cash": 17.88,
+              "extraFee": 0,
+              "payoutCashIfPaid": 23.65,
+              "pass": null,
+              "payout": 0.75583,
+              "breach": 0.92633,
+              "active": 0.07367,
+              "profit": 0.64333,
+              "p10": -9.5,
+              "p90": 37.06,
+              "fundedStarted": 1,
+              "evalTrades": 0,
+              "fundedTrades": 8.18,
+              "firstCashAtLeast250": 0,
+              "inactivityBreach": 0
+            },
+            "actual": {
+              "pass": null,
+              "fundedStarted": true,
+              "evalTrades": 0,
+              "fundedTrades": 7,
+              "cash": 8.67,
+              "firstCash": 8.67,
+              "pending": 0,
+              "net": -0.83,
+              "status": "funded breach",
+              "softPauses": 0
+            },
+            "stress": {
+              "ev": 4.82,
+              "cash": 14.32,
+              "extraFee": 0,
+              "payoutCashIfPaid": 20.63,
+              "pass": null,
+              "payout": 0.69417,
+              "breach": 0.97683,
+              "active": 0.02317,
+              "profit": 0.56517,
+              "p10": -9.5,
+              "p90": 27.34,
+              "fundedStarted": 1,
+              "evalTrades": 0,
+              "fundedTrades": 7.03,
+              "firstCashAtLeast250": 0,
+              "inactivityBreach": 0
+            },
+            "ordered": {
+              "ev": -3.9,
+              "cash": 5.6,
+              "extraFee": 0,
+              "payoutCashIfPaid": 11.21,
+              "pass": null,
+              "payout": 0.5,
+              "breach": 1,
+              "active": 0,
+              "profit": 0.33333,
+              "p10": -9.5,
+              "p90": 1.7,
+              "fundedStarted": 1,
+              "evalTrades": 0,
+              "fundedTrades": 5,
+              "firstCashAtLeast250": 0,
+              "inactivityBreach": 0
+            }
+          },
+          "firstTarget": {
+            "sampled": {
+              "ev": -9.5,
+              "cash": 0,
+              "extraFee": 0,
+              "payoutCashIfPaid": 0,
+              "pass": null,
+              "payout": 0,
+              "breach": 0.35217,
+              "active": 0.64783,
+              "profit": 0,
+              "p10": -9.5,
+              "p90": -9.5,
+              "fundedStarted": 1,
+              "evalTrades": 0,
+              "fundedTrades": 13.58,
+              "firstCashAtLeast250": 0,
+              "inactivityBreach": 0
+            },
+            "actual": {
+              "pass": null,
+              "fundedStarted": true,
+              "evalTrades": 0,
+              "fundedTrades": 18,
+              "cash": 0,
+              "firstCash": 0,
+              "pending": 0,
+              "net": -9.5,
+              "status": "funded open",
+              "softPauses": 0
+            }
+          },
+          "fundedOnly": {
+            "sampled": {
+              "ev": 17.88,
+              "cash": 17.88,
+              "extraFee": 0,
+              "payoutCashIfPaid": 23.65,
+              "pass": null,
+              "payout": 0.75583,
+              "breach": 0.92633,
+              "active": 0.07367,
+              "profit": 0.75583,
+              "p10": 0,
+              "p90": 46.56,
+              "fundedStarted": 1,
+              "evalTrades": 0,
+              "fundedTrades": 8.18,
+              "firstCashAtLeast250": 0,
+              "inactivityBreach": 0
+            },
+            "actual": {
+              "pass": null,
+              "fundedStarted": true,
+              "evalTrades": 0,
+              "fundedTrades": 7,
+              "cash": 8.67,
+              "firstCash": 8.67,
+              "pending": 0,
+              "net": 8.67,
+              "status": "funded breach",
+              "softPauses": 0
+            }
+          },
+          "matched": {
+            "venue": {
+              "sampled": {
+                "ev": 0.26,
+                "cash": 9.76,
+                "extraFee": 0,
+                "payoutCashIfPaid": 13.01,
+                "pass": null,
+                "payout": 0.7505,
+                "breach": 0.807,
+                "active": 0.193,
+                "profit": 0.63467,
+                "p10": -9.5,
+                "p90": 7.58,
+                "fundedStarted": 1,
+                "evalTrades": 0,
+                "fundedTrades": 5.75,
+                "firstCashAtLeast250": 0,
+                "inactivityBreach": 0
+              },
+              "actual": {
+                "pass": null,
+                "fundedStarted": true,
+                "evalTrades": 0,
+                "fundedTrades": 7,
+                "cash": 8.67,
+                "firstCash": 8.67,
+                "pending": 0,
+                "net": -0.83,
+                "status": "funded breach",
+                "softPauses": 0
+              }
+            },
+            "cme": {
+              "sampled": {
+                "ev": 0.27,
+                "cash": 9.77,
+                "extraFee": 0,
+                "payoutCashIfPaid": 13.01,
+                "pass": null,
+                "payout": 0.7505,
+                "breach": 0.807,
+                "active": 0.193,
+                "profit": 0.63467,
+                "p10": -9.5,
+                "p90": 7.59,
+                "fundedStarted": 1,
+                "evalTrades": 0,
+                "fundedTrades": 5.75,
+                "firstCashAtLeast250": 0,
+                "inactivityBreach": 0
+              },
+              "actual": {
+                "pass": null,
+                "fundedStarted": true,
+                "evalTrades": 0,
+                "fundedTrades": 7,
+                "cash": 8.67,
+                "firstCash": 8.67,
+                "pending": 0,
+                "net": -0.83,
+                "status": "funded breach",
+                "softPauses": 0
+              }
+            }
+          }
+        }
+      ],
+      "standalone": {
+        "evaluation": [],
+        "funded": [
+          {
+            "policy": {
+              "engine": "G1",
+              "window": [
+                480,
+                660
+              ],
+              "windowLabel": "08:00–11:00",
+              "geometry": "multiples",
+              "multiples": 4,
+              "risk": 0.0075,
+              "entries": 1,
+              "guard": 0,
+              "reserve": 0
+            },
+            "calibratedPass": 0,
+            "calibratedCash": 20.815685675836804
+          },
+          {
+            "policy": {
+              "engine": "V2",
+              "window": [
+                480,
+                870
+              ],
+              "windowLabel": "08:00–14:30",
+              "geometry": "multiples",
+              "multiples": 6,
+              "risk": 0.005,
+              "entries": 1,
+              "guard": 0,
+              "reserve": 0
+            },
+            "calibratedPass": 0,
+            "calibratedCash": 38.09838743099923
+          }
+        ]
+      },
+      "native": [
+        {
+          "engine": "G1",
+          "forward": {
+            "sampled": {
+              "ev": -3.94,
+              "cash": 5.56,
+              "extraFee": 0,
+              "payoutCashIfPaid": 9.6,
+              "pass": null,
+              "payout": 0.57967,
+              "breach": 0,
+              "active": 1,
+              "profit": 0.2185,
+              "p10": -9.5,
+              "p90": 6.6,
+              "fundedStarted": 1,
+              "evalTrades": 0,
+              "fundedTrades": 35.5,
+              "firstCashAtLeast250": 0,
+              "inactivityBreach": 0
+            },
+            "actual": {
+              "pass": null,
+              "fundedStarted": true,
+              "evalTrades": 0,
+              "fundedTrades": 27,
+              "cash": 0,
+              "firstCash": 0,
+              "pending": 0,
+              "net": -9.5,
+              "status": "funded open",
+              "softPauses": 0
+            }
+          }
+        },
+        {
+          "engine": "V2",
+          "forward": {
+            "sampled": {
+              "ev": -5.04,
+              "cash": 4.46,
+              "extraFee": 0,
+              "payoutCashIfPaid": 6.33,
+              "pass": null,
+              "payout": 0.70467,
+              "breach": 0,
+              "active": 1,
+              "profit": 0.05167,
+              "p10": -9.5,
+              "p90": -0.82,
+              "fundedStarted": 1,
+              "evalTrades": 0,
+              "fundedTrades": 22.78,
+              "firstCashAtLeast250": 0,
+              "inactivityBreach": 0
+            },
+            "actual": {
+              "pass": null,
+              "fundedStarted": true,
+              "evalTrades": 0,
+              "fundedTrades": 27,
+              "cash": 4.53,
+              "firstCash": 3.49,
+              "pending": 0,
+              "net": -4.97,
+              "status": "funded open",
+              "softPauses": 0
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

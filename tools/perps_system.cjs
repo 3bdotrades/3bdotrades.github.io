@@ -107,6 +107,15 @@ function tradeView(days, policy, plan, scenario, cache) {
   return view;
 }
 
+function phaseTradeView(days, { evaluation, funded }, plan, scenario, cache) {
+  const stageView = (stage) => stage && tradeView(days, {
+    ...stage,
+    targets: stage.targets === undefined ? undefined : [stage.targets, stage.targets],
+    multiples: stage.multiples === undefined ? undefined : [stage.multiples, stage.multiples],
+  }, plan, scenario, cache);
+  return { evaluation: stageView(evaluation), funded: stageView(funded) };
+}
+
 function sessionCalendar(days) {
   return days.map(({ date }) => Date.parse(date) / 86_400_000);
 }
@@ -195,8 +204,8 @@ function liveTrade(trade, account) {
 }
 
 function replay(view, indices, plan, policy, calendar) {
-  const initialRisk = policy.risk;
-  const reserve = plan.payoutMode === 'all' ? 0 : policy.reserve;
+  const separatePhases = !Array.isArray(view);
+  const reserve = plan.payoutMode === 'all' ? 0 : (separatePhases ? policy.funded.reserve : policy.reserve);
   let phase = 0;
   let balance = 1;
   let peak = 1;
@@ -208,6 +217,7 @@ function replay(view, indices, plan, policy, calendar) {
   let cycleStart = 1;
   let tradingDays = 0;
   let evaluationPassed = !plan.phases.length;
+  let evaluationPassedOn = null;
   let paid = false;
   let evalTrades = 0;
   let fundedTrades = 0;
@@ -278,13 +288,17 @@ function replay(view, indices, plan, policy, calendar) {
     const capApplies = plan.dailyProfitCapStage === 'funded' ? funded : plan.dailyProfitCapStage !== 'evaluation' || !funded;
     const profitCap = capApplies ? plan.dailyProfitCap : Infinity;
     const target = funded ? Infinity : 1 + plan.phases[phase];
-    const risk = initialRisk[funded ? 1 : 0];
+    const stage = funded ? 'funded' : 'evaluation';
+    const activePolicy = separatePhases ? policy[stage] : policy;
+    const activeView = separatePhases ? view[stage] : view;
+    const bracket = funded && !separatePhases ? 1 : 0;
+    const risk = separatePhases ? activePolicy.risk : activePolicy.risk[bracket];
     const leverage = funded ? plan.fundedLeverage : plan.leverage;
     let free = -Infinity;
     let entries = 0;
-    for (const pair of view[indices[day]]) {
-      if (entries >= policy.entries) break;
-      const trade = pair[policy.geometry === 'adaptive' && balance < 1 - EPSILON ? 2 : funded ? 1 : 0];
+    for (const pair of activeView[indices[day]]) {
+      if (entries >= activePolicy.entries) break;
+      const trade = pair[activePolicy.geometry === 'adaptive' && balance < 1 - EPSILON ? 2 : bracket];
       if (trade.fill < free) continue;
       let currentFloor = floor();
       if (plan.extension && !funded && extraCost === 0) {
@@ -302,8 +316,8 @@ function replay(view, indices, plan, policy, calendar) {
           }
         }
       }
-      const availableRisk = policy.guard ? (balance - Math.max(currentFloor, dailyFloor)) * policy.guard : risk;
-      if (availableRisk < risk * (policy.minRiskFraction ?? .25)) break;
+      const availableRisk = activePolicy.guard ? (balance - Math.max(currentFloor, dailyFloor)) * activePolicy.guard : risk;
+      if (availableRisk < risk * (activePolicy.minRiskFraction ?? .25)) break;
       const notional = Math.min(Math.min(balance, 1) * leverage, plan.maxOrder);
       const units = Math.min(risk / trade.loss, availableRisk / trade.loss, notional / trade.price);
       if (units <= EPSILON) break;
@@ -328,7 +342,7 @@ function replay(view, indices, plan, policy, calendar) {
       if (trailing === 'closed') peak = Math.max(peak, balance);
       const dayProfit = balance - startBalance;
       if (!plan.profitCapAtClose && dayProfit >= profitCap - EPSILON) break;
-      if (policy.dailyPause && dayProfit <= -risk + EPSILON) break;
+      if (activePolicy.dailyPause && dayProfit <= -risk + EPSILON) break;
       if (balance >= target && tradingDays + 1 >= plan.minEvalDays
         && withinConsistency(Math.max(bestDay, dayProfit), balance - cycleStart, plan.consistency)) break;
     }
@@ -347,6 +361,7 @@ function replay(view, indices, plan, policy, calendar) {
       if (phase + 1 === plan.phases.length) {
         status = 'passed, awaiting funding';
         evaluationPassed = true;
+        evaluationPassedOn = day;
       } else {
         status = 'phase passed';
       }
@@ -364,7 +379,7 @@ function replay(view, indices, plan, policy, calendar) {
       claimDay = day + plan.payoutWaitDays;
     }
   }
-  return { grossCash, firstCash, pending, extraCost, evaluationPassed, fundedStarted, trades: evalTrades + fundedTrades, evalTrades, fundedTrades, softPauses, status };
+  return { grossCash, firstCash, pending, extraCost, evaluationPassed, evaluationPassedOn, fundedStarted, trades: evalTrades + fundedTrades, evalTrades, fundedTrades, softPauses, status };
 }
 
-module.exports = { STOP, SLIP, BASE, STRESS, markets, tradeView, sessionCalendar, rules, replay, walk, withinConsistency, liveTrade };
+module.exports = { STOP, SLIP, BASE, STRESS, markets, tradeView, phaseTradeView, sessionCalendar, rules, replay, walk, withinConsistency, liveTrade };

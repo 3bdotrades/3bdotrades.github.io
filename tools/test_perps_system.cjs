@@ -1,6 +1,6 @@
 const assert = require('node:assert/strict');
 const test = require('node:test');
-const { liveTrade, replay, rules, walk, withinConsistency } = require('./perps_system.cjs');
+const { BASE, liveTrade, phaseTradeView, replay, rules, walk, withinConsistency } = require('./perps_system.cjs');
 const { catalog, customOffers, fullMetrics, paths, policies, priceOffers } = require('./perps_optimize.cjs');
 
 const policy = { risk: [.01, .01], entries: 3, guard: 0, reserve: 0 };
@@ -131,6 +131,47 @@ test('adaptive bracket uses the recovery target after a realized loss in either 
   assert.equal(result.evaluationPassed, true);
 });
 
+test('separate funded signals, targets and sizing start only after the evaluation passes', () => {
+  function signal(engine, minute, profits) {
+    return { engine, minute, outcomes: Object.fromEntries(Object.entries(profits).map(([target, gross]) => {
+      const stamp = minute * 60_000;
+      const adverse = Math.max(0, -gross);
+      const peakGain = Math.max(0, gross);
+      return [target, { fill: stamp, exit: stamp, price: 100, stopDistance: 25, gross, adverse, peakGain,
+        marks: [[peakGain, adverse, 0]] }];
+    })) };
+  }
+  const tape = [
+    [signal('G1', 500, { r2: 12.625 }), signal('V2', 530, { normal: 200, recovery: 200 })],
+    [signal('G1', 500, { r2: 60 }), signal('V2', 530, { normal: 200, recovery: 200 })],
+    [signal('G1', 500, { r2: -200 }), signal('V2', 530, { normal: -25.25, recovery: -25.25 }),
+      signal('V2', 540, { normal: 200, recovery: 200 })],
+    [signal('V2', 530, { normal: 5, recovery: 75.75 })],
+    [],
+  ].map((signals) => ({ signals }));
+  const phasePolicies = {
+    evaluation: { engine: 'G1', window: [480, 570], geometry: 'multiples', multiples: 2, risk: .02, entries: 3, reserve: .025 },
+    funded: { engine: 'V2', window: [525, 570], geometry: 'adaptive', risk: .01, entries: 1, reserve: .005 },
+  };
+  const plan = offer({ phases: [.05], feeBps: 0, hourlyBps: 0, payoutMode: 'partial' });
+  const view = phaseTradeView(tape, phasePolicies, plan, BASE, new Map());
+  assert.equal(replay(view, [0], rules(plan), phasePolicies).evaluationPassed, false);
+  const passed = replay(view, [0, 1], rules(plan), phasePolicies);
+  assert.equal(passed.evaluationPassedOn, 1);
+  assert.equal(passed.fundedStarted, false);
+  const result = replay(view, [0, 1, 2, 3, 4], rules(plan), phasePolicies);
+  assert.equal(result.evalTrades, 2);
+  assert.equal(result.fundedTrades, 2);
+  assert.ok(Math.abs(result.firstCash - .015) < 1e-9);
+
+  const instant = { ...phasePolicies, evaluation: null };
+  const instantView = phaseTradeView(tape, instant, plan, BASE);
+  const instantResult = replay(instantView, [2, 3, 4], rules({ ...plan, phases: [] }), instant);
+  assert.equal(instantResult.evaluationPassedOn, null);
+  assert.equal(instantResult.evalTrades, 0);
+  assert.ok(Math.abs(instantResult.firstCash - .015) < 1e-9);
+});
+
 test('discount computation keeps add-ons and eligibility plan-specific', () => {
   const priced = priceOffers([
     { id: 'tradeify-50k-3-none-standard', firmId: 'tradeify', fee: 644 },
@@ -239,5 +280,30 @@ test('published optimization ranks every firm and excludes unavailable prices', 
     assert.ok(Math.abs(row.base.ev - (row.base.cash - row.plan.fee)) < .011);
     assert.ok(Math.abs(row.holdout.net - (row.holdout.cash - row.plan.fee)) < .011);
     assert.ok(row.base.pass === null || row.base.pass >= row.base.payout);
+  }
+});
+
+test('the phase report freezes every engine pairing and reconciles its settled cash', () => {
+  const { model, rows } = require('../data/perps-phase-optimization.json');
+  const { model: baselineModel, rows: prior } = require('../data/perps-math-pick-backtest.json');
+  assert.equal(model.selectionEnd < model.forwardStart, true);
+  assert.ok(model.horizon <= model.days);
+  const sameTape = model.forwardStart === baselineModel.forwardStart && model.forwardEnd === baselineModel.forwardEnd;
+  assert.deepEqual(rows.map(({ id }) => id).sort(), [...new Set(prior.map(({ id }) => id))].sort());
+  for (const { id, fee, chosen, matchups, native } of rows) {
+    assert.deepEqual(chosen, matchups[0]);
+    const pairs = matchups.map(({ evaluation, funded }) => `${evaluation?.engine ?? 'Instant'}:${funded.engine}`).sort();
+    assert.deepEqual(pairs, id.startsWith('vest-instant')
+      ? ['Instant:G1', 'Instant:V2'] : ['G1:G1', 'G1:V2', 'V2:G1', 'V2:V2']);
+    for (const { forward, firstTarget } of matchups) {
+      assert.ok(Math.abs(forward.sampled.cash - fee - forward.sampled.ev) < .011);
+      assert.ok(Math.abs(forward.actual.cash - fee - forward.actual.net) < .011);
+      assert.equal(firstTarget.sampled.payout, firstTarget.sampled.firstCashAtLeast250);
+    }
+    for (const { engine, forward } of native) {
+      const baseline = prior.find((row) => row.id === id && row.engine === engine).lifecycle;
+      if (sameTape) assert.deepEqual(forward.actual, baseline.actual);
+      if (sameTape && model.horizon === baselineModel.days) assert.deepEqual(forward.sampled, baseline.sampled);
+    }
   }
 });

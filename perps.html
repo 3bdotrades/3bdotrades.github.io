@@ -93,6 +93,9 @@ td { white-space: nowrap; }
 #program-leaders { margin-top: 12px; }
 #program-details td:nth-child(2) { white-space: normal; }
 #program-details .winner > * { background: var(--raised); }
+#phase-optimization, #math-pick-backtest { scroll-margin: 14px; }
+.phase-settings td:nth-child(2), .phase-settings td:nth-child(3),
+.phase-matchups td:nth-child(3), .phase-matchups td:nth-child(4) { min-width: 11em; white-space: normal; text-align: left; }
 .note { margin-top: 9px; color: var(--muted); }
 .notes { margin: 9px 0 0; padding-left: 18px; color: var(--muted); font-size: .86rem; }
 .notes li + li { margin-top: 5px; }
@@ -123,7 +126,7 @@ td { white-space: nowrap; }
 }
 </style>
 <script src="perps-program-math.js?v=1" defer></script>
-<script src="perps.js?v=7" defer></script>
+<script src="perps.js?v=8" defer></script>
 </head>
 <body>
 <a class="skip" href="#content">Skip to comparison</a>
@@ -181,6 +184,10 @@ td { white-space: nowrap; }
       </div>
       <div class="cards" id="program-leaders"></div>
       <p class="note" id="program-summary" aria-live="polite"></p>
+      <details class="extra panel" id="phase-optimization">
+        <summary>Optimized evaluation and funded combinations</summary>
+        <div id="phase-optimization-body" aria-live="polite"></div>
+      </details>
       <details class="extra panel" id="math-pick-backtest">
         <summary>G1 and V2 backtest of the five default picks</summary>
         <div id="math-pick-backtest-body" aria-live="polite"></div>

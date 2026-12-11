@@ -39,7 +39,7 @@ function frozenPicks() {
   });
 }
 
-function forwardMatched(matched) {
+function forwardMatched(matched, multiples = []) {
   const trim = (sessions) => sessions.filter(({ date }) => date >= FORWARD_FROM);
   const venue = trim(matched.vest);
   const cme = trim(matched.cme);
@@ -47,7 +47,7 @@ function forwardMatched(matched) {
     date, signals.map(([engine, side, stamp, source]) => [engine, side, stamp, source].join(':')).sort(),
   ]);
   assert.deepEqual(identities(venue), identities(cme), 'The Vest venue check needs identical alert intents');
-  return { venue: markets(venue, []), cme: markets(cme, []) };
+  return { venue: markets(venue, [], multiples), cme: markets(cme, [], multiples) };
 }
 
 function actualMetrics(result, plan) {
@@ -150,4 +150,4 @@ if (require.main === module) {
   fs.writeFileSync(output, `${JSON.stringify(data, null, 2)}\n`);
 }
 
-module.exports = { generate };
+module.exports = { generate, frozenPicks, forwardMatched, actualMetrics, sampleMetrics };

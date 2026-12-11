@@ -670,22 +670,113 @@ function renderMathPickBacktest({ model, rows }) {
   }
 }
 
-const backtestPanel = byId('math-pick-backtest');
-let pickReport;
-async function showMathPickBacktest() {
-  if (!backtestPanel.open || pickReport) return;
-  const body = byId('math-pick-backtest-body');
-  body.textContent = 'Loading the frozen backtest…';
-  pickReport = readJson('data/perps-math-pick-backtest.json');
-  try {
-    renderMathPickBacktest(await pickReport);
-  } catch (error) {
-    pickReport = null;
-    body.textContent = 'The backtest failed to load. Reopen this section to try again.';
-    console.error(error);
+function phaseSettings(policy) {
+  if (!policy) return 'Instant funding';
+  const target = policy.multiples ?? policy.multiple;
+  const bracket = {
+    levels: 'posted bracket',
+    distances: 'native distances',
+    adaptive: '4R / 5R recovery',
+  };
+  const settings = [
+    policy.engine,
+    Number.isFinite(target) ? `${quantity(target)}R target` : bracket[policy.geometry],
+    `${percent(policy.risk)} risk`,
+    policy.windowLabel && `${policy.windowLabel} ET`,
+    Number.isFinite(policy.entries) && `max ${quantity(policy.entries)} ${policy.entries === 1 ? 'entry' : 'entries'}`,
+    policy.guard && `${percent(policy.guard)} drawdown guard`,
+    policy.reserve && `${percent(policy.reserve)} payout reserve`,
+    policy.dailyPause && '1R daily pause',
+  ];
+  return settings.filter(Boolean).join(' · ');
+}
+
+function phaseMatchup({ evaluation, funded }) {
+  return `${evaluation?.engine ?? 'Instant'} → ${funded.engine}`;
+}
+
+function renderPhaseOptimization({ model, rows }) {
+  const body = byId('phase-optimization-body');
+  const selectedSettings = comparison('Calibration-selected phase settings', ['Evaluation', 'Funded', 'Checkout'], rows.map(row => [
+    [row.name, row.program].filter(Boolean).join(' · '), phaseSettings(row.chosen.evaluation), phaseSettings(row.chosen.funded),
+    row.code ? `${cash(row.fee)} · ${row.code}` : cash(row.fee),
+  ]));
+  selectedSettings.classList.add('phase-settings');
+  const frozenResults = rows.map(({ name, chosen, native = [] }) => {
+    const { sampled, actual, stress, ordered } = chosen.forward;
+    const nativeEv = ['G1', 'V2'].map(engine => signedCash(native.find(run => run.engine === engine)?.forward.sampled.ev));
+    return [
+      name, phaseMatchup(chosen), signedCash(sampled.ev), cash(sampled.cash), signedCash(actual.net),
+      signedCash(ordered?.ev), percent(sampled.pass), percent(sampled.payout), signedCash(stress?.ev), nativeEv.join(' / '),
+    ];
+  });
+  const matchups = rows.flatMap(({ name, chosen, matchups }) => {
+    const selected = phaseMatchup(chosen);
+    const bestForward = matchups.reduce((best, pairing) => Math.max(best, pairing.forward.sampled.ev), -Infinity);
+    return matchups.map(pairing => {
+      const { sampled, actual } = pairing.forward;
+      const label = phaseMatchup(pairing);
+      const pick = label === selected ? 'Calibration pick'
+        : sampled.ev === bestForward && bestForward > chosen.forward.sampled.ev ? 'Top forward result' : '—';
+      return [
+        `${name} · ${label}`, pick, phaseSettings(pairing.evaluation), phaseSettings(pairing.funded),
+        signedCash(pairing.calibratedEv), signedCash(sampled.ev), signedCash(actual.net), percent(sampled.pass), percent(sampled.payout),
+      ];
+    });
+  });
+  const matchupTable = comparison('All tested engine pairings',
+    ['Selection', 'Evaluation settings', 'Funded settings', 'Calibration EV', 'Sampled net EV', 'Chronological net', 'Eval pass rate', 'Payout rate'], matchups);
+  matchupTable.classList.add('phase-matchups');
+  const payoutGoal = model.firstCash ?? 250;
+  const fundedNotes = rows.map(({ name, chosen }) => {
+    const { sampled, actual } = chosen.fundedOnly;
+    return [name, cash(sampled.cash), percent(sampled.payout), cash(actual.cash), percent(chosen.firstTarget.sampled.payout), signedCash(chosen.firstTarget.sampled.ev)];
+  });
+  body.replaceChildren(
+    element('p', `The same five programs use separate settings for evaluation and funding. Settings were chosen using data through ${dateText(model.selectionEnd)} and frozen before the ${quantity(model.days)} forward sessions from ${dateText(model.forwardStart)} to ${dateText(model.forwardEnd)}.`, 'note'),
+    element('p', 'Training and calibration used reconstructed alerts. The forward test used recorded or matched live alerts.', 'note'),
+    element('p', `The search screened ${quantity(model.standaloneCandidates)} phase settings across the five firms and tested ${quantity(model.pairedCandidates)} combinations of shortlisted settings.`, 'note'),
+    selectedSettings,
+    element('h3', 'Forward results for the calibration picks', 'holdout'),
+    element('p', `Sampled EV averages net cash across ${quantity(model.trials)} forward block resamples. Chronological net uses the original session order. The ${model.orderedHorizon ?? 15}-session mean uses overlapping chronological windows. Net figures count settled cash and deduct the checkout fee.`, 'note'),
+    comparison('Forward results for the calibration picks', ['Eval → Funded', 'Sampled net EV', 'Mean cash paid', 'Chronological net', 'Ordered-window mean EV', 'Eval pass rate', 'Payout rate', 'Cost-stress EV', 'Original G1 / V2 EV'], frozenResults),
+    element('h3', 'All tested engine pairings', 'holdout'),
+    element('p', 'Each pairing was tuned before the forward period. The top forward result was identified after testing on the same period shown.', 'note'),
+    matchupTable,
+    element('h3', 'Funded phase and first-payout checks', 'holdout'),
+    element('p', `Funded-only runs start with a fresh funded account and exclude the fee. The first ${cash(payoutGoal)} columns are full lifecycles that stop after a single settled payout reaches that amount.`, 'note'),
+    comparison('Funded phase and first-payout checks', ['Funded-only mean cash', 'Funded-only payout rate', 'Funded-only chronological cash', `First ${cash(payoutGoal)} rate`, `First ${cash(payoutGoal)} EV`], fundedNotes),
+    element('p', 'The replay uses each program’s daily-loss and payout rules. Fills use one-minute CME Nasdaq futures as a price proxy. Activation and approved payouts are booked at the next observed session.', 'note'),
+  );
+  const vest = rows.find(({ firmId }) => firmId === 'vest')?.chosen.matched;
+  if (vest) {
+    body.append(element('p', `Vest’s frozen funded setup received ${cash(vest.venue.actual.cash)} on Vest prices and ${cash(vest.cme.actual.cash)} on the CME proxy across ${quantity(model.matchedDays)} matched chronological sessions.`, 'note'));
   }
 }
-backtestPanel.addEventListener('toggle', showMathPickBacktest);
+
+function setupMathReport(id, file, render) {
+  const panel = byId(id);
+  const body = byId(`${id}-body`);
+  let pending;
+  panel.addEventListener('toggle', async () => {
+    if (!panel.open || pending) return;
+    body.textContent = 'Loading the backtest…';
+    pending = readJson(file);
+    try {
+      render(await pending);
+    } catch (error) {
+      pending = null;
+      body.textContent = 'The backtest failed to load. Reopen this section to try again.';
+      console.error(error);
+    }
+  });
+  return panel;
+}
+
+const mathReports = {
+  '#phase-optimization': setupMathReport('phase-optimization', 'data/perps-phase-optimization.json', renderPhaseOptimization),
+  '#math-pick-backtest': setupMathReport('math-pick-backtest', 'data/perps-math-pick-backtest.json', renderMathPickBacktest),
+};
 
 const modeTabs = { math: 'math-mode', funded: 'funded-mode', go: 'go-mode' };
 const dataFiles = { math: 'data/perps-programs.json', funded: 'data/perps-funded-geometry.json', go: 'data/perps-optimized.json' };
@@ -702,9 +793,10 @@ let navigation = 0;
 function selectFirm(scroll) {
   if (!view) return;
   const math = visibleMode === 'math';
-  if (math && location.hash === '#math-pick-backtest') {
-    backtestPanel.open = true;
-    if (scroll) backtestPanel.scrollIntoView();
+  const report = mathReports[location.hash];
+  if (math && report) {
+    report.open = true;
+    if (scroll) report.scrollIntoView();
   }
   const selected = view.rows.find(row => `#firm-${row.id}` === location.hash);
   const row = selected || view.rows[0];
