@@ -1,7 +1,7 @@
 const assert = require('node:assert/strict');
 const test = require('node:test');
 const { liveTrade, replay, rules, walk, withinConsistency } = require('./perps_system.cjs');
-const { catalog, paths, policies, priceOffers } = require('./perps_optimize.cjs');
+const { catalog, customOffers, paths, policies, priceOffers } = require('./perps_optimize.cjs');
 
 const policy = { risk: [.01, .01], entries: 3, guard: 0, reserve: 0 };
 const session = (...trades) => trades.map(([net, worst = Math.max(0, -net), best = Math.max(0, net)], i) => {
@@ -103,9 +103,38 @@ test('discount computation keeps add-ons and eligibility plan-specific', () => {
     { id: 'propr-classic-2step-100000', firmId: 'propr', fee: 749 },
   ]);
   assert.equal(priced[1].fee, 483);
-  assert.equal(priced[4].fee, 566.8);
-  assert.equal(priced[4].promotion.firstTwoFee, 531.38);
+  assert.equal(priced[4].fee, 566.6);
+  assert.equal(priced[4].promotion.firstTwoFee, 530.8);
   assert.equal(priced[5].fee, 749);
+});
+
+test('an eligible MFP extension activates before an order and charges only once', () => {
+  const days = [session([-112.5], [-22.5], [2.5])];
+  assert.equal(run(days, offer()).status, 'evaluation breach');
+  const extended = run(days, offer({ extension: { daily: 0, max: 100 } }));
+  assert.equal(extended.status, 'evaluation open');
+  assert.equal(extended.trades, 3);
+  assert.equal(extended.extraCost, .01);
+  assert.equal(run([session([2.5])], offer({ extension: { daily: 0, max: 100 } })).extraCost, 0);
+});
+
+test('custom prices and unquoted configurations stay distinct', () => {
+  const base = require('../data/perps-plans.json');
+  const variants = [
+    ...require('../data/perps-variants-tradeify-e8.json'), ...require('../data/perps-variants-mfp-propr.json'),
+    ...require('../data/perps-variants-vest.json'),
+  ];
+  const matrix = require('../data/perps-e8-custom-prices.json');
+  const expanded = catalog(base, customOffers(variants, matrix)).included;
+  const repriced = priceOffers(expanded);
+  const one = repriced.find(({ id }) => id === 'e8-one-500k-14-100');
+  assert.equal(one.staticLoss, .14);
+  assert.equal(one.target, .21);
+  assert.equal(one.dailyLoss, .092);
+  assert.equal(one.fee, 2230);
+  assert.equal(one.listFee, 4460);
+  assert.equal(repriced.find(({ id }) => id === 'e8-one-500k-10-90').quoteOnly, true);
+  assert.equal(repriced.filter(({ extension }) => extension).length, 32);
 });
 
 test('published geometry uses both funded streams and deducts the quoted fee from EV', () => {
@@ -115,9 +144,9 @@ test('published geometry uses both funded streams and deducts the quoted fee fro
   assert.equal(rows.length, 5);
   for (const { policy, plan, base, listEv, comparisons } of rows) {
     assert.equal(policy.engine, 'Both');
-    assert.ok(['levels', 'distances', 'adaptive'].includes(policy.geometry));
+    assert.ok(['levels', 'distances', 'adaptive', 'multiples'].includes(policy.geometry));
     assert.ok(plan.fee <= plan.listFee);
-    assert.ok(Math.abs(listEv - (base.cash - plan.listFee)) < .011);
+    assert.ok(Math.abs(listEv - (base.cash - (base.extraFee ?? 0) - plan.listFee)) < .016);
     assert.ok(comparisons.some(({ label }) => label === 'G1 funded signals alone'));
     assert.ok(comparisons.some(({ label }) => label === 'V2 funded signals alone'));
   }

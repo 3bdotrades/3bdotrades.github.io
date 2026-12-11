@@ -82,9 +82,9 @@ function scenarioRows(scenarios) {
 }
 
 function renderCards(rows, fundedGeometry) {
-  const maxEv = Math.max(1, ...rows.map(row => Math.abs(row.base.ev)));
-  byId('firms').replaceChildren(...rows.map(({ id, plan, base, stress, baseline }) => {
-    const ev = base.ev;
+  const maxEv = Math.max(1, ...rows.map(row => Math.abs(row.bestObserved?.forwardEv ?? row.base.ev)));
+  byId('firms').replaceChildren(...rows.map(({ id, plan, base, stress, baseline, bestObserved }) => {
+    const ev = bestObserved?.forwardEv ?? base.ev;
     const card = element('article', undefined, 'card');
     const header = element('div');
     const heading = element('h3');
@@ -92,10 +92,10 @@ function renderCards(rows, fundedGeometry) {
     link.href = `#firm-${id}`;
     link.dataset.firm = id;
     heading.append(link);
-    header.append(heading, element('p', `${plan.plan} · ${plan.instrument}`));
+    header.append(heading, element('p', `${bestObserved?.plan ?? plan.plan} · ${plan.instrument}`));
 
     const headline = element('dl', undefined, 'metric');
-    field(headline, 'Forward net EV', signedCash(ev), trend(ev));
+    field(headline, bestObserved ? 'Best observed forward EV' : 'Forward net EV', signedCash(ev), trend(ev));
 
     const bar = element('div', undefined, 'bar');
     const fill = element('span', undefined, trend(ev));
@@ -106,11 +106,16 @@ function renderCards(rows, fundedGeometry) {
     bar.append(fill);
 
     const metrics = element('dl');
-    field(metrics, 'Stress EV', signedCash(stress.ev), trend(stress.ev));
-    field(metrics, fundedGeometry ? 'Fixed bracket EV' : 'Original $5K', signedCash(baseline.ev), trend(baseline.ev));
-    if (fundedGeometry) field(metrics, plan.promotion ? `Est. fee · ${plan.promotion.code}` : 'List fee', cash(plan.fee));
-    field(metrics, 'Payout rate', percent(base.payout));
-    field(metrics, 'Breach rate', percent(base.breach));
+    if (bestObserved) {
+      field(metrics, 'Stress EV', signedCash(bestObserved.stressEv), trend(bestObserved.stressEv));
+      field(metrics, bestObserved.code ? `Est. fee · ${bestObserved.code}` : 'List fee', cash(bestObserved.fee));
+      field(metrics, 'Calibration pick’s forward EV', signedCash(base.ev), trend(base.ev));
+    } else {
+      field(metrics, 'Stress EV', signedCash(stress.ev), trend(stress.ev));
+      field(metrics, fundedGeometry ? 'Fixed bracket EV' : 'Original $5K', signedCash(baseline.ev), trend(baseline.ev));
+      field(metrics, 'Payout rate', percent(base.payout));
+      field(metrics, 'Breach rate', percent(base.breach));
+    }
     card.append(header, headline, bar, metrics);
     return card;
   }));
@@ -125,6 +130,10 @@ function renderRules(plan, policy) {
   if (plan.promotion) {
     fact(facts, 'List price', cash(plan.listFee));
     if (Number.isFinite(plan.promotion.firstTwoFee)) fact(facts, 'Eligible 25% order estimate', cash(plan.promotion.firstTwoFee));
+  }
+  if (plan.extension) {
+    if (plan.extension.daily) fact(facts, 'One-time daily extension', cash(plan.extension.daily));
+    fact(facts, 'One-time max-loss extension', cash(plan.extension.max));
   }
   const phases = plan.phases ?? [plan.target];
   fact(facts, phases.length > 1 ? 'Targets by phase' : 'Evaluation target', phases.length ? phases.map(percent).join(' → ') : 'Instant funding');
@@ -187,7 +196,11 @@ function renderSystem(policy, plan, model) {
   fact(facts, 'Entries per session', quantity(policy.entries));
   const instant = plan.phases?.length === 0;
   const risk = instant ? policy.risk.slice(1) : policy.risk;
-  if (policy.geometry) {
+  if (policy.geometry === 'multiples') {
+    const targets = instant ? policy.multiples.slice(1) : policy.multiples;
+    fact(facts, 'Stop', 'Funded signal stop distance');
+    fact(facts, instant ? 'Funded target' : 'Eval / funded targets', targets.map((multiple) => `${multiple}R`).join(' / '));
+  } else if (policy.geometry) {
     fact(facts, 'Stop and target in both phases', geometryNames[policy.geometry]);
   } else {
     fact(facts, 'Stop', `${quantity(model.stop)} points`);
@@ -196,17 +209,29 @@ function renderSystem(policy, plan, model) {
   }
   fact(facts, instant ? 'Funded risk per entry' : 'Eval / funded risk per entry', risk.map(percent).join(' / '));
   fact(facts, 'Risk cap vs room to breach', policy.guard ? percent(policy.guard) : 'No guard');
+  if (policy.dailyPause) fact(facts, 'Voluntary session stop', 'Pause entries after a closed loss of 1R');
   if (plan.payoutMode !== 'all') fact(facts, 'Payout cushion target', percent(policy.reserve));
   system.append(facts);
   return system;
 }
 
 function renderVariants(row) {
-  const variants = [...(row.variants || [])].sort((left, right) => right.selectionEv - left.selectionEv || left.plan.localeCompare(right.plan));
+  const showForward = Number.isFinite(row.variants?.[0]?.forwardEv);
+  const variants = [...(row.variants || [])].sort((left, right) =>
+    (showForward ? right.forwardEv - left.forwardEv : right.selectionEv - left.selectionEv) || left.plan.localeCompare(right.plan));
   const section = element('details', undefined, 'extra panel variants');
-  section.append(element('summary', `Calibration results for ${quantity(variants.length)} configurations`));
-  section.append(element('p', 'Each row shows that configuration’s best calibration settings. Forward results for the selected build and its comparisons appear above.', 'note'));
-  const { wrapper, body } = tableSection('Configuration results sorted by calibration EV', ['Plan', 'Account size', 'Fee', 'Calibration EV', 'Best settings']);
+  section.append(element('summary', `Results for ${quantity(variants.length)} priced configurations`));
+  section.append(element('p', showForward
+    ? 'Each strategy was frozen before the forward test. The table sorts by observed forward EV. The highlighted build was the selection-window winner.'
+    : 'Each row shows that configuration’s best calibration settings. Forward results for the selected build appear above.', 'note'));
+  const headings = ['Plan', 'Account size', 'Fee', 'Calibration EV', ...(showForward ? ['Forward EV', 'Stress EV'] : []), 'Best settings'];
+  const { wrapper, body } = tableSection('Configuration replay results', headings);
+  const search = element('input');
+  search.type = 'search';
+  search.placeholder = 'Filter plans, sizes or codes';
+  search.setAttribute('aria-label', `Filter ${row.plan.firm} configurations`);
+  section.append(search);
+  const searchable = [];
   for (const variant of variants) {
     const line = body.insertRow();
     const heading = element('th', variant.plan);
@@ -221,8 +246,20 @@ function renderVariants(row) {
     const ev = line.insertCell();
     ev.textContent = signedCash(variant.selectionEv);
     ev.className = trend(variant.selectionEv);
+    if (showForward) {
+      for (const outcome of [variant.forwardEv, variant.stressEv]) {
+        const cell = line.insertCell();
+        cell.textContent = signedCash(outcome);
+        cell.className = trend(outcome);
+      }
+    }
     line.insertCell().textContent = variant.policyLabel;
+    searchable.push([line, line.textContent.toLowerCase()]);
   }
+  search.addEventListener('input', () => {
+    const filter = search.value.trim().toLowerCase();
+    for (const [line, label] of searchable) line.hidden = !label.includes(filter);
+  });
   section.append(wrapper);
   return section;
 }
@@ -233,14 +270,19 @@ function renderDetail(row, model) {
   const heading = element('h2', plan.firm);
   heading.id = 'firm-title';
   heading.tabIndex = -1;
-  header.append(heading, element('p', `${plan.plan} · ${plan.instrument}`));
+  header.append(heading, element('p', `${model.custom ? 'Calibration pick · ' : ''}${plan.plan} · ${plan.instrument}`));
   const deck = element('div', undefined, 'deck');
   deck.append(renderRules(plan, policy));
   const replay = element('div', undefined, 'panel');
   replay.append(element('h3', 'Forward replay comparison'));
   replay.append(comparison('Forward simulated account results', ['Selected build', 'Cost stress', model.fundedGeometry ? 'Fixed funded-signal bracket' : 'Original $5K'], scenarioRows([row.base, row.stress, row.baseline])));
   if (model.fundedGeometry) replay.append(element('p', `Same build at list price ${signedCash(row.listEv)} EV per purchase.`, 'note'));
+  if (row.base.extraFee > 0) replay.append(element('p', `Average conditional extension cost ${cash(row.base.extraFee)} per purchase.`, 'note'));
   replay.append(element('p', `Selected build’s calibration EV ${signedCash(row.selection.ev)} per purchase.`, 'note'));
+  if (row.bestObserved?.id && row.bestObserved.id !== plan.id) {
+    replay.append(element('p', `Best observed across all this firm’s builds: ${row.bestObserved.plan}, ${signedCash(row.bestObserved.forwardEv)} forward EV and ${signedCash(row.bestObserved.stressEv)} with cost stress.`, 'note'));
+    replay.append(element('p', row.bestObserved.policyLabel, 'note'));
+  }
   deck.append(replay);
   const details = byId('firm-details');
   details.replaceChildren(header, renderSystem(policy, plan, model), deck);
@@ -272,14 +314,36 @@ function renderDetail(row, model) {
     if (plan.phases?.length !== 0) fact(facts, 'Evaluation passed', row.holdout.passed ? 'Yes' : 'No');
     fact(facts, 'Trades', quantity(row.holdout.trades));
     fact(facts, 'Cash received', cash(row.holdout.cash));
-    fact(facts, 'Net after entry fee', signedCash(row.holdout.net), trend(row.holdout.net));
+    fact(facts, 'Net after fees', signedCash(row.holdout.net), trend(row.holdout.net));
+    if (row.recent) fact(facts, `Fresh start ${dateText(model.recentStart)} to ${dateText(model.recentEnd)}`, `${signedCash(row.recent.net)} · ${quantity(row.recent.trades)} trades`, trend(row.recent.net));
     holdout.append(facts);
     details.append(holdout);
   }
   if (row.variants?.length) details.append(renderVariants(row));
+  if (row.quotes?.length) {
+    const panel = element('details', undefined, 'extra panel variants');
+    panel.append(element('summary', `${quantity(row.quotes.length)} custom setups awaiting a price`));
+    panel.append(element('p', 'Each row uses its own calibrated strategy. The forward fee ceiling is the largest checkout price the replay would support before EV falls below zero.', 'note'));
+    const { wrapper, body } = tableSection('Setup break-even fees', ['Plan', 'Base fee ceiling', 'Stress fee ceiling', 'Best settings']);
+    for (const quote of row.quotes) {
+      const line = body.insertRow();
+      const title = element('th');
+      title.scope = 'row';
+      const link = element('a', quote.name);
+      link.href = quote.url;
+      title.append(link);
+      line.append(title);
+      line.insertCell().textContent = cash(Math.max(0, quote.maxFee));
+      line.insertCell().textContent = cash(Math.max(0, quote.stressMaxFee));
+      line.insertCell().textContent = quote.policyLabel;
+    }
+    panel.append(wrapper);
+    details.append(panel);
+  }
 }
 
 function renderVest(vest) {
+  byId('tape').hidden = true;
   if (!vest?.base || !vest?.proxy) return;
   byId('tape').hidden = false;
   byId('vest').replaceChildren(
@@ -291,9 +355,10 @@ function renderVest(vest) {
 
 function renderMethods(asOf, model) {
   const snapshot = byId('snapshot');
+  snapshot.replaceChildren();
   fact(snapshot, 'Rules checked', dateText(asOf));
   fact(snapshot, 'Forward alert sample', `${quantity(model.holdoutDays)} sessions · ${quantity(model.holdoutSignals)} signals`);
-  fact(snapshot, 'Configurations screened', quantity(model.variants));
+  fact(snapshot, 'Configurations screened', model.quoteVariants ? `${quantity(model.variants)} priced · ${quantity(model.quoteVariants)} fee ceilings` : quantity(model.variants));
   fact(snapshot, 'Sessions per forward trial', quantity(model.horizon));
   byId('strategy').textContent = model.fundedGeometry
     ? `Both evaluation and funded phases take G1 funded NF and ONF rows and V2 funded-book signals inside the tested daytime entry windows. The optimizer screens ${quantity(model.policies)} combinations across native stop and target prices, native distances from the fill, and V2's adaptive 4R/5R geometry. G1 keeps its native distances in the adaptive model. The fixed control uses a 25-point stop and 38.25/57-point targets on the same funded alerts, entry window, risk and plan. Entries are priced at the first complete minute available after the signal.`
@@ -301,16 +366,20 @@ function renderMethods(asOf, model) {
   byId('calibration').textContent = `The historical screen uses ${dateText(model.trainingStart)} to ${dateText(model.trainingEnd)} (${quantity(model.trainingDays)} sessions). Each firm’s build is selected by net cash EV on the later calibration window, ${dateText(model.selectionStart)} to ${dateText(model.selectionEnd)} (${quantity(model.selectionDays)} sessions). Those builds stay fixed for the forward test on ${dateText(model.holdoutStart)} to ${dateText(model.holdoutEnd)} (${quantity(model.holdoutDays)} sessions, including ${quantity(model.holdoutV2Only)} with V2 alerts only). The forward ranking resamples ${quantity(model.blockSize)}-session blocks from these same observed days into ${quantity(model.trials)} hypothetical paths. The chronological replay runs the tape once in its original order.`;
   byId('stress').textContent = `Net EV is average simulated trader cash settled within the trial minus the purchase fee. Each comparison uses the same forward paths and horizon. Cost stress adds ${quantity(model.stressSlip)} points per completed trade and ${quantity(model.stressFundingBps)} bps/hour of funding cost.`;
   if (model.fundedGeometry) {
-    byId('calibration').append(` The usable forward tape contains ${model.forwardG1} G1 producer records and ${model.forwardV2} V2 logged alerts whose funded book and bracket were recovered from bars available at the alert. The shared period ends Dec 1 with the archived G1 records.`);
+    byId('calibration').append(` The forward tape contains ${model.forwardG1} G1 funded records and ${model.forwardV2} V2 logged alerts matched to funded geometry using available bars.`);
+    if (model.recentDays) byId('calibration').append(` The ${model.recentDays} newer sessions from ${dateText(model.recentStart)} to ${dateText(model.recentEnd)} also have their own chronological check. Later contract-roll days are outside this sample.`);
+    if (model.custom) byId('strategy').append(' The expanded grid also tests independent evaluation and funded reward-to-risk targets, position risk, and a voluntary daily pause.');
     byId('stress').append(` Discount estimates use publicly advertised or affiliate-quoted rates checked ${dateText(asOf)}. Sign-in, plan eligibility and the final checkout total can change the amount.`);
   }
 }
 
 function renderExclusions(excluded, rows) {
+  byId('exclusions').hidden = true;
+  const list = byId('excluded-plans');
+  list.replaceChildren();
   if (!excluded?.length) return;
   byId('exclusions').hidden = false;
   const names = new Map(rows.map(({ id, plan }) => [id, plan.firm]));
-  const list = byId('excluded-plans');
   for (const item of excluded) {
     const line = element('li');
     line.append(element('strong', `${names.get(item.firmId) || item.firmId} · ${item.plan}. `), document.createTextNode(item.exclusion));
@@ -324,51 +393,97 @@ async function readJson(path) {
   return response.json();
 }
 
-async function start() {
-  const old = new URLSearchParams(location.search).get('signals') === 'go';
-  if (old) {
-    byId('funded-mode').removeAttribute('aria-current');
-    byId('go-mode').setAttribute('aria-current', 'page');
-    byId('page-description').textContent = 'Previous comparison using the general G1 and V2 GO stream.';
-  }
-  const results = await readJson(old ? 'data/perps-optimized.json' : 'data/perps-funded-geometry.json');
-  const rows = [...results.rows].sort((left, right) => right.base.ev - left.base.ev || left.plan.firm.localeCompare(right.plan.firm));
-  renderCards(rows, results.model.fundedGeometry);
-  if (rows.every(row => row.stress.ev <= 0)) {
-    byId('ranking-summary').textContent = 'Every selected build had negative EV under the modeled cost stress.';
-  }
-  renderMethods(results.asOf, results.model);
-  renderVest(results.vest);
-  renderExclusions(results.excluded, rows);
+const replayCache = new Map();
+const modeOf = (search) => new URLSearchParams(search).get('signals') === 'go' ? 'go' : 'funded';
+let visibleMode;
+let visibleFirm;
+let view;
+let navigation = 0;
 
-  function selectFirm(scroll) {
-    const selected = rows.find(row => `#firm-${row.id}` === location.hash);
-    const row = selected || rows[0];
+function selectFirm(scroll) {
+  if (!view) return;
+  const selected = view.rows.find(row => `#firm-${row.id}` === location.hash);
+  const row = selected || view.rows[0];
+  if (row.id !== visibleFirm) {
+    visibleFirm = row.id;
     for (const link of byId('firms').querySelectorAll('a')) {
       if (link.dataset.firm === row.id) link.setAttribute('aria-current', 'true');
       else link.removeAttribute('aria-current');
     }
-    renderDetail(row, results.model);
-    if (selected && scroll) {
-      byId('firm-title').focus({ preventScroll: true });
-      byId('firm-details').scrollIntoView();
-    }
+    renderDetail(row, view.model);
   }
-
-  byId('dashboard').hidden = false;
-  byId('status').textContent = '';
-  selectFirm(Boolean(location.hash));
-  window.addEventListener('hashchange', () => selectFirm(true));
-  byId('firms').addEventListener('click', event => {
-    const link = event.target.closest('a');
-    if (link && link.hash === location.hash && !event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey) {
-      event.preventDefault();
-      selectFirm(true);
-    }
-  });
+  if (selected && scroll) {
+    byId('firm-title').focus({ preventScroll: true });
+    byId('firm-details').scrollIntoView();
+  }
 }
 
-start().catch(error => {
-  console.error(error);
-  byId('status').textContent = 'The rules or replay data failed to load. Reload to try again.';
+async function showReplay(scroll = false) {
+  const request = ++navigation;
+  const mode = modeOf(location.search);
+  if (mode === visibleMode) {
+    selectFirm(scroll);
+    return;
+  }
+  try {
+    if (!replayCache.has(mode)) {
+      const file = mode === 'go' ? 'data/perps-optimized.json' : 'data/perps-funded-geometry.json';
+      replayCache.set(mode, readJson(file).catch(error => {
+        replayCache.delete(mode);
+        throw error;
+      }));
+    }
+    const result = await replayCache.get(mode);
+    if (request !== navigation) return;
+    const rank = row => row.bestObserved?.forwardEv ?? row.base.ev;
+    const rows = [...result.rows].sort((a, b) => rank(b) - rank(a) || a.plan.firm.localeCompare(b.plan.firm));
+    view = { ...result, rows };
+    visibleMode = mode;
+    visibleFirm = null;
+    const old = mode === 'go';
+    byId(old ? 'funded-mode' : 'go-mode').removeAttribute('aria-current');
+    byId(old ? 'go-mode' : 'funded-mode').setAttribute('aria-current', 'page');
+    byId('page-description').textContent = old
+      ? 'Previous comparison using the general G1 and V2 GO stream.'
+      : 'Five firms ranked by forward net cash EV from G1 and V2 funded signals.';
+    renderCards(rows, result.model.fundedGeometry);
+    byId('ranking-summary').textContent = rows.every(row => rank(row) <= 0)
+      ? `${result.model.custom ? 'Every priced configuration' : 'Every selected build'} was below break-even. Buying no account yields $0 EV.`
+      : rows.every(row => row.stress.ev <= 0) ? 'Every selected build had negative EV under the modeled cost stress.' : '';
+    renderMethods(result.asOf, result.model);
+    renderVest(result.vest);
+    renderExclusions(result.excluded, rows);
+    byId('dashboard').hidden = false;
+    byId('status').textContent = '';
+    selectFirm(scroll);
+  } catch (error) {
+    if (request !== navigation) return;
+    console.error(error);
+    byId('status').textContent = 'The replay data failed to load. Select a replay to try again.';
+  }
+}
+
+function plainClick(event) {
+  return event.button === 0 && !event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey;
+}
+
+for (const id of ['funded-mode', 'go-mode']) {
+  byId(id).addEventListener('click', event => {
+    if (!plainClick(event)) return;
+    event.preventDefault();
+    const url = new URL(event.currentTarget.href);
+    url.hash = location.hash;
+    if (url.href !== location.href) history.pushState(null, '', url);
+    showReplay();
+  });
+}
+byId('firms').addEventListener('click', event => {
+  const link = event.target.closest('a[data-firm]');
+  if (!link || !plainClick(event)) return;
+  event.preventDefault();
+  if (location.hash !== link.hash) history.pushState(null, '', link.hash);
+  selectFirm(true);
 });
+window.addEventListener('popstate', () => showReplay());
+window.addEventListener('hashchange', () => selectFirm(true));
+showReplay(Boolean(location.hash));

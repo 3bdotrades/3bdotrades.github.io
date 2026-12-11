@@ -39,7 +39,7 @@ function walk(bars, start, side, target, flat, geometry, anchorLevels = false) {
   return null;
 }
 
-function markets(sessions, targets) {
+function markets(sessions, targets, multiples = []) {
   return sessions.map(({ date, signals, bars, flat }) => {
     const byTime = new Map(bars.map(([stamp], index) => [stamp, index]));
     return { date, signals: signals.flatMap(([engine, side, stamp, source, geometry]) => {
@@ -56,6 +56,11 @@ function markets(sessions, targets) {
           outcomes.recovery = walk(bars, start, side, null, flat, { ...geometry, target: 5 * geometry.stop });
         } else {
           outcomes.normal = outcomes.recovery = outcomes.distances;
+        }
+        for (const multiple of multiples) {
+          outcomes[`r${multiple}`] = walk(bars, start, side, null, flat, {
+            ...geometry, target: Math.round(geometry.stop * multiple * 4) / 4,
+          });
         }
       }
       return [{ engine, side, minute, source, outcomes }];
@@ -77,13 +82,17 @@ function execution(trade, plan, scenario) {
 }
 
 function tradeView(days, policy, plan, scenario, cache) {
-  const key = JSON.stringify([policy.engine, policy.window, policy.targets, policy.geometry, plan.feeBps, plan.hourlyBps, plan.firmId === 'tradeify', scenario]);
+  const key = JSON.stringify([policy.engine, policy.window, policy.targets, policy.geometry, policy.multiples, plan.feeBps, plan.hourlyBps, plan.firmId === 'tradeify', scenario]);
   if (cache?.has(key)) return cache.get(key);
   const [from, to] = policy.window;
   const view = days.map(({ signals }) => signals.filter(({ engine, minute }) => (
     (policy.engine === 'Both' || engine === policy.engine) && minute >= from && minute < to
   )).flatMap(({ outcomes }) => {
     if (!policy.geometry) return [policy.targets.map((target) => execution(outcomes[target], plan, scenario))];
+    if (policy.geometry === 'multiples') {
+      const pair = policy.multiples.map((multiple) => outcomes[`r${multiple}`]);
+      return pair.every(Boolean) ? [pair.map((trade) => execution(trade, plan, scenario))] : [];
+    }
     if (policy.geometry === 'adaptive') {
       if (!outcomes.normal || !outcomes.recovery) return [];
       const normal = execution(outcomes.normal, plan, scenario);
@@ -131,6 +140,10 @@ function rules(plan) {
     resetTrailingOnPayout: plan.resetTrailingOnPayout === true,
     minEvalDays: plan.minEvalDays ?? 0,
     minFundedDays: plan.minFundedDays ?? 0,
+    extension: plan.extension && {
+      daily: plan.extension.daily / plan.capital,
+      max: plan.extension.max / plan.capital,
+    },
   };
 }
 
@@ -190,6 +203,8 @@ function replay(view, indices, plan, policy) {
   let trades = 0;
   let status = evaluationPassed ? 'funded open' : 'evaluation open';
   let tradeBreach = false;
+  let extraCost = 0;
+  let maximumExtension = 0;
 
   for (let day = 0; day < indices.length; day++) {
     if (nextPhase) {
@@ -225,11 +240,12 @@ function replay(view, indices, plan, policy) {
     const startBalance = balance;
     const loss = funded ? plan.fundedStaticLoss : plan.staticLoss;
     const dailyLoss = (funded ? plan.fundedDailyLoss : plan.dailyLoss) * (plan.dailyOnBalance ? startBalance : 1);
-    const dailyFloor = dailyLoss && plan.dailyMode !== 'none' ? startBalance - dailyLoss : -Infinity;
+    let dailyFloor = dailyLoss && plan.dailyMode !== 'none' ? startBalance - dailyLoss : -Infinity;
     const trailing = funded ? plan.fundedTrailing : plan.trailing;
     const raised = paid && plan.raiseFloorAfterPayout;
     const strict = raised ? plan.postPayoutFloorStrict : plan.strictFloor;
-    const floor = () => Math.max(1 - loss, trailing ? closeTrailingFloor(peak, loss) : -Infinity, raised ? plan.postPayoutFloor : -Infinity);
+    const floor = () => Math.max(1 - loss - (funded ? 0 : maximumExtension),
+      trailing ? closeTrailingFloor(peak, loss) : -Infinity, raised ? plan.postPayoutFloor : -Infinity);
     if (breached(balance, floor(), strict)) {
       status = funded ? 'funded breach' : 'evaluation breach';
       break;
@@ -244,7 +260,22 @@ function replay(view, indices, plan, policy) {
       if (entries >= policy.entries) break;
       const trade = pair[policy.geometry === 'adaptive' && balance < 1 - EPSILON ? 2 : funded ? 1 : 0];
       if (trade.fill < free) continue;
-      const currentFloor = floor();
+      let currentFloor = floor();
+      if (plan.extension && !funded && extraCost === 0) {
+        const room = balance - Math.max(currentFloor, dailyFloor);
+        const floorGap = Math.abs(dailyFloor - currentFloor);
+        // Purchase assumes payment confirmation while flat, before the next entry.
+        if (room > EPSILON && room <= .01 + EPSILON && floorGap >= .01 - EPSILON) {
+          if (dailyFloor > currentFloor && plan.extension.daily > 0) {
+            dailyFloor -= .01;
+            extraCost = plan.extension.daily;
+          } else if (currentFloor > dailyFloor && plan.extension.max > 0) {
+            maximumExtension = .01;
+            currentFloor = floor();
+            extraCost = plan.extension.max;
+          }
+        }
+      }
       const availableRisk = policy.guard ? (balance - Math.max(currentFloor, dailyFloor)) * policy.guard : risk;
       if (availableRisk < risk * .25) break;
       const notional = Math.min(Math.min(balance, 1) * leverage, plan.maxOrder);
@@ -266,6 +297,7 @@ function replay(view, indices, plan, policy) {
       if (trailing === 'closed') peak = Math.max(peak, balance);
       const dayProfit = balance - startBalance;
       if (dayProfit >= profitCap - EPSILON) break;
+      if (policy.dailyPause && dayProfit <= -risk + EPSILON) break;
       if (balance >= target && tradingDays + 1 >= plan.minEvalDays
         && withinConsistency(Math.max(bestDay, dayProfit), balance - cycleStart, plan.consistency)) break;
     }
@@ -298,7 +330,7 @@ function replay(view, indices, plan, policy) {
       claimDay = day + plan.payoutWaitDays;
     }
   }
-  return { grossCash, evaluationPassed, trades, status };
+  return { grossCash, extraCost, evaluationPassed, trades, status };
 }
 
 module.exports = { STOP, SLIP, BASE, STRESS, markets, tradeView, rules, replay, walk, withinConsistency, liveTrade };

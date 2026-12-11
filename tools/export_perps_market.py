@@ -11,7 +11,7 @@ import sys
 import pandas as pd
 
 
-def funded_entries(source, alert_project, last_day, audit):
+def funded_entries(source, alert_project, last_day, audit, extra_g1_dir=None):
     """Read the funded book directly or recover it as of a logged V2 alert."""
     sys.path.insert(0, str(alert_project.resolve()))
     from trade_alerts import v2
@@ -32,7 +32,11 @@ def funded_entries(source, alert_project, last_day, audit):
             for row in record["signals"]:
                 if row.get("book") == "funded" and row.get("lane") in {"NF", "ONF"}:
                     yield "G1", row, pd.Timestamp(row["bar"]) + pd.Timedelta(minutes=1), "replay"
-    for log in sorted((journal / "g1").glob("signals_*.jsonl")):
+    g1_files = {log.stem: log for log in (journal / "g1").glob("signals_*.jsonl")}
+    if extra_g1_dir:
+        for log in extra_g1_dir.glob("signals_*.jsonl"):
+            g1_files.setdefault(log.stem, log)
+    for log in sorted(g1_files.values(), key=lambda file: file.stem):
         date = log.stem[-8:]
         if not start_live.replace("-", "") <= date <= last_day.replace("-", ""):
             continue
@@ -89,10 +93,10 @@ def funded_entries(source, alert_project, last_day, audit):
             yield "V2", {**row, "day": date}, sent, "live"
 
 
-def funded_signals(source, alert_project, last_day, audit):
+def funded_signals(source, alert_project, last_day, audit, extra_g1_dir):
     signals = defaultdict(list)
     seen = set()
-    for engine, row, available, origin in funded_entries(source, alert_project, last_day, audit):
+    for engine, row, available, origin in funded_entries(source, alert_project, last_day, audit, extra_g1_dir):
         bar = pd.Timestamp(row["bar"])
         known = max(available, bar + pd.Timedelta(minutes=1))
         fill = known.ceil("min")
@@ -124,7 +128,7 @@ def funded_signals(source, alert_project, last_day, audit):
     return signals
 
 
-def export(source_dir, output, last_day, vest_file, funded_project=None):
+def export(source_dir, output, last_day, vest_file, funded_project=None, extra_g1_dir=None):
     sys.path.insert(0, str(source_dir.resolve()))
     import streams15 as source
 
@@ -143,7 +147,7 @@ def export(source_dir, output, last_day, vest_file, funded_project=None):
 
     audit = Counter()
     if funded_project:
-        signals = funded_signals(source, funded_project, last_day, audit)
+        signals = funded_signals(source, funded_project, last_day, audit, extra_g1_dir)
     else:
         entries = source.load_entries(first_day, last_day)
         signals = defaultdict(list)
@@ -213,5 +217,6 @@ if __name__ == "__main__":
     parser.add_argument("--last-day", required=True)
     parser.add_argument("--vest", type=Path)
     parser.add_argument("--funded-project", type=Path, help="Trade Alerts checkout with recorded signal streams")
+    parser.add_argument("--g1-signal-dir", type=Path, help="G1 producer archive for dates absent from the alert mirror")
     args = parser.parse_args()
-    export(args.source, args.output, args.last_day, args.vest, args.funded_project)
+    export(args.source, args.output, args.last_day, args.vest, args.funded_project, args.g1_signal_dir)
