@@ -486,8 +486,124 @@ async function readJson(path) {
   return response.json();
 }
 
-const replayCache = new Map();
-const modeOf = (search) => new URLSearchParams(search).get('signals') === 'go' ? 'go' : 'funded';
+function rankPrograms(data) {
+  const goal = byId('cash-goal').valueAsNumber;
+  const pricing = byId('program-pricing').value;
+  const { accountEV } = globalThis.PerpsProgramMath;
+  const order = (left, right) => (right.score.ev ?? -Infinity) - (left.score.ev ?? -Infinity)
+    || (right.daily.ev ?? -Infinity) - (left.daily.ev ?? -Infinity)
+    || left.score.fee - right.score.fee || left.plan.plan.localeCompare(right.plan.plan);
+  const rows = data.firms.map(firm => {
+    const programs = firm.programs.map(plan => ({
+      plan, score: accountEV(plan, goal, pricing), daily: accountEV(plan, goal, pricing, 'daily'),
+    })).sort(order);
+    return { ...firm, programs, leader: programs.find(({ score }) => score.ev !== null) };
+  });
+  return { ...data, rows, goal };
+}
+
+function renderProgramLeaders(data) {
+  byId('program-leaders').replaceChildren(...data.rows.map(({ id, name, leader }) => {
+    const card = element('article', undefined, 'card');
+    const title = element('h3');
+    const link = element('a', name);
+    link.href = `#firm-${id}`;
+    link.dataset.firm = id;
+    title.append(link);
+    card.append(title, element('p', leader?.plan.plan ?? 'No plan at this cash goal'));
+    if (leader) {
+      const { score } = leader;
+      const headline = element('dl', undefined, 'metric');
+      field(headline, 'First-payout EV', signedCash(score.ev), trend(score.ev));
+      const facts = element('dl');
+      field(facts, 'Checkout', cash(score.fee));
+      field(facts, 'Payout odds', percent(score.paidProbability));
+      field(facts, 'Break-even odds', percent(score.breakEven));
+      card.append(headline, facts);
+    }
+    return card;
+  }));
+  const total = data.rows.reduce((count, row) => count + row.programs.length, 0);
+  byId('program-summary').textContent = `${quantity(total)} configurations across ${quantity(data.rows.length)} firms. One ${cash(data.goal)} payout in trader cash per attempt.`;
+  byId('program-coverage').textContent = `Public quotes checked ${dateText(data.asOf)}. Code eligibility can vary at checkout. ${quantity(data.extensionVariants)} optional MyFundedPerps extension policies and ${quantity(data.excluded.length)} unavailable plans sit outside the first-purchase ranking.`;
+}
+
+function renderProgramDetail({ name, programs, leader }, goal) {
+  const header = element('div', undefined, 'detail-head');
+  const title = element('h2', name);
+  title.id = 'program-firm-title';
+  title.tabIndex = -1;
+  header.append(title, element('p', `${quantity(programs.length)} checkout configurations`));
+  const detail = byId('program-details');
+  detail.replaceChildren(header);
+  if (leader) {
+    const { plan, score } = leader;
+    const math = `${percent(score.paidProbability)} × ${cash(goal)} − ${cash(score.fee)} = ${signedCash(score.ev)}.`;
+    detail.append(element('p', `${plan.plan}. ${math}`, 'note'));
+  }
+  const search = element('input');
+  search.type = 'search';
+  search.placeholder = 'Filter plans, rules or codes';
+  search.setAttribute('aria-label', `Filter ${name} programs`);
+  const controls = element('div', undefined, 'variant-controls');
+  controls.append(search);
+  detail.append(controls);
+  const { wrapper, body } = tableSection(`${name} program EV`, [
+    'Program', 'Targets and rules', 'Checkout', 'Pass odds', 'Payout odds', 'Break-even', 'EV', 'Daily-floor EV',
+  ]);
+  for (const { plan, score, daily } of programs) {
+    const row = body.insertRow();
+    const label = element('th', plan.plan);
+    label.scope = 'row';
+    row.append(label);
+    if (leader?.plan.id === plan.id) row.className = 'winner';
+    const rules = row.insertCell();
+    const targets = plan.phases ?? [plan.target];
+    const terms = [targets.length ? `Eval ${targets.map(percent).join(' → ')}` : 'Instant', `${cash(score.fundedLossRoom)} funded loss room`];
+    if (score.fundedHardDaily) terms.push(`${cash(score.fundedHardDaily)} hard daily room`);
+    if (plan.dailyMode === 'soft') terms.push('Daily pause');
+    if (plan.trailing || plan.fundedTrailing) terms.push('Trailing loss');
+    terms.push(`${percent(plan.split)} cash split`);
+    rules.textContent = terms.join(' · ');
+    const more = [];
+    if (score.minimumCash) more.push(`Min. cash ${cash(score.minimumCash)}`);
+    if (score.evalDays > 1) more.push(`Eval ≥ ${quantity(score.evalDays)} days`);
+    if (score.fundedDays > 1) more.push(`Funded ≥ ${quantity(score.fundedDays)} days`);
+    if (score.approvalDays) more.push(`Modeled payout wait ${quantity(score.approvalDays)}d`);
+    if (Number.isFinite(score.requiredProfit)) more.push(`Funded profit needed ${cash(score.requiredProfit)}`);
+    if (more.length) rules.append(element('p', more.join(' · '), 'note'));
+    if (plan.url?.startsWith('https://')) {
+      const link = element('a', 'Rules');
+      link.href = plan.url;
+      rules.append(link);
+    }
+    const fee = row.insertCell();
+    fee.textContent = score.code ? `${cash(score.fee)} · ${score.code}` : cash(score.fee);
+    if (plan.bundle) fee.append(element('p', `${plan.bundle.code} ${cash(plan.bundle.total)} for four · ${cash(plan.bundle.fee)} each`, 'note'));
+    row.insertCell().textContent = percent(score.passProbability);
+    row.insertCell().textContent = percent(score.paidProbability);
+    row.insertCell().textContent = percent(score.breakEven);
+    const ev = row.insertCell();
+    ev.textContent = score.ev === null
+      ? goal < score.minimumCash ? 'Cash goal below minimum' : 'Cash goal above cap'
+      : signedCash(score.ev);
+    ev.className = trend(score.ev);
+    row.insertCell().textContent = signedCash(daily.ev);
+  }
+  search.addEventListener('input', () => {
+    const query = search.value.trim().toLowerCase();
+    for (const row of body.rows) row.hidden = !row.textContent.toLowerCase().includes(query);
+  });
+  detail.append(wrapper);
+}
+
+const modeTabs = { math: 'math-mode', funded: 'funded-mode', go: 'go-mode' };
+const dataFiles = { math: 'data/perps-programs.json', funded: 'data/perps-funded-geometry.json', go: 'data/perps-optimized.json' };
+const pageCache = new Map();
+const modeOf = (search) => {
+  const signals = new URLSearchParams(search).get('signals');
+  return signals === 'go' || signals === 'funded' ? signals : 'math';
+};
 let visibleMode;
 let visibleFirm;
 let view;
@@ -495,23 +611,25 @@ let navigation = 0;
 
 function selectFirm(scroll) {
   if (!view) return;
+  const math = visibleMode === 'math';
   const selected = view.rows.find(row => `#firm-${row.id}` === location.hash);
   const row = selected || view.rows[0];
   if (row.id !== visibleFirm) {
     visibleFirm = row.id;
-    for (const link of byId('firms').querySelectorAll('a')) {
+    for (const link of byId(math ? 'program-leaders' : 'firms').querySelectorAll('a')) {
       if (link.dataset.firm === row.id) link.setAttribute('aria-current', 'true');
       else link.removeAttribute('aria-current');
     }
-    renderDetail(row, view.model, view.streamAudits);
+    if (math) renderProgramDetail(row, view.goal);
+    else renderDetail(row, view.model, view.streamAudits);
   }
   if (selected && scroll) {
-    byId('firm-title').focus({ preventScroll: true });
-    byId('firm-details').scrollIntoView();
+    byId(math ? 'program-firm-title' : 'firm-title').focus({ preventScroll: true });
+    byId(math ? 'program-details' : 'firm-details').scrollIntoView();
   }
 }
 
-async function showReplay(scroll = false) {
+async function showPage(scroll = false) {
   const request = ++navigation;
   const mode = modeOf(location.search);
   if (mode === visibleMode) {
@@ -519,42 +637,50 @@ async function showReplay(scroll = false) {
     return;
   }
   try {
-    if (!replayCache.has(mode)) {
-      const file = mode === 'go' ? 'data/perps-optimized.json' : 'data/perps-funded-geometry.json';
-      replayCache.set(mode, readJson(file).catch(error => {
-        replayCache.delete(mode);
+    if (!pageCache.has(mode)) {
+      pageCache.set(mode, readJson(dataFiles[mode]).catch(error => {
+        pageCache.delete(mode);
         throw error;
       }));
     }
-    const result = await replayCache.get(mode);
+    const result = await pageCache.get(mode);
     if (request !== navigation) return;
-    const rank = row => row.bestObserved?.forwardEv ?? row.base.ev;
-    const rows = [...result.rows].sort((a, b) => rank(b) - rank(a) || a.plan.firm.localeCompare(b.plan.firm));
-    view = { ...result, rows };
+    for (const id of Object.values(modeTabs)) byId(id).removeAttribute('aria-current');
+    byId(modeTabs[mode]).setAttribute('aria-current', 'page');
+    const math = mode === 'math';
+    byId('program-math').hidden = !math;
+    byId('replay-dashboard').hidden = math;
+    if (math) {
+      view = rankPrograms(result);
+      byId('page-description').textContent = 'Choose a program at each firm using fees, drawdown, and payout rules.';
+      renderProgramLeaders(view);
+    } else {
+      const rank = row => row.bestObserved?.forwardEv ?? row.base.ev;
+      const rows = [...result.rows].sort((a, b) => rank(b) - rank(a) || a.plan.firm.localeCompare(b.plan.firm));
+      view = { ...result, rows };
+      const old = mode === 'go';
+      byId('page-description').textContent = old
+        ? 'Previous comparison using the general G1 and V2 GO stream.'
+        : 'Five firms tested with mixed, G1-only, and V2-only funded signals.';
+      byId('comparison-title').textContent = old ? 'Forward EV ranking' : 'Mixed G1/V2 forward EV ranking';
+      renderCards(rows, result.model.fundedGeometry);
+      byId('ranking-summary').textContent = rows.every(row => rank(row) <= 0)
+        ? `${result.model.custom ? 'Every historically selected mixed G1/V2 build' : 'Every selected build'} was below break-even in the sampled forward replay.`
+        : rows.every(row => row.stress.ev <= 0) ? 'Every selected build had negative EV under the modeled cost stress.' : '';
+      renderMethods(result.asOf, result.model);
+      renderVest(result.vest);
+      renderExclusions(result.excluded, rows);
+      renderAudit(result, rows);
+    }
     visibleMode = mode;
     visibleFirm = null;
-    const old = mode === 'go';
-    byId(old ? 'funded-mode' : 'go-mode').removeAttribute('aria-current');
-    byId(old ? 'go-mode' : 'funded-mode').setAttribute('aria-current', 'page');
-    byId('page-description').textContent = old
-      ? 'Previous comparison using the general G1 and V2 GO stream.'
-      : 'Five firms tested with mixed, G1-only, and V2-only funded signals.';
-    byId('comparison-title').textContent = old ? 'Forward EV ranking' : 'Mixed G1/V2 forward EV ranking';
-    renderCards(rows, result.model.fundedGeometry);
-    byId('ranking-summary').textContent = rows.every(row => rank(row) <= 0)
-      ? `${result.model.custom ? 'Every historically selected mixed G1/V2 build' : 'Every selected build'} was below break-even in the sampled forward replay.`
-      : rows.every(row => row.stress.ev <= 0) ? 'Every selected build had negative EV under the modeled cost stress.' : '';
-    renderMethods(result.asOf, result.model);
-    renderVest(result.vest);
-    renderExclusions(result.excluded, rows);
-    renderAudit(result, rows);
     byId('dashboard').hidden = false;
     byId('status').textContent = '';
     selectFirm(scroll);
   } catch (error) {
     if (request !== navigation) return;
     console.error(error);
-    byId('status').textContent = 'The replay data failed to load. Select a replay to try again.';
+    byId('status').textContent = 'The comparison data failed to load. Select a tab to try again.';
   }
 }
 
@@ -562,23 +688,33 @@ function plainClick(event) {
   return event.button === 0 && !event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey;
 }
 
-for (const id of ['funded-mode', 'go-mode']) {
+for (const id of Object.values(modeTabs)) {
   byId(id).addEventListener('click', event => {
     if (!plainClick(event)) return;
     event.preventDefault();
     const url = new URL(event.currentTarget.href);
     url.hash = location.hash;
     if (url.href !== location.href) history.pushState(null, '', url);
-    showReplay();
+    showPage();
   });
 }
-byId('firms').addEventListener('click', event => {
-  const link = event.target.closest('a[data-firm]');
-  if (!link || !plainClick(event)) return;
+for (const id of ['firms', 'program-leaders']) {
+  byId(id).addEventListener('click', event => {
+    const link = event.target.closest('a[data-firm]');
+    if (!link || !plainClick(event)) return;
+    event.preventDefault();
+    if (location.hash !== link.hash) history.pushState(null, '', link.hash);
+    selectFirm(true);
+  });
+}
+byId('program-controls').addEventListener('submit', event => {
   event.preventDefault();
-  if (location.hash !== link.hash) history.pushState(null, '', link.hash);
-  selectFirm(true);
+  if (visibleMode !== 'math') return;
+  view = rankPrograms(view);
+  renderProgramLeaders(view);
+  visibleFirm = null;
+  selectFirm(false);
 });
-window.addEventListener('popstate', () => showReplay());
+window.addEventListener('popstate', () => showPage());
 window.addEventListener('hashchange', () => selectFirm(true));
-showReplay(Boolean(location.hash));
+showPage(Boolean(location.hash));
