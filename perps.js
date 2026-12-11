@@ -33,17 +33,25 @@ function fact(list, label, value, className) {
   list.append(pair);
 }
 
-function comparison(caption, headings, values) {
+function tableSection(caption, headings) {
   const wrapper = element('div', undefined, 'table-scroll');
+  wrapper.tabIndex = 0;
+  wrapper.setAttribute('role', 'region');
+  wrapper.setAttribute('aria-label', caption);
   const table = element('table');
   table.append(element('caption', caption, 'visually-hidden'));
   const header = table.createTHead().insertRow();
-  for (const label of ['Metric', ...headings]) {
+  for (const label of headings) {
     const column = element('th', label);
     column.scope = 'col';
     header.append(column);
   }
-  const body = table.createTBody();
+  wrapper.append(table);
+  return { wrapper, body: table.createTBody() };
+}
+
+function comparison(caption, headings, values) {
+  const { wrapper, body } = tableSection(caption, ['Metric', ...headings]);
   for (const [label, ...entries] of values) {
     const row = body.insertRow();
     const heading = element('th', label);
@@ -51,7 +59,6 @@ function comparison(caption, headings, values) {
     row.append(heading);
     for (const cell of entries) row.insertCell().textContent = cell;
   }
-  wrapper.append(table);
   return wrapper;
 }
 
@@ -59,7 +66,7 @@ function scenarioRows(scenarios) {
   const metrics = [
     ['Net EV', row => signedCash(row.ev)],
     ['Average cash received', row => cash(row.cash)],
-    ['Evaluation passed', row => percent(row.pass)],
+    ['Evaluation pass rate', row => percent(row.pass)],
     ['Received a payout', row => percent(row.payout)],
     ['Account breached', row => percent(row.breach)],
     ['Account still active', row => percent(row.active)],
@@ -69,22 +76,21 @@ function scenarioRows(scenarios) {
   return metrics.map(([label, read]) => [label, ...scenarios.map(read)]);
 }
 
-function renderCards(plans, rows) {
+function renderCards(rows) {
   const maxEv = Math.max(1, ...rows.map(row => Math.abs(row.base.ev)));
-  byId('firms').replaceChildren(...plans.map(plan => {
-    const result = rows.find(row => row.id === plan.id);
-    const ev = result?.base.ev;
+  byId('firms').replaceChildren(...rows.map(({ id, plan, base, stress, baseline }) => {
+    const ev = base.ev;
     const card = element('article', undefined, 'card');
     const header = element('div');
     const heading = element('h3');
     const link = element('a', plan.firm);
-    link.href = `#firm-${plan.id}`;
-    link.dataset.firm = plan.id;
+    link.href = `#firm-${id}`;
+    link.dataset.firm = id;
     heading.append(link);
     header.append(heading, element('p', `${plan.plan} · ${plan.instrument}`));
 
     const headline = element('dl', undefined, 'metric');
-    field(headline, 'Base net EV', signedCash(ev), trend(ev));
+    field(headline, 'Forward net EV', signedCash(ev), trend(ev));
 
     const bar = element('div', undefined, 'bar');
     const fill = element('span', undefined, trend(ev));
@@ -95,33 +101,49 @@ function renderCards(plans, rows) {
     bar.append(fill);
 
     const metrics = element('dl');
-    field(metrics, 'Stress EV', signedCash(result?.stress.ev), trend(result?.stress.ev));
-    field(metrics, 'Pass rate', percent(result?.base.pass));
-    field(metrics, 'Payout rate', percent(result?.base.payout));
+    field(metrics, 'Stress EV', signedCash(stress.ev), trend(stress.ev));
+    field(metrics, 'Original $5K', signedCash(baseline.ev), trend(baseline.ev));
+    field(metrics, 'Payout rate', percent(base.payout));
+    field(metrics, 'Breach rate', percent(base.breach));
     card.append(header, headline, bar, metrics);
     return card;
   }));
 }
 
-function renderRules(plan, model) {
+function renderRules(plan, policy) {
   const rules = element('div', undefined, 'panel');
   rules.append(element('h3', 'Plan rules'));
   const facts = element('dl', undefined, 'facts');
-  fact(facts, 'Evaluation fee', cash(plan.fee));
-  fact(facts, 'Evaluation target', percent(plan.target));
-  fact(facts, 'Static loss limit', percent(plan.staticLoss));
+  fact(facts, 'Account size', cash(plan.capital));
+  fact(facts, 'Purchase fee', cash(plan.fee));
+  const phases = plan.phases ?? [plan.target];
+  fact(facts, phases.length > 1 ? 'Targets by phase' : 'Evaluation target', phases.length ? phases.map(percent).join(' → ') : 'Instant funding');
+  const lossLabel = { closed: 'Closed-balance trailing loss limit', eod: 'End-of-day trailing loss limit', intraday: 'Intraday trailing loss limit' }[plan.trailing] || 'Static loss limit';
+  fact(facts, lossLabel, percent(plan.staticLoss));
+  const fundedLoss = plan.fundedStaticLoss ?? plan.fundedFloor;
+  if (Number.isFinite(fundedLoss) && fundedLoss !== plan.staticLoss) fact(facts, 'Funded loss limit', percent(fundedLoss));
+  if (plan.publishedStaticLoss) fact(facts, 'Published alternative loss limit', percent(plan.publishedStaticLoss));
   const dailyMode = { soft: 'daily pause', hard: 'account breach' }[plan.dailyMode] || plan.dailyMode;
   fact(facts, 'Daily loss limit', plan.dailyLoss ? `${percent(plan.dailyLoss)}${dailyMode ? ` · ${dailyMode}` : ''}` : 'None');
+  if (Number.isFinite(plan.fundedDailyLoss) && plan.fundedDailyLoss !== plan.dailyLoss) fact(facts, 'Funded daily loss limit', percent(plan.fundedDailyLoss));
   if (plan.dailyLoss && plan.resetLabel) fact(facts, 'Daily reset', plan.resetLabel);
   fact(facts, 'Trader’s payout split', percent(plan.split));
-  fact(facts, 'Minimum gross payout', cash(plan.payoutGross));
+  const gross = Math.max(plan.payoutGross ?? 0, (plan.payoutMinPct ?? 0) * plan.capital);
+  if (gross > 0) fact(facts, 'Minimum gross payout', cash(gross));
+  if (plan.payoutEligibilityPct) fact(facts, 'New profit for payout eligibility', percent(plan.payoutEligibilityPct));
+  if (plan.consistency) fact(facts, 'Evaluation best day limit', percent(plan.consistency));
+  if (plan.fundedConsistency) fact(facts, 'Funded best day limit', percent(plan.fundedConsistency));
   fact(facts, 'Commission per side', Number.isFinite(plan.feeBps) ? `${quantity(plan.feeBps)} bps` : '—');
   if (Number.isFinite(plan.hourlyBps) && plan.hourlyBps > 0) fact(facts, 'Fixed carry per hour', `${quantity(plan.hourlyBps)} bps`);
   if (Number.isFinite(plan.leverage)) fact(facts, 'Modeled leverage ceiling', `${quantity(plan.leverage)}×`);
+  if (Number.isFinite(plan.fundedLeverage) && plan.fundedLeverage !== plan.leverage) fact(facts, 'Funded leverage ceiling', `${quantity(plan.fundedLeverage)}×`);
   if (plan.payoutMode) {
-    const payout = plan.payoutMode === 'all' ? 'Full eligible profit' : `Partial, leaving ${percent(model.cashBuffer)} of starting balance in profit`;
+    const payout = plan.payoutFraction && plan.payoutFraction !== 1 ? `${percent(plan.payoutFraction)} of eligible profit before the split`
+      : plan.payoutMode === 'all' ? 'Full eligible profit' : `Partial, retaining up to ${percent(policy.reserve)} of starting balance in profit`;
     fact(facts, 'Modeled withdrawal', payout);
   }
+  if (plan.dailyProfitCap) fact(facts, 'Daily profit cap', `${percent(plan.dailyProfitCap)} · ${plan.dailyProfitCapStage === 'funded' ? 'funded' : 'all stages'}`);
+  if (plan.raiseFloorAfterPayout || plan.postPayoutFloor !== undefined) fact(facts, 'Floor after first payout', percent(1 + (plan.postPayoutFloor ?? 0)) + ' of starting balance');
   if (plan.payoutWaitDays > 0) fact(facts, 'Modeled payout wait', `${quantity(plan.payoutWaitDays)} trading day${plan.payoutWaitDays === 1 ? '' : 's'}`);
   rules.append(facts);
 
@@ -143,30 +165,78 @@ function renderRules(plan, model) {
   return rules;
 }
 
-function renderDetail(plan, row, model) {
+function renderSystem(policy, plan, model) {
+  const system = element('div', undefined, 'panel system');
+  system.append(element('h3', 'Selected trading settings'));
+  const facts = element('dl', undefined, 'facts');
+  fact(facts, 'Alert engine', policy.engine === 'Both' ? 'Both alert engines' : policy.engine);
+  fact(facts, 'Entry window (New York)', policy.windowLabel);
+  fact(facts, 'Entries per session', quantity(policy.entries));
+  fact(facts, 'Stop', `${quantity(model.stop)} points`);
+  const instant = plan.phases?.length === 0;
+  const targets = instant ? policy.targets.slice(1) : policy.targets;
+  const risk = instant ? policy.risk.slice(1) : policy.risk;
+  fact(facts, instant ? 'Funded profit target per trade' : 'Eval / funded profit targets per trade', targets.map(target => `${quantity(target)} pts`).join(' / '));
+  fact(facts, instant ? 'Funded risk per entry' : 'Eval / funded risk per entry', risk.map(percent).join(' / '));
+  fact(facts, 'Risk cap vs room to breach', policy.guard ? percent(policy.guard) : 'No guard');
+  if (plan.payoutMode !== 'all') fact(facts, 'Payout cushion target', percent(policy.reserve));
+  system.append(facts);
+  return system;
+}
+
+function renderVariants(row) {
+  const variants = [...(row.variants || [])].sort((left, right) => right.selectionEv - left.selectionEv || left.plan.localeCompare(right.plan));
+  const section = element('details', undefined, 'extra panel variants');
+  section.append(element('summary', `Calibration results for ${quantity(variants.length)} configurations`));
+  section.append(element('p', 'Each row shows that configuration’s best calibration settings. Forward results for the selected build and its comparisons appear above.', 'note'));
+  const { wrapper, body } = tableSection('Configuration results sorted by calibration EV', ['Plan', 'Account size', 'Fee', 'Calibration EV', 'Best settings']);
+  for (const variant of variants) {
+    const line = body.insertRow();
+    const heading = element('th', variant.plan);
+    heading.scope = 'row';
+    line.append(heading);
+    if (variant.id === row.plan.id) {
+      line.className = 'winner';
+      heading.append(element('span', ' (selected)', 'visually-hidden'));
+    }
+    line.insertCell().textContent = cash(variant.capital);
+    line.insertCell().textContent = cash(variant.fee);
+    const ev = line.insertCell();
+    ev.textContent = signedCash(variant.selectionEv);
+    ev.className = trend(variant.selectionEv);
+    line.insertCell().textContent = variant.policyLabel;
+  }
+  section.append(wrapper);
+  return section;
+}
+
+function renderDetail(row, model) {
+  const { plan, policy } = row;
   const header = element('header', undefined, 'detail-head');
   const heading = element('h2', plan.firm);
   heading.id = 'firm-title';
   heading.tabIndex = -1;
   header.append(heading, element('p', `${plan.plan} · ${plan.instrument}`));
   const deck = element('div', undefined, 'deck');
-  deck.append(renderRules(plan, model));
+  deck.append(renderRules(plan, policy));
   const replay = element('div', undefined, 'panel');
-  replay.append(element('h3', `${quantity(model.horizon)}-session replay`));
-  if (row) {
-    const scenarios = [row.base, row.stress];
-    const headings = ['Base', 'Cost stress'];
-    if (row.publishedFloor?.ev !== undefined) {
-      scenarios.push(row.publishedFloor);
-      headings.push('Published 5% floor');
-    }
-    replay.append(comparison('Simulated account results', headings, scenarioRows(scenarios)));
-  } else {
-    replay.append(element('p', 'Replay results are unavailable for this plan.', 'note'));
-  }
+  replay.append(element('h3', 'Forward replay comparison'));
+  replay.append(comparison('Forward simulated account results', ['Selected build', 'Cost stress', 'Original $5K'], scenarioRows([row.base, row.stress, row.baseline])));
+  replay.append(element('p', `Selected build’s calibration EV ${signedCash(row.selection.ev)} per purchase.`, 'note'));
   deck.append(replay);
   const details = byId('firm-details');
-  details.replaceChildren(header, deck);
+  details.replaceChildren(header, renderSystem(policy, plan, model), deck);
+
+  if (row.alternatives?.length) {
+    const options = element('div', undefined, 'panel holdout');
+    options.append(element('h3', 'Same system with different terms'));
+    const comparisons = [
+      [`${plan.plan} (selected)`, cash(plan.fee), signedCash(row.base.ev), signedCash(row.stress.ev)],
+      ...row.alternatives.map(offer => [offer.plan, cash(offer.fee), signedCash(offer.ev), signedCash(offer.stressEv)]),
+    ];
+    options.append(comparison('Same trading system under alternate terms', ['Purchase fee', 'Forward EV', 'Stress EV'], comparisons));
+    details.append(options);
+  }
 
   if (row?.holdout) {
     const holdout = element('div', undefined, 'panel holdout');
@@ -174,24 +244,22 @@ function renderDetail(plan, row, model) {
     const facts = element('dl', undefined, 'facts');
     const status = String(row.holdout.status ?? '—').replace(/[-_]/g, ' ');
     fact(facts, 'Outcome', status.charAt(0).toUpperCase() + status.slice(1));
-    fact(facts, 'Evaluation passed', row.holdout.passed ? 'Yes' : 'No');
+    if (plan.phases?.length !== 0) fact(facts, 'Evaluation passed', row.holdout.passed ? 'Yes' : 'No');
     fact(facts, 'Trades', quantity(row.holdout.trades));
     fact(facts, 'Cash received', cash(row.holdout.cash));
     fact(facts, 'Net after entry fee', signedCash(row.holdout.net), trend(row.holdout.net));
     holdout.append(facts);
     details.append(holdout);
   }
+  if (row.variants?.length) details.append(renderVariants(row));
 }
 
 function renderVest(vest) {
-  const container = byId('vest');
-  if (!vest?.base || !vest?.proxy) {
-    container.textContent = 'Matched Vest and CME tape results are unavailable.';
-    return;
-  }
-  container.replaceChildren(
+  if (!vest?.base || !vest?.proxy) return;
+  byId('tape').hidden = false;
+  byId('vest').replaceChildren(
     element('p', `${dateText(vest.start)} to ${dateText(vest.end)} · ${quantity(vest.signals)} matched signals over ${quantity(vest.days)} shared sessions`, 'note'),
-    element('p', `${quantity(vest.horizon)} sessions per trial. Both replays use Vest rules and the same signals.`, 'note'),
+    element('p', `${quantity(vest.horizon)} sessions per trial. Both replays apply the same Vest rules to the same signals. This matched-date comparison is separate from the forward ranking.`, 'note'),
     comparison('Vest exchange tape and CME execution proxy', ['Vest tape', 'CME proxy'], scenarioRows([vest.base, vest.proxy]))
   );
 }
@@ -199,12 +267,24 @@ function renderVest(vest) {
 function renderMethods(asOf, model) {
   const snapshot = byId('snapshot');
   fact(snapshot, 'Rules checked', dateText(asOf));
-  fact(snapshot, 'Trading sessions per trial', quantity(model.horizon));
-  fact(snapshot, 'Trials per scenario', quantity(model.trials));
-  fact(snapshot, 'Target risk per entry', percent(model.riskPct));
-  byId('strategy').textContent = `The common Nasdaq morning strategy takes up to ${quantity(model.maxEntries)} entries during ${model.entryWindow || 'the opening window'} and closes by 15:30 New York time. Planned stop risk is ${percent(model.riskPct)} including fees, using a ${quantity(model.stop)}-point stop and targets of ${quantity(model.evalTarget)} points in evaluation and ${quantity(model.fundedTarget)} points after funding. Position size is capped by modeled leverage.`;
-  byId('calibration').textContent = `The simulation draws ${quantity(model.blockSize)}-session blocks from ${dateText(model.trainingStart)} to ${dateText(model.trainingEnd)} (${quantity(model.trainingDays)} sessions, ${quantity(model.trainingSignals)} eligible candidates). Each trial starts with one paid evaluation. Net EV averages settled trader cash less the purchase fee. The chronological check uses ${quantity(model.holdoutDays)} later sessions and ${quantity(model.holdoutSignals)} eligible candidates excluded from sampling. It keeps the existing strategy brackets fixed. Earlier research already used historical data from this period.`;
-  byId('stress').textContent = `Base fills charge ${quantity(model.baseSlip)} points of adverse slippage on entry and on stop or time exits. The cost stress adds ${quantity(model.stressSlip)} points per completed trade and a ${quantity(model.stressFundingBps)} bps/hour funding reserve. The replay activates funded accounts the session after passing, requests payouts at the end of a session, and counts them at the start of the next session.`;
+  fact(snapshot, 'Forward alert sample', `${quantity(model.holdoutDays)} sessions · ${quantity(model.holdoutSignals)} signals`);
+  fact(snapshot, 'Configurations screened', quantity(model.variants));
+  fact(snapshot, 'Sessions per forward trial', quantity(model.horizon));
+  byId('strategy').textContent = `The system screens ${quantity(model.policies)} combinations of alert engines, entry windows, targets, risk, session entry limits, drawdown guards and payout cushions. Each trade uses a ${quantity(model.stop)}-point stop. Position size is limited by modeled leverage and the build’s risk settings.`;
+  byId('calibration').textContent = `The historical screen uses ${dateText(model.trainingStart)} to ${dateText(model.trainingEnd)} (${quantity(model.trainingDays)} sessions). Each firm’s build is selected by net cash EV on the later calibration window, ${dateText(model.selectionStart)} to ${dateText(model.selectionEnd)} (${quantity(model.selectionDays)} sessions). Those builds stay fixed for the forward test on ${dateText(model.holdoutStart)} to ${dateText(model.holdoutEnd)} (${quantity(model.holdoutDays)} sessions, including ${quantity(model.holdoutV2Only)} with V2 alerts only). The forward ranking resamples ${quantity(model.blockSize)}-session blocks from these same observed days into ${quantity(model.trials)} hypothetical paths. The chronological replay runs the tape once in its original order.`;
+  byId('stress').textContent = `Net EV is the average modeled trader cash settled within the trial, minus the purchase fee. Each selected build and original $5K benchmark use the same forward paths and horizon. Cost stress adds ${quantity(model.stressSlip)} points per completed trade and ${quantity(model.stressFundingBps)} bps/hour of funding cost.`;
+}
+
+function renderExclusions(excluded, rows) {
+  if (!excluded?.length) return;
+  byId('exclusions').hidden = false;
+  const names = new Map(rows.map(({ id, plan }) => [id, plan.firm]));
+  const list = byId('excluded-plans');
+  for (const item of excluded) {
+    const line = element('li');
+    line.append(element('strong', `${names.get(item.firmId) || item.firmId} · ${item.plan}. `), document.createTextNode(item.exclusion));
+    list.append(line);
+  }
 }
 
 async function readJson(path) {
@@ -214,20 +294,24 @@ async function readJson(path) {
 }
 
 async function start() {
-  const [plans, results] = await Promise.all([readJson('data/perps-plans.json'), readJson('data/perps-results.json')]);
-  renderCards(plans, results.rows);
+  const results = await readJson('data/perps-optimized.json');
+  const rows = [...results.rows].sort((left, right) => right.base.ev - left.base.ev || left.plan.firm.localeCompare(right.plan.firm));
+  renderCards(rows);
+  if (rows.every(row => row.stress.ev <= 0)) {
+    byId('ranking-summary').textContent = 'Every selected build had negative EV under the modeled cost stress.';
+  }
   renderMethods(results.asOf, results.model);
   renderVest(results.vest);
+  renderExclusions(results.excluded, rows);
 
   function selectFirm(scroll) {
-    const selected = plans.find(plan => `#firm-${plan.id}` === location.hash);
-    const plan = selected || plans[0];
-    const row = results.rows.find(outcome => outcome.id === plan.id);
+    const selected = rows.find(row => `#firm-${row.id}` === location.hash);
+    const row = selected || rows[0];
     for (const link of byId('firms').querySelectorAll('a')) {
-      if (link.dataset.firm === plan.id) link.setAttribute('aria-current', 'true');
+      if (link.dataset.firm === row.id) link.setAttribute('aria-current', 'true');
       else link.removeAttribute('aria-current');
     }
-    renderDetail(plan, row, results.model);
+    renderDetail(row, results.model);
     if (selected && scroll) {
       byId('firm-title').focus({ preventScroll: true });
       byId('firm-details').scrollIntoView();

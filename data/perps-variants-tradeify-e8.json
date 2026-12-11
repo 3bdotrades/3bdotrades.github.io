@@ -1,0 +1,1631 @@
+[
+  {
+    "id": "tradeify-5k-3-none-standard",
+    "firmId": "tradeify",
+    "plan": "$5K Limitless · 3% daily pause · No consistency · Standard fees",
+    "capital": 5000,
+    "fee": 66,
+    "dailyLoss": 0.03,
+    "dailyMode": "soft",
+    "consistency": 0,
+    "feeBps": 1,
+    "leverage": 30,
+    "payoutGross": 50,
+    "notes": [
+      "The $66 evaluation fee uses the published list price with standard commissions and no purchase discount.",
+      "The equity pause is $150 below start-of-day equity. The separate 5% static floor is a permanent breach at touch.",
+      "The 10% one-step target uses closed profit. There is no consistency rule.",
+      "XYZ100 is normally 30×. Tradeify applies a 5× limit during protected news windows, weekends and NYSE holidays.",
+      "The $50 gross minimum pays $40 cash at the 80% split. A separate 10% goes to the Live Fund. Payouts are on demand with no cap. Seven calendar days of inactivity can fail the account."
+    ]
+  },
+  {
+    "id": "tradeify-5k-3-none-reduced",
+    "firmId": "tradeify",
+    "plan": "$5K Limitless · 3% daily pause · No consistency · Reduced fees",
+    "capital": 5000,
+    "fee": 72.6,
+    "dailyLoss": 0.03,
+    "dailyMode": "soft",
+    "consistency": 0,
+    "feeBps": 0.25,
+    "leverage": 30,
+    "payoutGross": 50,
+    "notes": [
+      "List price $66 plus $6.6 for the Reduced Fee Add-on. No purchase discount is applied.",
+      "The equity pause is $150 below start-of-day equity. The separate 5% static floor is a permanent breach at touch.",
+      "The 10% one-step target uses closed profit. There is no consistency rule.",
+      "XYZ100 is normally 30×. Tradeify applies a 5× limit during protected news windows, weekends and NYSE holidays.",
+      "The $50 gross minimum pays $40 cash at the 80% split. A separate 10% goes to the Live Fund. Payouts are on demand with no cap. Seven calendar days of inactivity can fail the account."
+    ]
+  },
+  {
+    "id": "tradeify-5k-3-cons-standard",
+    "firmId": "tradeify",
+    "plan": "$5K Limitless · 3% daily pause · 50% eval consistency · Standard fees",
+    "capital": 5000,
+    "fee": 60,
+    "dailyLoss": 0.03,
+    "dailyMode": "soft",
+    "consistency": 0.5,
+    "feeBps": 1,
+    "leverage": 30,
+    "payoutGross": 50,
+    "notes": [
+      "The $60 evaluation fee uses the published list price with standard commissions and no purchase discount.",
+      "The equity pause is $150 below start-of-day equity. The separate 5% static floor is a permanent breach at touch.",
+      "During evaluation, the largest realized trading-day profit must be at most 50% of total realized profit. A missed consistency test delays passing. This rule ends when funded.",
+      "XYZ100 is normally 30×. Tradeify applies a 5× limit during protected news windows, weekends and NYSE holidays.",
+      "The $50 gross minimum pays $40 cash at the 80% split. A separate 10% goes to the Live Fund. Payouts are on demand with no cap. Seven calendar days of inactivity can fail the account."
+    ]
+  },
+  {
+    "id": "tradeify-5k-3-cons-reduced",
+    "firmId": "tradeify",
+    "plan": "$5K Limitless · 3% daily pause · 50% eval consistency · Reduced fees",
+    "capital": 5000,
+    "fee": 66,
+    "dailyLoss": 0.03,
+    "dailyMode": "soft",
+    "consistency": 0.5,
+    "feeBps": 0.25,
+    "leverage": 30,
+    "payoutGross": 50,
+    "notes": [
+      "List price $60 plus $6 for the Reduced Fee Add-on. No purchase discount is applied.",
+      "The equity pause is $150 below start-of-day equity. The separate 5% static floor is a permanent breach at touch.",
+      "During evaluation, the largest realized trading-day profit must be at most 50% of total realized profit. A missed consistency test delays passing. This rule ends when funded.",
+      "XYZ100 is normally 30×. Tradeify applies a 5× limit during protected news windows, weekends and NYSE holidays.",
+      "The $50 gross minimum pays $40 cash at the 80% split. A separate 10% goes to the Live Fund. Payouts are on demand with no cap. Seven calendar days of inactivity can fail the account."
+    ]
+  },
+  {
+    "id": "tradeify-5k-none-none-standard",
+    "firmId": "tradeify",
+    "plan": "$5K Limitless · No daily limit · No consistency · Standard fees",
+    "capital": 5000,
+    "fee": 113,
+    "dailyLoss": 0,
+    "dailyMode": "none",
+    "resetLabel": "No daily loss limit",
+    "consistency": 0,
+    "feeBps": 1,
+    "leverage": 15,
+    "payoutGross": 50,
+    "notes": [
+      "The $113 evaluation fee uses the published list price with standard commissions and no purchase discount.",
+      "The 5% static equity floor is a permanent breach at touch. This plan has no daily loss limit.",
+      "The 10% one-step target uses closed profit. There is no consistency rule.",
+      "XYZ100 is normally 15×. Tradeify applies a 5× limit during protected news windows, weekends and NYSE holidays.",
+      "The $50 gross minimum pays $40 cash at the 80% split. A separate 10% goes to the Live Fund. Payouts are on demand with no cap. Seven calendar days of inactivity can fail the account."
+    ]
+  },
+  {
+    "id": "tradeify-5k-none-none-reduced",
+    "firmId": "tradeify",
+    "plan": "$5K Limitless · No daily limit · No consistency · Reduced fees",
+    "capital": 5000,
+    "fee": 124.3,
+    "dailyLoss": 0,
+    "dailyMode": "none",
+    "resetLabel": "No daily loss limit",
+    "consistency": 0,
+    "feeBps": 0.25,
+    "leverage": 15,
+    "payoutGross": 50,
+    "notes": [
+      "List price $113 plus $11.3 for the Reduced Fee Add-on. No purchase discount is applied.",
+      "The 5% static equity floor is a permanent breach at touch. This plan has no daily loss limit.",
+      "The 10% one-step target uses closed profit. There is no consistency rule.",
+      "XYZ100 is normally 15×. Tradeify applies a 5× limit during protected news windows, weekends and NYSE holidays.",
+      "The $50 gross minimum pays $40 cash at the 80% split. A separate 10% goes to the Live Fund. Payouts are on demand with no cap. Seven calendar days of inactivity can fail the account."
+    ]
+  },
+  {
+    "id": "tradeify-5k-none-cons-standard",
+    "firmId": "tradeify",
+    "plan": "$5K Limitless · No daily limit · 50% eval consistency · Standard fees",
+    "capital": 5000,
+    "fee": 101,
+    "dailyLoss": 0,
+    "dailyMode": "none",
+    "resetLabel": "No daily loss limit",
+    "consistency": 0.5,
+    "feeBps": 1,
+    "leverage": 15,
+    "payoutGross": 50,
+    "notes": [
+      "The $101 evaluation fee uses the published list price with standard commissions and no purchase discount.",
+      "The 5% static equity floor is a permanent breach at touch. This plan has no daily loss limit.",
+      "During evaluation, the largest realized trading-day profit must be at most 50% of total realized profit. A missed consistency test delays passing. This rule ends when funded.",
+      "XYZ100 is normally 15×. Tradeify applies a 5× limit during protected news windows, weekends and NYSE holidays.",
+      "The $50 gross minimum pays $40 cash at the 80% split. A separate 10% goes to the Live Fund. Payouts are on demand with no cap. Seven calendar days of inactivity can fail the account."
+    ]
+  },
+  {
+    "id": "tradeify-5k-none-cons-reduced",
+    "firmId": "tradeify",
+    "plan": "$5K Limitless · No daily limit · 50% eval consistency · Reduced fees",
+    "capital": 5000,
+    "fee": 111.1,
+    "dailyLoss": 0,
+    "dailyMode": "none",
+    "resetLabel": "No daily loss limit",
+    "consistency": 0.5,
+    "feeBps": 0.25,
+    "leverage": 15,
+    "payoutGross": 50,
+    "notes": [
+      "List price $101 plus $10.1 for the Reduced Fee Add-on. No purchase discount is applied.",
+      "The 5% static equity floor is a permanent breach at touch. This plan has no daily loss limit.",
+      "During evaluation, the largest realized trading-day profit must be at most 50% of total realized profit. A missed consistency test delays passing. This rule ends when funded.",
+      "XYZ100 is normally 15×. Tradeify applies a 5× limit during protected news windows, weekends and NYSE holidays.",
+      "The $50 gross minimum pays $40 cash at the 80% split. A separate 10% goes to the Live Fund. Payouts are on demand with no cap. Seven calendar days of inactivity can fail the account."
+    ]
+  },
+  {
+    "id": "tradeify-10k-3-none-standard",
+    "firmId": "tradeify",
+    "plan": "$10K Limitless · 3% daily pause · No consistency · Standard fees",
+    "capital": 10000,
+    "fee": 129,
+    "dailyLoss": 0.03,
+    "dailyMode": "soft",
+    "consistency": 0,
+    "feeBps": 1,
+    "leverage": 30,
+    "payoutGross": 100,
+    "notes": [
+      "The $129 evaluation fee uses the published list price with standard commissions and no purchase discount.",
+      "The equity pause is $300 below start-of-day equity. The separate 5% static floor is a permanent breach at touch.",
+      "The 10% one-step target uses closed profit. There is no consistency rule.",
+      "XYZ100 is normally 30×. Tradeify applies a 5× limit during protected news windows, weekends and NYSE holidays.",
+      "The $100 gross minimum pays $80 cash at the 80% split. A separate 10% goes to the Live Fund. Payouts are on demand with no cap. Seven calendar days of inactivity can fail the account."
+    ]
+  },
+  {
+    "id": "tradeify-10k-3-none-reduced",
+    "firmId": "tradeify",
+    "plan": "$10K Limitless · 3% daily pause · No consistency · Reduced fees",
+    "capital": 10000,
+    "fee": 141.9,
+    "dailyLoss": 0.03,
+    "dailyMode": "soft",
+    "consistency": 0,
+    "feeBps": 0.25,
+    "leverage": 30,
+    "payoutGross": 100,
+    "notes": [
+      "List price $129 plus $12.9 for the Reduced Fee Add-on. No purchase discount is applied.",
+      "The equity pause is $300 below start-of-day equity. The separate 5% static floor is a permanent breach at touch.",
+      "The 10% one-step target uses closed profit. There is no consistency rule.",
+      "XYZ100 is normally 30×. Tradeify applies a 5× limit during protected news windows, weekends and NYSE holidays.",
+      "The $100 gross minimum pays $80 cash at the 80% split. A separate 10% goes to the Live Fund. Payouts are on demand with no cap. Seven calendar days of inactivity can fail the account."
+    ]
+  },
+  {
+    "id": "tradeify-10k-3-cons-standard",
+    "firmId": "tradeify",
+    "plan": "$10K Limitless · 3% daily pause · 50% eval consistency · Standard fees",
+    "capital": 10000,
+    "fee": 117,
+    "dailyLoss": 0.03,
+    "dailyMode": "soft",
+    "consistency": 0.5,
+    "feeBps": 1,
+    "leverage": 30,
+    "payoutGross": 100,
+    "notes": [
+      "The $117 evaluation fee uses the published list price with standard commissions and no purchase discount.",
+      "The equity pause is $300 below start-of-day equity. The separate 5% static floor is a permanent breach at touch.",
+      "During evaluation, the largest realized trading-day profit must be at most 50% of total realized profit. A missed consistency test delays passing. This rule ends when funded.",
+      "XYZ100 is normally 30×. Tradeify applies a 5× limit during protected news windows, weekends and NYSE holidays.",
+      "The $100 gross minimum pays $80 cash at the 80% split. A separate 10% goes to the Live Fund. Payouts are on demand with no cap. Seven calendar days of inactivity can fail the account."
+    ]
+  },
+  {
+    "id": "tradeify-10k-3-cons-reduced",
+    "firmId": "tradeify",
+    "plan": "$10K Limitless · 3% daily pause · 50% eval consistency · Reduced fees",
+    "capital": 10000,
+    "fee": 128.7,
+    "dailyLoss": 0.03,
+    "dailyMode": "soft",
+    "consistency": 0.5,
+    "feeBps": 0.25,
+    "leverage": 30,
+    "payoutGross": 100,
+    "notes": [
+      "List price $117 plus $11.7 for the Reduced Fee Add-on. No purchase discount is applied.",
+      "The equity pause is $300 below start-of-day equity. The separate 5% static floor is a permanent breach at touch.",
+      "During evaluation, the largest realized trading-day profit must be at most 50% of total realized profit. A missed consistency test delays passing. This rule ends when funded.",
+      "XYZ100 is normally 30×. Tradeify applies a 5× limit during protected news windows, weekends and NYSE holidays.",
+      "The $100 gross minimum pays $80 cash at the 80% split. A separate 10% goes to the Live Fund. Payouts are on demand with no cap. Seven calendar days of inactivity can fail the account."
+    ]
+  },
+  {
+    "id": "tradeify-10k-none-none-standard",
+    "firmId": "tradeify",
+    "plan": "$10K Limitless · No daily limit · No consistency · Standard fees",
+    "capital": 10000,
+    "fee": 217,
+    "dailyLoss": 0,
+    "dailyMode": "none",
+    "resetLabel": "No daily loss limit",
+    "consistency": 0,
+    "feeBps": 1,
+    "leverage": 15,
+    "payoutGross": 100,
+    "notes": [
+      "The $217 evaluation fee uses the published list price with standard commissions and no purchase discount.",
+      "The 5% static equity floor is a permanent breach at touch. This plan has no daily loss limit.",
+      "The 10% one-step target uses closed profit. There is no consistency rule.",
+      "XYZ100 is normally 15×. Tradeify applies a 5× limit during protected news windows, weekends and NYSE holidays.",
+      "The $100 gross minimum pays $80 cash at the 80% split. A separate 10% goes to the Live Fund. Payouts are on demand with no cap. Seven calendar days of inactivity can fail the account."
+    ]
+  },
+  {
+    "id": "tradeify-10k-none-none-reduced",
+    "firmId": "tradeify",
+    "plan": "$10K Limitless · No daily limit · No consistency · Reduced fees",
+    "capital": 10000,
+    "fee": 238.7,
+    "dailyLoss": 0,
+    "dailyMode": "none",
+    "resetLabel": "No daily loss limit",
+    "consistency": 0,
+    "feeBps": 0.25,
+    "leverage": 15,
+    "payoutGross": 100,
+    "notes": [
+      "List price $217 plus $21.7 for the Reduced Fee Add-on. No purchase discount is applied.",
+      "The 5% static equity floor is a permanent breach at touch. This plan has no daily loss limit.",
+      "The 10% one-step target uses closed profit. There is no consistency rule.",
+      "XYZ100 is normally 15×. Tradeify applies a 5× limit during protected news windows, weekends and NYSE holidays.",
+      "The $100 gross minimum pays $80 cash at the 80% split. A separate 10% goes to the Live Fund. Payouts are on demand with no cap. Seven calendar days of inactivity can fail the account."
+    ]
+  },
+  {
+    "id": "tradeify-10k-none-cons-standard",
+    "firmId": "tradeify",
+    "plan": "$10K Limitless · No daily limit · 50% eval consistency · Standard fees",
+    "capital": 10000,
+    "fee": 196,
+    "dailyLoss": 0,
+    "dailyMode": "none",
+    "resetLabel": "No daily loss limit",
+    "consistency": 0.5,
+    "feeBps": 1,
+    "leverage": 15,
+    "payoutGross": 100,
+    "notes": [
+      "The $196 evaluation fee uses the published list price with standard commissions and no purchase discount.",
+      "The 5% static equity floor is a permanent breach at touch. This plan has no daily loss limit.",
+      "During evaluation, the largest realized trading-day profit must be at most 50% of total realized profit. A missed consistency test delays passing. This rule ends when funded.",
+      "XYZ100 is normally 15×. Tradeify applies a 5× limit during protected news windows, weekends and NYSE holidays.",
+      "The $100 gross minimum pays $80 cash at the 80% split. A separate 10% goes to the Live Fund. Payouts are on demand with no cap. Seven calendar days of inactivity can fail the account."
+    ]
+  },
+  {
+    "id": "tradeify-10k-none-cons-reduced",
+    "firmId": "tradeify",
+    "plan": "$10K Limitless · No daily limit · 50% eval consistency · Reduced fees",
+    "capital": 10000,
+    "fee": 215.6,
+    "dailyLoss": 0,
+    "dailyMode": "none",
+    "resetLabel": "No daily loss limit",
+    "consistency": 0.5,
+    "feeBps": 0.25,
+    "leverage": 15,
+    "payoutGross": 100,
+    "notes": [
+      "List price $196 plus $19.6 for the Reduced Fee Add-on. No purchase discount is applied.",
+      "The 5% static equity floor is a permanent breach at touch. This plan has no daily loss limit.",
+      "During evaluation, the largest realized trading-day profit must be at most 50% of total realized profit. A missed consistency test delays passing. This rule ends when funded.",
+      "XYZ100 is normally 15×. Tradeify applies a 5× limit during protected news windows, weekends and NYSE holidays.",
+      "The $100 gross minimum pays $80 cash at the 80% split. A separate 10% goes to the Live Fund. Payouts are on demand with no cap. Seven calendar days of inactivity can fail the account."
+    ]
+  },
+  {
+    "id": "tradeify-25k-3-none-standard",
+    "firmId": "tradeify",
+    "plan": "$25K Limitless · 3% daily pause · No consistency · Standard fees",
+    "capital": 25000,
+    "fee": 318,
+    "dailyLoss": 0.03,
+    "dailyMode": "soft",
+    "consistency": 0,
+    "feeBps": 1,
+    "leverage": 30,
+    "payoutGross": 200,
+    "notes": [
+      "The $318 evaluation fee uses the published list price with standard commissions and no purchase discount.",
+      "The equity pause is $750 below start-of-day equity. The separate 5% static floor is a permanent breach at touch.",
+      "The 10% one-step target uses closed profit. There is no consistency rule.",
+      "XYZ100 is normally 30×. Tradeify applies a 5× limit during protected news windows, weekends and NYSE holidays.",
+      "The $200 gross minimum pays $160 cash at the 80% split. A separate 10% goes to the Live Fund. Payouts are on demand with no cap. Seven calendar days of inactivity can fail the account."
+    ]
+  },
+  {
+    "id": "tradeify-25k-3-none-reduced",
+    "firmId": "tradeify",
+    "plan": "$25K Limitless · 3% daily pause · No consistency · Reduced fees",
+    "capital": 25000,
+    "fee": 349.8,
+    "dailyLoss": 0.03,
+    "dailyMode": "soft",
+    "consistency": 0,
+    "feeBps": 0.25,
+    "leverage": 30,
+    "payoutGross": 200,
+    "notes": [
+      "List price $318 plus $31.8 for the Reduced Fee Add-on. No purchase discount is applied.",
+      "The equity pause is $750 below start-of-day equity. The separate 5% static floor is a permanent breach at touch.",
+      "The 10% one-step target uses closed profit. There is no consistency rule.",
+      "XYZ100 is normally 30×. Tradeify applies a 5× limit during protected news windows, weekends and NYSE holidays.",
+      "The $200 gross minimum pays $160 cash at the 80% split. A separate 10% goes to the Live Fund. Payouts are on demand with no cap. Seven calendar days of inactivity can fail the account."
+    ]
+  },
+  {
+    "id": "tradeify-25k-3-cons-standard",
+    "firmId": "tradeify",
+    "plan": "$25K Limitless · 3% daily pause · 50% eval consistency · Standard fees",
+    "capital": 25000,
+    "fee": 286,
+    "dailyLoss": 0.03,
+    "dailyMode": "soft",
+    "consistency": 0.5,
+    "feeBps": 1,
+    "leverage": 30,
+    "payoutGross": 200,
+    "notes": [
+      "The $286 evaluation fee uses the published list price with standard commissions and no purchase discount.",
+      "The equity pause is $750 below start-of-day equity. The separate 5% static floor is a permanent breach at touch.",
+      "During evaluation, the largest realized trading-day profit must be at most 50% of total realized profit. A missed consistency test delays passing. This rule ends when funded.",
+      "XYZ100 is normally 30×. Tradeify applies a 5× limit during protected news windows, weekends and NYSE holidays.",
+      "The $200 gross minimum pays $160 cash at the 80% split. A separate 10% goes to the Live Fund. Payouts are on demand with no cap. Seven calendar days of inactivity can fail the account."
+    ]
+  },
+  {
+    "id": "tradeify-25k-3-cons-reduced",
+    "firmId": "tradeify",
+    "plan": "$25K Limitless · 3% daily pause · 50% eval consistency · Reduced fees",
+    "capital": 25000,
+    "fee": 314.6,
+    "dailyLoss": 0.03,
+    "dailyMode": "soft",
+    "consistency": 0.5,
+    "feeBps": 0.25,
+    "leverage": 30,
+    "payoutGross": 200,
+    "notes": [
+      "List price $286 plus $28.6 for the Reduced Fee Add-on. No purchase discount is applied.",
+      "The equity pause is $750 below start-of-day equity. The separate 5% static floor is a permanent breach at touch.",
+      "During evaluation, the largest realized trading-day profit must be at most 50% of total realized profit. A missed consistency test delays passing. This rule ends when funded.",
+      "XYZ100 is normally 30×. Tradeify applies a 5× limit during protected news windows, weekends and NYSE holidays.",
+      "The $200 gross minimum pays $160 cash at the 80% split. A separate 10% goes to the Live Fund. Payouts are on demand with no cap. Seven calendar days of inactivity can fail the account."
+    ]
+  },
+  {
+    "id": "tradeify-25k-none-none-standard",
+    "firmId": "tradeify",
+    "plan": "$25K Limitless · No daily limit · No consistency · Standard fees",
+    "capital": 25000,
+    "fee": 540,
+    "dailyLoss": 0,
+    "dailyMode": "none",
+    "resetLabel": "No daily loss limit",
+    "consistency": 0,
+    "feeBps": 1,
+    "leverage": 15,
+    "payoutGross": 200,
+    "notes": [
+      "The $540 evaluation fee uses the published list price with standard commissions and no purchase discount.",
+      "The 5% static equity floor is a permanent breach at touch. This plan has no daily loss limit.",
+      "The 10% one-step target uses closed profit. There is no consistency rule.",
+      "XYZ100 is normally 15×. Tradeify applies a 5× limit during protected news windows, weekends and NYSE holidays.",
+      "The $200 gross minimum pays $160 cash at the 80% split. A separate 10% goes to the Live Fund. Payouts are on demand with no cap. Seven calendar days of inactivity can fail the account."
+    ]
+  },
+  {
+    "id": "tradeify-25k-none-none-reduced",
+    "firmId": "tradeify",
+    "plan": "$25K Limitless · No daily limit · No consistency · Reduced fees",
+    "capital": 25000,
+    "fee": 594,
+    "dailyLoss": 0,
+    "dailyMode": "none",
+    "resetLabel": "No daily loss limit",
+    "consistency": 0,
+    "feeBps": 0.25,
+    "leverage": 15,
+    "payoutGross": 200,
+    "notes": [
+      "List price $540 plus $54 for the Reduced Fee Add-on. No purchase discount is applied.",
+      "The 5% static equity floor is a permanent breach at touch. This plan has no daily loss limit.",
+      "The 10% one-step target uses closed profit. There is no consistency rule.",
+      "XYZ100 is normally 15×. Tradeify applies a 5× limit during protected news windows, weekends and NYSE holidays.",
+      "The $200 gross minimum pays $160 cash at the 80% split. A separate 10% goes to the Live Fund. Payouts are on demand with no cap. Seven calendar days of inactivity can fail the account."
+    ]
+  },
+  {
+    "id": "tradeify-25k-none-cons-standard",
+    "firmId": "tradeify",
+    "plan": "$25K Limitless · No daily limit · 50% eval consistency · Standard fees",
+    "capital": 25000,
+    "fee": 486,
+    "dailyLoss": 0,
+    "dailyMode": "none",
+    "resetLabel": "No daily loss limit",
+    "consistency": 0.5,
+    "feeBps": 1,
+    "leverage": 15,
+    "payoutGross": 200,
+    "notes": [
+      "The $486 evaluation fee uses the published list price with standard commissions and no purchase discount.",
+      "The 5% static equity floor is a permanent breach at touch. This plan has no daily loss limit.",
+      "During evaluation, the largest realized trading-day profit must be at most 50% of total realized profit. A missed consistency test delays passing. This rule ends when funded.",
+      "XYZ100 is normally 15×. Tradeify applies a 5× limit during protected news windows, weekends and NYSE holidays.",
+      "The $200 gross minimum pays $160 cash at the 80% split. A separate 10% goes to the Live Fund. Payouts are on demand with no cap. Seven calendar days of inactivity can fail the account."
+    ]
+  },
+  {
+    "id": "tradeify-25k-none-cons-reduced",
+    "firmId": "tradeify",
+    "plan": "$25K Limitless · No daily limit · 50% eval consistency · Reduced fees",
+    "capital": 25000,
+    "fee": 534.6,
+    "dailyLoss": 0,
+    "dailyMode": "none",
+    "resetLabel": "No daily loss limit",
+    "consistency": 0.5,
+    "feeBps": 0.25,
+    "leverage": 15,
+    "payoutGross": 200,
+    "notes": [
+      "List price $486 plus $48.6 for the Reduced Fee Add-on. No purchase discount is applied.",
+      "The 5% static equity floor is a permanent breach at touch. This plan has no daily loss limit.",
+      "During evaluation, the largest realized trading-day profit must be at most 50% of total realized profit. A missed consistency test delays passing. This rule ends when funded.",
+      "XYZ100 is normally 15×. Tradeify applies a 5× limit during protected news windows, weekends and NYSE holidays.",
+      "The $200 gross minimum pays $160 cash at the 80% split. A separate 10% goes to the Live Fund. Payouts are on demand with no cap. Seven calendar days of inactivity can fail the account."
+    ]
+  },
+  {
+    "id": "tradeify-50k-3-none-standard",
+    "firmId": "tradeify",
+    "plan": "$50K Limitless · 3% daily pause · No consistency · Standard fees",
+    "capital": 50000,
+    "fee": 644,
+    "dailyLoss": 0.03,
+    "dailyMode": "soft",
+    "consistency": 0,
+    "feeBps": 1,
+    "leverage": 30,
+    "payoutGross": 200,
+    "notes": [
+      "The $644 evaluation fee uses the published list price with standard commissions and no purchase discount.",
+      "The equity pause is $1,500 below start-of-day equity. The separate 5% static floor is a permanent breach at touch.",
+      "The 10% one-step target uses closed profit. There is no consistency rule.",
+      "XYZ100 is normally 30×. Tradeify applies a 5× limit during protected news windows, weekends and NYSE holidays.",
+      "The $200 gross minimum pays $160 cash at the 80% split. A separate 10% goes to the Live Fund. Payouts are on demand with no cap. Seven calendar days of inactivity can fail the account."
+    ]
+  },
+  {
+    "id": "tradeify-50k-3-none-reduced",
+    "firmId": "tradeify",
+    "plan": "$50K Limitless · 3% daily pause · No consistency · Reduced fees",
+    "capital": 50000,
+    "fee": 708.4,
+    "dailyLoss": 0.03,
+    "dailyMode": "soft",
+    "consistency": 0,
+    "feeBps": 0.25,
+    "leverage": 30,
+    "payoutGross": 200,
+    "notes": [
+      "List price $644 plus $64.4 for the Reduced Fee Add-on. No purchase discount is applied.",
+      "The equity pause is $1,500 below start-of-day equity. The separate 5% static floor is a permanent breach at touch.",
+      "The 10% one-step target uses closed profit. There is no consistency rule.",
+      "XYZ100 is normally 30×. Tradeify applies a 5× limit during protected news windows, weekends and NYSE holidays.",
+      "The $200 gross minimum pays $160 cash at the 80% split. A separate 10% goes to the Live Fund. Payouts are on demand with no cap. Seven calendar days of inactivity can fail the account."
+    ]
+  },
+  {
+    "id": "tradeify-50k-3-cons-standard",
+    "firmId": "tradeify",
+    "plan": "$50K Limitless · 3% daily pause · 50% eval consistency · Standard fees",
+    "capital": 50000,
+    "fee": 581,
+    "dailyLoss": 0.03,
+    "dailyMode": "soft",
+    "consistency": 0.5,
+    "feeBps": 1,
+    "leverage": 30,
+    "payoutGross": 200,
+    "notes": [
+      "The $581 evaluation fee uses the published list price with standard commissions and no purchase discount.",
+      "The equity pause is $1,500 below start-of-day equity. The separate 5% static floor is a permanent breach at touch.",
+      "During evaluation, the largest realized trading-day profit must be at most 50% of total realized profit. A missed consistency test delays passing. This rule ends when funded.",
+      "XYZ100 is normally 30×. Tradeify applies a 5× limit during protected news windows, weekends and NYSE holidays.",
+      "The $200 gross minimum pays $160 cash at the 80% split. A separate 10% goes to the Live Fund. Payouts are on demand with no cap. Seven calendar days of inactivity can fail the account."
+    ]
+  },
+  {
+    "id": "tradeify-50k-3-cons-reduced",
+    "firmId": "tradeify",
+    "plan": "$50K Limitless · 3% daily pause · 50% eval consistency · Reduced fees",
+    "capital": 50000,
+    "fee": 639.1,
+    "dailyLoss": 0.03,
+    "dailyMode": "soft",
+    "consistency": 0.5,
+    "feeBps": 0.25,
+    "leverage": 30,
+    "payoutGross": 200,
+    "notes": [
+      "List price $581 plus $58.1 for the Reduced Fee Add-on. No purchase discount is applied.",
+      "The equity pause is $1,500 below start-of-day equity. The separate 5% static floor is a permanent breach at touch.",
+      "During evaluation, the largest realized trading-day profit must be at most 50% of total realized profit. A missed consistency test delays passing. This rule ends when funded.",
+      "XYZ100 is normally 30×. Tradeify applies a 5× limit during protected news windows, weekends and NYSE holidays.",
+      "The $200 gross minimum pays $160 cash at the 80% split. A separate 10% goes to the Live Fund. Payouts are on demand with no cap. Seven calendar days of inactivity can fail the account."
+    ]
+  },
+  {
+    "id": "tradeify-50k-none-none-standard",
+    "firmId": "tradeify",
+    "plan": "$50K Limitless · No daily limit · No consistency · Standard fees",
+    "capital": 50000,
+    "fee": 1096,
+    "dailyLoss": 0,
+    "dailyMode": "none",
+    "resetLabel": "No daily loss limit",
+    "consistency": 0,
+    "feeBps": 1,
+    "leverage": 15,
+    "payoutGross": 200,
+    "notes": [
+      "The $1,096 evaluation fee uses the published list price with standard commissions and no purchase discount.",
+      "The 5% static equity floor is a permanent breach at touch. This plan has no daily loss limit.",
+      "The 10% one-step target uses closed profit. There is no consistency rule.",
+      "XYZ100 is normally 15×. Tradeify applies a 5× limit during protected news windows, weekends and NYSE holidays.",
+      "The $200 gross minimum pays $160 cash at the 80% split. A separate 10% goes to the Live Fund. Payouts are on demand with no cap. Seven calendar days of inactivity can fail the account."
+    ]
+  },
+  {
+    "id": "tradeify-50k-none-none-reduced",
+    "firmId": "tradeify",
+    "plan": "$50K Limitless · No daily limit · No consistency · Reduced fees",
+    "capital": 50000,
+    "fee": 1205.6,
+    "dailyLoss": 0,
+    "dailyMode": "none",
+    "resetLabel": "No daily loss limit",
+    "consistency": 0,
+    "feeBps": 0.25,
+    "leverage": 15,
+    "payoutGross": 200,
+    "notes": [
+      "List price $1,096 plus $109.6 for the Reduced Fee Add-on. No purchase discount is applied.",
+      "The 5% static equity floor is a permanent breach at touch. This plan has no daily loss limit.",
+      "The 10% one-step target uses closed profit. There is no consistency rule.",
+      "XYZ100 is normally 15×. Tradeify applies a 5× limit during protected news windows, weekends and NYSE holidays.",
+      "The $200 gross minimum pays $160 cash at the 80% split. A separate 10% goes to the Live Fund. Payouts are on demand with no cap. Seven calendar days of inactivity can fail the account."
+    ]
+  },
+  {
+    "id": "tradeify-50k-none-cons-standard",
+    "firmId": "tradeify",
+    "plan": "$50K Limitless · No daily limit · 50% eval consistency · Standard fees",
+    "capital": 50000,
+    "fee": 986,
+    "dailyLoss": 0,
+    "dailyMode": "none",
+    "resetLabel": "No daily loss limit",
+    "consistency": 0.5,
+    "feeBps": 1,
+    "leverage": 15,
+    "payoutGross": 200,
+    "notes": [
+      "The $986 evaluation fee uses the published list price with standard commissions and no purchase discount.",
+      "The 5% static equity floor is a permanent breach at touch. This plan has no daily loss limit.",
+      "During evaluation, the largest realized trading-day profit must be at most 50% of total realized profit. A missed consistency test delays passing. This rule ends when funded.",
+      "XYZ100 is normally 15×. Tradeify applies a 5× limit during protected news windows, weekends and NYSE holidays.",
+      "The $200 gross minimum pays $160 cash at the 80% split. A separate 10% goes to the Live Fund. Payouts are on demand with no cap. Seven calendar days of inactivity can fail the account."
+    ]
+  },
+  {
+    "id": "tradeify-50k-none-cons-reduced",
+    "firmId": "tradeify",
+    "plan": "$50K Limitless · No daily limit · 50% eval consistency · Reduced fees",
+    "capital": 50000,
+    "fee": 1084.6,
+    "dailyLoss": 0,
+    "dailyMode": "none",
+    "resetLabel": "No daily loss limit",
+    "consistency": 0.5,
+    "feeBps": 0.25,
+    "leverage": 15,
+    "payoutGross": 200,
+    "notes": [
+      "List price $986 plus $98.6 for the Reduced Fee Add-on. No purchase discount is applied.",
+      "The 5% static equity floor is a permanent breach at touch. This plan has no daily loss limit.",
+      "During evaluation, the largest realized trading-day profit must be at most 50% of total realized profit. A missed consistency test delays passing. This rule ends when funded.",
+      "XYZ100 is normally 15×. Tradeify applies a 5× limit during protected news windows, weekends and NYSE holidays.",
+      "The $200 gross minimum pays $160 cash at the 80% split. A separate 10% goes to the Live Fund. Payouts are on demand with no cap. Seven calendar days of inactivity can fail the account."
+    ]
+  },
+  {
+    "id": "e8-classic-2k-2",
+    "firmId": "e8",
+    "plan": "$2K Classic · 2% daily limit",
+    "capital": 2000,
+    "fee": 29,
+    "dailyLoss": 0.02,
+    "dailyMode": "hard",
+    "notes": [
+      "The $29 fee uses the Help Center list price without promotions. The modeled payout split is 80%.",
+      "E8’s sales page shows a 5% static floor and its Classic Help Center shows 4%. The conservative case uses 4% and the 5% case is a sensitivity check.",
+      "The 8% target uses closed profit. The daily floor is $40 below the higher of day-start balance and equity.",
+      "The $100 net payout minimum requires $125 gross at the modeled 80% split. Funded profits around high-impact news can be reduced to 40%.",
+      "The nominal index leverage is 30×. A separate notional cap and variable funding may apply. The account requires a trade every 60 days."
+    ]
+  },
+  {
+    "id": "e8-classic-2k-none",
+    "firmId": "e8",
+    "plan": "$2K Classic · No daily limit",
+    "capital": 2000,
+    "fee": 36,
+    "dailyLoss": 0,
+    "dailyMode": "none",
+    "resetLabel": "No daily loss limit",
+    "notes": [
+      "The $36 fee uses the Help Center list price without promotions. The modeled payout split is 80%.",
+      "E8’s sales page shows a 5% static floor and its Classic Help Center shows 4%. The conservative case uses 4% and the 5% case is a sensitivity check.",
+      "The 8% target uses closed profit. This plan has no daily loss limit.",
+      "The $100 net payout minimum requires $125 gross at the modeled 80% split. Funded profits around high-impact news can be reduced to 40%.",
+      "The nominal index leverage is 30×. A separate notional cap and variable funding may apply. The account requires a trade every 60 days."
+    ]
+  },
+  {
+    "id": "e8-classic-5k-2",
+    "firmId": "e8",
+    "plan": "$5K Classic · 2% daily limit",
+    "capital": 5000,
+    "fee": 59,
+    "dailyLoss": 0.02,
+    "dailyMode": "hard",
+    "notes": [
+      "The $59 fee uses the Help Center list price without promotions. The modeled payout split is 80%.",
+      "E8’s sales page shows a 5% static floor and its Classic Help Center shows 4%. The conservative case uses 4% and the 5% case is a sensitivity check.",
+      "The 8% target uses closed profit. The daily floor is $100 below the higher of day-start balance and equity.",
+      "The $100 net payout minimum requires $125 gross at the modeled 80% split. Funded profits around high-impact news can be reduced to 40%.",
+      "The nominal index leverage is 30×. A separate notional cap and variable funding may apply. The account requires a trade every 60 days."
+    ]
+  },
+  {
+    "id": "e8-classic-5k-none",
+    "firmId": "e8",
+    "plan": "$5K Classic · No daily limit",
+    "capital": 5000,
+    "fee": 69,
+    "dailyLoss": 0,
+    "dailyMode": "none",
+    "resetLabel": "No daily loss limit",
+    "notes": [
+      "The $69 fee uses the Help Center list price without promotions. The modeled payout split is 80%.",
+      "E8’s sales page shows a 5% static floor and its Classic Help Center shows 4%. The conservative case uses 4% and the 5% case is a sensitivity check.",
+      "The 8% target uses closed profit. This plan has no daily loss limit.",
+      "The $100 net payout minimum requires $125 gross at the modeled 80% split. Funded profits around high-impact news can be reduced to 40%.",
+      "The nominal index leverage is 30×. A separate notional cap and variable funding may apply. The account requires a trade every 60 days."
+    ]
+  },
+  {
+    "id": "e8-classic-10k-2",
+    "firmId": "e8",
+    "plan": "$10K Classic · 2% daily limit",
+    "capital": 10000,
+    "fee": 119,
+    "dailyLoss": 0.02,
+    "dailyMode": "hard",
+    "notes": [
+      "The $119 fee uses the Help Center list price without promotions. The modeled payout split is 80%.",
+      "E8’s sales page shows a 5% static floor and its Classic Help Center shows 4%. The conservative case uses 4% and the 5% case is a sensitivity check.",
+      "The 8% target uses closed profit. The daily floor is $200 below the higher of day-start balance and equity.",
+      "The $100 net payout minimum requires $125 gross at the modeled 80% split. Funded profits around high-impact news can be reduced to 40%.",
+      "The nominal index leverage is 30×. A separate notional cap and variable funding may apply. The account requires a trade every 60 days."
+    ]
+  },
+  {
+    "id": "e8-classic-10k-none",
+    "firmId": "e8",
+    "plan": "$10K Classic · No daily limit",
+    "capital": 10000,
+    "fee": 129,
+    "dailyLoss": 0,
+    "dailyMode": "none",
+    "resetLabel": "No daily loss limit",
+    "notes": [
+      "The $129 fee uses the Help Center list price without promotions. The modeled payout split is 80%.",
+      "E8’s sales page shows a 5% static floor and its Classic Help Center shows 4%. The conservative case uses 4% and the 5% case is a sensitivity check.",
+      "The 8% target uses closed profit. This plan has no daily loss limit.",
+      "The $100 net payout minimum requires $125 gross at the modeled 80% split. Funded profits around high-impact news can be reduced to 40%.",
+      "The nominal index leverage is 30×. A separate notional cap and variable funding may apply. The account requires a trade every 60 days."
+    ]
+  },
+  {
+    "id": "e8-classic-25k-2",
+    "firmId": "e8",
+    "plan": "$25K Classic · 2% daily limit",
+    "capital": 25000,
+    "fee": 229,
+    "dailyLoss": 0.02,
+    "dailyMode": "hard",
+    "notes": [
+      "The $229 fee uses the Help Center list price without promotions. The modeled payout split is 80%.",
+      "E8’s sales page shows a 5% static floor and its Classic Help Center shows 4%. The conservative case uses 4% and the 5% case is a sensitivity check.",
+      "The 8% target uses closed profit. The daily floor is $500 below the higher of day-start balance and equity.",
+      "The $100 net payout minimum requires $125 gross at the modeled 80% split. Funded profits around high-impact news can be reduced to 40%.",
+      "The nominal index leverage is 30×. A separate notional cap and variable funding may apply. The account requires a trade every 60 days."
+    ]
+  },
+  {
+    "id": "e8-classic-25k-none",
+    "firmId": "e8",
+    "plan": "$25K Classic · No daily limit",
+    "capital": 25000,
+    "fee": 319,
+    "dailyLoss": 0,
+    "dailyMode": "none",
+    "resetLabel": "No daily loss limit",
+    "notes": [
+      "The $319 fee uses the Help Center list price without promotions. The modeled payout split is 80%.",
+      "E8’s sales page shows a 5% static floor and its Classic Help Center shows 4%. The conservative case uses 4% and the 5% case is a sensitivity check.",
+      "The 8% target uses closed profit. This plan has no daily loss limit.",
+      "The $100 net payout minimum requires $125 gross at the modeled 80% split. Funded profits around high-impact news can be reduced to 40%.",
+      "The nominal index leverage is 30×. A separate notional cap and variable funding may apply. The account requires a trade every 60 days."
+    ]
+  },
+  {
+    "id": "e8-classic-50k-2",
+    "firmId": "e8",
+    "plan": "$50K Classic · 2% daily limit",
+    "capital": 50000,
+    "fee": 449,
+    "dailyLoss": 0.02,
+    "dailyMode": "hard",
+    "notes": [
+      "The $449 fee uses the Help Center list price without promotions. The modeled payout split is 80%.",
+      "E8’s sales page shows a 5% static floor and its Classic Help Center shows 4%. The conservative case uses 4% and the 5% case is a sensitivity check.",
+      "The 8% target uses closed profit. The daily floor is $1,000 below the higher of day-start balance and equity.",
+      "The $100 net payout minimum requires $125 gross at the modeled 80% split. Funded profits around high-impact news can be reduced to 40%.",
+      "The nominal index leverage is 30×. A separate notional cap and variable funding may apply. The account requires a trade every 60 days."
+    ]
+  },
+  {
+    "id": "e8-classic-50k-none",
+    "firmId": "e8",
+    "plan": "$50K Classic · No daily limit",
+    "capital": 50000,
+    "fee": 629,
+    "dailyLoss": 0,
+    "dailyMode": "none",
+    "resetLabel": "No daily loss limit",
+    "notes": [
+      "The $629 fee uses the Help Center list price without promotions. The modeled payout split is 80%.",
+      "E8’s sales page shows a 5% static floor and its Classic Help Center shows 4%. The conservative case uses 4% and the 5% case is a sensitivity check.",
+      "The 8% target uses closed profit. This plan has no daily loss limit.",
+      "The $100 net payout minimum requires $125 gross at the modeled 80% split. Funded profits around high-impact news can be reduced to 40%.",
+      "The nominal index leverage is 30×. A separate notional cap and variable funding may apply. The account requires a trade every 60 days."
+    ]
+  },
+  {
+    "id": "e8-one-5k-6-80",
+    "firmId": "e8",
+    "plan": "$5K One · 6% trailing · 80% split",
+    "capital": 5000,
+    "fee": 48,
+    "target": 0.09,
+    "staticLoss": 0.06,
+    "publishedStaticLoss": null,
+    "dailyLoss": 0.04,
+    "dailyMode": "hard",
+    "leverage": 15,
+    "trailing": "closed",
+    "split": 0.8,
+    "fundedConsistency": 0.4,
+    "payoutGross": 125.02,
+    "notes": [
+      "Standard Perpetuals list price with no promotion. This 6% dynamic drawdown configuration also sets the evaluation target at 9% and the hard daily loss at 4%.",
+      "The drawdown trails the highest closed balance in each stage, locks at initial balance, and does not reset after a payout. The evaluation target uses closed profit.",
+      "Funded withdrawals require a 40% best-day check and trader cash above half the daily loss allowance. The best-day numerator and performance profit reset after each payout request.",
+      "Funded entries, exits, and pending-order fills are restricted within five minutes of high-impact news. Variable funding and a separate notional cap can apply."
+    ],
+    "sources": [
+      {
+        "label": "E8 One configurator",
+        "url": "https://e8markets.com/e8-one"
+      },
+      {
+        "label": "Official list pricing and options",
+        "url": "https://help.e8markets.com/en/articles/8880316-what-is-the-custom-account"
+      },
+      {
+        "label": "E8 One Perpetuals rules",
+        "url": "https://help.e8markets.com/en/articles/11775980-e8-one"
+      },
+      {
+        "label": "E8 One payouts",
+        "url": "https://help.e8markets.com/en/articles/9448349-what-is-payout-on-demand"
+      },
+      {
+        "label": "Trailing floor after payout",
+        "url": "https://help.e8markets.com/en/articles/9323884-payout-request-on-e8-one"
+      },
+      {
+        "label": "40% best-day reset rules",
+        "url": "https://intercom.help/e8/en/articles/10450125-40-best-day-rule"
+      }
+    ]
+  },
+  {
+    "id": "e8-one-10k-6-80",
+    "firmId": "e8",
+    "plan": "$10K One · 6% trailing · 80% split",
+    "capital": 10000,
+    "fee": 88,
+    "target": 0.09,
+    "staticLoss": 0.06,
+    "publishedStaticLoss": null,
+    "dailyLoss": 0.04,
+    "dailyMode": "hard",
+    "leverage": 15,
+    "trailing": "closed",
+    "split": 0.8,
+    "fundedConsistency": 0.4,
+    "payoutGross": 250.02,
+    "notes": [
+      "Standard Perpetuals list price with no promotion. This 6% dynamic drawdown configuration also sets the evaluation target at 9% and the hard daily loss at 4%.",
+      "The drawdown trails the highest closed balance in each stage, locks at initial balance, and does not reset after a payout. The evaluation target uses closed profit.",
+      "Funded withdrawals require a 40% best-day check and trader cash above half the daily loss allowance. The best-day numerator and performance profit reset after each payout request.",
+      "Funded entries, exits, and pending-order fills are restricted within five minutes of high-impact news. Variable funding and a separate notional cap can apply."
+    ],
+    "sources": [
+      {
+        "label": "E8 One configurator",
+        "url": "https://e8markets.com/e8-one"
+      },
+      {
+        "label": "Official list pricing and options",
+        "url": "https://help.e8markets.com/en/articles/8880316-what-is-the-custom-account"
+      },
+      {
+        "label": "E8 One Perpetuals rules",
+        "url": "https://help.e8markets.com/en/articles/11775980-e8-one"
+      },
+      {
+        "label": "E8 One payouts",
+        "url": "https://help.e8markets.com/en/articles/9448349-what-is-payout-on-demand"
+      },
+      {
+        "label": "Trailing floor after payout",
+        "url": "https://help.e8markets.com/en/articles/9323884-payout-request-on-e8-one"
+      },
+      {
+        "label": "40% best-day reset rules",
+        "url": "https://intercom.help/e8/en/articles/10450125-40-best-day-rule"
+      }
+    ]
+  },
+  {
+    "id": "e8-one-25k-6-80",
+    "firmId": "e8",
+    "plan": "$25K One · 6% trailing · 80% split",
+    "capital": 25000,
+    "fee": 188,
+    "target": 0.09,
+    "staticLoss": 0.06,
+    "publishedStaticLoss": null,
+    "dailyLoss": 0.04,
+    "dailyMode": "hard",
+    "leverage": 15,
+    "trailing": "closed",
+    "split": 0.8,
+    "fundedConsistency": 0.4,
+    "payoutGross": 625.02,
+    "notes": [
+      "Standard Perpetuals list price with no promotion. This 6% dynamic drawdown configuration also sets the evaluation target at 9% and the hard daily loss at 4%.",
+      "The drawdown trails the highest closed balance in each stage, locks at initial balance, and does not reset after a payout. The evaluation target uses closed profit.",
+      "Funded withdrawals require a 40% best-day check and trader cash above half the daily loss allowance. The best-day numerator and performance profit reset after each payout request.",
+      "Funded entries, exits, and pending-order fills are restricted within five minutes of high-impact news. Variable funding and a separate notional cap can apply."
+    ],
+    "sources": [
+      {
+        "label": "E8 One configurator",
+        "url": "https://e8markets.com/e8-one"
+      },
+      {
+        "label": "Official list pricing and options",
+        "url": "https://help.e8markets.com/en/articles/8880316-what-is-the-custom-account"
+      },
+      {
+        "label": "E8 One Perpetuals rules",
+        "url": "https://help.e8markets.com/en/articles/11775980-e8-one"
+      },
+      {
+        "label": "E8 One payouts",
+        "url": "https://help.e8markets.com/en/articles/9448349-what-is-payout-on-demand"
+      },
+      {
+        "label": "Trailing floor after payout",
+        "url": "https://help.e8markets.com/en/articles/9323884-payout-request-on-e8-one"
+      },
+      {
+        "label": "40% best-day reset rules",
+        "url": "https://intercom.help/e8/en/articles/10450125-40-best-day-rule"
+      }
+    ]
+  },
+  {
+    "id": "e8-one-50k-6-80",
+    "firmId": "e8",
+    "plan": "$50K One · 6% trailing · 80% split",
+    "capital": 50000,
+    "fee": 288,
+    "target": 0.09,
+    "staticLoss": 0.06,
+    "publishedStaticLoss": null,
+    "dailyLoss": 0.04,
+    "dailyMode": "hard",
+    "leverage": 15,
+    "trailing": "closed",
+    "split": 0.8,
+    "fundedConsistency": 0.4,
+    "payoutGross": 1250.02,
+    "notes": [
+      "Standard Perpetuals list price with no promotion. This 6% dynamic drawdown configuration also sets the evaluation target at 9% and the hard daily loss at 4%.",
+      "The drawdown trails the highest closed balance in each stage, locks at initial balance, and does not reset after a payout. The evaluation target uses closed profit.",
+      "Funded withdrawals require a 40% best-day check and trader cash above half the daily loss allowance. The best-day numerator and performance profit reset after each payout request.",
+      "Funded entries, exits, and pending-order fills are restricted within five minutes of high-impact news. Variable funding and a separate notional cap can apply."
+    ],
+    "sources": [
+      {
+        "label": "E8 One configurator",
+        "url": "https://e8markets.com/e8-one"
+      },
+      {
+        "label": "Official list pricing and options",
+        "url": "https://help.e8markets.com/en/articles/8880316-what-is-the-custom-account"
+      },
+      {
+        "label": "E8 One Perpetuals rules",
+        "url": "https://help.e8markets.com/en/articles/11775980-e8-one"
+      },
+      {
+        "label": "E8 One payouts",
+        "url": "https://help.e8markets.com/en/articles/9448349-what-is-payout-on-demand"
+      },
+      {
+        "label": "Trailing floor after payout",
+        "url": "https://help.e8markets.com/en/articles/9323884-payout-request-on-e8-one"
+      },
+      {
+        "label": "40% best-day reset rules",
+        "url": "https://intercom.help/e8/en/articles/10450125-40-best-day-rule"
+      }
+    ]
+  },
+  {
+    "id": "e8-one-100k-6-80",
+    "firmId": "e8",
+    "plan": "$100K One · 6% trailing · 80% split",
+    "capital": 100000,
+    "fee": 488,
+    "target": 0.09,
+    "staticLoss": 0.06,
+    "publishedStaticLoss": null,
+    "dailyLoss": 0.04,
+    "dailyMode": "hard",
+    "leverage": 15,
+    "trailing": "closed",
+    "split": 0.8,
+    "fundedConsistency": 0.4,
+    "payoutGross": 2500.02,
+    "notes": [
+      "Standard Perpetuals list price with no promotion. This 6% dynamic drawdown configuration also sets the evaluation target at 9% and the hard daily loss at 4%.",
+      "The drawdown trails the highest closed balance in each stage, locks at initial balance, and does not reset after a payout. The evaluation target uses closed profit.",
+      "Funded withdrawals require a 40% best-day check and trader cash above half the daily loss allowance. The best-day numerator and performance profit reset after each payout request.",
+      "Funded entries, exits, and pending-order fills are restricted within five minutes of high-impact news. Variable funding and a separate notional cap can apply."
+    ],
+    "sources": [
+      {
+        "label": "E8 One configurator",
+        "url": "https://e8markets.com/e8-one"
+      },
+      {
+        "label": "Official list pricing and options",
+        "url": "https://help.e8markets.com/en/articles/8880316-what-is-the-custom-account"
+      },
+      {
+        "label": "E8 One Perpetuals rules",
+        "url": "https://help.e8markets.com/en/articles/11775980-e8-one"
+      },
+      {
+        "label": "E8 One payouts",
+        "url": "https://help.e8markets.com/en/articles/9448349-what-is-payout-on-demand"
+      },
+      {
+        "label": "Trailing floor after payout",
+        "url": "https://help.e8markets.com/en/articles/9323884-payout-request-on-e8-one"
+      },
+      {
+        "label": "40% best-day reset rules",
+        "url": "https://intercom.help/e8/en/articles/10450125-40-best-day-rule"
+      }
+    ]
+  },
+  {
+    "id": "e8-one-200k-6-80",
+    "firmId": "e8",
+    "plan": "$200K One · 6% trailing · 80% split",
+    "capital": 200000,
+    "fee": 798,
+    "target": 0.09,
+    "staticLoss": 0.06,
+    "publishedStaticLoss": null,
+    "dailyLoss": 0.04,
+    "dailyMode": "hard",
+    "leverage": 15,
+    "trailing": "closed",
+    "split": 0.8,
+    "fundedConsistency": 0.4,
+    "payoutGross": 5000.02,
+    "notes": [
+      "Standard Perpetuals list price with no promotion. This 6% dynamic drawdown configuration also sets the evaluation target at 9% and the hard daily loss at 4%.",
+      "The drawdown trails the highest closed balance in each stage, locks at initial balance, and does not reset after a payout. The evaluation target uses closed profit.",
+      "Funded withdrawals require a 40% best-day check and trader cash above half the daily loss allowance. The best-day numerator and performance profit reset after each payout request.",
+      "Funded entries, exits, and pending-order fills are restricted within five minutes of high-impact news. Variable funding and a separate notional cap can apply."
+    ],
+    "sources": [
+      {
+        "label": "E8 One configurator",
+        "url": "https://e8markets.com/e8-one"
+      },
+      {
+        "label": "Official list pricing and options",
+        "url": "https://help.e8markets.com/en/articles/8880316-what-is-the-custom-account"
+      },
+      {
+        "label": "E8 One Perpetuals rules",
+        "url": "https://help.e8markets.com/en/articles/11775980-e8-one"
+      },
+      {
+        "label": "E8 One payouts",
+        "url": "https://help.e8markets.com/en/articles/9448349-what-is-payout-on-demand"
+      },
+      {
+        "label": "Trailing floor after payout",
+        "url": "https://help.e8markets.com/en/articles/9323884-payout-request-on-e8-one"
+      },
+      {
+        "label": "40% best-day reset rules",
+        "url": "https://intercom.help/e8/en/articles/10450125-40-best-day-rule"
+      }
+    ]
+  },
+  {
+    "id": "e8-one-400k-6-80",
+    "firmId": "e8",
+    "plan": "$400K One · 6% trailing · 80% split",
+    "capital": 400000,
+    "fee": 1598,
+    "target": 0.09,
+    "staticLoss": 0.06,
+    "publishedStaticLoss": null,
+    "dailyLoss": 0.04,
+    "dailyMode": "hard",
+    "leverage": 15,
+    "trailing": "closed",
+    "split": 0.8,
+    "fundedConsistency": 0.4,
+    "payoutGross": 10000.02,
+    "notes": [
+      "Standard Perpetuals list price with no promotion. This 6% dynamic drawdown configuration also sets the evaluation target at 9% and the hard daily loss at 4%.",
+      "The drawdown trails the highest closed balance in each stage, locks at initial balance, and does not reset after a payout. The evaluation target uses closed profit.",
+      "Funded withdrawals require a 40% best-day check and trader cash above half the daily loss allowance. The best-day numerator and performance profit reset after each payout request.",
+      "Funded entries, exits, and pending-order fills are restricted within five minutes of high-impact news. Variable funding and a separate notional cap can apply."
+    ],
+    "sources": [
+      {
+        "label": "E8 One configurator",
+        "url": "https://e8markets.com/e8-one"
+      },
+      {
+        "label": "Official list pricing and options",
+        "url": "https://help.e8markets.com/en/articles/8880316-what-is-the-custom-account"
+      },
+      {
+        "label": "E8 One Perpetuals rules",
+        "url": "https://help.e8markets.com/en/articles/11775980-e8-one"
+      },
+      {
+        "label": "E8 One payouts",
+        "url": "https://help.e8markets.com/en/articles/9448349-what-is-payout-on-demand"
+      },
+      {
+        "label": "Trailing floor after payout",
+        "url": "https://help.e8markets.com/en/articles/9323884-payout-request-on-e8-one"
+      },
+      {
+        "label": "40% best-day reset rules",
+        "url": "https://intercom.help/e8/en/articles/10450125-40-best-day-rule"
+      }
+    ]
+  },
+  {
+    "id": "e8-one-500k-6-80",
+    "firmId": "e8",
+    "plan": "$500K One · 6% trailing · 80% split",
+    "capital": 500000,
+    "fee": 1998,
+    "target": 0.09,
+    "staticLoss": 0.06,
+    "publishedStaticLoss": null,
+    "dailyLoss": 0.04,
+    "dailyMode": "hard",
+    "leverage": 15,
+    "trailing": "closed",
+    "split": 0.8,
+    "fundedConsistency": 0.4,
+    "payoutGross": 12500.02,
+    "notes": [
+      "Standard Perpetuals list price with no promotion. This 6% dynamic drawdown configuration also sets the evaluation target at 9% and the hard daily loss at 4%.",
+      "The drawdown trails the highest closed balance in each stage, locks at initial balance, and does not reset after a payout. The evaluation target uses closed profit.",
+      "Funded withdrawals require a 40% best-day check and trader cash above half the daily loss allowance. The best-day numerator and performance profit reset after each payout request.",
+      "Funded entries, exits, and pending-order fills are restricted within five minutes of high-impact news. Variable funding and a separate notional cap can apply."
+    ],
+    "sources": [
+      {
+        "label": "E8 One configurator",
+        "url": "https://e8markets.com/e8-one"
+      },
+      {
+        "label": "Official list pricing and options",
+        "url": "https://help.e8markets.com/en/articles/8880316-what-is-the-custom-account"
+      },
+      {
+        "label": "E8 One Perpetuals rules",
+        "url": "https://help.e8markets.com/en/articles/11775980-e8-one"
+      },
+      {
+        "label": "E8 One payouts",
+        "url": "https://help.e8markets.com/en/articles/9448349-what-is-payout-on-demand"
+      },
+      {
+        "label": "Trailing floor after payout",
+        "url": "https://help.e8markets.com/en/articles/9323884-payout-request-on-e8-one"
+      },
+      {
+        "label": "40% best-day reset rules",
+        "url": "https://intercom.help/e8/en/articles/10450125-40-best-day-rule"
+      }
+    ]
+  },
+  {
+    "id": "e8-pro-5k-8-80",
+    "firmId": "e8",
+    "plan": "$5K Pro · 8% static · 80% split",
+    "capital": 5000,
+    "fee": 32,
+    "target": 0.08,
+    "staticLoss": 0.08,
+    "publishedStaticLoss": null,
+    "dailyLoss": 0.025,
+    "dailyMode": "hard",
+    "leverage": 15,
+    "split": 0.8,
+    "dailyProfitCap": 0.02,
+    "dailyProfitCapStage": "funded",
+    "payoutEligibilityPct": 0.01,
+    "payoutGross": 0,
+    "payoutFraction": 0.5,
+    "payoutMode": "all",
+    "raiseFloorAfterPayout": true,
+    "notes": [
+      "Standard Perpetuals list price with no promotion. The 8% evaluation target uses closed profit and the hard daily loss is 2.5% of starting capital.",
+      "The live Pro v2 sales page applies the 2% daily profit cap only when funded. Older Perpetuals help text applies it to both stages. This replay follows the live Pro v2 rules.",
+      "Payouts require another 1% of starting capital in net trading profit since the prior withdrawal. Half of total available profit is taken out of the account, then the 80% trader split applies to that amount.",
+      "After the first payout the fixed floor rises to starting capital. Pro allows news trading in both stages. Variable funding and a separate notional cap can apply."
+    ],
+    "sources": [
+      {
+        "label": "E8 Pro v2 configurator and rules",
+        "url": "https://e8markets.com/e8-pro"
+      },
+      {
+        "label": "Official list pricing and options",
+        "url": "https://help.e8markets.com/en/articles/8880316-what-is-the-custom-account"
+      },
+      {
+        "label": "Pro Perpetuals help",
+        "url": "https://help.e8markets.com/en/articles/16774275-e8-pro-perpetual"
+      },
+      {
+        "label": "Daily profit cap",
+        "url": "https://help.e8markets.com/en/articles/15319043-daily-profit-cap"
+      },
+      {
+        "label": "E8 Pro payout cycles",
+        "url": "https://help.e8markets.com/en/articles/13653464-payout-request-from-e8-pro"
+      }
+    ]
+  },
+  {
+    "id": "e8-pro-10k-8-80",
+    "firmId": "e8",
+    "plan": "$10K Pro · 8% static · 80% split",
+    "capital": 10000,
+    "fee": 68,
+    "target": 0.08,
+    "staticLoss": 0.08,
+    "publishedStaticLoss": null,
+    "dailyLoss": 0.025,
+    "dailyMode": "hard",
+    "leverage": 15,
+    "split": 0.8,
+    "dailyProfitCap": 0.02,
+    "dailyProfitCapStage": "funded",
+    "payoutEligibilityPct": 0.01,
+    "payoutGross": 0,
+    "payoutFraction": 0.5,
+    "payoutMode": "all",
+    "raiseFloorAfterPayout": true,
+    "notes": [
+      "Standard Perpetuals list price with no promotion. The 8% evaluation target uses closed profit and the hard daily loss is 2.5% of starting capital.",
+      "The live Pro v2 sales page applies the 2% daily profit cap only when funded. Older Perpetuals help text applies it to both stages. This replay follows the live Pro v2 rules.",
+      "Payouts require another 1% of starting capital in net trading profit since the prior withdrawal. Half of total available profit is taken out of the account, then the 80% trader split applies to that amount.",
+      "After the first payout the fixed floor rises to starting capital. Pro allows news trading in both stages. Variable funding and a separate notional cap can apply."
+    ],
+    "sources": [
+      {
+        "label": "E8 Pro v2 configurator and rules",
+        "url": "https://e8markets.com/e8-pro"
+      },
+      {
+        "label": "Official list pricing and options",
+        "url": "https://help.e8markets.com/en/articles/8880316-what-is-the-custom-account"
+      },
+      {
+        "label": "Pro Perpetuals help",
+        "url": "https://help.e8markets.com/en/articles/16774275-e8-pro-perpetual"
+      },
+      {
+        "label": "Daily profit cap",
+        "url": "https://help.e8markets.com/en/articles/15319043-daily-profit-cap"
+      },
+      {
+        "label": "E8 Pro payout cycles",
+        "url": "https://help.e8markets.com/en/articles/13653464-payout-request-from-e8-pro"
+      }
+    ]
+  },
+  {
+    "id": "e8-pro-25k-8-80",
+    "firmId": "e8",
+    "plan": "$25K Pro · 8% static · 80% split",
+    "capital": 25000,
+    "fee": 148,
+    "target": 0.08,
+    "staticLoss": 0.08,
+    "publishedStaticLoss": null,
+    "dailyLoss": 0.025,
+    "dailyMode": "hard",
+    "leverage": 15,
+    "split": 0.8,
+    "dailyProfitCap": 0.02,
+    "dailyProfitCapStage": "funded",
+    "payoutEligibilityPct": 0.01,
+    "payoutGross": 0,
+    "payoutFraction": 0.5,
+    "payoutMode": "all",
+    "raiseFloorAfterPayout": true,
+    "notes": [
+      "Standard Perpetuals list price with no promotion. The 8% evaluation target uses closed profit and the hard daily loss is 2.5% of starting capital.",
+      "The live Pro v2 sales page applies the 2% daily profit cap only when funded. Older Perpetuals help text applies it to both stages. This replay follows the live Pro v2 rules.",
+      "Payouts require another 1% of starting capital in net trading profit since the prior withdrawal. Half of total available profit is taken out of the account, then the 80% trader split applies to that amount.",
+      "After the first payout the fixed floor rises to starting capital. Pro allows news trading in both stages. Variable funding and a separate notional cap can apply."
+    ],
+    "sources": [
+      {
+        "label": "E8 Pro v2 configurator and rules",
+        "url": "https://e8markets.com/e8-pro"
+      },
+      {
+        "label": "Official list pricing and options",
+        "url": "https://help.e8markets.com/en/articles/8880316-what-is-the-custom-account"
+      },
+      {
+        "label": "Pro Perpetuals help",
+        "url": "https://help.e8markets.com/en/articles/16774275-e8-pro-perpetual"
+      },
+      {
+        "label": "Daily profit cap",
+        "url": "https://help.e8markets.com/en/articles/15319043-daily-profit-cap"
+      },
+      {
+        "label": "E8 Pro payout cycles",
+        "url": "https://help.e8markets.com/en/articles/13653464-payout-request-from-e8-pro"
+      }
+    ]
+  },
+  {
+    "id": "e8-pro-50k-8-80",
+    "firmId": "e8",
+    "plan": "$50K Pro · 8% static · 80% split",
+    "capital": 50000,
+    "fee": 228,
+    "target": 0.08,
+    "staticLoss": 0.08,
+    "publishedStaticLoss": null,
+    "dailyLoss": 0.025,
+    "dailyMode": "hard",
+    "leverage": 15,
+    "split": 0.8,
+    "dailyProfitCap": 0.02,
+    "dailyProfitCapStage": "funded",
+    "payoutEligibilityPct": 0.01,
+    "payoutGross": 0,
+    "payoutFraction": 0.5,
+    "payoutMode": "all",
+    "raiseFloorAfterPayout": true,
+    "notes": [
+      "Standard Perpetuals list price with no promotion. The 8% evaluation target uses closed profit and the hard daily loss is 2.5% of starting capital.",
+      "The live Pro v2 sales page applies the 2% daily profit cap only when funded. Older Perpetuals help text applies it to both stages. This replay follows the live Pro v2 rules.",
+      "Payouts require another 1% of starting capital in net trading profit since the prior withdrawal. Half of total available profit is taken out of the account, then the 80% trader split applies to that amount.",
+      "After the first payout the fixed floor rises to starting capital. Pro allows news trading in both stages. Variable funding and a separate notional cap can apply."
+    ],
+    "sources": [
+      {
+        "label": "E8 Pro v2 configurator and rules",
+        "url": "https://e8markets.com/e8-pro"
+      },
+      {
+        "label": "Official list pricing and options",
+        "url": "https://help.e8markets.com/en/articles/8880316-what-is-the-custom-account"
+      },
+      {
+        "label": "Pro Perpetuals help",
+        "url": "https://help.e8markets.com/en/articles/16774275-e8-pro-perpetual"
+      },
+      {
+        "label": "Daily profit cap",
+        "url": "https://help.e8markets.com/en/articles/15319043-daily-profit-cap"
+      },
+      {
+        "label": "E8 Pro payout cycles",
+        "url": "https://help.e8markets.com/en/articles/13653464-payout-request-from-e8-pro"
+      }
+    ]
+  },
+  {
+    "id": "e8-pro-100k-8-80",
+    "firmId": "e8",
+    "plan": "$100K Pro · 8% static · 80% split",
+    "capital": 100000,
+    "fee": 488,
+    "target": 0.08,
+    "staticLoss": 0.08,
+    "publishedStaticLoss": null,
+    "dailyLoss": 0.025,
+    "dailyMode": "hard",
+    "leverage": 15,
+    "split": 0.8,
+    "dailyProfitCap": 0.02,
+    "dailyProfitCapStage": "funded",
+    "payoutEligibilityPct": 0.01,
+    "payoutGross": 0,
+    "payoutFraction": 0.5,
+    "payoutMode": "all",
+    "raiseFloorAfterPayout": true,
+    "notes": [
+      "Standard Perpetuals list price with no promotion. The 8% evaluation target uses closed profit and the hard daily loss is 2.5% of starting capital.",
+      "The live Pro v2 sales page applies the 2% daily profit cap only when funded. Older Perpetuals help text applies it to both stages. This replay follows the live Pro v2 rules.",
+      "Payouts require another 1% of starting capital in net trading profit since the prior withdrawal. Half of total available profit is taken out of the account, then the 80% trader split applies to that amount.",
+      "After the first payout the fixed floor rises to starting capital. Pro allows news trading in both stages. Variable funding and a separate notional cap can apply."
+    ],
+    "sources": [
+      {
+        "label": "E8 Pro v2 configurator and rules",
+        "url": "https://e8markets.com/e8-pro"
+      },
+      {
+        "label": "Official list pricing and options",
+        "url": "https://help.e8markets.com/en/articles/8880316-what-is-the-custom-account"
+      },
+      {
+        "label": "Pro Perpetuals help",
+        "url": "https://help.e8markets.com/en/articles/16774275-e8-pro-perpetual"
+      },
+      {
+        "label": "Daily profit cap",
+        "url": "https://help.e8markets.com/en/articles/15319043-daily-profit-cap"
+      },
+      {
+        "label": "E8 Pro payout cycles",
+        "url": "https://help.e8markets.com/en/articles/13653464-payout-request-from-e8-pro"
+      }
+    ]
+  },
+  {
+    "id": "e8-pro-200k-8-80",
+    "firmId": "e8",
+    "plan": "$200K Pro · 8% static · 80% split",
+    "capital": 200000,
+    "fee": 998,
+    "target": 0.08,
+    "staticLoss": 0.08,
+    "publishedStaticLoss": null,
+    "dailyLoss": 0.025,
+    "dailyMode": "hard",
+    "leverage": 15,
+    "split": 0.8,
+    "dailyProfitCap": 0.02,
+    "dailyProfitCapStage": "funded",
+    "payoutEligibilityPct": 0.01,
+    "payoutGross": 0,
+    "payoutFraction": 0.5,
+    "payoutMode": "all",
+    "raiseFloorAfterPayout": true,
+    "notes": [
+      "Standard Perpetuals list price with no promotion. The 8% evaluation target uses closed profit and the hard daily loss is 2.5% of starting capital.",
+      "The live Pro v2 sales page applies the 2% daily profit cap only when funded. Older Perpetuals help text applies it to both stages. This replay follows the live Pro v2 rules.",
+      "Payouts require another 1% of starting capital in net trading profit since the prior withdrawal. Half of total available profit is taken out of the account, then the 80% trader split applies to that amount.",
+      "After the first payout the fixed floor rises to starting capital. Pro allows news trading in both stages. Variable funding and a separate notional cap can apply."
+    ],
+    "sources": [
+      {
+        "label": "E8 Pro v2 configurator and rules",
+        "url": "https://e8markets.com/e8-pro"
+      },
+      {
+        "label": "Official list pricing and options",
+        "url": "https://help.e8markets.com/en/articles/8880316-what-is-the-custom-account"
+      },
+      {
+        "label": "Pro Perpetuals help",
+        "url": "https://help.e8markets.com/en/articles/16774275-e8-pro-perpetual"
+      },
+      {
+        "label": "Daily profit cap",
+        "url": "https://help.e8markets.com/en/articles/15319043-daily-profit-cap"
+      },
+      {
+        "label": "E8 Pro payout cycles",
+        "url": "https://help.e8markets.com/en/articles/13653464-payout-request-from-e8-pro"
+      }
+    ]
+  },
+  {
+    "id": "e8-pro-400k-8-80",
+    "firmId": "e8",
+    "plan": "$400K Pro · 8% static · 80% split",
+    "capital": 400000,
+    "fee": 2098,
+    "target": 0.08,
+    "staticLoss": 0.08,
+    "publishedStaticLoss": null,
+    "dailyLoss": 0.025,
+    "dailyMode": "hard",
+    "leverage": 15,
+    "split": 0.8,
+    "dailyProfitCap": 0.02,
+    "dailyProfitCapStage": "funded",
+    "payoutEligibilityPct": 0.01,
+    "payoutGross": 0,
+    "payoutFraction": 0.5,
+    "payoutMode": "all",
+    "raiseFloorAfterPayout": true,
+    "notes": [
+      "Standard Perpetuals list price with no promotion. The 8% evaluation target uses closed profit and the hard daily loss is 2.5% of starting capital.",
+      "The live Pro v2 sales page applies the 2% daily profit cap only when funded. Older Perpetuals help text applies it to both stages. This replay follows the live Pro v2 rules.",
+      "Payouts require another 1% of starting capital in net trading profit since the prior withdrawal. Half of total available profit is taken out of the account, then the 80% trader split applies to that amount.",
+      "After the first payout the fixed floor rises to starting capital. Pro allows news trading in both stages. Variable funding and a separate notional cap can apply."
+    ],
+    "sources": [
+      {
+        "label": "E8 Pro v2 configurator and rules",
+        "url": "https://e8markets.com/e8-pro"
+      },
+      {
+        "label": "Official list pricing and options",
+        "url": "https://help.e8markets.com/en/articles/8880316-what-is-the-custom-account"
+      },
+      {
+        "label": "Pro Perpetuals help",
+        "url": "https://help.e8markets.com/en/articles/16774275-e8-pro-perpetual"
+      },
+      {
+        "label": "Daily profit cap",
+        "url": "https://help.e8markets.com/en/articles/15319043-daily-profit-cap"
+      },
+      {
+        "label": "E8 Pro payout cycles",
+        "url": "https://help.e8markets.com/en/articles/13653464-payout-request-from-e8-pro"
+      }
+    ]
+  },
+  {
+    "id": "e8-pro-500k-8-80",
+    "firmId": "e8",
+    "plan": "$500K Pro · 8% static · 80% split",
+    "capital": 500000,
+    "fee": 2598,
+    "target": 0.08,
+    "staticLoss": 0.08,
+    "publishedStaticLoss": null,
+    "dailyLoss": 0.025,
+    "dailyMode": "hard",
+    "leverage": 15,
+    "split": 0.8,
+    "dailyProfitCap": 0.02,
+    "dailyProfitCapStage": "funded",
+    "payoutEligibilityPct": 0.01,
+    "payoutGross": 0,
+    "payoutFraction": 0.5,
+    "payoutMode": "all",
+    "raiseFloorAfterPayout": true,
+    "notes": [
+      "Standard Perpetuals list price with no promotion. The 8% evaluation target uses closed profit and the hard daily loss is 2.5% of starting capital.",
+      "The live Pro v2 sales page applies the 2% daily profit cap only when funded. Older Perpetuals help text applies it to both stages. This replay follows the live Pro v2 rules.",
+      "Payouts require another 1% of starting capital in net trading profit since the prior withdrawal. Half of total available profit is taken out of the account, then the 80% trader split applies to that amount.",
+      "After the first payout the fixed floor rises to starting capital. Pro allows news trading in both stages. Variable funding and a separate notional cap can apply."
+    ],
+    "sources": [
+      {
+        "label": "E8 Pro v2 configurator and rules",
+        "url": "https://e8markets.com/e8-pro"
+      },
+      {
+        "label": "Official list pricing and options",
+        "url": "https://help.e8markets.com/en/articles/8880316-what-is-the-custom-account"
+      },
+      {
+        "label": "Pro Perpetuals help",
+        "url": "https://help.e8markets.com/en/articles/16774275-e8-pro-perpetual"
+      },
+      {
+        "label": "Daily profit cap",
+        "url": "https://help.e8markets.com/en/articles/15319043-daily-profit-cap"
+      },
+      {
+        "label": "E8 Pro payout cycles",
+        "url": "https://help.e8markets.com/en/articles/13653464-payout-request-from-e8-pro"
+      }
+    ]
+  },
+  {
+    "id": "e8-classic-split-upgrades",
+    "firmId": "e8",
+    "plan": "Classic 90% payout upgrade",
+    "exclusion": "The provider lists the higher split. Its Perpetuals checkout premium could not be verified."
+  },
+  {
+    "id": "e8-one-custom-pricing",
+    "firmId": "e8",
+    "plan": "One drawdown and payout upgrades",
+    "exclusion": "Verified standard configurations were tested. Exact Perpetuals prices for alternate drawdowns and 90% or 100% payout shares remain unverified."
+  },
+  {
+    "id": "e8-pro-split-upgrade",
+    "firmId": "e8",
+    "plan": "Pro 100% payout upgrade",
+    "exclusion": "The 100% split is documented. Its Perpetuals checkout premium could not be verified."
+  },
+  {
+    "id": "e8-non-perps",
+    "firmId": "e8",
+    "plan": "Signature and Zero",
+    "exclusion": "The current market list places these programs outside Nasdaq Perpetuals."
+  }
+]

@@ -1,0 +1,3978 @@
+[
+  {
+    "id": "mfp-elite-5000-dll3-80-standard",
+    "firmId": "mfp",
+    "plan": "$5K Elite · 3% daily limit · 80% split · Standard fees",
+    "capital": 5000,
+    "fee": 54.0,
+    "replaceNotes": true,
+    "target": 0.1,
+    "phases": [
+      0.1
+    ],
+    "targetBasis": "equity",
+    "staticLoss": 0.05,
+    "dailyLoss": 0.03,
+    "dailyMode": "hard",
+    "resetLabel": "Midnight New York",
+    "split": 0.8,
+    "feeBps": 0.25,
+    "hourlyBps": 0.0625,
+    "leverage": 40,
+    "payoutGross": 50,
+    "notes": [
+      "The 10% target and static 5% floor use equity. NAS100 Composite is available at up to 40×.",
+      "The daily floor is midnight New York equity minus 3% of starting balance.",
+      "The current FAQ lists a $50 gross cash payout minimum for sold Elite sizes. The linked Elite guide still lists 1% of starting balance.",
+      "Eligible profit can be withdrawn partially. The 5% static floor stays in place after a withdrawal.",
+      "Funded high-impact news fills can be reviewed. Inactivity limits are 30 days in evaluation and seven days when funded."
+    ],
+    "sources": [
+      {
+        "label": "Elite rulebook and price matrix",
+        "url": "https://docs.myfundedperpetuals.com/guides/elite-accounts"
+      },
+      {
+        "label": "Current payout amounts and account rules",
+        "url": "https://myfundedperpetuals.com/faq"
+      },
+      {
+        "label": "Current checkout and add-ons",
+        "url": "https://docs.myfundedperpetuals.com/guides/challenge-lifecycle/buying-a-challenge"
+      },
+      {
+        "label": "Fee schedule",
+        "url": "https://docs.myfundedperpetuals.com/guides/commissions-and-fees"
+      }
+    ]
+  },
+  {
+    "id": "mfp-elite-5000-dll3-80-reduced",
+    "firmId": "mfp",
+    "plan": "$5K Elite · 3% daily limit · 80% split · Reduced fees",
+    "capital": 5000,
+    "fee": 64.0,
+    "replaceNotes": true,
+    "target": 0.1,
+    "phases": [
+      0.1
+    ],
+    "targetBasis": "equity",
+    "staticLoss": 0.05,
+    "dailyLoss": 0.03,
+    "dailyMode": "hard",
+    "resetLabel": "Midnight New York",
+    "split": 0.8,
+    "feeBps": 0.125,
+    "hourlyBps": 0.03125,
+    "leverage": 40,
+    "payoutGross": 50,
+    "notes": [
+      "The 10% target and static 5% floor use equity. NAS100 Composite is available at up to 40×.",
+      "The daily floor is midnight New York equity minus 3% of starting balance.",
+      "The current FAQ lists a $50 gross cash payout minimum for sold Elite sizes. The linked Elite guide still lists 1% of starting balance.",
+      "Eligible profit can be withdrawn partially. The 5% static floor stays in place after a withdrawal.",
+      "Funded high-impact news fills can be reviewed. Inactivity limits are 30 days in evaluation and seven days when funded.",
+      "Checkout lists Reduced Fees for both Elite options at 10% of the base price, with a $10 minimum. The current FAQ confirms eligibility, while the Elite guide still describes standard fees."
+    ],
+    "sources": [
+      {
+        "label": "Elite rulebook and price matrix",
+        "url": "https://docs.myfundedperpetuals.com/guides/elite-accounts"
+      },
+      {
+        "label": "Current payout amounts and account rules",
+        "url": "https://myfundedperpetuals.com/faq"
+      },
+      {
+        "label": "Current checkout and add-ons",
+        "url": "https://docs.myfundedperpetuals.com/guides/challenge-lifecycle/buying-a-challenge"
+      },
+      {
+        "label": "Fee schedule",
+        "url": "https://docs.myfundedperpetuals.com/guides/commissions-and-fees"
+      }
+    ]
+  },
+  {
+    "id": "mfp-elite-5000-dll3-90-standard",
+    "firmId": "mfp",
+    "plan": "$5K Elite · 3% daily limit · 90% split · Standard fees",
+    "capital": 5000,
+    "fee": 65.0,
+    "replaceNotes": true,
+    "target": 0.1,
+    "phases": [
+      0.1
+    ],
+    "targetBasis": "equity",
+    "staticLoss": 0.05,
+    "dailyLoss": 0.03,
+    "dailyMode": "hard",
+    "resetLabel": "Midnight New York",
+    "split": 0.9,
+    "feeBps": 0.25,
+    "hourlyBps": 0.0625,
+    "leverage": 40,
+    "payoutGross": 50,
+    "notes": [
+      "The 10% target and static 5% floor use equity. NAS100 Composite is available at up to 40×.",
+      "The daily floor is midnight New York equity minus 3% of starting balance.",
+      "The current FAQ lists a $50 gross cash payout minimum for sold Elite sizes. The linked Elite guide still lists 1% of starting balance.",
+      "Eligible profit can be withdrawn partially. The 5% static floor stays in place after a withdrawal.",
+      "Funded high-impact news fills can be reviewed. Inactivity limits are 30 days in evaluation and seven days when funded."
+    ],
+    "sources": [
+      {
+        "label": "Elite rulebook and price matrix",
+        "url": "https://docs.myfundedperpetuals.com/guides/elite-accounts"
+      },
+      {
+        "label": "Current payout amounts and account rules",
+        "url": "https://myfundedperpetuals.com/faq"
+      },
+      {
+        "label": "Current checkout and add-ons",
+        "url": "https://docs.myfundedperpetuals.com/guides/challenge-lifecycle/buying-a-challenge"
+      },
+      {
+        "label": "Fee schedule",
+        "url": "https://docs.myfundedperpetuals.com/guides/commissions-and-fees"
+      }
+    ]
+  },
+  {
+    "id": "mfp-elite-5000-dll3-90-reduced",
+    "firmId": "mfp",
+    "plan": "$5K Elite · 3% daily limit · 90% split · Reduced fees",
+    "capital": 5000,
+    "fee": 75.0,
+    "replaceNotes": true,
+    "target": 0.1,
+    "phases": [
+      0.1
+    ],
+    "targetBasis": "equity",
+    "staticLoss": 0.05,
+    "dailyLoss": 0.03,
+    "dailyMode": "hard",
+    "resetLabel": "Midnight New York",
+    "split": 0.9,
+    "feeBps": 0.125,
+    "hourlyBps": 0.03125,
+    "leverage": 40,
+    "payoutGross": 50,
+    "notes": [
+      "The 10% target and static 5% floor use equity. NAS100 Composite is available at up to 40×.",
+      "The daily floor is midnight New York equity minus 3% of starting balance.",
+      "The current FAQ lists a $50 gross cash payout minimum for sold Elite sizes. The linked Elite guide still lists 1% of starting balance.",
+      "Eligible profit can be withdrawn partially. The 5% static floor stays in place after a withdrawal.",
+      "Funded high-impact news fills can be reviewed. Inactivity limits are 30 days in evaluation and seven days when funded.",
+      "Checkout lists Reduced Fees for both Elite options at 10% of the base price, with a $10 minimum. The current FAQ confirms eligibility, while the Elite guide still describes standard fees."
+    ],
+    "sources": [
+      {
+        "label": "Elite rulebook and price matrix",
+        "url": "https://docs.myfundedperpetuals.com/guides/elite-accounts"
+      },
+      {
+        "label": "Current payout amounts and account rules",
+        "url": "https://myfundedperpetuals.com/faq"
+      },
+      {
+        "label": "Current checkout and add-ons",
+        "url": "https://docs.myfundedperpetuals.com/guides/challenge-lifecycle/buying-a-challenge"
+      },
+      {
+        "label": "Fee schedule",
+        "url": "https://docs.myfundedperpetuals.com/guides/commissions-and-fees"
+      }
+    ]
+  },
+  {
+    "id": "mfp-elite-5000-no-dll-80-standard",
+    "firmId": "mfp",
+    "plan": "$5K Elite · No daily limit · 80% split · Standard fees",
+    "capital": 5000,
+    "fee": 99.0,
+    "replaceNotes": true,
+    "target": 0.1,
+    "phases": [
+      0.1
+    ],
+    "targetBasis": "equity",
+    "staticLoss": 0.05,
+    "dailyLoss": 0,
+    "dailyMode": "none",
+    "resetLabel": "No daily loss limit",
+    "split": 0.8,
+    "feeBps": 0.25,
+    "hourlyBps": 0.0625,
+    "leverage": 40,
+    "payoutGross": 50,
+    "notes": [
+      "The 10% target and static 5% floor use equity. NAS100 Composite is available at up to 40×.",
+      "There is no daily loss limit.",
+      "The current FAQ lists a $50 gross cash payout minimum for sold Elite sizes. The linked Elite guide still lists 1% of starting balance.",
+      "Eligible profit can be withdrawn partially. The 5% static floor stays in place after a withdrawal.",
+      "Funded high-impact news fills can be reviewed. Inactivity limits are 30 days in evaluation and seven days when funded."
+    ],
+    "sources": [
+      {
+        "label": "Elite rulebook and price matrix",
+        "url": "https://docs.myfundedperpetuals.com/guides/elite-accounts"
+      },
+      {
+        "label": "Current payout amounts and account rules",
+        "url": "https://myfundedperpetuals.com/faq"
+      },
+      {
+        "label": "Current checkout and add-ons",
+        "url": "https://docs.myfundedperpetuals.com/guides/challenge-lifecycle/buying-a-challenge"
+      },
+      {
+        "label": "Fee schedule",
+        "url": "https://docs.myfundedperpetuals.com/guides/commissions-and-fees"
+      }
+    ]
+  },
+  {
+    "id": "mfp-elite-5000-no-dll-80-reduced",
+    "firmId": "mfp",
+    "plan": "$5K Elite · No daily limit · 80% split · Reduced fees",
+    "capital": 5000,
+    "fee": 109.0,
+    "replaceNotes": true,
+    "target": 0.1,
+    "phases": [
+      0.1
+    ],
+    "targetBasis": "equity",
+    "staticLoss": 0.05,
+    "dailyLoss": 0,
+    "dailyMode": "none",
+    "resetLabel": "No daily loss limit",
+    "split": 0.8,
+    "feeBps": 0.125,
+    "hourlyBps": 0.03125,
+    "leverage": 40,
+    "payoutGross": 50,
+    "notes": [
+      "The 10% target and static 5% floor use equity. NAS100 Composite is available at up to 40×.",
+      "There is no daily loss limit.",
+      "The current FAQ lists a $50 gross cash payout minimum for sold Elite sizes. The linked Elite guide still lists 1% of starting balance.",
+      "Eligible profit can be withdrawn partially. The 5% static floor stays in place after a withdrawal.",
+      "Funded high-impact news fills can be reviewed. Inactivity limits are 30 days in evaluation and seven days when funded.",
+      "Checkout lists Reduced Fees for both Elite options at 10% of the base price, with a $10 minimum. The current FAQ confirms eligibility, while the Elite guide still describes standard fees."
+    ],
+    "sources": [
+      {
+        "label": "Elite rulebook and price matrix",
+        "url": "https://docs.myfundedperpetuals.com/guides/elite-accounts"
+      },
+      {
+        "label": "Current payout amounts and account rules",
+        "url": "https://myfundedperpetuals.com/faq"
+      },
+      {
+        "label": "Current checkout and add-ons",
+        "url": "https://docs.myfundedperpetuals.com/guides/challenge-lifecycle/buying-a-challenge"
+      },
+      {
+        "label": "Fee schedule",
+        "url": "https://docs.myfundedperpetuals.com/guides/commissions-and-fees"
+      }
+    ]
+  },
+  {
+    "id": "mfp-elite-5000-no-dll-90-standard",
+    "firmId": "mfp",
+    "plan": "$5K Elite · No daily limit · 90% split · Standard fees",
+    "capital": 5000,
+    "fee": 119.0,
+    "replaceNotes": true,
+    "target": 0.1,
+    "phases": [
+      0.1
+    ],
+    "targetBasis": "equity",
+    "staticLoss": 0.05,
+    "dailyLoss": 0,
+    "dailyMode": "none",
+    "resetLabel": "No daily loss limit",
+    "split": 0.9,
+    "feeBps": 0.25,
+    "hourlyBps": 0.0625,
+    "leverage": 40,
+    "payoutGross": 50,
+    "notes": [
+      "The 10% target and static 5% floor use equity. NAS100 Composite is available at up to 40×.",
+      "There is no daily loss limit.",
+      "The current FAQ lists a $50 gross cash payout minimum for sold Elite sizes. The linked Elite guide still lists 1% of starting balance.",
+      "Eligible profit can be withdrawn partially. The 5% static floor stays in place after a withdrawal.",
+      "Funded high-impact news fills can be reviewed. Inactivity limits are 30 days in evaluation and seven days when funded."
+    ],
+    "sources": [
+      {
+        "label": "Elite rulebook and price matrix",
+        "url": "https://docs.myfundedperpetuals.com/guides/elite-accounts"
+      },
+      {
+        "label": "Current payout amounts and account rules",
+        "url": "https://myfundedperpetuals.com/faq"
+      },
+      {
+        "label": "Current checkout and add-ons",
+        "url": "https://docs.myfundedperpetuals.com/guides/challenge-lifecycle/buying-a-challenge"
+      },
+      {
+        "label": "Fee schedule",
+        "url": "https://docs.myfundedperpetuals.com/guides/commissions-and-fees"
+      }
+    ]
+  },
+  {
+    "id": "mfp-elite-5000-no-dll-90-reduced",
+    "firmId": "mfp",
+    "plan": "$5K Elite · No daily limit · 90% split · Reduced fees",
+    "capital": 5000,
+    "fee": 129.0,
+    "replaceNotes": true,
+    "target": 0.1,
+    "phases": [
+      0.1
+    ],
+    "targetBasis": "equity",
+    "staticLoss": 0.05,
+    "dailyLoss": 0,
+    "dailyMode": "none",
+    "resetLabel": "No daily loss limit",
+    "split": 0.9,
+    "feeBps": 0.125,
+    "hourlyBps": 0.03125,
+    "leverage": 40,
+    "payoutGross": 50,
+    "notes": [
+      "The 10% target and static 5% floor use equity. NAS100 Composite is available at up to 40×.",
+      "There is no daily loss limit.",
+      "The current FAQ lists a $50 gross cash payout minimum for sold Elite sizes. The linked Elite guide still lists 1% of starting balance.",
+      "Eligible profit can be withdrawn partially. The 5% static floor stays in place after a withdrawal.",
+      "Funded high-impact news fills can be reviewed. Inactivity limits are 30 days in evaluation and seven days when funded.",
+      "Checkout lists Reduced Fees for both Elite options at 10% of the base price, with a $10 minimum. The current FAQ confirms eligibility, while the Elite guide still describes standard fees."
+    ],
+    "sources": [
+      {
+        "label": "Elite rulebook and price matrix",
+        "url": "https://docs.myfundedperpetuals.com/guides/elite-accounts"
+      },
+      {
+        "label": "Current payout amounts and account rules",
+        "url": "https://myfundedperpetuals.com/faq"
+      },
+      {
+        "label": "Current checkout and add-ons",
+        "url": "https://docs.myfundedperpetuals.com/guides/challenge-lifecycle/buying-a-challenge"
+      },
+      {
+        "label": "Fee schedule",
+        "url": "https://docs.myfundedperpetuals.com/guides/commissions-and-fees"
+      }
+    ]
+  },
+  {
+    "id": "mfp-elite-10000-dll3-80-standard",
+    "firmId": "mfp",
+    "plan": "$10K Elite · 3% daily limit · 80% split · Standard fees",
+    "capital": 10000,
+    "fee": 105.0,
+    "replaceNotes": true,
+    "target": 0.1,
+    "phases": [
+      0.1
+    ],
+    "targetBasis": "equity",
+    "staticLoss": 0.05,
+    "dailyLoss": 0.03,
+    "dailyMode": "hard",
+    "resetLabel": "Midnight New York",
+    "split": 0.8,
+    "feeBps": 0.25,
+    "hourlyBps": 0.0625,
+    "leverage": 40,
+    "payoutGross": 50,
+    "notes": [
+      "The 10% target and static 5% floor use equity. NAS100 Composite is available at up to 40×.",
+      "The daily floor is midnight New York equity minus 3% of starting balance.",
+      "The current FAQ lists a $50 gross cash payout minimum for sold Elite sizes. The linked Elite guide still lists 1% of starting balance.",
+      "Eligible profit can be withdrawn partially. The 5% static floor stays in place after a withdrawal.",
+      "Funded high-impact news fills can be reviewed. Inactivity limits are 30 days in evaluation and seven days when funded."
+    ],
+    "sources": [
+      {
+        "label": "Elite rulebook and price matrix",
+        "url": "https://docs.myfundedperpetuals.com/guides/elite-accounts"
+      },
+      {
+        "label": "Current payout amounts and account rules",
+        "url": "https://myfundedperpetuals.com/faq"
+      },
+      {
+        "label": "Current checkout and add-ons",
+        "url": "https://docs.myfundedperpetuals.com/guides/challenge-lifecycle/buying-a-challenge"
+      },
+      {
+        "label": "Fee schedule",
+        "url": "https://docs.myfundedperpetuals.com/guides/commissions-and-fees"
+      }
+    ]
+  },
+  {
+    "id": "mfp-elite-10000-dll3-80-reduced",
+    "firmId": "mfp",
+    "plan": "$10K Elite · 3% daily limit · 80% split · Reduced fees",
+    "capital": 10000,
+    "fee": 115.5,
+    "replaceNotes": true,
+    "target": 0.1,
+    "phases": [
+      0.1
+    ],
+    "targetBasis": "equity",
+    "staticLoss": 0.05,
+    "dailyLoss": 0.03,
+    "dailyMode": "hard",
+    "resetLabel": "Midnight New York",
+    "split": 0.8,
+    "feeBps": 0.125,
+    "hourlyBps": 0.03125,
+    "leverage": 40,
+    "payoutGross": 50,
+    "notes": [
+      "The 10% target and static 5% floor use equity. NAS100 Composite is available at up to 40×.",
+      "The daily floor is midnight New York equity minus 3% of starting balance.",
+      "The current FAQ lists a $50 gross cash payout minimum for sold Elite sizes. The linked Elite guide still lists 1% of starting balance.",
+      "Eligible profit can be withdrawn partially. The 5% static floor stays in place after a withdrawal.",
+      "Funded high-impact news fills can be reviewed. Inactivity limits are 30 days in evaluation and seven days when funded.",
+      "Checkout lists Reduced Fees for both Elite options at 10% of the base price, with a $10 minimum. The current FAQ confirms eligibility, while the Elite guide still describes standard fees."
+    ],
+    "sources": [
+      {
+        "label": "Elite rulebook and price matrix",
+        "url": "https://docs.myfundedperpetuals.com/guides/elite-accounts"
+      },
+      {
+        "label": "Current payout amounts and account rules",
+        "url": "https://myfundedperpetuals.com/faq"
+      },
+      {
+        "label": "Current checkout and add-ons",
+        "url": "https://docs.myfundedperpetuals.com/guides/challenge-lifecycle/buying-a-challenge"
+      },
+      {
+        "label": "Fee schedule",
+        "url": "https://docs.myfundedperpetuals.com/guides/commissions-and-fees"
+      }
+    ]
+  },
+  {
+    "id": "mfp-elite-10000-dll3-90-standard",
+    "firmId": "mfp",
+    "plan": "$10K Elite · 3% daily limit · 90% split · Standard fees",
+    "capital": 10000,
+    "fee": 126.0,
+    "replaceNotes": true,
+    "target": 0.1,
+    "phases": [
+      0.1
+    ],
+    "targetBasis": "equity",
+    "staticLoss": 0.05,
+    "dailyLoss": 0.03,
+    "dailyMode": "hard",
+    "resetLabel": "Midnight New York",
+    "split": 0.9,
+    "feeBps": 0.25,
+    "hourlyBps": 0.0625,
+    "leverage": 40,
+    "payoutGross": 50,
+    "notes": [
+      "The 10% target and static 5% floor use equity. NAS100 Composite is available at up to 40×.",
+      "The daily floor is midnight New York equity minus 3% of starting balance.",
+      "The current FAQ lists a $50 gross cash payout minimum for sold Elite sizes. The linked Elite guide still lists 1% of starting balance.",
+      "Eligible profit can be withdrawn partially. The 5% static floor stays in place after a withdrawal.",
+      "Funded high-impact news fills can be reviewed. Inactivity limits are 30 days in evaluation and seven days when funded."
+    ],
+    "sources": [
+      {
+        "label": "Elite rulebook and price matrix",
+        "url": "https://docs.myfundedperpetuals.com/guides/elite-accounts"
+      },
+      {
+        "label": "Current payout amounts and account rules",
+        "url": "https://myfundedperpetuals.com/faq"
+      },
+      {
+        "label": "Current checkout and add-ons",
+        "url": "https://docs.myfundedperpetuals.com/guides/challenge-lifecycle/buying-a-challenge"
+      },
+      {
+        "label": "Fee schedule",
+        "url": "https://docs.myfundedperpetuals.com/guides/commissions-and-fees"
+      }
+    ]
+  },
+  {
+    "id": "mfp-elite-10000-dll3-90-reduced",
+    "firmId": "mfp",
+    "plan": "$10K Elite · 3% daily limit · 90% split · Reduced fees",
+    "capital": 10000,
+    "fee": 136.5,
+    "replaceNotes": true,
+    "target": 0.1,
+    "phases": [
+      0.1
+    ],
+    "targetBasis": "equity",
+    "staticLoss": 0.05,
+    "dailyLoss": 0.03,
+    "dailyMode": "hard",
+    "resetLabel": "Midnight New York",
+    "split": 0.9,
+    "feeBps": 0.125,
+    "hourlyBps": 0.03125,
+    "leverage": 40,
+    "payoutGross": 50,
+    "notes": [
+      "The 10% target and static 5% floor use equity. NAS100 Composite is available at up to 40×.",
+      "The daily floor is midnight New York equity minus 3% of starting balance.",
+      "The current FAQ lists a $50 gross cash payout minimum for sold Elite sizes. The linked Elite guide still lists 1% of starting balance.",
+      "Eligible profit can be withdrawn partially. The 5% static floor stays in place after a withdrawal.",
+      "Funded high-impact news fills can be reviewed. Inactivity limits are 30 days in evaluation and seven days when funded.",
+      "Checkout lists Reduced Fees for both Elite options at 10% of the base price, with a $10 minimum. The current FAQ confirms eligibility, while the Elite guide still describes standard fees."
+    ],
+    "sources": [
+      {
+        "label": "Elite rulebook and price matrix",
+        "url": "https://docs.myfundedperpetuals.com/guides/elite-accounts"
+      },
+      {
+        "label": "Current payout amounts and account rules",
+        "url": "https://myfundedperpetuals.com/faq"
+      },
+      {
+        "label": "Current checkout and add-ons",
+        "url": "https://docs.myfundedperpetuals.com/guides/challenge-lifecycle/buying-a-challenge"
+      },
+      {
+        "label": "Fee schedule",
+        "url": "https://docs.myfundedperpetuals.com/guides/commissions-and-fees"
+      }
+    ]
+  },
+  {
+    "id": "mfp-elite-10000-no-dll-80-standard",
+    "firmId": "mfp",
+    "plan": "$10K Elite · No daily limit · 80% split · Standard fees",
+    "capital": 10000,
+    "fee": 194.0,
+    "replaceNotes": true,
+    "target": 0.1,
+    "phases": [
+      0.1
+    ],
+    "targetBasis": "equity",
+    "staticLoss": 0.05,
+    "dailyLoss": 0,
+    "dailyMode": "none",
+    "resetLabel": "No daily loss limit",
+    "split": 0.8,
+    "feeBps": 0.25,
+    "hourlyBps": 0.0625,
+    "leverage": 40,
+    "payoutGross": 50,
+    "notes": [
+      "The 10% target and static 5% floor use equity. NAS100 Composite is available at up to 40×.",
+      "There is no daily loss limit.",
+      "The current FAQ lists a $50 gross cash payout minimum for sold Elite sizes. The linked Elite guide still lists 1% of starting balance.",
+      "Eligible profit can be withdrawn partially. The 5% static floor stays in place after a withdrawal.",
+      "Funded high-impact news fills can be reviewed. Inactivity limits are 30 days in evaluation and seven days when funded."
+    ],
+    "sources": [
+      {
+        "label": "Elite rulebook and price matrix",
+        "url": "https://docs.myfundedperpetuals.com/guides/elite-accounts"
+      },
+      {
+        "label": "Current payout amounts and account rules",
+        "url": "https://myfundedperpetuals.com/faq"
+      },
+      {
+        "label": "Current checkout and add-ons",
+        "url": "https://docs.myfundedperpetuals.com/guides/challenge-lifecycle/buying-a-challenge"
+      },
+      {
+        "label": "Fee schedule",
+        "url": "https://docs.myfundedperpetuals.com/guides/commissions-and-fees"
+      }
+    ]
+  },
+  {
+    "id": "mfp-elite-10000-no-dll-80-reduced",
+    "firmId": "mfp",
+    "plan": "$10K Elite · No daily limit · 80% split · Reduced fees",
+    "capital": 10000,
+    "fee": 213.4,
+    "replaceNotes": true,
+    "target": 0.1,
+    "phases": [
+      0.1
+    ],
+    "targetBasis": "equity",
+    "staticLoss": 0.05,
+    "dailyLoss": 0,
+    "dailyMode": "none",
+    "resetLabel": "No daily loss limit",
+    "split": 0.8,
+    "feeBps": 0.125,
+    "hourlyBps": 0.03125,
+    "leverage": 40,
+    "payoutGross": 50,
+    "notes": [
+      "The 10% target and static 5% floor use equity. NAS100 Composite is available at up to 40×.",
+      "There is no daily loss limit.",
+      "The current FAQ lists a $50 gross cash payout minimum for sold Elite sizes. The linked Elite guide still lists 1% of starting balance.",
+      "Eligible profit can be withdrawn partially. The 5% static floor stays in place after a withdrawal.",
+      "Funded high-impact news fills can be reviewed. Inactivity limits are 30 days in evaluation and seven days when funded.",
+      "Checkout lists Reduced Fees for both Elite options at 10% of the base price, with a $10 minimum. The current FAQ confirms eligibility, while the Elite guide still describes standard fees."
+    ],
+    "sources": [
+      {
+        "label": "Elite rulebook and price matrix",
+        "url": "https://docs.myfundedperpetuals.com/guides/elite-accounts"
+      },
+      {
+        "label": "Current payout amounts and account rules",
+        "url": "https://myfundedperpetuals.com/faq"
+      },
+      {
+        "label": "Current checkout and add-ons",
+        "url": "https://docs.myfundedperpetuals.com/guides/challenge-lifecycle/buying-a-challenge"
+      },
+      {
+        "label": "Fee schedule",
+        "url": "https://docs.myfundedperpetuals.com/guides/commissions-and-fees"
+      }
+    ]
+  },
+  {
+    "id": "mfp-elite-10000-no-dll-90-standard",
+    "firmId": "mfp",
+    "plan": "$10K Elite · No daily limit · 90% split · Standard fees",
+    "capital": 10000,
+    "fee": 233.0,
+    "replaceNotes": true,
+    "target": 0.1,
+    "phases": [
+      0.1
+    ],
+    "targetBasis": "equity",
+    "staticLoss": 0.05,
+    "dailyLoss": 0,
+    "dailyMode": "none",
+    "resetLabel": "No daily loss limit",
+    "split": 0.9,
+    "feeBps": 0.25,
+    "hourlyBps": 0.0625,
+    "leverage": 40,
+    "payoutGross": 50,
+    "notes": [
+      "The 10% target and static 5% floor use equity. NAS100 Composite is available at up to 40×.",
+      "There is no daily loss limit.",
+      "The current FAQ lists a $50 gross cash payout minimum for sold Elite sizes. The linked Elite guide still lists 1% of starting balance.",
+      "Eligible profit can be withdrawn partially. The 5% static floor stays in place after a withdrawal.",
+      "Funded high-impact news fills can be reviewed. Inactivity limits are 30 days in evaluation and seven days when funded."
+    ],
+    "sources": [
+      {
+        "label": "Elite rulebook and price matrix",
+        "url": "https://docs.myfundedperpetuals.com/guides/elite-accounts"
+      },
+      {
+        "label": "Current payout amounts and account rules",
+        "url": "https://myfundedperpetuals.com/faq"
+      },
+      {
+        "label": "Current checkout and add-ons",
+        "url": "https://docs.myfundedperpetuals.com/guides/challenge-lifecycle/buying-a-challenge"
+      },
+      {
+        "label": "Fee schedule",
+        "url": "https://docs.myfundedperpetuals.com/guides/commissions-and-fees"
+      }
+    ]
+  },
+  {
+    "id": "mfp-elite-10000-no-dll-90-reduced",
+    "firmId": "mfp",
+    "plan": "$10K Elite · No daily limit · 90% split · Reduced fees",
+    "capital": 10000,
+    "fee": 252.4,
+    "replaceNotes": true,
+    "target": 0.1,
+    "phases": [
+      0.1
+    ],
+    "targetBasis": "equity",
+    "staticLoss": 0.05,
+    "dailyLoss": 0,
+    "dailyMode": "none",
+    "resetLabel": "No daily loss limit",
+    "split": 0.9,
+    "feeBps": 0.125,
+    "hourlyBps": 0.03125,
+    "leverage": 40,
+    "payoutGross": 50,
+    "notes": [
+      "The 10% target and static 5% floor use equity. NAS100 Composite is available at up to 40×.",
+      "There is no daily loss limit.",
+      "The current FAQ lists a $50 gross cash payout minimum for sold Elite sizes. The linked Elite guide still lists 1% of starting balance.",
+      "Eligible profit can be withdrawn partially. The 5% static floor stays in place after a withdrawal.",
+      "Funded high-impact news fills can be reviewed. Inactivity limits are 30 days in evaluation and seven days when funded.",
+      "Checkout lists Reduced Fees for both Elite options at 10% of the base price, with a $10 minimum. The current FAQ confirms eligibility, while the Elite guide still describes standard fees."
+    ],
+    "sources": [
+      {
+        "label": "Elite rulebook and price matrix",
+        "url": "https://docs.myfundedperpetuals.com/guides/elite-accounts"
+      },
+      {
+        "label": "Current payout amounts and account rules",
+        "url": "https://myfundedperpetuals.com/faq"
+      },
+      {
+        "label": "Current checkout and add-ons",
+        "url": "https://docs.myfundedperpetuals.com/guides/challenge-lifecycle/buying-a-challenge"
+      },
+      {
+        "label": "Fee schedule",
+        "url": "https://docs.myfundedperpetuals.com/guides/commissions-and-fees"
+      }
+    ]
+  },
+  {
+    "id": "mfp-elite-25000-dll3-80-standard",
+    "firmId": "mfp",
+    "plan": "$25K Elite · 3% daily limit · 80% split · Standard fees",
+    "capital": 25000,
+    "fee": 274.0,
+    "replaceNotes": true,
+    "target": 0.1,
+    "phases": [
+      0.1
+    ],
+    "targetBasis": "equity",
+    "staticLoss": 0.05,
+    "dailyLoss": 0.03,
+    "dailyMode": "hard",
+    "resetLabel": "Midnight New York",
+    "split": 0.8,
+    "feeBps": 0.25,
+    "hourlyBps": 0.0625,
+    "leverage": 40,
+    "payoutGross": 50,
+    "notes": [
+      "The 10% target and static 5% floor use equity. NAS100 Composite is available at up to 40×.",
+      "The daily floor is midnight New York equity minus 3% of starting balance.",
+      "The current FAQ lists a $50 gross cash payout minimum for sold Elite sizes. The linked Elite guide still lists 1% of starting balance.",
+      "Eligible profit can be withdrawn partially. The 5% static floor stays in place after a withdrawal.",
+      "Funded high-impact news fills can be reviewed. Inactivity limits are 30 days in evaluation and seven days when funded."
+    ],
+    "sources": [
+      {
+        "label": "Elite rulebook and price matrix",
+        "url": "https://docs.myfundedperpetuals.com/guides/elite-accounts"
+      },
+      {
+        "label": "Current payout amounts and account rules",
+        "url": "https://myfundedperpetuals.com/faq"
+      },
+      {
+        "label": "Current checkout and add-ons",
+        "url": "https://docs.myfundedperpetuals.com/guides/challenge-lifecycle/buying-a-challenge"
+      },
+      {
+        "label": "Fee schedule",
+        "url": "https://docs.myfundedperpetuals.com/guides/commissions-and-fees"
+      }
+    ]
+  },
+  {
+    "id": "mfp-elite-25000-dll3-80-reduced",
+    "firmId": "mfp",
+    "plan": "$25K Elite · 3% daily limit · 80% split · Reduced fees",
+    "capital": 25000,
+    "fee": 301.4,
+    "replaceNotes": true,
+    "target": 0.1,
+    "phases": [
+      0.1
+    ],
+    "targetBasis": "equity",
+    "staticLoss": 0.05,
+    "dailyLoss": 0.03,
+    "dailyMode": "hard",
+    "resetLabel": "Midnight New York",
+    "split": 0.8,
+    "feeBps": 0.125,
+    "hourlyBps": 0.03125,
+    "leverage": 40,
+    "payoutGross": 50,
+    "notes": [
+      "The 10% target and static 5% floor use equity. NAS100 Composite is available at up to 40×.",
+      "The daily floor is midnight New York equity minus 3% of starting balance.",
+      "The current FAQ lists a $50 gross cash payout minimum for sold Elite sizes. The linked Elite guide still lists 1% of starting balance.",
+      "Eligible profit can be withdrawn partially. The 5% static floor stays in place after a withdrawal.",
+      "Funded high-impact news fills can be reviewed. Inactivity limits are 30 days in evaluation and seven days when funded.",
+      "Checkout lists Reduced Fees for both Elite options at 10% of the base price, with a $10 minimum. The current FAQ confirms eligibility, while the Elite guide still describes standard fees."
+    ],
+    "sources": [
+      {
+        "label": "Elite rulebook and price matrix",
+        "url": "https://docs.myfundedperpetuals.com/guides/elite-accounts"
+      },
+      {
+        "label": "Current payout amounts and account rules",
+        "url": "https://myfundedperpetuals.com/faq"
+      },
+      {
+        "label": "Current checkout and add-ons",
+        "url": "https://docs.myfundedperpetuals.com/guides/challenge-lifecycle/buying-a-challenge"
+      },
+      {
+        "label": "Fee schedule",
+        "url": "https://docs.myfundedperpetuals.com/guides/commissions-and-fees"
+      }
+    ]
+  },
+  {
+    "id": "mfp-elite-25000-dll3-90-standard",
+    "firmId": "mfp",
+    "plan": "$25K Elite · 3% daily limit · 90% split · Standard fees",
+    "capital": 25000,
+    "fee": 329.0,
+    "replaceNotes": true,
+    "target": 0.1,
+    "phases": [
+      0.1
+    ],
+    "targetBasis": "equity",
+    "staticLoss": 0.05,
+    "dailyLoss": 0.03,
+    "dailyMode": "hard",
+    "resetLabel": "Midnight New York",
+    "split": 0.9,
+    "feeBps": 0.25,
+    "hourlyBps": 0.0625,
+    "leverage": 40,
+    "payoutGross": 50,
+    "notes": [
+      "The 10% target and static 5% floor use equity. NAS100 Composite is available at up to 40×.",
+      "The daily floor is midnight New York equity minus 3% of starting balance.",
+      "The current FAQ lists a $50 gross cash payout minimum for sold Elite sizes. The linked Elite guide still lists 1% of starting balance.",
+      "Eligible profit can be withdrawn partially. The 5% static floor stays in place after a withdrawal.",
+      "Funded high-impact news fills can be reviewed. Inactivity limits are 30 days in evaluation and seven days when funded."
+    ],
+    "sources": [
+      {
+        "label": "Elite rulebook and price matrix",
+        "url": "https://docs.myfundedperpetuals.com/guides/elite-accounts"
+      },
+      {
+        "label": "Current payout amounts and account rules",
+        "url": "https://myfundedperpetuals.com/faq"
+      },
+      {
+        "label": "Current checkout and add-ons",
+        "url": "https://docs.myfundedperpetuals.com/guides/challenge-lifecycle/buying-a-challenge"
+      },
+      {
+        "label": "Fee schedule",
+        "url": "https://docs.myfundedperpetuals.com/guides/commissions-and-fees"
+      }
+    ]
+  },
+  {
+    "id": "mfp-elite-25000-dll3-90-reduced",
+    "firmId": "mfp",
+    "plan": "$25K Elite · 3% daily limit · 90% split · Reduced fees",
+    "capital": 25000,
+    "fee": 356.4,
+    "replaceNotes": true,
+    "target": 0.1,
+    "phases": [
+      0.1
+    ],
+    "targetBasis": "equity",
+    "staticLoss": 0.05,
+    "dailyLoss": 0.03,
+    "dailyMode": "hard",
+    "resetLabel": "Midnight New York",
+    "split": 0.9,
+    "feeBps": 0.125,
+    "hourlyBps": 0.03125,
+    "leverage": 40,
+    "payoutGross": 50,
+    "notes": [
+      "The 10% target and static 5% floor use equity. NAS100 Composite is available at up to 40×.",
+      "The daily floor is midnight New York equity minus 3% of starting balance.",
+      "The current FAQ lists a $50 gross cash payout minimum for sold Elite sizes. The linked Elite guide still lists 1% of starting balance.",
+      "Eligible profit can be withdrawn partially. The 5% static floor stays in place after a withdrawal.",
+      "Funded high-impact news fills can be reviewed. Inactivity limits are 30 days in evaluation and seven days when funded.",
+      "Checkout lists Reduced Fees for both Elite options at 10% of the base price, with a $10 minimum. The current FAQ confirms eligibility, while the Elite guide still describes standard fees."
+    ],
+    "sources": [
+      {
+        "label": "Elite rulebook and price matrix",
+        "url": "https://docs.myfundedperpetuals.com/guides/elite-accounts"
+      },
+      {
+        "label": "Current payout amounts and account rules",
+        "url": "https://myfundedperpetuals.com/faq"
+      },
+      {
+        "label": "Current checkout and add-ons",
+        "url": "https://docs.myfundedperpetuals.com/guides/challenge-lifecycle/buying-a-challenge"
+      },
+      {
+        "label": "Fee schedule",
+        "url": "https://docs.myfundedperpetuals.com/guides/commissions-and-fees"
+      }
+    ]
+  },
+  {
+    "id": "mfp-elite-25000-no-dll-80-standard",
+    "firmId": "mfp",
+    "plan": "$25K Elite · No daily limit · 80% split · Standard fees",
+    "capital": 25000,
+    "fee": 482.0,
+    "replaceNotes": true,
+    "target": 0.1,
+    "phases": [
+      0.1
+    ],
+    "targetBasis": "equity",
+    "staticLoss": 0.05,
+    "dailyLoss": 0,
+    "dailyMode": "none",
+    "resetLabel": "No daily loss limit",
+    "split": 0.8,
+    "feeBps": 0.25,
+    "hourlyBps": 0.0625,
+    "leverage": 40,
+    "payoutGross": 50,
+    "notes": [
+      "The 10% target and static 5% floor use equity. NAS100 Composite is available at up to 40×.",
+      "There is no daily loss limit.",
+      "The current FAQ lists a $50 gross cash payout minimum for sold Elite sizes. The linked Elite guide still lists 1% of starting balance.",
+      "Eligible profit can be withdrawn partially. The 5% static floor stays in place after a withdrawal.",
+      "Funded high-impact news fills can be reviewed. Inactivity limits are 30 days in evaluation and seven days when funded."
+    ],
+    "sources": [
+      {
+        "label": "Elite rulebook and price matrix",
+        "url": "https://docs.myfundedperpetuals.com/guides/elite-accounts"
+      },
+      {
+        "label": "Current payout amounts and account rules",
+        "url": "https://myfundedperpetuals.com/faq"
+      },
+      {
+        "label": "Current checkout and add-ons",
+        "url": "https://docs.myfundedperpetuals.com/guides/challenge-lifecycle/buying-a-challenge"
+      },
+      {
+        "label": "Fee schedule",
+        "url": "https://docs.myfundedperpetuals.com/guides/commissions-and-fees"
+      }
+    ]
+  },
+  {
+    "id": "mfp-elite-25000-no-dll-80-reduced",
+    "firmId": "mfp",
+    "plan": "$25K Elite · No daily limit · 80% split · Reduced fees",
+    "capital": 25000,
+    "fee": 530.2,
+    "replaceNotes": true,
+    "target": 0.1,
+    "phases": [
+      0.1
+    ],
+    "targetBasis": "equity",
+    "staticLoss": 0.05,
+    "dailyLoss": 0,
+    "dailyMode": "none",
+    "resetLabel": "No daily loss limit",
+    "split": 0.8,
+    "feeBps": 0.125,
+    "hourlyBps": 0.03125,
+    "leverage": 40,
+    "payoutGross": 50,
+    "notes": [
+      "The 10% target and static 5% floor use equity. NAS100 Composite is available at up to 40×.",
+      "There is no daily loss limit.",
+      "The current FAQ lists a $50 gross cash payout minimum for sold Elite sizes. The linked Elite guide still lists 1% of starting balance.",
+      "Eligible profit can be withdrawn partially. The 5% static floor stays in place after a withdrawal.",
+      "Funded high-impact news fills can be reviewed. Inactivity limits are 30 days in evaluation and seven days when funded.",
+      "Checkout lists Reduced Fees for both Elite options at 10% of the base price, with a $10 minimum. The current FAQ confirms eligibility, while the Elite guide still describes standard fees."
+    ],
+    "sources": [
+      {
+        "label": "Elite rulebook and price matrix",
+        "url": "https://docs.myfundedperpetuals.com/guides/elite-accounts"
+      },
+      {
+        "label": "Current payout amounts and account rules",
+        "url": "https://myfundedperpetuals.com/faq"
+      },
+      {
+        "label": "Current checkout and add-ons",
+        "url": "https://docs.myfundedperpetuals.com/guides/challenge-lifecycle/buying-a-challenge"
+      },
+      {
+        "label": "Fee schedule",
+        "url": "https://docs.myfundedperpetuals.com/guides/commissions-and-fees"
+      }
+    ]
+  },
+  {
+    "id": "mfp-elite-25000-no-dll-90-standard",
+    "firmId": "mfp",
+    "plan": "$25K Elite · No daily limit · 90% split · Standard fees",
+    "capital": 25000,
+    "fee": 578.0,
+    "replaceNotes": true,
+    "target": 0.1,
+    "phases": [
+      0.1
+    ],
+    "targetBasis": "equity",
+    "staticLoss": 0.05,
+    "dailyLoss": 0,
+    "dailyMode": "none",
+    "resetLabel": "No daily loss limit",
+    "split": 0.9,
+    "feeBps": 0.25,
+    "hourlyBps": 0.0625,
+    "leverage": 40,
+    "payoutGross": 50,
+    "notes": [
+      "The 10% target and static 5% floor use equity. NAS100 Composite is available at up to 40×.",
+      "There is no daily loss limit.",
+      "The current FAQ lists a $50 gross cash payout minimum for sold Elite sizes. The linked Elite guide still lists 1% of starting balance.",
+      "Eligible profit can be withdrawn partially. The 5% static floor stays in place after a withdrawal.",
+      "Funded high-impact news fills can be reviewed. Inactivity limits are 30 days in evaluation and seven days when funded."
+    ],
+    "sources": [
+      {
+        "label": "Elite rulebook and price matrix",
+        "url": "https://docs.myfundedperpetuals.com/guides/elite-accounts"
+      },
+      {
+        "label": "Current payout amounts and account rules",
+        "url": "https://myfundedperpetuals.com/faq"
+      },
+      {
+        "label": "Current checkout and add-ons",
+        "url": "https://docs.myfundedperpetuals.com/guides/challenge-lifecycle/buying-a-challenge"
+      },
+      {
+        "label": "Fee schedule",
+        "url": "https://docs.myfundedperpetuals.com/guides/commissions-and-fees"
+      }
+    ]
+  },
+  {
+    "id": "mfp-elite-25000-no-dll-90-reduced",
+    "firmId": "mfp",
+    "plan": "$25K Elite · No daily limit · 90% split · Reduced fees",
+    "capital": 25000,
+    "fee": 626.2,
+    "replaceNotes": true,
+    "target": 0.1,
+    "phases": [
+      0.1
+    ],
+    "targetBasis": "equity",
+    "staticLoss": 0.05,
+    "dailyLoss": 0,
+    "dailyMode": "none",
+    "resetLabel": "No daily loss limit",
+    "split": 0.9,
+    "feeBps": 0.125,
+    "hourlyBps": 0.03125,
+    "leverage": 40,
+    "payoutGross": 50,
+    "notes": [
+      "The 10% target and static 5% floor use equity. NAS100 Composite is available at up to 40×.",
+      "There is no daily loss limit.",
+      "The current FAQ lists a $50 gross cash payout minimum for sold Elite sizes. The linked Elite guide still lists 1% of starting balance.",
+      "Eligible profit can be withdrawn partially. The 5% static floor stays in place after a withdrawal.",
+      "Funded high-impact news fills can be reviewed. Inactivity limits are 30 days in evaluation and seven days when funded.",
+      "Checkout lists Reduced Fees for both Elite options at 10% of the base price, with a $10 minimum. The current FAQ confirms eligibility, while the Elite guide still describes standard fees."
+    ],
+    "sources": [
+      {
+        "label": "Elite rulebook and price matrix",
+        "url": "https://docs.myfundedperpetuals.com/guides/elite-accounts"
+      },
+      {
+        "label": "Current payout amounts and account rules",
+        "url": "https://myfundedperpetuals.com/faq"
+      },
+      {
+        "label": "Current checkout and add-ons",
+        "url": "https://docs.myfundedperpetuals.com/guides/challenge-lifecycle/buying-a-challenge"
+      },
+      {
+        "label": "Fee schedule",
+        "url": "https://docs.myfundedperpetuals.com/guides/commissions-and-fees"
+      }
+    ]
+  },
+  {
+    "id": "mfp-elite-50000-dll3-80-standard",
+    "firmId": "mfp",
+    "plan": "$50K Elite · 3% daily limit · 80% split · Standard fees",
+    "capital": 50000,
+    "fee": 545.0,
+    "replaceNotes": true,
+    "target": 0.1,
+    "phases": [
+      0.1
+    ],
+    "targetBasis": "equity",
+    "staticLoss": 0.05,
+    "dailyLoss": 0.03,
+    "dailyMode": "hard",
+    "resetLabel": "Midnight New York",
+    "split": 0.8,
+    "feeBps": 0.25,
+    "hourlyBps": 0.0625,
+    "leverage": 40,
+    "payoutGross": 50,
+    "notes": [
+      "The 10% target and static 5% floor use equity. NAS100 Composite is available at up to 40×.",
+      "The daily floor is midnight New York equity minus 3% of starting balance.",
+      "The current FAQ lists a $50 gross cash payout minimum for sold Elite sizes. The linked Elite guide still lists 1% of starting balance.",
+      "Eligible profit can be withdrawn partially. The 5% static floor stays in place after a withdrawal.",
+      "Funded high-impact news fills can be reviewed. Inactivity limits are 30 days in evaluation and seven days when funded."
+    ],
+    "sources": [
+      {
+        "label": "Elite rulebook and price matrix",
+        "url": "https://docs.myfundedperpetuals.com/guides/elite-accounts"
+      },
+      {
+        "label": "Current payout amounts and account rules",
+        "url": "https://myfundedperpetuals.com/faq"
+      },
+      {
+        "label": "Current checkout and add-ons",
+        "url": "https://docs.myfundedperpetuals.com/guides/challenge-lifecycle/buying-a-challenge"
+      },
+      {
+        "label": "Fee schedule",
+        "url": "https://docs.myfundedperpetuals.com/guides/commissions-and-fees"
+      }
+    ]
+  },
+  {
+    "id": "mfp-elite-50000-dll3-80-reduced",
+    "firmId": "mfp",
+    "plan": "$50K Elite · 3% daily limit · 80% split · Reduced fees",
+    "capital": 50000,
+    "fee": 599.5,
+    "replaceNotes": true,
+    "target": 0.1,
+    "phases": [
+      0.1
+    ],
+    "targetBasis": "equity",
+    "staticLoss": 0.05,
+    "dailyLoss": 0.03,
+    "dailyMode": "hard",
+    "resetLabel": "Midnight New York",
+    "split": 0.8,
+    "feeBps": 0.125,
+    "hourlyBps": 0.03125,
+    "leverage": 40,
+    "payoutGross": 50,
+    "notes": [
+      "The 10% target and static 5% floor use equity. NAS100 Composite is available at up to 40×.",
+      "The daily floor is midnight New York equity minus 3% of starting balance.",
+      "The current FAQ lists a $50 gross cash payout minimum for sold Elite sizes. The linked Elite guide still lists 1% of starting balance.",
+      "Eligible profit can be withdrawn partially. The 5% static floor stays in place after a withdrawal.",
+      "Funded high-impact news fills can be reviewed. Inactivity limits are 30 days in evaluation and seven days when funded.",
+      "Checkout lists Reduced Fees for both Elite options at 10% of the base price, with a $10 minimum. The current FAQ confirms eligibility, while the Elite guide still describes standard fees."
+    ],
+    "sources": [
+      {
+        "label": "Elite rulebook and price matrix",
+        "url": "https://docs.myfundedperpetuals.com/guides/elite-accounts"
+      },
+      {
+        "label": "Current payout amounts and account rules",
+        "url": "https://myfundedperpetuals.com/faq"
+      },
+      {
+        "label": "Current checkout and add-ons",
+        "url": "https://docs.myfundedperpetuals.com/guides/challenge-lifecycle/buying-a-challenge"
+      },
+      {
+        "label": "Fee schedule",
+        "url": "https://docs.myfundedperpetuals.com/guides/commissions-and-fees"
+      }
+    ]
+  },
+  {
+    "id": "mfp-elite-50000-dll3-90-standard",
+    "firmId": "mfp",
+    "plan": "$50K Elite · 3% daily limit · 90% split · Standard fees",
+    "capital": 50000,
+    "fee": 654.0,
+    "replaceNotes": true,
+    "target": 0.1,
+    "phases": [
+      0.1
+    ],
+    "targetBasis": "equity",
+    "staticLoss": 0.05,
+    "dailyLoss": 0.03,
+    "dailyMode": "hard",
+    "resetLabel": "Midnight New York",
+    "split": 0.9,
+    "feeBps": 0.25,
+    "hourlyBps": 0.0625,
+    "leverage": 40,
+    "payoutGross": 50,
+    "notes": [
+      "The 10% target and static 5% floor use equity. NAS100 Composite is available at up to 40×.",
+      "The daily floor is midnight New York equity minus 3% of starting balance.",
+      "The current FAQ lists a $50 gross cash payout minimum for sold Elite sizes. The linked Elite guide still lists 1% of starting balance.",
+      "Eligible profit can be withdrawn partially. The 5% static floor stays in place after a withdrawal.",
+      "Funded high-impact news fills can be reviewed. Inactivity limits are 30 days in evaluation and seven days when funded."
+    ],
+    "sources": [
+      {
+        "label": "Elite rulebook and price matrix",
+        "url": "https://docs.myfundedperpetuals.com/guides/elite-accounts"
+      },
+      {
+        "label": "Current payout amounts and account rules",
+        "url": "https://myfundedperpetuals.com/faq"
+      },
+      {
+        "label": "Current checkout and add-ons",
+        "url": "https://docs.myfundedperpetuals.com/guides/challenge-lifecycle/buying-a-challenge"
+      },
+      {
+        "label": "Fee schedule",
+        "url": "https://docs.myfundedperpetuals.com/guides/commissions-and-fees"
+      }
+    ]
+  },
+  {
+    "id": "mfp-elite-50000-dll3-90-reduced",
+    "firmId": "mfp",
+    "plan": "$50K Elite · 3% daily limit · 90% split · Reduced fees",
+    "capital": 50000,
+    "fee": 708.5,
+    "replaceNotes": true,
+    "target": 0.1,
+    "phases": [
+      0.1
+    ],
+    "targetBasis": "equity",
+    "staticLoss": 0.05,
+    "dailyLoss": 0.03,
+    "dailyMode": "hard",
+    "resetLabel": "Midnight New York",
+    "split": 0.9,
+    "feeBps": 0.125,
+    "hourlyBps": 0.03125,
+    "leverage": 40,
+    "payoutGross": 50,
+    "notes": [
+      "The 10% target and static 5% floor use equity. NAS100 Composite is available at up to 40×.",
+      "The daily floor is midnight New York equity minus 3% of starting balance.",
+      "The current FAQ lists a $50 gross cash payout minimum for sold Elite sizes. The linked Elite guide still lists 1% of starting balance.",
+      "Eligible profit can be withdrawn partially. The 5% static floor stays in place after a withdrawal.",
+      "Funded high-impact news fills can be reviewed. Inactivity limits are 30 days in evaluation and seven days when funded.",
+      "Checkout lists Reduced Fees for both Elite options at 10% of the base price, with a $10 minimum. The current FAQ confirms eligibility, while the Elite guide still describes standard fees."
+    ],
+    "sources": [
+      {
+        "label": "Elite rulebook and price matrix",
+        "url": "https://docs.myfundedperpetuals.com/guides/elite-accounts"
+      },
+      {
+        "label": "Current payout amounts and account rules",
+        "url": "https://myfundedperpetuals.com/faq"
+      },
+      {
+        "label": "Current checkout and add-ons",
+        "url": "https://docs.myfundedperpetuals.com/guides/challenge-lifecycle/buying-a-challenge"
+      },
+      {
+        "label": "Fee schedule",
+        "url": "https://docs.myfundedperpetuals.com/guides/commissions-and-fees"
+      }
+    ]
+  },
+  {
+    "id": "mfp-elite-50000-no-dll-80-standard",
+    "firmId": "mfp",
+    "plan": "$50K Elite · No daily limit · 80% split · Standard fees",
+    "capital": 50000,
+    "fee": 959.0,
+    "replaceNotes": true,
+    "target": 0.1,
+    "phases": [
+      0.1
+    ],
+    "targetBasis": "equity",
+    "staticLoss": 0.05,
+    "dailyLoss": 0,
+    "dailyMode": "none",
+    "resetLabel": "No daily loss limit",
+    "split": 0.8,
+    "feeBps": 0.25,
+    "hourlyBps": 0.0625,
+    "leverage": 40,
+    "payoutGross": 50,
+    "notes": [
+      "The 10% target and static 5% floor use equity. NAS100 Composite is available at up to 40×.",
+      "There is no daily loss limit.",
+      "The current FAQ lists a $50 gross cash payout minimum for sold Elite sizes. The linked Elite guide still lists 1% of starting balance.",
+      "Eligible profit can be withdrawn partially. The 5% static floor stays in place after a withdrawal.",
+      "Funded high-impact news fills can be reviewed. Inactivity limits are 30 days in evaluation and seven days when funded."
+    ],
+    "sources": [
+      {
+        "label": "Elite rulebook and price matrix",
+        "url": "https://docs.myfundedperpetuals.com/guides/elite-accounts"
+      },
+      {
+        "label": "Current payout amounts and account rules",
+        "url": "https://myfundedperpetuals.com/faq"
+      },
+      {
+        "label": "Current checkout and add-ons",
+        "url": "https://docs.myfundedperpetuals.com/guides/challenge-lifecycle/buying-a-challenge"
+      },
+      {
+        "label": "Fee schedule",
+        "url": "https://docs.myfundedperpetuals.com/guides/commissions-and-fees"
+      }
+    ]
+  },
+  {
+    "id": "mfp-elite-50000-no-dll-80-reduced",
+    "firmId": "mfp",
+    "plan": "$50K Elite · No daily limit · 80% split · Reduced fees",
+    "capital": 50000,
+    "fee": 1054.9,
+    "replaceNotes": true,
+    "target": 0.1,
+    "phases": [
+      0.1
+    ],
+    "targetBasis": "equity",
+    "staticLoss": 0.05,
+    "dailyLoss": 0,
+    "dailyMode": "none",
+    "resetLabel": "No daily loss limit",
+    "split": 0.8,
+    "feeBps": 0.125,
+    "hourlyBps": 0.03125,
+    "leverage": 40,
+    "payoutGross": 50,
+    "notes": [
+      "The 10% target and static 5% floor use equity. NAS100 Composite is available at up to 40×.",
+      "There is no daily loss limit.",
+      "The current FAQ lists a $50 gross cash payout minimum for sold Elite sizes. The linked Elite guide still lists 1% of starting balance.",
+      "Eligible profit can be withdrawn partially. The 5% static floor stays in place after a withdrawal.",
+      "Funded high-impact news fills can be reviewed. Inactivity limits are 30 days in evaluation and seven days when funded.",
+      "Checkout lists Reduced Fees for both Elite options at 10% of the base price, with a $10 minimum. The current FAQ confirms eligibility, while the Elite guide still describes standard fees."
+    ],
+    "sources": [
+      {
+        "label": "Elite rulebook and price matrix",
+        "url": "https://docs.myfundedperpetuals.com/guides/elite-accounts"
+      },
+      {
+        "label": "Current payout amounts and account rules",
+        "url": "https://myfundedperpetuals.com/faq"
+      },
+      {
+        "label": "Current checkout and add-ons",
+        "url": "https://docs.myfundedperpetuals.com/guides/challenge-lifecycle/buying-a-challenge"
+      },
+      {
+        "label": "Fee schedule",
+        "url": "https://docs.myfundedperpetuals.com/guides/commissions-and-fees"
+      }
+    ]
+  },
+  {
+    "id": "mfp-elite-50000-no-dll-90-standard",
+    "firmId": "mfp",
+    "plan": "$50K Elite · No daily limit · 90% split · Standard fees",
+    "capital": 50000,
+    "fee": 1158.0,
+    "replaceNotes": true,
+    "target": 0.1,
+    "phases": [
+      0.1
+    ],
+    "targetBasis": "equity",
+    "staticLoss": 0.05,
+    "dailyLoss": 0,
+    "dailyMode": "none",
+    "resetLabel": "No daily loss limit",
+    "split": 0.9,
+    "feeBps": 0.25,
+    "hourlyBps": 0.0625,
+    "leverage": 40,
+    "payoutGross": 50,
+    "notes": [
+      "The 10% target and static 5% floor use equity. NAS100 Composite is available at up to 40×.",
+      "There is no daily loss limit.",
+      "The current FAQ lists a $50 gross cash payout minimum for sold Elite sizes. The linked Elite guide still lists 1% of starting balance.",
+      "Eligible profit can be withdrawn partially. The 5% static floor stays in place after a withdrawal.",
+      "Funded high-impact news fills can be reviewed. Inactivity limits are 30 days in evaluation and seven days when funded."
+    ],
+    "sources": [
+      {
+        "label": "Elite rulebook and price matrix",
+        "url": "https://docs.myfundedperpetuals.com/guides/elite-accounts"
+      },
+      {
+        "label": "Current payout amounts and account rules",
+        "url": "https://myfundedperpetuals.com/faq"
+      },
+      {
+        "label": "Current checkout and add-ons",
+        "url": "https://docs.myfundedperpetuals.com/guides/challenge-lifecycle/buying-a-challenge"
+      },
+      {
+        "label": "Fee schedule",
+        "url": "https://docs.myfundedperpetuals.com/guides/commissions-and-fees"
+      }
+    ]
+  },
+  {
+    "id": "mfp-elite-50000-no-dll-90-reduced",
+    "firmId": "mfp",
+    "plan": "$50K Elite · No daily limit · 90% split · Reduced fees",
+    "capital": 50000,
+    "fee": 1253.9,
+    "replaceNotes": true,
+    "target": 0.1,
+    "phases": [
+      0.1
+    ],
+    "targetBasis": "equity",
+    "staticLoss": 0.05,
+    "dailyLoss": 0,
+    "dailyMode": "none",
+    "resetLabel": "No daily loss limit",
+    "split": 0.9,
+    "feeBps": 0.125,
+    "hourlyBps": 0.03125,
+    "leverage": 40,
+    "payoutGross": 50,
+    "notes": [
+      "The 10% target and static 5% floor use equity. NAS100 Composite is available at up to 40×.",
+      "There is no daily loss limit.",
+      "The current FAQ lists a $50 gross cash payout minimum for sold Elite sizes. The linked Elite guide still lists 1% of starting balance.",
+      "Eligible profit can be withdrawn partially. The 5% static floor stays in place after a withdrawal.",
+      "Funded high-impact news fills can be reviewed. Inactivity limits are 30 days in evaluation and seven days when funded.",
+      "Checkout lists Reduced Fees for both Elite options at 10% of the base price, with a $10 minimum. The current FAQ confirms eligibility, while the Elite guide still describes standard fees."
+    ],
+    "sources": [
+      {
+        "label": "Elite rulebook and price matrix",
+        "url": "https://docs.myfundedperpetuals.com/guides/elite-accounts"
+      },
+      {
+        "label": "Current payout amounts and account rules",
+        "url": "https://myfundedperpetuals.com/faq"
+      },
+      {
+        "label": "Current checkout and add-ons",
+        "url": "https://docs.myfundedperpetuals.com/guides/challenge-lifecycle/buying-a-challenge"
+      },
+      {
+        "label": "Fee schedule",
+        "url": "https://docs.myfundedperpetuals.com/guides/commissions-and-fees"
+      }
+    ]
+  },
+  {
+    "id": "mfp-select-10000-80-standard",
+    "firmId": "mfp",
+    "plan": "$10K Select · 80% split · Standard fees",
+    "capital": 10000,
+    "fee": 40.0,
+    "replaceNotes": true,
+    "target": 0.09,
+    "phases": [
+      0.09
+    ],
+    "targetBasis": "equity",
+    "staticLoss": 0.03,
+    "dailyLoss": 0.03,
+    "dailyMode": "hard",
+    "split": 0.8,
+    "feeBps": 0.25,
+    "hourlyBps": 0.0625,
+    "leverage": 12,
+    "payoutGross": 50,
+    "postPayoutFloor": 0,
+    "postPayoutFloorStrict": true,
+    "postPayoutBaseline": true,
+    "notes": [
+      "The 9% target and 3% static floor use equity. NAS100 Composite is capped at 12× under standard market leverage.",
+      "The daily floor is midnight New York equity minus 3% of starting balance.",
+      "The current FAQ shows a $50 gross cash minimum, with one request per New York day. The payout guide still lists a $100 minimum.",
+      "The first funded withdrawal permanently raises the static floor to starting balance. An equity touch at that new static floor is allowed. Profit retained at the start of a new cycle becomes loss cushion.",
+      "Funded high-impact news fills can be reviewed. Inactivity limits are 30 days in evaluation and seven days when funded."
+    ],
+    "sources": [
+      {
+        "label": "Select list prices and upgrade pricing",
+        "url": "https://myfundedperpetuals.com/blog/myfundedperps-pricing-plans"
+      },
+      {
+        "label": "Current payout amounts and account rules",
+        "url": "https://myfundedperpetuals.com/faq"
+      },
+      {
+        "label": "Payout mechanics and loss floor",
+        "url": "https://docs.myfundedperpetuals.com/guides/challenge-lifecycle/payouts"
+      },
+      {
+        "label": "Current checkout and add-ons",
+        "url": "https://docs.myfundedperpetuals.com/guides/challenge-lifecycle/buying-a-challenge"
+      },
+      {
+        "label": "NAS100 market and leverage",
+        "url": "https://myfundedperpetuals.com/markets"
+      },
+      {
+        "label": "Fee schedule",
+        "url": "https://docs.myfundedperpetuals.com/guides/commissions-and-fees"
+      }
+    ]
+  },
+  {
+    "id": "mfp-select-10000-80-reduced",
+    "firmId": "mfp",
+    "plan": "$10K Select · 80% split · Reduced fees",
+    "capital": 10000,
+    "fee": 50.0,
+    "replaceNotes": true,
+    "target": 0.09,
+    "phases": [
+      0.09
+    ],
+    "targetBasis": "equity",
+    "staticLoss": 0.03,
+    "dailyLoss": 0.03,
+    "dailyMode": "hard",
+    "split": 0.8,
+    "feeBps": 0.125,
+    "hourlyBps": 0.03125,
+    "leverage": 12,
+    "payoutGross": 50,
+    "postPayoutFloor": 0,
+    "postPayoutFloorStrict": true,
+    "postPayoutBaseline": true,
+    "notes": [
+      "The 9% target and 3% static floor use equity. NAS100 Composite is capped at 12× under standard market leverage.",
+      "The daily floor is midnight New York equity minus 3% of starting balance.",
+      "The current FAQ shows a $50 gross cash minimum, with one request per New York day. The payout guide still lists a $100 minimum.",
+      "The first funded withdrawal permanently raises the static floor to starting balance. An equity touch at that new static floor is allowed. Profit retained at the start of a new cycle becomes loss cushion.",
+      "Funded high-impact news fills can be reviewed. Inactivity limits are 30 days in evaluation and seven days when funded."
+    ],
+    "sources": [
+      {
+        "label": "Select list prices and upgrade pricing",
+        "url": "https://myfundedperpetuals.com/blog/myfundedperps-pricing-plans"
+      },
+      {
+        "label": "Current payout amounts and account rules",
+        "url": "https://myfundedperpetuals.com/faq"
+      },
+      {
+        "label": "Payout mechanics and loss floor",
+        "url": "https://docs.myfundedperpetuals.com/guides/challenge-lifecycle/payouts"
+      },
+      {
+        "label": "Current checkout and add-ons",
+        "url": "https://docs.myfundedperpetuals.com/guides/challenge-lifecycle/buying-a-challenge"
+      },
+      {
+        "label": "NAS100 market and leverage",
+        "url": "https://myfundedperpetuals.com/markets"
+      },
+      {
+        "label": "Fee schedule",
+        "url": "https://docs.myfundedperpetuals.com/guides/commissions-and-fees"
+      }
+    ]
+  },
+  {
+    "id": "mfp-select-10000-90-standard",
+    "firmId": "mfp",
+    "plan": "$10K Select · 90% split · Standard fees",
+    "capital": 10000,
+    "fee": 50.0,
+    "replaceNotes": true,
+    "target": 0.09,
+    "phases": [
+      0.09
+    ],
+    "targetBasis": "equity",
+    "staticLoss": 0.03,
+    "dailyLoss": 0.03,
+    "dailyMode": "hard",
+    "split": 0.9,
+    "feeBps": 0.25,
+    "hourlyBps": 0.0625,
+    "leverage": 12,
+    "payoutGross": 50,
+    "postPayoutFloor": 0,
+    "postPayoutFloorStrict": true,
+    "postPayoutBaseline": true,
+    "notes": [
+      "The 9% target and 3% static floor use equity. NAS100 Composite is capped at 12× under standard market leverage.",
+      "The daily floor is midnight New York equity minus 3% of starting balance.",
+      "The current FAQ shows a $50 gross cash minimum, with one request per New York day. The payout guide still lists a $100 minimum.",
+      "The first funded withdrawal permanently raises the static floor to starting balance. An equity touch at that new static floor is allowed. Profit retained at the start of a new cycle becomes loss cushion.",
+      "Funded high-impact news fills can be reviewed. Inactivity limits are 30 days in evaluation and seven days when funded."
+    ],
+    "sources": [
+      {
+        "label": "Select list prices and upgrade pricing",
+        "url": "https://myfundedperpetuals.com/blog/myfundedperps-pricing-plans"
+      },
+      {
+        "label": "Current payout amounts and account rules",
+        "url": "https://myfundedperpetuals.com/faq"
+      },
+      {
+        "label": "Payout mechanics and loss floor",
+        "url": "https://docs.myfundedperpetuals.com/guides/challenge-lifecycle/payouts"
+      },
+      {
+        "label": "Current checkout and add-ons",
+        "url": "https://docs.myfundedperpetuals.com/guides/challenge-lifecycle/buying-a-challenge"
+      },
+      {
+        "label": "NAS100 market and leverage",
+        "url": "https://myfundedperpetuals.com/markets"
+      },
+      {
+        "label": "Fee schedule",
+        "url": "https://docs.myfundedperpetuals.com/guides/commissions-and-fees"
+      }
+    ]
+  },
+  {
+    "id": "mfp-select-10000-90-reduced",
+    "firmId": "mfp",
+    "plan": "$10K Select · 90% split · Reduced fees",
+    "capital": 10000,
+    "fee": 60.0,
+    "replaceNotes": true,
+    "target": 0.09,
+    "phases": [
+      0.09
+    ],
+    "targetBasis": "equity",
+    "staticLoss": 0.03,
+    "dailyLoss": 0.03,
+    "dailyMode": "hard",
+    "split": 0.9,
+    "feeBps": 0.125,
+    "hourlyBps": 0.03125,
+    "leverage": 12,
+    "payoutGross": 50,
+    "postPayoutFloor": 0,
+    "postPayoutFloorStrict": true,
+    "postPayoutBaseline": true,
+    "notes": [
+      "The 9% target and 3% static floor use equity. NAS100 Composite is capped at 12× under standard market leverage.",
+      "The daily floor is midnight New York equity minus 3% of starting balance.",
+      "The current FAQ shows a $50 gross cash minimum, with one request per New York day. The payout guide still lists a $100 minimum.",
+      "The first funded withdrawal permanently raises the static floor to starting balance. An equity touch at that new static floor is allowed. Profit retained at the start of a new cycle becomes loss cushion.",
+      "Funded high-impact news fills can be reviewed. Inactivity limits are 30 days in evaluation and seven days when funded."
+    ],
+    "sources": [
+      {
+        "label": "Select list prices and upgrade pricing",
+        "url": "https://myfundedperpetuals.com/blog/myfundedperps-pricing-plans"
+      },
+      {
+        "label": "Current payout amounts and account rules",
+        "url": "https://myfundedperpetuals.com/faq"
+      },
+      {
+        "label": "Payout mechanics and loss floor",
+        "url": "https://docs.myfundedperpetuals.com/guides/challenge-lifecycle/payouts"
+      },
+      {
+        "label": "Current checkout and add-ons",
+        "url": "https://docs.myfundedperpetuals.com/guides/challenge-lifecycle/buying-a-challenge"
+      },
+      {
+        "label": "NAS100 market and leverage",
+        "url": "https://myfundedperpetuals.com/markets"
+      },
+      {
+        "label": "Fee schedule",
+        "url": "https://docs.myfundedperpetuals.com/guides/commissions-and-fees"
+      }
+    ]
+  },
+  {
+    "id": "mfp-select-25000-80-standard",
+    "firmId": "mfp",
+    "plan": "$25K Select · 80% split · Standard fees",
+    "capital": 25000,
+    "fee": 100.0,
+    "replaceNotes": true,
+    "target": 0.09,
+    "phases": [
+      0.09
+    ],
+    "targetBasis": "equity",
+    "staticLoss": 0.03,
+    "dailyLoss": 0.03,
+    "dailyMode": "hard",
+    "split": 0.8,
+    "feeBps": 0.25,
+    "hourlyBps": 0.0625,
+    "leverage": 12,
+    "payoutGross": 50,
+    "postPayoutFloor": 0,
+    "postPayoutFloorStrict": true,
+    "postPayoutBaseline": true,
+    "notes": [
+      "The 9% target and 3% static floor use equity. NAS100 Composite is capped at 12× under standard market leverage.",
+      "The daily floor is midnight New York equity minus 3% of starting balance.",
+      "The current FAQ shows a $50 gross cash minimum, with one request per New York day. The payout guide still lists a $100 minimum.",
+      "The first funded withdrawal permanently raises the static floor to starting balance. An equity touch at that new static floor is allowed. Profit retained at the start of a new cycle becomes loss cushion.",
+      "Funded high-impact news fills can be reviewed. Inactivity limits are 30 days in evaluation and seven days when funded."
+    ],
+    "sources": [
+      {
+        "label": "Select list prices and upgrade pricing",
+        "url": "https://myfundedperpetuals.com/blog/myfundedperps-pricing-plans"
+      },
+      {
+        "label": "Current payout amounts and account rules",
+        "url": "https://myfundedperpetuals.com/faq"
+      },
+      {
+        "label": "Payout mechanics and loss floor",
+        "url": "https://docs.myfundedperpetuals.com/guides/challenge-lifecycle/payouts"
+      },
+      {
+        "label": "Current checkout and add-ons",
+        "url": "https://docs.myfundedperpetuals.com/guides/challenge-lifecycle/buying-a-challenge"
+      },
+      {
+        "label": "NAS100 market and leverage",
+        "url": "https://myfundedperpetuals.com/markets"
+      },
+      {
+        "label": "Fee schedule",
+        "url": "https://docs.myfundedperpetuals.com/guides/commissions-and-fees"
+      }
+    ]
+  },
+  {
+    "id": "mfp-select-25000-80-reduced",
+    "firmId": "mfp",
+    "plan": "$25K Select · 80% split · Reduced fees",
+    "capital": 25000,
+    "fee": 110.0,
+    "replaceNotes": true,
+    "target": 0.09,
+    "phases": [
+      0.09
+    ],
+    "targetBasis": "equity",
+    "staticLoss": 0.03,
+    "dailyLoss": 0.03,
+    "dailyMode": "hard",
+    "split": 0.8,
+    "feeBps": 0.125,
+    "hourlyBps": 0.03125,
+    "leverage": 12,
+    "payoutGross": 50,
+    "postPayoutFloor": 0,
+    "postPayoutFloorStrict": true,
+    "postPayoutBaseline": true,
+    "notes": [
+      "The 9% target and 3% static floor use equity. NAS100 Composite is capped at 12× under standard market leverage.",
+      "The daily floor is midnight New York equity minus 3% of starting balance.",
+      "The current FAQ shows a $50 gross cash minimum, with one request per New York day. The payout guide still lists a $100 minimum.",
+      "The first funded withdrawal permanently raises the static floor to starting balance. An equity touch at that new static floor is allowed. Profit retained at the start of a new cycle becomes loss cushion.",
+      "Funded high-impact news fills can be reviewed. Inactivity limits are 30 days in evaluation and seven days when funded."
+    ],
+    "sources": [
+      {
+        "label": "Select list prices and upgrade pricing",
+        "url": "https://myfundedperpetuals.com/blog/myfundedperps-pricing-plans"
+      },
+      {
+        "label": "Current payout amounts and account rules",
+        "url": "https://myfundedperpetuals.com/faq"
+      },
+      {
+        "label": "Payout mechanics and loss floor",
+        "url": "https://docs.myfundedperpetuals.com/guides/challenge-lifecycle/payouts"
+      },
+      {
+        "label": "Current checkout and add-ons",
+        "url": "https://docs.myfundedperpetuals.com/guides/challenge-lifecycle/buying-a-challenge"
+      },
+      {
+        "label": "NAS100 market and leverage",
+        "url": "https://myfundedperpetuals.com/markets"
+      },
+      {
+        "label": "Fee schedule",
+        "url": "https://docs.myfundedperpetuals.com/guides/commissions-and-fees"
+      }
+    ]
+  },
+  {
+    "id": "mfp-select-25000-90-standard",
+    "firmId": "mfp",
+    "plan": "$25K Select · 90% split · Standard fees",
+    "capital": 25000,
+    "fee": 120.0,
+    "replaceNotes": true,
+    "target": 0.09,
+    "phases": [
+      0.09
+    ],
+    "targetBasis": "equity",
+    "staticLoss": 0.03,
+    "dailyLoss": 0.03,
+    "dailyMode": "hard",
+    "split": 0.9,
+    "feeBps": 0.25,
+    "hourlyBps": 0.0625,
+    "leverage": 12,
+    "payoutGross": 50,
+    "postPayoutFloor": 0,
+    "postPayoutFloorStrict": true,
+    "postPayoutBaseline": true,
+    "notes": [
+      "The 9% target and 3% static floor use equity. NAS100 Composite is capped at 12× under standard market leverage.",
+      "The daily floor is midnight New York equity minus 3% of starting balance.",
+      "The current FAQ shows a $50 gross cash minimum, with one request per New York day. The payout guide still lists a $100 minimum.",
+      "The first funded withdrawal permanently raises the static floor to starting balance. An equity touch at that new static floor is allowed. Profit retained at the start of a new cycle becomes loss cushion.",
+      "Funded high-impact news fills can be reviewed. Inactivity limits are 30 days in evaluation and seven days when funded."
+    ],
+    "sources": [
+      {
+        "label": "Select list prices and upgrade pricing",
+        "url": "https://myfundedperpetuals.com/blog/myfundedperps-pricing-plans"
+      },
+      {
+        "label": "Current payout amounts and account rules",
+        "url": "https://myfundedperpetuals.com/faq"
+      },
+      {
+        "label": "Payout mechanics and loss floor",
+        "url": "https://docs.myfundedperpetuals.com/guides/challenge-lifecycle/payouts"
+      },
+      {
+        "label": "Current checkout and add-ons",
+        "url": "https://docs.myfundedperpetuals.com/guides/challenge-lifecycle/buying-a-challenge"
+      },
+      {
+        "label": "NAS100 market and leverage",
+        "url": "https://myfundedperpetuals.com/markets"
+      },
+      {
+        "label": "Fee schedule",
+        "url": "https://docs.myfundedperpetuals.com/guides/commissions-and-fees"
+      }
+    ]
+  },
+  {
+    "id": "mfp-select-25000-90-reduced",
+    "firmId": "mfp",
+    "plan": "$25K Select · 90% split · Reduced fees",
+    "capital": 25000,
+    "fee": 130.0,
+    "replaceNotes": true,
+    "target": 0.09,
+    "phases": [
+      0.09
+    ],
+    "targetBasis": "equity",
+    "staticLoss": 0.03,
+    "dailyLoss": 0.03,
+    "dailyMode": "hard",
+    "split": 0.9,
+    "feeBps": 0.125,
+    "hourlyBps": 0.03125,
+    "leverage": 12,
+    "payoutGross": 50,
+    "postPayoutFloor": 0,
+    "postPayoutFloorStrict": true,
+    "postPayoutBaseline": true,
+    "notes": [
+      "The 9% target and 3% static floor use equity. NAS100 Composite is capped at 12× under standard market leverage.",
+      "The daily floor is midnight New York equity minus 3% of starting balance.",
+      "The current FAQ shows a $50 gross cash minimum, with one request per New York day. The payout guide still lists a $100 minimum.",
+      "The first funded withdrawal permanently raises the static floor to starting balance. An equity touch at that new static floor is allowed. Profit retained at the start of a new cycle becomes loss cushion.",
+      "Funded high-impact news fills can be reviewed. Inactivity limits are 30 days in evaluation and seven days when funded."
+    ],
+    "sources": [
+      {
+        "label": "Select list prices and upgrade pricing",
+        "url": "https://myfundedperpetuals.com/blog/myfundedperps-pricing-plans"
+      },
+      {
+        "label": "Current payout amounts and account rules",
+        "url": "https://myfundedperpetuals.com/faq"
+      },
+      {
+        "label": "Payout mechanics and loss floor",
+        "url": "https://docs.myfundedperpetuals.com/guides/challenge-lifecycle/payouts"
+      },
+      {
+        "label": "Current checkout and add-ons",
+        "url": "https://docs.myfundedperpetuals.com/guides/challenge-lifecycle/buying-a-challenge"
+      },
+      {
+        "label": "NAS100 market and leverage",
+        "url": "https://myfundedperpetuals.com/markets"
+      },
+      {
+        "label": "Fee schedule",
+        "url": "https://docs.myfundedperpetuals.com/guides/commissions-and-fees"
+      }
+    ]
+  },
+  {
+    "id": "mfp-select-50000-80-standard",
+    "firmId": "mfp",
+    "plan": "$50K Select · 80% split · Standard fees",
+    "capital": 50000,
+    "fee": 190.0,
+    "replaceNotes": true,
+    "target": 0.09,
+    "phases": [
+      0.09
+    ],
+    "targetBasis": "equity",
+    "staticLoss": 0.03,
+    "dailyLoss": 0.03,
+    "dailyMode": "hard",
+    "split": 0.8,
+    "feeBps": 0.25,
+    "hourlyBps": 0.0625,
+    "leverage": 12,
+    "payoutGross": 50,
+    "postPayoutFloor": 0,
+    "postPayoutFloorStrict": true,
+    "postPayoutBaseline": true,
+    "notes": [
+      "The 9% target and 3% static floor use equity. NAS100 Composite is capped at 12× under standard market leverage.",
+      "The daily floor is midnight New York equity minus 3% of starting balance.",
+      "The current FAQ shows a $50 gross cash minimum, with one request per New York day. The payout guide still lists a $100 minimum.",
+      "The first funded withdrawal permanently raises the static floor to starting balance. An equity touch at that new static floor is allowed. Profit retained at the start of a new cycle becomes loss cushion.",
+      "Funded high-impact news fills can be reviewed. Inactivity limits are 30 days in evaluation and seven days when funded."
+    ],
+    "sources": [
+      {
+        "label": "Select list prices and upgrade pricing",
+        "url": "https://myfundedperpetuals.com/blog/myfundedperps-pricing-plans"
+      },
+      {
+        "label": "Current payout amounts and account rules",
+        "url": "https://myfundedperpetuals.com/faq"
+      },
+      {
+        "label": "Payout mechanics and loss floor",
+        "url": "https://docs.myfundedperpetuals.com/guides/challenge-lifecycle/payouts"
+      },
+      {
+        "label": "Current checkout and add-ons",
+        "url": "https://docs.myfundedperpetuals.com/guides/challenge-lifecycle/buying-a-challenge"
+      },
+      {
+        "label": "NAS100 market and leverage",
+        "url": "https://myfundedperpetuals.com/markets"
+      },
+      {
+        "label": "Fee schedule",
+        "url": "https://docs.myfundedperpetuals.com/guides/commissions-and-fees"
+      }
+    ]
+  },
+  {
+    "id": "mfp-select-50000-80-reduced",
+    "firmId": "mfp",
+    "plan": "$50K Select · 80% split · Reduced fees",
+    "capital": 50000,
+    "fee": 209.0,
+    "replaceNotes": true,
+    "target": 0.09,
+    "phases": [
+      0.09
+    ],
+    "targetBasis": "equity",
+    "staticLoss": 0.03,
+    "dailyLoss": 0.03,
+    "dailyMode": "hard",
+    "split": 0.8,
+    "feeBps": 0.125,
+    "hourlyBps": 0.03125,
+    "leverage": 12,
+    "payoutGross": 50,
+    "postPayoutFloor": 0,
+    "postPayoutFloorStrict": true,
+    "postPayoutBaseline": true,
+    "notes": [
+      "The 9% target and 3% static floor use equity. NAS100 Composite is capped at 12× under standard market leverage.",
+      "The daily floor is midnight New York equity minus 3% of starting balance.",
+      "The current FAQ shows a $50 gross cash minimum, with one request per New York day. The payout guide still lists a $100 minimum.",
+      "The first funded withdrawal permanently raises the static floor to starting balance. An equity touch at that new static floor is allowed. Profit retained at the start of a new cycle becomes loss cushion.",
+      "Funded high-impact news fills can be reviewed. Inactivity limits are 30 days in evaluation and seven days when funded."
+    ],
+    "sources": [
+      {
+        "label": "Select list prices and upgrade pricing",
+        "url": "https://myfundedperpetuals.com/blog/myfundedperps-pricing-plans"
+      },
+      {
+        "label": "Current payout amounts and account rules",
+        "url": "https://myfundedperpetuals.com/faq"
+      },
+      {
+        "label": "Payout mechanics and loss floor",
+        "url": "https://docs.myfundedperpetuals.com/guides/challenge-lifecycle/payouts"
+      },
+      {
+        "label": "Current checkout and add-ons",
+        "url": "https://docs.myfundedperpetuals.com/guides/challenge-lifecycle/buying-a-challenge"
+      },
+      {
+        "label": "NAS100 market and leverage",
+        "url": "https://myfundedperpetuals.com/markets"
+      },
+      {
+        "label": "Fee schedule",
+        "url": "https://docs.myfundedperpetuals.com/guides/commissions-and-fees"
+      }
+    ]
+  },
+  {
+    "id": "mfp-select-50000-90-standard",
+    "firmId": "mfp",
+    "plan": "$50K Select · 90% split · Standard fees",
+    "capital": 50000,
+    "fee": 230.0,
+    "replaceNotes": true,
+    "target": 0.09,
+    "phases": [
+      0.09
+    ],
+    "targetBasis": "equity",
+    "staticLoss": 0.03,
+    "dailyLoss": 0.03,
+    "dailyMode": "hard",
+    "split": 0.9,
+    "feeBps": 0.25,
+    "hourlyBps": 0.0625,
+    "leverage": 12,
+    "payoutGross": 50,
+    "postPayoutFloor": 0,
+    "postPayoutFloorStrict": true,
+    "postPayoutBaseline": true,
+    "notes": [
+      "The 9% target and 3% static floor use equity. NAS100 Composite is capped at 12× under standard market leverage.",
+      "The daily floor is midnight New York equity minus 3% of starting balance.",
+      "The current FAQ shows a $50 gross cash minimum, with one request per New York day. The payout guide still lists a $100 minimum.",
+      "The first funded withdrawal permanently raises the static floor to starting balance. An equity touch at that new static floor is allowed. Profit retained at the start of a new cycle becomes loss cushion.",
+      "Funded high-impact news fills can be reviewed. Inactivity limits are 30 days in evaluation and seven days when funded."
+    ],
+    "sources": [
+      {
+        "label": "Select list prices and upgrade pricing",
+        "url": "https://myfundedperpetuals.com/blog/myfundedperps-pricing-plans"
+      },
+      {
+        "label": "Current payout amounts and account rules",
+        "url": "https://myfundedperpetuals.com/faq"
+      },
+      {
+        "label": "Payout mechanics and loss floor",
+        "url": "https://docs.myfundedperpetuals.com/guides/challenge-lifecycle/payouts"
+      },
+      {
+        "label": "Current checkout and add-ons",
+        "url": "https://docs.myfundedperpetuals.com/guides/challenge-lifecycle/buying-a-challenge"
+      },
+      {
+        "label": "NAS100 market and leverage",
+        "url": "https://myfundedperpetuals.com/markets"
+      },
+      {
+        "label": "Fee schedule",
+        "url": "https://docs.myfundedperpetuals.com/guides/commissions-and-fees"
+      }
+    ]
+  },
+  {
+    "id": "mfp-select-50000-90-reduced",
+    "firmId": "mfp",
+    "plan": "$50K Select · 90% split · Reduced fees",
+    "capital": 50000,
+    "fee": 249.0,
+    "replaceNotes": true,
+    "target": 0.09,
+    "phases": [
+      0.09
+    ],
+    "targetBasis": "equity",
+    "staticLoss": 0.03,
+    "dailyLoss": 0.03,
+    "dailyMode": "hard",
+    "split": 0.9,
+    "feeBps": 0.125,
+    "hourlyBps": 0.03125,
+    "leverage": 12,
+    "payoutGross": 50,
+    "postPayoutFloor": 0,
+    "postPayoutFloorStrict": true,
+    "postPayoutBaseline": true,
+    "notes": [
+      "The 9% target and 3% static floor use equity. NAS100 Composite is capped at 12× under standard market leverage.",
+      "The daily floor is midnight New York equity minus 3% of starting balance.",
+      "The current FAQ shows a $50 gross cash minimum, with one request per New York day. The payout guide still lists a $100 minimum.",
+      "The first funded withdrawal permanently raises the static floor to starting balance. An equity touch at that new static floor is allowed. Profit retained at the start of a new cycle becomes loss cushion.",
+      "Funded high-impact news fills can be reviewed. Inactivity limits are 30 days in evaluation and seven days when funded."
+    ],
+    "sources": [
+      {
+        "label": "Select list prices and upgrade pricing",
+        "url": "https://myfundedperpetuals.com/blog/myfundedperps-pricing-plans"
+      },
+      {
+        "label": "Current payout amounts and account rules",
+        "url": "https://myfundedperpetuals.com/faq"
+      },
+      {
+        "label": "Payout mechanics and loss floor",
+        "url": "https://docs.myfundedperpetuals.com/guides/challenge-lifecycle/payouts"
+      },
+      {
+        "label": "Current checkout and add-ons",
+        "url": "https://docs.myfundedperpetuals.com/guides/challenge-lifecycle/buying-a-challenge"
+      },
+      {
+        "label": "NAS100 market and leverage",
+        "url": "https://myfundedperpetuals.com/markets"
+      },
+      {
+        "label": "Fee schedule",
+        "url": "https://docs.myfundedperpetuals.com/guides/commissions-and-fees"
+      }
+    ]
+  },
+  {
+    "id": "mfp-select-100000-80-standard",
+    "firmId": "mfp",
+    "plan": "$100K Select · 80% split · Standard fees",
+    "capital": 100000,
+    "fee": 360.0,
+    "replaceNotes": true,
+    "target": 0.09,
+    "phases": [
+      0.09
+    ],
+    "targetBasis": "equity",
+    "staticLoss": 0.03,
+    "dailyLoss": 0.03,
+    "dailyMode": "hard",
+    "split": 0.8,
+    "feeBps": 0.25,
+    "hourlyBps": 0.0625,
+    "leverage": 12,
+    "payoutGross": 50,
+    "postPayoutFloor": 0,
+    "postPayoutFloorStrict": true,
+    "postPayoutBaseline": true,
+    "notes": [
+      "The 9% target and 3% static floor use equity. NAS100 Composite is capped at 12× under standard market leverage.",
+      "The daily floor is midnight New York equity minus 3% of starting balance.",
+      "The current FAQ shows a $50 gross cash minimum, with one request per New York day. The payout guide still lists a $100 minimum.",
+      "The first funded withdrawal permanently raises the static floor to starting balance. An equity touch at that new static floor is allowed. Profit retained at the start of a new cycle becomes loss cushion.",
+      "Funded high-impact news fills can be reviewed. Inactivity limits are 30 days in evaluation and seven days when funded."
+    ],
+    "sources": [
+      {
+        "label": "Select list prices and upgrade pricing",
+        "url": "https://myfundedperpetuals.com/blog/myfundedperps-pricing-plans"
+      },
+      {
+        "label": "Current payout amounts and account rules",
+        "url": "https://myfundedperpetuals.com/faq"
+      },
+      {
+        "label": "Payout mechanics and loss floor",
+        "url": "https://docs.myfundedperpetuals.com/guides/challenge-lifecycle/payouts"
+      },
+      {
+        "label": "Current checkout and add-ons",
+        "url": "https://docs.myfundedperpetuals.com/guides/challenge-lifecycle/buying-a-challenge"
+      },
+      {
+        "label": "NAS100 market and leverage",
+        "url": "https://myfundedperpetuals.com/markets"
+      },
+      {
+        "label": "Fee schedule",
+        "url": "https://docs.myfundedperpetuals.com/guides/commissions-and-fees"
+      }
+    ]
+  },
+  {
+    "id": "mfp-select-100000-80-reduced",
+    "firmId": "mfp",
+    "plan": "$100K Select · 80% split · Reduced fees",
+    "capital": 100000,
+    "fee": 396.0,
+    "replaceNotes": true,
+    "target": 0.09,
+    "phases": [
+      0.09
+    ],
+    "targetBasis": "equity",
+    "staticLoss": 0.03,
+    "dailyLoss": 0.03,
+    "dailyMode": "hard",
+    "split": 0.8,
+    "feeBps": 0.125,
+    "hourlyBps": 0.03125,
+    "leverage": 12,
+    "payoutGross": 50,
+    "postPayoutFloor": 0,
+    "postPayoutFloorStrict": true,
+    "postPayoutBaseline": true,
+    "notes": [
+      "The 9% target and 3% static floor use equity. NAS100 Composite is capped at 12× under standard market leverage.",
+      "The daily floor is midnight New York equity minus 3% of starting balance.",
+      "The current FAQ shows a $50 gross cash minimum, with one request per New York day. The payout guide still lists a $100 minimum.",
+      "The first funded withdrawal permanently raises the static floor to starting balance. An equity touch at that new static floor is allowed. Profit retained at the start of a new cycle becomes loss cushion.",
+      "Funded high-impact news fills can be reviewed. Inactivity limits are 30 days in evaluation and seven days when funded."
+    ],
+    "sources": [
+      {
+        "label": "Select list prices and upgrade pricing",
+        "url": "https://myfundedperpetuals.com/blog/myfundedperps-pricing-plans"
+      },
+      {
+        "label": "Current payout amounts and account rules",
+        "url": "https://myfundedperpetuals.com/faq"
+      },
+      {
+        "label": "Payout mechanics and loss floor",
+        "url": "https://docs.myfundedperpetuals.com/guides/challenge-lifecycle/payouts"
+      },
+      {
+        "label": "Current checkout and add-ons",
+        "url": "https://docs.myfundedperpetuals.com/guides/challenge-lifecycle/buying-a-challenge"
+      },
+      {
+        "label": "NAS100 market and leverage",
+        "url": "https://myfundedperpetuals.com/markets"
+      },
+      {
+        "label": "Fee schedule",
+        "url": "https://docs.myfundedperpetuals.com/guides/commissions-and-fees"
+      }
+    ]
+  },
+  {
+    "id": "mfp-select-100000-90-standard",
+    "firmId": "mfp",
+    "plan": "$100K Select · 90% split · Standard fees",
+    "capital": 100000,
+    "fee": 430.0,
+    "replaceNotes": true,
+    "target": 0.09,
+    "phases": [
+      0.09
+    ],
+    "targetBasis": "equity",
+    "staticLoss": 0.03,
+    "dailyLoss": 0.03,
+    "dailyMode": "hard",
+    "split": 0.9,
+    "feeBps": 0.25,
+    "hourlyBps": 0.0625,
+    "leverage": 12,
+    "payoutGross": 50,
+    "postPayoutFloor": 0,
+    "postPayoutFloorStrict": true,
+    "postPayoutBaseline": true,
+    "notes": [
+      "The 9% target and 3% static floor use equity. NAS100 Composite is capped at 12× under standard market leverage.",
+      "The daily floor is midnight New York equity minus 3% of starting balance.",
+      "The current FAQ shows a $50 gross cash minimum, with one request per New York day. The payout guide still lists a $100 minimum.",
+      "The first funded withdrawal permanently raises the static floor to starting balance. An equity touch at that new static floor is allowed. Profit retained at the start of a new cycle becomes loss cushion.",
+      "Funded high-impact news fills can be reviewed. Inactivity limits are 30 days in evaluation and seven days when funded."
+    ],
+    "sources": [
+      {
+        "label": "Select list prices and upgrade pricing",
+        "url": "https://myfundedperpetuals.com/blog/myfundedperps-pricing-plans"
+      },
+      {
+        "label": "Current payout amounts and account rules",
+        "url": "https://myfundedperpetuals.com/faq"
+      },
+      {
+        "label": "Payout mechanics and loss floor",
+        "url": "https://docs.myfundedperpetuals.com/guides/challenge-lifecycle/payouts"
+      },
+      {
+        "label": "Current checkout and add-ons",
+        "url": "https://docs.myfundedperpetuals.com/guides/challenge-lifecycle/buying-a-challenge"
+      },
+      {
+        "label": "NAS100 market and leverage",
+        "url": "https://myfundedperpetuals.com/markets"
+      },
+      {
+        "label": "Fee schedule",
+        "url": "https://docs.myfundedperpetuals.com/guides/commissions-and-fees"
+      }
+    ]
+  },
+  {
+    "id": "mfp-select-100000-90-reduced",
+    "firmId": "mfp",
+    "plan": "$100K Select · 90% split · Reduced fees",
+    "capital": 100000,
+    "fee": 466.0,
+    "replaceNotes": true,
+    "target": 0.09,
+    "phases": [
+      0.09
+    ],
+    "targetBasis": "equity",
+    "staticLoss": 0.03,
+    "dailyLoss": 0.03,
+    "dailyMode": "hard",
+    "split": 0.9,
+    "feeBps": 0.125,
+    "hourlyBps": 0.03125,
+    "leverage": 12,
+    "payoutGross": 50,
+    "postPayoutFloor": 0,
+    "postPayoutFloorStrict": true,
+    "postPayoutBaseline": true,
+    "notes": [
+      "The 9% target and 3% static floor use equity. NAS100 Composite is capped at 12× under standard market leverage.",
+      "The daily floor is midnight New York equity minus 3% of starting balance.",
+      "The current FAQ shows a $50 gross cash minimum, with one request per New York day. The payout guide still lists a $100 minimum.",
+      "The first funded withdrawal permanently raises the static floor to starting balance. An equity touch at that new static floor is allowed. Profit retained at the start of a new cycle becomes loss cushion.",
+      "Funded high-impact news fills can be reviewed. Inactivity limits are 30 days in evaluation and seven days when funded."
+    ],
+    "sources": [
+      {
+        "label": "Select list prices and upgrade pricing",
+        "url": "https://myfundedperpetuals.com/blog/myfundedperps-pricing-plans"
+      },
+      {
+        "label": "Current payout amounts and account rules",
+        "url": "https://myfundedperpetuals.com/faq"
+      },
+      {
+        "label": "Payout mechanics and loss floor",
+        "url": "https://docs.myfundedperpetuals.com/guides/challenge-lifecycle/payouts"
+      },
+      {
+        "label": "Current checkout and add-ons",
+        "url": "https://docs.myfundedperpetuals.com/guides/challenge-lifecycle/buying-a-challenge"
+      },
+      {
+        "label": "NAS100 market and leverage",
+        "url": "https://myfundedperpetuals.com/markets"
+      },
+      {
+        "label": "Fee schedule",
+        "url": "https://docs.myfundedperpetuals.com/guides/commissions-and-fees"
+      }
+    ]
+  },
+  {
+    "id": "mfp-direct-2500",
+    "firmId": "mfp",
+    "plan": "$2.5K Direct · Instant funded",
+    "capital": 2500,
+    "fee": 100,
+    "replaceNotes": true,
+    "target": 0,
+    "phases": [],
+    "staticLoss": 0.04,
+    "dailyLoss": 0,
+    "dailyMode": "none",
+    "resetLabel": "No daily loss limit",
+    "split": 0.95,
+    "leverage": 40,
+    "payoutGross": 25,
+    "strictFloor": true,
+    "notes": [
+      "Starts simulated funded with no evaluation, target or daily loss limit. Identity verification and the funded agreement must be completed before trading.",
+      "The static loss floor is 4% below starting balance. Only a drop below the floor breaches the account. The floor does not move after a payout.",
+      "On-demand payouts allow partial withdrawals and use the fixed 95% cash split.",
+      "One open Direct account is permitted. Funded news rules, payout reviews and seven-day inactivity rules apply."
+    ],
+    "sources": [
+      {
+        "label": "Direct terms and eligibility",
+        "url": "https://docs.myfundedperpetuals.com/guides/direct-accounts"
+      },
+      {
+        "label": "Current checkout and add-ons",
+        "url": "https://docs.myfundedperpetuals.com/guides/challenge-lifecycle/buying-a-challenge"
+      },
+      {
+        "label": "Current payout amounts and account rules",
+        "url": "https://myfundedperpetuals.com/faq"
+      },
+      {
+        "label": "Fee schedule",
+        "url": "https://docs.myfundedperpetuals.com/guides/commissions-and-fees"
+      }
+    ]
+  },
+  {
+    "id": "mfp-direct-5000",
+    "firmId": "mfp",
+    "plan": "$5K Direct · Instant funded",
+    "capital": 5000,
+    "fee": 200,
+    "replaceNotes": true,
+    "target": 0,
+    "phases": [],
+    "staticLoss": 0.04,
+    "dailyLoss": 0,
+    "dailyMode": "none",
+    "resetLabel": "No daily loss limit",
+    "split": 0.95,
+    "leverage": 40,
+    "payoutGross": 50,
+    "strictFloor": true,
+    "notes": [
+      "Starts simulated funded with no evaluation, target or daily loss limit. Identity verification and the funded agreement must be completed before trading.",
+      "The static loss floor is 4% below starting balance. Only a drop below the floor breaches the account. The floor does not move after a payout.",
+      "On-demand payouts allow partial withdrawals and use the fixed 95% cash split.",
+      "One open Direct account is permitted. Funded news rules, payout reviews and seven-day inactivity rules apply."
+    ],
+    "sources": [
+      {
+        "label": "Direct terms and eligibility",
+        "url": "https://docs.myfundedperpetuals.com/guides/direct-accounts"
+      },
+      {
+        "label": "Current checkout and add-ons",
+        "url": "https://docs.myfundedperpetuals.com/guides/challenge-lifecycle/buying-a-challenge"
+      },
+      {
+        "label": "Current payout amounts and account rules",
+        "url": "https://myfundedperpetuals.com/faq"
+      },
+      {
+        "label": "Fee schedule",
+        "url": "https://docs.myfundedperpetuals.com/guides/commissions-and-fees"
+      }
+    ]
+  },
+  {
+    "id": "mfp-direct-10000",
+    "firmId": "mfp",
+    "plan": "$10K Direct · Instant funded",
+    "capital": 10000,
+    "fee": 400,
+    "replaceNotes": true,
+    "target": 0,
+    "phases": [],
+    "staticLoss": 0.04,
+    "dailyLoss": 0,
+    "dailyMode": "none",
+    "resetLabel": "No daily loss limit",
+    "split": 0.95,
+    "leverage": 40,
+    "payoutGross": 50,
+    "strictFloor": true,
+    "notes": [
+      "Starts simulated funded with no evaluation, target or daily loss limit. Identity verification and the funded agreement must be completed before trading.",
+      "The static loss floor is 4% below starting balance. Only a drop below the floor breaches the account. The floor does not move after a payout.",
+      "On-demand payouts allow partial withdrawals and use the fixed 95% cash split.",
+      "One open Direct account is permitted. Funded news rules, payout reviews and seven-day inactivity rules apply.",
+      "The current FAQ lists a $50 cash minimum for this size. The dedicated Direct guide still lists $100."
+    ],
+    "sources": [
+      {
+        "label": "Direct terms and eligibility",
+        "url": "https://docs.myfundedperpetuals.com/guides/direct-accounts"
+      },
+      {
+        "label": "Current checkout and add-ons",
+        "url": "https://docs.myfundedperpetuals.com/guides/challenge-lifecycle/buying-a-challenge"
+      },
+      {
+        "label": "Current payout amounts and account rules",
+        "url": "https://myfundedperpetuals.com/faq"
+      },
+      {
+        "label": "Fee schedule",
+        "url": "https://docs.myfundedperpetuals.com/guides/commissions-and-fees"
+      }
+    ]
+  },
+  {
+    "id": "mfp-direct-25000",
+    "firmId": "mfp",
+    "plan": "$25K Direct · Instant funded",
+    "capital": 25000,
+    "fee": 1000,
+    "replaceNotes": true,
+    "target": 0,
+    "phases": [],
+    "staticLoss": 0.04,
+    "dailyLoss": 0,
+    "dailyMode": "none",
+    "resetLabel": "No daily loss limit",
+    "split": 0.95,
+    "leverage": 40,
+    "payoutGross": 50,
+    "strictFloor": true,
+    "notes": [
+      "Starts simulated funded with no evaluation, target or daily loss limit. Identity verification and the funded agreement must be completed before trading.",
+      "The static loss floor is 4% below starting balance. Only a drop below the floor breaches the account. The floor does not move after a payout.",
+      "On-demand payouts allow partial withdrawals and use the fixed 95% cash split.",
+      "One open Direct account is permitted. Funded news rules, payout reviews and seven-day inactivity rules apply.",
+      "The current FAQ lists a $50 cash minimum for this size. The dedicated Direct guide still lists $100."
+    ],
+    "sources": [
+      {
+        "label": "Direct terms and eligibility",
+        "url": "https://docs.myfundedperpetuals.com/guides/direct-accounts"
+      },
+      {
+        "label": "Current checkout and add-ons",
+        "url": "https://docs.myfundedperpetuals.com/guides/challenge-lifecycle/buying-a-challenge"
+      },
+      {
+        "label": "Current payout amounts and account rules",
+        "url": "https://myfundedperpetuals.com/faq"
+      },
+      {
+        "label": "Fee schedule",
+        "url": "https://docs.myfundedperpetuals.com/guides/commissions-and-fees"
+      }
+    ]
+  },
+  {
+    "id": "mfp-prime-retired",
+    "firmId": "mfp",
+    "plan": "$10K Prime · legacy only",
+    "capital": 10000,
+    "fee": null,
+    "replaceNotes": true,
+    "target": 0.12,
+    "staticLoss": 0.05,
+    "payoutGross": 100,
+    "disabled": true,
+    "exclusion": "MyFundedPerps retired this evaluation. Existing accounts retain their purchased terms.",
+    "notes": [
+      "Legacy rule summary for accounts already purchased."
+    ],
+    "sources": [
+      {
+        "label": "Current checkout and add-ons",
+        "url": "https://docs.myfundedperpetuals.com/guides/challenge-lifecycle/buying-a-challenge"
+      },
+      {
+        "label": "Current payout amounts and account rules",
+        "url": "https://myfundedperpetuals.com/faq"
+      },
+      {
+        "label": "Equity rules and news policy",
+        "url": "https://docs.myfundedperpetuals.com/guides/challenges-and-rules"
+      }
+    ]
+  },
+  {
+    "id": "mfp-signature-retired",
+    "firmId": "mfp",
+    "plan": "$10K Signature · legacy only",
+    "capital": 10000,
+    "fee": null,
+    "replaceNotes": true,
+    "target": 0.1,
+    "staticLoss": 0.06,
+    "payoutGross": 100,
+    "disabled": true,
+    "exclusion": "MyFundedPerps retired this evaluation. Existing accounts retain their purchased terms.",
+    "notes": [
+      "Legacy rule summary for accounts already purchased."
+    ],
+    "sources": [
+      {
+        "label": "Current checkout and add-ons",
+        "url": "https://docs.myfundedperpetuals.com/guides/challenge-lifecycle/buying-a-challenge"
+      },
+      {
+        "label": "Current payout amounts and account rules",
+        "url": "https://myfundedperpetuals.com/faq"
+      },
+      {
+        "label": "Equity rules and news policy",
+        "url": "https://docs.myfundedperpetuals.com/guides/challenges-and-rules"
+      }
+    ]
+  },
+  {
+    "id": "propr-max-5000-dll3",
+    "firmId": "propr",
+    "plan": "$5K 1-Step Max · 3% daily limit",
+    "capital": 5000,
+    "fee": 49,
+    "replaceNotes": true,
+    "target": 0.1,
+    "phases": [
+      0.1
+    ],
+    "targetBasis": "equity",
+    "staticLoss": 0.05,
+    "dailyLoss": 0.03,
+    "dailyMode": "hard",
+    "resetLabel": "Midnight UTC",
+    "notes": [
+      "The 10% evaluation target uses equity. The 5% static floor is anchored to starting balance.",
+      "The daily floor is 97% of midnight UTC balance and is enforced on equity.",
+      "XYZ100 is available at up to 40× with a 0.10 bps fee per fill. Variable Hyperliquid funding is outside default EV.",
+      "The $25 gross minimum pays $20 net. Payment sweeps all eligible profit, requires a flat account, and pauses trading while pending.",
+      "Funded Max restricts trading within two minutes before or after high-impact releases."
+    ],
+    "sources": [
+      {
+        "label": "Propr rulebook and prices",
+        "url": "https://www.propr.xyz/rules"
+      },
+      {
+        "label": "Max configurator",
+        "url": "https://www.propr.xyz/max"
+      },
+      {
+        "label": "Funded payout terms",
+        "url": "https://www.propr.xyz/funded-terms"
+      }
+    ],
+    "resetDailyOnPayout": true
+  },
+  {
+    "id": "propr-max-5000-no-dll",
+    "firmId": "propr",
+    "plan": "$5K 1-Step Max · No daily limit",
+    "capital": 5000,
+    "fee": 91,
+    "replaceNotes": true,
+    "target": 0.1,
+    "phases": [
+      0.1
+    ],
+    "targetBasis": "equity",
+    "staticLoss": 0.05,
+    "dailyLoss": 0,
+    "dailyMode": "none",
+    "resetLabel": "No daily loss limit",
+    "notes": [
+      "The 10% evaluation target uses equity. The 5% static floor is anchored to starting balance.",
+      "There is no daily loss limit.",
+      "XYZ100 is available at up to 40× with a 0.10 bps fee per fill. Variable Hyperliquid funding is outside default EV.",
+      "The $25 gross minimum pays $20 net. Payment sweeps all eligible profit, requires a flat account, and pauses trading while pending.",
+      "Funded Max restricts trading within two minutes before or after high-impact releases."
+    ],
+    "sources": [
+      {
+        "label": "Propr rulebook and prices",
+        "url": "https://www.propr.xyz/rules"
+      },
+      {
+        "label": "Max configurator",
+        "url": "https://www.propr.xyz/max"
+      },
+      {
+        "label": "Funded payout terms",
+        "url": "https://www.propr.xyz/funded-terms"
+      }
+    ],
+    "resetDailyOnPayout": true
+  },
+  {
+    "id": "propr-max-10000-dll3",
+    "firmId": "propr",
+    "plan": "$10K 1-Step Max · 3% daily limit",
+    "capital": 10000,
+    "fee": 95,
+    "replaceNotes": true,
+    "target": 0.1,
+    "phases": [
+      0.1
+    ],
+    "targetBasis": "equity",
+    "staticLoss": 0.05,
+    "dailyLoss": 0.03,
+    "dailyMode": "hard",
+    "resetLabel": "Midnight UTC",
+    "notes": [
+      "The 10% evaluation target uses equity. The 5% static floor is anchored to starting balance.",
+      "The daily floor is 97% of midnight UTC balance and is enforced on equity.",
+      "XYZ100 is available at up to 40× with a 0.10 bps fee per fill. Variable Hyperliquid funding is outside default EV.",
+      "The $25 gross minimum pays $20 net. Payment sweeps all eligible profit, requires a flat account, and pauses trading while pending.",
+      "Funded Max restricts trading within two minutes before or after high-impact releases."
+    ],
+    "sources": [
+      {
+        "label": "Propr rulebook and prices",
+        "url": "https://www.propr.xyz/rules"
+      },
+      {
+        "label": "Max configurator",
+        "url": "https://www.propr.xyz/max"
+      },
+      {
+        "label": "Funded payout terms",
+        "url": "https://www.propr.xyz/funded-terms"
+      }
+    ],
+    "resetDailyOnPayout": true
+  },
+  {
+    "id": "propr-max-10000-no-dll",
+    "firmId": "propr",
+    "plan": "$10K 1-Step Max · No daily limit",
+    "capital": 10000,
+    "fee": 177,
+    "replaceNotes": true,
+    "target": 0.1,
+    "phases": [
+      0.1
+    ],
+    "targetBasis": "equity",
+    "staticLoss": 0.05,
+    "dailyLoss": 0,
+    "dailyMode": "none",
+    "resetLabel": "No daily loss limit",
+    "notes": [
+      "The 10% evaluation target uses equity. The 5% static floor is anchored to starting balance.",
+      "There is no daily loss limit.",
+      "XYZ100 is available at up to 40× with a 0.10 bps fee per fill. Variable Hyperliquid funding is outside default EV.",
+      "The $25 gross minimum pays $20 net. Payment sweeps all eligible profit, requires a flat account, and pauses trading while pending.",
+      "Funded Max restricts trading within two minutes before or after high-impact releases."
+    ],
+    "sources": [
+      {
+        "label": "Propr rulebook and prices",
+        "url": "https://www.propr.xyz/rules"
+      },
+      {
+        "label": "Max configurator",
+        "url": "https://www.propr.xyz/max"
+      },
+      {
+        "label": "Funded payout terms",
+        "url": "https://www.propr.xyz/funded-terms"
+      }
+    ],
+    "resetDailyOnPayout": true
+  },
+  {
+    "id": "propr-max-25000-dll3",
+    "firmId": "propr",
+    "plan": "$25K 1-Step Max · 3% daily limit",
+    "capital": 25000,
+    "fee": 249,
+    "replaceNotes": true,
+    "target": 0.1,
+    "phases": [
+      0.1
+    ],
+    "targetBasis": "equity",
+    "staticLoss": 0.05,
+    "dailyLoss": 0.03,
+    "dailyMode": "hard",
+    "resetLabel": "Midnight UTC",
+    "notes": [
+      "The 10% evaluation target uses equity. The 5% static floor is anchored to starting balance.",
+      "The daily floor is 97% of midnight UTC balance and is enforced on equity.",
+      "XYZ100 is available at up to 40× with a 0.10 bps fee per fill. Variable Hyperliquid funding is outside default EV.",
+      "The $25 gross minimum pays $20 net. Payment sweeps all eligible profit, requires a flat account, and pauses trading while pending.",
+      "Funded Max restricts trading within two minutes before or after high-impact releases."
+    ],
+    "sources": [
+      {
+        "label": "Propr rulebook and prices",
+        "url": "https://www.propr.xyz/rules"
+      },
+      {
+        "label": "Max configurator",
+        "url": "https://www.propr.xyz/max"
+      },
+      {
+        "label": "Funded payout terms",
+        "url": "https://www.propr.xyz/funded-terms"
+      }
+    ],
+    "resetDailyOnPayout": true
+  },
+  {
+    "id": "propr-max-25000-no-dll",
+    "firmId": "propr",
+    "plan": "$25K 1-Step Max · No daily limit",
+    "capital": 25000,
+    "fee": 438,
+    "replaceNotes": true,
+    "target": 0.1,
+    "phases": [
+      0.1
+    ],
+    "targetBasis": "equity",
+    "staticLoss": 0.05,
+    "dailyLoss": 0,
+    "dailyMode": "none",
+    "resetLabel": "No daily loss limit",
+    "notes": [
+      "The 10% evaluation target uses equity. The 5% static floor is anchored to starting balance.",
+      "There is no daily loss limit.",
+      "XYZ100 is available at up to 40× with a 0.10 bps fee per fill. Variable Hyperliquid funding is outside default EV.",
+      "The $25 gross minimum pays $20 net. Payment sweeps all eligible profit, requires a flat account, and pauses trading while pending.",
+      "Funded Max restricts trading within two minutes before or after high-impact releases."
+    ],
+    "sources": [
+      {
+        "label": "Propr rulebook and prices",
+        "url": "https://www.propr.xyz/rules"
+      },
+      {
+        "label": "Max configurator",
+        "url": "https://www.propr.xyz/max"
+      },
+      {
+        "label": "Funded payout terms",
+        "url": "https://www.propr.xyz/funded-terms"
+      }
+    ],
+    "resetDailyOnPayout": true
+  },
+  {
+    "id": "propr-max-50000-dll3",
+    "firmId": "propr",
+    "plan": "$50K 1-Step Max · 3% daily limit",
+    "capital": 50000,
+    "fee": 495,
+    "replaceNotes": true,
+    "target": 0.1,
+    "phases": [
+      0.1
+    ],
+    "targetBasis": "equity",
+    "staticLoss": 0.05,
+    "dailyLoss": 0.03,
+    "dailyMode": "hard",
+    "resetLabel": "Midnight UTC",
+    "notes": [
+      "The 10% evaluation target uses equity. The 5% static floor is anchored to starting balance.",
+      "The daily floor is 97% of midnight UTC balance and is enforced on equity.",
+      "XYZ100 is available at up to 40× with a 0.10 bps fee per fill. Variable Hyperliquid funding is outside default EV.",
+      "The $25 gross minimum pays $20 net. Payment sweeps all eligible profit, requires a flat account, and pauses trading while pending.",
+      "Funded Max restricts trading within two minutes before or after high-impact releases."
+    ],
+    "sources": [
+      {
+        "label": "Propr rulebook and prices",
+        "url": "https://www.propr.xyz/rules"
+      },
+      {
+        "label": "Max configurator",
+        "url": "https://www.propr.xyz/max"
+      },
+      {
+        "label": "Funded payout terms",
+        "url": "https://www.propr.xyz/funded-terms"
+      }
+    ],
+    "resetDailyOnPayout": true
+  },
+  {
+    "id": "propr-max-50000-no-dll",
+    "firmId": "propr",
+    "plan": "$50K 1-Step Max · No daily limit",
+    "capital": 50000,
+    "fee": 872,
+    "replaceNotes": true,
+    "target": 0.1,
+    "phases": [
+      0.1
+    ],
+    "targetBasis": "equity",
+    "staticLoss": 0.05,
+    "dailyLoss": 0,
+    "dailyMode": "none",
+    "resetLabel": "No daily loss limit",
+    "notes": [
+      "The 10% evaluation target uses equity. The 5% static floor is anchored to starting balance.",
+      "There is no daily loss limit.",
+      "XYZ100 is available at up to 40× with a 0.10 bps fee per fill. Variable Hyperliquid funding is outside default EV.",
+      "The $25 gross minimum pays $20 net. Payment sweeps all eligible profit, requires a flat account, and pauses trading while pending.",
+      "Funded Max restricts trading within two minutes before or after high-impact releases."
+    ],
+    "sources": [
+      {
+        "label": "Propr rulebook and prices",
+        "url": "https://www.propr.xyz/rules"
+      },
+      {
+        "label": "Max configurator",
+        "url": "https://www.propr.xyz/max"
+      },
+      {
+        "label": "Funded payout terms",
+        "url": "https://www.propr.xyz/funded-terms"
+      }
+    ],
+    "resetDailyOnPayout": true
+  },
+  {
+    "id": "propr-classic-5000",
+    "firmId": "propr",
+    "plan": "$5K Classic 1-Step",
+    "capital": 5000,
+    "fee": 60,
+    "replaceNotes": true,
+    "target": 0.1,
+    "targetBasis": "equity",
+    "staticLoss": 0.06,
+    "dailyLoss": 0.03,
+    "dailyMode": "hard",
+    "leverage": 10,
+    "feeBps": 0.9,
+    "maxOrderNotional": 1000000,
+    "notes": [
+      "XYZ100 uses 10× leverage and 0.90 bps in taker fees per fill. The standard maximum order is $1 million.",
+      "Variable Hyperliquid funding may be a cost or credit and is outside default EV.",
+      "No evaluation consistency rule or minimum trading days. Payouts require a flat account and sweep all available profit, with a $20 net minimum.",
+      "The 10% evaluation target uses equity. The 6% maximum loss is static. The daily floor is 97% of midnight UTC balance, enforced on equity."
+    ],
+    "sources": [
+      {
+        "label": "Propr rulebook and prices",
+        "url": "https://www.propr.xyz/rules"
+      },
+      {
+        "label": "XYZ100 fee and order limit",
+        "url": "https://www.propr.xyz/api/universe/config"
+      },
+      {
+        "label": "Funded payout terms",
+        "url": "https://www.propr.xyz/funded-terms"
+      }
+    ],
+    "phases": [
+      0.1
+    ],
+    "resetDailyOnPayout": true
+  },
+  {
+    "id": "propr-classic-10000",
+    "firmId": "propr",
+    "plan": "$10K Classic 1-Step",
+    "capital": 10000,
+    "fee": 110,
+    "replaceNotes": true,
+    "target": 0.1,
+    "targetBasis": "equity",
+    "staticLoss": 0.06,
+    "dailyLoss": 0.03,
+    "dailyMode": "hard",
+    "leverage": 10,
+    "feeBps": 0.9,
+    "maxOrderNotional": 1000000,
+    "notes": [
+      "XYZ100 uses 10× leverage and 0.90 bps in taker fees per fill. The standard maximum order is $1 million.",
+      "Variable Hyperliquid funding may be a cost or credit and is outside default EV.",
+      "No evaluation consistency rule or minimum trading days. Payouts require a flat account and sweep all available profit, with a $20 net minimum.",
+      "The 10% evaluation target uses equity. The 6% maximum loss is static. The daily floor is 97% of midnight UTC balance, enforced on equity."
+    ],
+    "sources": [
+      {
+        "label": "Propr rulebook and prices",
+        "url": "https://www.propr.xyz/rules"
+      },
+      {
+        "label": "XYZ100 fee and order limit",
+        "url": "https://www.propr.xyz/api/universe/config"
+      },
+      {
+        "label": "Funded payout terms",
+        "url": "https://www.propr.xyz/funded-terms"
+      }
+    ],
+    "phases": [
+      0.1
+    ],
+    "resetDailyOnPayout": true
+  },
+  {
+    "id": "propr-classic-25000",
+    "firmId": "propr",
+    "plan": "$25K Classic 1-Step",
+    "capital": 25000,
+    "fee": 275,
+    "replaceNotes": true,
+    "target": 0.1,
+    "targetBasis": "equity",
+    "staticLoss": 0.06,
+    "dailyLoss": 0.03,
+    "dailyMode": "hard",
+    "leverage": 10,
+    "feeBps": 0.9,
+    "maxOrderNotional": 1000000,
+    "notes": [
+      "XYZ100 uses 10× leverage and 0.90 bps in taker fees per fill. The standard maximum order is $1 million.",
+      "Variable Hyperliquid funding may be a cost or credit and is outside default EV.",
+      "No evaluation consistency rule or minimum trading days. Payouts require a flat account and sweep all available profit, with a $20 net minimum.",
+      "The 10% evaluation target uses equity. The 6% maximum loss is static. The daily floor is 97% of midnight UTC balance, enforced on equity."
+    ],
+    "sources": [
+      {
+        "label": "Propr rulebook and prices",
+        "url": "https://www.propr.xyz/rules"
+      },
+      {
+        "label": "XYZ100 fee and order limit",
+        "url": "https://www.propr.xyz/api/universe/config"
+      },
+      {
+        "label": "Funded payout terms",
+        "url": "https://www.propr.xyz/funded-terms"
+      }
+    ],
+    "phases": [
+      0.1
+    ],
+    "resetDailyOnPayout": true
+  },
+  {
+    "id": "propr-classic-50000",
+    "firmId": "propr",
+    "plan": "$50K Classic 1-Step",
+    "capital": 50000,
+    "fee": 495,
+    "replaceNotes": true,
+    "target": 0.1,
+    "targetBasis": "equity",
+    "staticLoss": 0.06,
+    "dailyLoss": 0.03,
+    "dailyMode": "hard",
+    "leverage": 10,
+    "feeBps": 0.9,
+    "maxOrderNotional": 1000000,
+    "notes": [
+      "XYZ100 uses 10× leverage and 0.90 bps in taker fees per fill. The standard maximum order is $1 million.",
+      "Variable Hyperliquid funding may be a cost or credit and is outside default EV.",
+      "No evaluation consistency rule or minimum trading days. Payouts require a flat account and sweep all available profit, with a $20 net minimum.",
+      "The 10% evaluation target uses equity. The 6% maximum loss is static. The daily floor is 97% of midnight UTC balance, enforced on equity."
+    ],
+    "sources": [
+      {
+        "label": "Propr rulebook and prices",
+        "url": "https://www.propr.xyz/rules"
+      },
+      {
+        "label": "XYZ100 fee and order limit",
+        "url": "https://www.propr.xyz/api/universe/config"
+      },
+      {
+        "label": "Funded payout terms",
+        "url": "https://www.propr.xyz/funded-terms"
+      }
+    ],
+    "phases": [
+      0.1
+    ],
+    "resetDailyOnPayout": true
+  },
+  {
+    "id": "propr-classic-100000",
+    "firmId": "propr",
+    "plan": "$100K Classic 1-Step",
+    "capital": 100000,
+    "fee": 999,
+    "replaceNotes": true,
+    "target": 0.1,
+    "targetBasis": "equity",
+    "staticLoss": 0.06,
+    "dailyLoss": 0.03,
+    "dailyMode": "hard",
+    "leverage": 10,
+    "feeBps": 0.9,
+    "maxOrderNotional": 1000000,
+    "notes": [
+      "XYZ100 uses 10× leverage and 0.90 bps in taker fees per fill. The standard maximum order is $1 million.",
+      "Variable Hyperliquid funding may be a cost or credit and is outside default EV.",
+      "No evaluation consistency rule or minimum trading days. Payouts require a flat account and sweep all available profit, with a $20 net minimum.",
+      "The 10% evaluation target uses equity. The 6% maximum loss is static. The daily floor is 97% of midnight UTC balance, enforced on equity."
+    ],
+    "sources": [
+      {
+        "label": "Propr rulebook and prices",
+        "url": "https://www.propr.xyz/rules"
+      },
+      {
+        "label": "XYZ100 fee and order limit",
+        "url": "https://www.propr.xyz/api/universe/config"
+      },
+      {
+        "label": "Funded payout terms",
+        "url": "https://www.propr.xyz/funded-terms"
+      }
+    ],
+    "phases": [
+      0.1
+    ],
+    "resetDailyOnPayout": true
+  },
+  {
+    "id": "propr-classic-200000",
+    "firmId": "propr",
+    "plan": "$200K Classic 1-Step",
+    "capital": 200000,
+    "fee": 1998,
+    "replaceNotes": true,
+    "target": 0.1,
+    "targetBasis": "equity",
+    "staticLoss": 0.06,
+    "dailyLoss": 0.03,
+    "dailyMode": "hard",
+    "leverage": 10,
+    "feeBps": 0.9,
+    "maxOrderNotional": 1000000,
+    "notes": [
+      "XYZ100 uses 10× leverage and 0.90 bps in taker fees per fill. The standard maximum order is $1 million.",
+      "Variable Hyperliquid funding may be a cost or credit and is outside default EV.",
+      "No evaluation consistency rule or minimum trading days. Payouts require a flat account and sweep all available profit, with a $20 net minimum.",
+      "The 10% evaluation target uses equity. The 6% maximum loss is static. The daily floor is 97% of midnight UTC balance, enforced on equity."
+    ],
+    "sources": [
+      {
+        "label": "Propr rulebook and prices",
+        "url": "https://www.propr.xyz/rules"
+      },
+      {
+        "label": "XYZ100 fee and order limit",
+        "url": "https://www.propr.xyz/api/universe/config"
+      },
+      {
+        "label": "Funded payout terms",
+        "url": "https://www.propr.xyz/funded-terms"
+      }
+    ],
+    "phases": [
+      0.1
+    ],
+    "resetDailyOnPayout": true
+  },
+  {
+    "id": "propr-turbo-5000",
+    "firmId": "propr",
+    "plan": "$5K Turbo 1-Step",
+    "capital": 5000,
+    "fee": 25,
+    "replaceNotes": true,
+    "target": 0.09,
+    "targetBasis": "equity",
+    "staticLoss": 0.03,
+    "dailyLoss": 0.03,
+    "dailyMode": "hard",
+    "leverage": 10,
+    "feeBps": 0.9,
+    "maxOrderNotional": 1000000,
+    "notes": [
+      "XYZ100 uses 10× leverage and 0.90 bps in taker fees per fill. The standard maximum order is $1 million.",
+      "Variable Hyperliquid funding may be a cost or credit and is outside default EV.",
+      "No evaluation consistency rule or minimum trading days. Payouts require a flat account and sweep all available profit, with a $20 net minimum.",
+      "The 9% evaluation target uses equity. The 3% maximum loss is static. The daily floor is 97% of midnight UTC balance, enforced on equity.",
+      "The replay carries the plan-specific drawdown into funding. The rulebook’s general funded summary quotes 6% for 1-Step accounts, so confirm the funded account’s exact floor."
+    ],
+    "sources": [
+      {
+        "label": "Propr rulebook and prices",
+        "url": "https://www.propr.xyz/rules"
+      },
+      {
+        "label": "XYZ100 fee and order limit",
+        "url": "https://www.propr.xyz/api/universe/config"
+      },
+      {
+        "label": "Funded payout terms",
+        "url": "https://www.propr.xyz/funded-terms"
+      }
+    ],
+    "phases": [
+      0.09
+    ],
+    "resetDailyOnPayout": true
+  },
+  {
+    "id": "propr-turbo-10000",
+    "firmId": "propr",
+    "plan": "$10K Turbo 1-Step",
+    "capital": 10000,
+    "fee": 50,
+    "replaceNotes": true,
+    "target": 0.09,
+    "targetBasis": "equity",
+    "staticLoss": 0.03,
+    "dailyLoss": 0.03,
+    "dailyMode": "hard",
+    "leverage": 10,
+    "feeBps": 0.9,
+    "maxOrderNotional": 1000000,
+    "notes": [
+      "XYZ100 uses 10× leverage and 0.90 bps in taker fees per fill. The standard maximum order is $1 million.",
+      "Variable Hyperliquid funding may be a cost or credit and is outside default EV.",
+      "No evaluation consistency rule or minimum trading days. Payouts require a flat account and sweep all available profit, with a $20 net minimum.",
+      "The 9% evaluation target uses equity. The 3% maximum loss is static. The daily floor is 97% of midnight UTC balance, enforced on equity.",
+      "The replay carries the plan-specific drawdown into funding. The rulebook’s general funded summary quotes 6% for 1-Step accounts, so confirm the funded account’s exact floor."
+    ],
+    "sources": [
+      {
+        "label": "Propr rulebook and prices",
+        "url": "https://www.propr.xyz/rules"
+      },
+      {
+        "label": "XYZ100 fee and order limit",
+        "url": "https://www.propr.xyz/api/universe/config"
+      },
+      {
+        "label": "Funded payout terms",
+        "url": "https://www.propr.xyz/funded-terms"
+      }
+    ],
+    "phases": [
+      0.09
+    ],
+    "resetDailyOnPayout": true
+  },
+  {
+    "id": "propr-turbo-25000",
+    "firmId": "propr",
+    "plan": "$25K Turbo 1-Step",
+    "capital": 25000,
+    "fee": 125,
+    "replaceNotes": true,
+    "target": 0.09,
+    "targetBasis": "equity",
+    "staticLoss": 0.03,
+    "dailyLoss": 0.03,
+    "dailyMode": "hard",
+    "leverage": 10,
+    "feeBps": 0.9,
+    "maxOrderNotional": 1000000,
+    "notes": [
+      "XYZ100 uses 10× leverage and 0.90 bps in taker fees per fill. The standard maximum order is $1 million.",
+      "Variable Hyperliquid funding may be a cost or credit and is outside default EV.",
+      "No evaluation consistency rule or minimum trading days. Payouts require a flat account and sweep all available profit, with a $20 net minimum.",
+      "The 9% evaluation target uses equity. The 3% maximum loss is static. The daily floor is 97% of midnight UTC balance, enforced on equity.",
+      "The replay carries the plan-specific drawdown into funding. The rulebook’s general funded summary quotes 6% for 1-Step accounts, so confirm the funded account’s exact floor."
+    ],
+    "sources": [
+      {
+        "label": "Propr rulebook and prices",
+        "url": "https://www.propr.xyz/rules"
+      },
+      {
+        "label": "XYZ100 fee and order limit",
+        "url": "https://www.propr.xyz/api/universe/config"
+      },
+      {
+        "label": "Funded payout terms",
+        "url": "https://www.propr.xyz/funded-terms"
+      }
+    ],
+    "phases": [
+      0.09
+    ],
+    "resetDailyOnPayout": true
+  },
+  {
+    "id": "propr-turbo-50000",
+    "firmId": "propr",
+    "plan": "$50K Turbo 1-Step",
+    "capital": 50000,
+    "fee": 245,
+    "replaceNotes": true,
+    "target": 0.09,
+    "targetBasis": "equity",
+    "staticLoss": 0.03,
+    "dailyLoss": 0.03,
+    "dailyMode": "hard",
+    "leverage": 10,
+    "feeBps": 0.9,
+    "maxOrderNotional": 1000000,
+    "notes": [
+      "XYZ100 uses 10× leverage and 0.90 bps in taker fees per fill. The standard maximum order is $1 million.",
+      "Variable Hyperliquid funding may be a cost or credit and is outside default EV.",
+      "No evaluation consistency rule or minimum trading days. Payouts require a flat account and sweep all available profit, with a $20 net minimum.",
+      "The 9% evaluation target uses equity. The 3% maximum loss is static. The daily floor is 97% of midnight UTC balance, enforced on equity.",
+      "The replay carries the plan-specific drawdown into funding. The rulebook’s general funded summary quotes 6% for 1-Step accounts, so confirm the funded account’s exact floor."
+    ],
+    "sources": [
+      {
+        "label": "Propr rulebook and prices",
+        "url": "https://www.propr.xyz/rules"
+      },
+      {
+        "label": "XYZ100 fee and order limit",
+        "url": "https://www.propr.xyz/api/universe/config"
+      },
+      {
+        "label": "Funded payout terms",
+        "url": "https://www.propr.xyz/funded-terms"
+      }
+    ],
+    "phases": [
+      0.09
+    ],
+    "resetDailyOnPayout": true
+  },
+  {
+    "id": "propr-turbo-100000",
+    "firmId": "propr",
+    "plan": "$100K Turbo 1-Step",
+    "capital": 100000,
+    "fee": 450,
+    "replaceNotes": true,
+    "target": 0.09,
+    "targetBasis": "equity",
+    "staticLoss": 0.03,
+    "dailyLoss": 0.03,
+    "dailyMode": "hard",
+    "leverage": 10,
+    "feeBps": 0.9,
+    "maxOrderNotional": 1000000,
+    "notes": [
+      "XYZ100 uses 10× leverage and 0.90 bps in taker fees per fill. The standard maximum order is $1 million.",
+      "Variable Hyperliquid funding may be a cost or credit and is outside default EV.",
+      "No evaluation consistency rule or minimum trading days. Payouts require a flat account and sweep all available profit, with a $20 net minimum.",
+      "The 9% evaluation target uses equity. The 3% maximum loss is static. The daily floor is 97% of midnight UTC balance, enforced on equity.",
+      "The replay carries the plan-specific drawdown into funding. The rulebook’s general funded summary quotes 6% for 1-Step accounts, so confirm the funded account’s exact floor."
+    ],
+    "sources": [
+      {
+        "label": "Propr rulebook and prices",
+        "url": "https://www.propr.xyz/rules"
+      },
+      {
+        "label": "XYZ100 fee and order limit",
+        "url": "https://www.propr.xyz/api/universe/config"
+      },
+      {
+        "label": "Funded payout terms",
+        "url": "https://www.propr.xyz/funded-terms"
+      }
+    ],
+    "phases": [
+      0.09
+    ],
+    "resetDailyOnPayout": true
+  },
+  {
+    "id": "propr-turbo-200000",
+    "firmId": "propr",
+    "plan": "$200K Turbo 1-Step",
+    "capital": 200000,
+    "fee": 899,
+    "replaceNotes": true,
+    "target": 0.09,
+    "targetBasis": "equity",
+    "staticLoss": 0.03,
+    "dailyLoss": 0.03,
+    "dailyMode": "hard",
+    "leverage": 10,
+    "feeBps": 0.9,
+    "maxOrderNotional": 1000000,
+    "notes": [
+      "XYZ100 uses 10× leverage and 0.90 bps in taker fees per fill. The standard maximum order is $1 million.",
+      "Variable Hyperliquid funding may be a cost or credit and is outside default EV.",
+      "No evaluation consistency rule or minimum trading days. Payouts require a flat account and sweep all available profit, with a $20 net minimum.",
+      "The 9% evaluation target uses equity. The 3% maximum loss is static. The daily floor is 97% of midnight UTC balance, enforced on equity.",
+      "The replay carries the plan-specific drawdown into funding. The rulebook’s general funded summary quotes 6% for 1-Step accounts, so confirm the funded account’s exact floor."
+    ],
+    "sources": [
+      {
+        "label": "Propr rulebook and prices",
+        "url": "https://www.propr.xyz/rules"
+      },
+      {
+        "label": "XYZ100 fee and order limit",
+        "url": "https://www.propr.xyz/api/universe/config"
+      },
+      {
+        "label": "Funded payout terms",
+        "url": "https://www.propr.xyz/funded-terms"
+      }
+    ],
+    "phases": [
+      0.09
+    ],
+    "resetDailyOnPayout": true
+  },
+  {
+    "id": "propr-pro-5000",
+    "firmId": "propr",
+    "plan": "$5K Pro 1-Step",
+    "capital": 5000,
+    "fee": 45,
+    "replaceNotes": true,
+    "target": 0.12,
+    "targetBasis": "equity",
+    "staticLoss": 0.05,
+    "dailyLoss": 0.03,
+    "dailyMode": "hard",
+    "leverage": 10,
+    "feeBps": 0.9,
+    "maxOrderNotional": 1000000,
+    "notes": [
+      "XYZ100 uses 10× leverage and 0.90 bps in taker fees per fill. The standard maximum order is $1 million.",
+      "Variable Hyperliquid funding may be a cost or credit and is outside default EV.",
+      "No evaluation consistency rule or minimum trading days. Payouts require a flat account and sweep all available profit, with a $20 net minimum.",
+      "The 12% evaluation target uses equity. The 5% maximum loss is static. The daily floor is 97% of midnight UTC balance, enforced on equity.",
+      "The replay carries the plan-specific drawdown into funding. The rulebook’s general funded summary quotes 6% for 1-Step accounts, so confirm the funded account’s exact floor."
+    ],
+    "sources": [
+      {
+        "label": "Propr rulebook and prices",
+        "url": "https://www.propr.xyz/rules"
+      },
+      {
+        "label": "XYZ100 fee and order limit",
+        "url": "https://www.propr.xyz/api/universe/config"
+      },
+      {
+        "label": "Funded payout terms",
+        "url": "https://www.propr.xyz/funded-terms"
+      }
+    ],
+    "phases": [
+      0.12
+    ],
+    "resetDailyOnPayout": true
+  },
+  {
+    "id": "propr-pro-10000",
+    "firmId": "propr",
+    "plan": "$10K Pro 1-Step",
+    "capital": 10000,
+    "fee": 85,
+    "replaceNotes": true,
+    "target": 0.12,
+    "targetBasis": "equity",
+    "staticLoss": 0.05,
+    "dailyLoss": 0.03,
+    "dailyMode": "hard",
+    "leverage": 10,
+    "feeBps": 0.9,
+    "maxOrderNotional": 1000000,
+    "notes": [
+      "XYZ100 uses 10× leverage and 0.90 bps in taker fees per fill. The standard maximum order is $1 million.",
+      "Variable Hyperliquid funding may be a cost or credit and is outside default EV.",
+      "No evaluation consistency rule or minimum trading days. Payouts require a flat account and sweep all available profit, with a $20 net minimum.",
+      "The 12% evaluation target uses equity. The 5% maximum loss is static. The daily floor is 97% of midnight UTC balance, enforced on equity.",
+      "The replay carries the plan-specific drawdown into funding. The rulebook’s general funded summary quotes 6% for 1-Step accounts, so confirm the funded account’s exact floor."
+    ],
+    "sources": [
+      {
+        "label": "Propr rulebook and prices",
+        "url": "https://www.propr.xyz/rules"
+      },
+      {
+        "label": "XYZ100 fee and order limit",
+        "url": "https://www.propr.xyz/api/universe/config"
+      },
+      {
+        "label": "Funded payout terms",
+        "url": "https://www.propr.xyz/funded-terms"
+      }
+    ],
+    "phases": [
+      0.12
+    ],
+    "resetDailyOnPayout": true
+  },
+  {
+    "id": "propr-pro-25000",
+    "firmId": "propr",
+    "plan": "$25K Pro 1-Step",
+    "capital": 25000,
+    "fee": 185,
+    "replaceNotes": true,
+    "target": 0.12,
+    "targetBasis": "equity",
+    "staticLoss": 0.05,
+    "dailyLoss": 0.03,
+    "dailyMode": "hard",
+    "leverage": 10,
+    "feeBps": 0.9,
+    "maxOrderNotional": 1000000,
+    "notes": [
+      "XYZ100 uses 10× leverage and 0.90 bps in taker fees per fill. The standard maximum order is $1 million.",
+      "Variable Hyperliquid funding may be a cost or credit and is outside default EV.",
+      "No evaluation consistency rule or minimum trading days. Payouts require a flat account and sweep all available profit, with a $20 net minimum.",
+      "The 12% evaluation target uses equity. The 5% maximum loss is static. The daily floor is 97% of midnight UTC balance, enforced on equity.",
+      "The replay carries the plan-specific drawdown into funding. The rulebook’s general funded summary quotes 6% for 1-Step accounts, so confirm the funded account’s exact floor."
+    ],
+    "sources": [
+      {
+        "label": "Propr rulebook and prices",
+        "url": "https://www.propr.xyz/rules"
+      },
+      {
+        "label": "XYZ100 fee and order limit",
+        "url": "https://www.propr.xyz/api/universe/config"
+      },
+      {
+        "label": "Funded payout terms",
+        "url": "https://www.propr.xyz/funded-terms"
+      }
+    ],
+    "phases": [
+      0.12
+    ],
+    "resetDailyOnPayout": true
+  },
+  {
+    "id": "propr-pro-50000",
+    "firmId": "propr",
+    "plan": "$50K Pro 1-Step",
+    "capital": 50000,
+    "fee": 355,
+    "replaceNotes": true,
+    "target": 0.12,
+    "targetBasis": "equity",
+    "staticLoss": 0.05,
+    "dailyLoss": 0.03,
+    "dailyMode": "hard",
+    "leverage": 10,
+    "feeBps": 0.9,
+    "maxOrderNotional": 1000000,
+    "notes": [
+      "XYZ100 uses 10× leverage and 0.90 bps in taker fees per fill. The standard maximum order is $1 million.",
+      "Variable Hyperliquid funding may be a cost or credit and is outside default EV.",
+      "No evaluation consistency rule or minimum trading days. Payouts require a flat account and sweep all available profit, with a $20 net minimum.",
+      "The 12% evaluation target uses equity. The 5% maximum loss is static. The daily floor is 97% of midnight UTC balance, enforced on equity.",
+      "The replay carries the plan-specific drawdown into funding. The rulebook’s general funded summary quotes 6% for 1-Step accounts, so confirm the funded account’s exact floor."
+    ],
+    "sources": [
+      {
+        "label": "Propr rulebook and prices",
+        "url": "https://www.propr.xyz/rules"
+      },
+      {
+        "label": "XYZ100 fee and order limit",
+        "url": "https://www.propr.xyz/api/universe/config"
+      },
+      {
+        "label": "Funded payout terms",
+        "url": "https://www.propr.xyz/funded-terms"
+      }
+    ],
+    "phases": [
+      0.12
+    ],
+    "resetDailyOnPayout": true
+  },
+  {
+    "id": "propr-pro-100000",
+    "firmId": "propr",
+    "plan": "$100K Pro 1-Step",
+    "capital": 100000,
+    "fee": 699,
+    "replaceNotes": true,
+    "target": 0.12,
+    "targetBasis": "equity",
+    "staticLoss": 0.05,
+    "dailyLoss": 0.03,
+    "dailyMode": "hard",
+    "leverage": 10,
+    "feeBps": 0.9,
+    "maxOrderNotional": 1000000,
+    "notes": [
+      "XYZ100 uses 10× leverage and 0.90 bps in taker fees per fill. The standard maximum order is $1 million.",
+      "Variable Hyperliquid funding may be a cost or credit and is outside default EV.",
+      "No evaluation consistency rule or minimum trading days. Payouts require a flat account and sweep all available profit, with a $20 net minimum.",
+      "The 12% evaluation target uses equity. The 5% maximum loss is static. The daily floor is 97% of midnight UTC balance, enforced on equity.",
+      "The replay carries the plan-specific drawdown into funding. The rulebook’s general funded summary quotes 6% for 1-Step accounts, so confirm the funded account’s exact floor."
+    ],
+    "sources": [
+      {
+        "label": "Propr rulebook and prices",
+        "url": "https://www.propr.xyz/rules"
+      },
+      {
+        "label": "XYZ100 fee and order limit",
+        "url": "https://www.propr.xyz/api/universe/config"
+      },
+      {
+        "label": "Funded payout terms",
+        "url": "https://www.propr.xyz/funded-terms"
+      }
+    ],
+    "phases": [
+      0.12
+    ],
+    "resetDailyOnPayout": true
+  },
+  {
+    "id": "propr-pro-200000",
+    "firmId": "propr",
+    "plan": "$200K Pro 1-Step",
+    "capital": 200000,
+    "fee": 1399,
+    "replaceNotes": true,
+    "target": 0.12,
+    "targetBasis": "equity",
+    "staticLoss": 0.05,
+    "dailyLoss": 0.03,
+    "dailyMode": "hard",
+    "leverage": 10,
+    "feeBps": 0.9,
+    "maxOrderNotional": 1000000,
+    "notes": [
+      "XYZ100 uses 10× leverage and 0.90 bps in taker fees per fill. The standard maximum order is $1 million.",
+      "Variable Hyperliquid funding may be a cost or credit and is outside default EV.",
+      "No evaluation consistency rule or minimum trading days. Payouts require a flat account and sweep all available profit, with a $20 net minimum.",
+      "The 12% evaluation target uses equity. The 5% maximum loss is static. The daily floor is 97% of midnight UTC balance, enforced on equity.",
+      "The replay carries the plan-specific drawdown into funding. The rulebook’s general funded summary quotes 6% for 1-Step accounts, so confirm the funded account’s exact floor."
+    ],
+    "sources": [
+      {
+        "label": "Propr rulebook and prices",
+        "url": "https://www.propr.xyz/rules"
+      },
+      {
+        "label": "XYZ100 fee and order limit",
+        "url": "https://www.propr.xyz/api/universe/config"
+      },
+      {
+        "label": "Funded payout terms",
+        "url": "https://www.propr.xyz/funded-terms"
+      }
+    ],
+    "phases": [
+      0.12
+    ],
+    "resetDailyOnPayout": true
+  },
+  {
+    "id": "propr-classic-2step-5000",
+    "firmId": "propr",
+    "plan": "$5K Classic 2-Step",
+    "capital": 5000,
+    "fee": 50,
+    "replaceNotes": true,
+    "target": 0.1,
+    "targetBasis": "equity",
+    "staticLoss": 0.08,
+    "dailyLoss": 0.05,
+    "dailyMode": "hard",
+    "leverage": 10,
+    "feeBps": 0.9,
+    "maxOrderNotional": 1000000,
+    "notes": [
+      "XYZ100 uses 10× leverage and 0.90 bps in taker fees per fill. The standard maximum order is $1 million.",
+      "Variable Hyperliquid funding may be a cost or credit and is outside default EV.",
+      "No evaluation consistency rule or minimum trading days. Payouts require a flat account and sweep all available profit, with a $20 net minimum.",
+      "The 5% and 10% phase targets are cumulative against original capital. Balance carries from phase one into phase two.",
+      "The drawdown follows intraday equity peaks by a fixed 8% of original capital, stops at starting balance and resets after a withdrawal. Daily loss is 5% of midnight UTC balance."
+    ],
+    "sources": [
+      {
+        "label": "Propr rulebook and prices",
+        "url": "https://www.propr.xyz/rules"
+      },
+      {
+        "label": "XYZ100 fee and order limit",
+        "url": "https://www.propr.xyz/api/universe/config"
+      },
+      {
+        "label": "Funded payout terms",
+        "url": "https://www.propr.xyz/funded-terms"
+      }
+    ],
+    "phases": [
+      0.05,
+      0.1
+    ],
+    "trailing": "intraday-capped",
+    "carryPhaseBalance": true,
+    "resetTrailingOnPayout": true,
+    "resetDailyOnPayout": true
+  },
+  {
+    "id": "propr-classic-2step-10000",
+    "firmId": "propr",
+    "plan": "$10K Classic 2-Step",
+    "capital": 10000,
+    "fee": 100,
+    "replaceNotes": true,
+    "target": 0.1,
+    "targetBasis": "equity",
+    "staticLoss": 0.08,
+    "dailyLoss": 0.05,
+    "dailyMode": "hard",
+    "leverage": 10,
+    "feeBps": 0.9,
+    "maxOrderNotional": 1000000,
+    "notes": [
+      "XYZ100 uses 10× leverage and 0.90 bps in taker fees per fill. The standard maximum order is $1 million.",
+      "Variable Hyperliquid funding may be a cost or credit and is outside default EV.",
+      "No evaluation consistency rule or minimum trading days. Payouts require a flat account and sweep all available profit, with a $20 net minimum.",
+      "The 5% and 10% phase targets are cumulative against original capital. Balance carries from phase one into phase two.",
+      "The drawdown follows intraday equity peaks by a fixed 8% of original capital, stops at starting balance and resets after a withdrawal. Daily loss is 5% of midnight UTC balance."
+    ],
+    "sources": [
+      {
+        "label": "Propr rulebook and prices",
+        "url": "https://www.propr.xyz/rules"
+      },
+      {
+        "label": "XYZ100 fee and order limit",
+        "url": "https://www.propr.xyz/api/universe/config"
+      },
+      {
+        "label": "Funded payout terms",
+        "url": "https://www.propr.xyz/funded-terms"
+      }
+    ],
+    "phases": [
+      0.05,
+      0.1
+    ],
+    "trailing": "intraday-capped",
+    "carryPhaseBalance": true,
+    "resetTrailingOnPayout": true,
+    "resetDailyOnPayout": true
+  },
+  {
+    "id": "propr-classic-2step-25000",
+    "firmId": "propr",
+    "plan": "$25K Classic 2-Step",
+    "capital": 25000,
+    "fee": 250,
+    "replaceNotes": true,
+    "target": 0.1,
+    "targetBasis": "equity",
+    "staticLoss": 0.08,
+    "dailyLoss": 0.05,
+    "dailyMode": "hard",
+    "leverage": 10,
+    "feeBps": 0.9,
+    "maxOrderNotional": 1000000,
+    "notes": [
+      "XYZ100 uses 10× leverage and 0.90 bps in taker fees per fill. The standard maximum order is $1 million.",
+      "Variable Hyperliquid funding may be a cost or credit and is outside default EV.",
+      "No evaluation consistency rule or minimum trading days. Payouts require a flat account and sweep all available profit, with a $20 net minimum.",
+      "The 5% and 10% phase targets are cumulative against original capital. Balance carries from phase one into phase two.",
+      "The drawdown follows intraday equity peaks by a fixed 8% of original capital, stops at starting balance and resets after a withdrawal. Daily loss is 5% of midnight UTC balance."
+    ],
+    "sources": [
+      {
+        "label": "Propr rulebook and prices",
+        "url": "https://www.propr.xyz/rules"
+      },
+      {
+        "label": "XYZ100 fee and order limit",
+        "url": "https://www.propr.xyz/api/universe/config"
+      },
+      {
+        "label": "Funded payout terms",
+        "url": "https://www.propr.xyz/funded-terms"
+      }
+    ],
+    "phases": [
+      0.05,
+      0.1
+    ],
+    "trailing": "intraday-capped",
+    "carryPhaseBalance": true,
+    "resetTrailingOnPayout": true,
+    "resetDailyOnPayout": true
+  },
+  {
+    "id": "propr-classic-2step-50000",
+    "firmId": "propr",
+    "plan": "$50K Classic 2-Step",
+    "capital": 50000,
+    "fee": 450,
+    "replaceNotes": true,
+    "target": 0.1,
+    "targetBasis": "equity",
+    "staticLoss": 0.08,
+    "dailyLoss": 0.05,
+    "dailyMode": "hard",
+    "leverage": 10,
+    "feeBps": 0.9,
+    "maxOrderNotional": 1000000,
+    "notes": [
+      "XYZ100 uses 10× leverage and 0.90 bps in taker fees per fill. The standard maximum order is $1 million.",
+      "Variable Hyperliquid funding may be a cost or credit and is outside default EV.",
+      "No evaluation consistency rule or minimum trading days. Payouts require a flat account and sweep all available profit, with a $20 net minimum.",
+      "The 5% and 10% phase targets are cumulative against original capital. Balance carries from phase one into phase two.",
+      "The drawdown follows intraday equity peaks by a fixed 8% of original capital, stops at starting balance and resets after a withdrawal. Daily loss is 5% of midnight UTC balance."
+    ],
+    "sources": [
+      {
+        "label": "Propr rulebook and prices",
+        "url": "https://www.propr.xyz/rules"
+      },
+      {
+        "label": "XYZ100 fee and order limit",
+        "url": "https://www.propr.xyz/api/universe/config"
+      },
+      {
+        "label": "Funded payout terms",
+        "url": "https://www.propr.xyz/funded-terms"
+      }
+    ],
+    "phases": [
+      0.05,
+      0.1
+    ],
+    "trailing": "intraday-capped",
+    "carryPhaseBalance": true,
+    "resetTrailingOnPayout": true,
+    "resetDailyOnPayout": true
+  },
+  {
+    "id": "propr-classic-2step-100000",
+    "firmId": "propr",
+    "plan": "$100K Classic 2-Step",
+    "capital": 100000,
+    "fee": 749,
+    "replaceNotes": true,
+    "target": 0.1,
+    "targetBasis": "equity",
+    "staticLoss": 0.08,
+    "dailyLoss": 0.05,
+    "dailyMode": "hard",
+    "leverage": 10,
+    "feeBps": 0.9,
+    "maxOrderNotional": 1000000,
+    "notes": [
+      "XYZ100 uses 10× leverage and 0.90 bps in taker fees per fill. The standard maximum order is $1 million.",
+      "Variable Hyperliquid funding may be a cost or credit and is outside default EV.",
+      "No evaluation consistency rule or minimum trading days. Payouts require a flat account and sweep all available profit, with a $20 net minimum.",
+      "The 5% and 10% phase targets are cumulative against original capital. Balance carries from phase one into phase two.",
+      "The drawdown follows intraday equity peaks by a fixed 8% of original capital, stops at starting balance and resets after a withdrawal. Daily loss is 5% of midnight UTC balance."
+    ],
+    "sources": [
+      {
+        "label": "Propr rulebook and prices",
+        "url": "https://www.propr.xyz/rules"
+      },
+      {
+        "label": "XYZ100 fee and order limit",
+        "url": "https://www.propr.xyz/api/universe/config"
+      },
+      {
+        "label": "Funded payout terms",
+        "url": "https://www.propr.xyz/funded-terms"
+      }
+    ],
+    "phases": [
+      0.05,
+      0.1
+    ],
+    "trailing": "intraday-capped",
+    "carryPhaseBalance": true,
+    "resetTrailingOnPayout": true,
+    "resetDailyOnPayout": true
+  },
+  {
+    "id": "propr-classic-2step-200000",
+    "firmId": "propr",
+    "plan": "$200K Classic 2-Step",
+    "capital": 200000,
+    "fee": 1499,
+    "replaceNotes": true,
+    "target": 0.1,
+    "targetBasis": "equity",
+    "staticLoss": 0.08,
+    "dailyLoss": 0.05,
+    "dailyMode": "hard",
+    "leverage": 10,
+    "feeBps": 0.9,
+    "maxOrderNotional": 1000000,
+    "notes": [
+      "XYZ100 uses 10× leverage and 0.90 bps in taker fees per fill. The standard maximum order is $1 million.",
+      "Variable Hyperliquid funding may be a cost or credit and is outside default EV.",
+      "No evaluation consistency rule or minimum trading days. Payouts require a flat account and sweep all available profit, with a $20 net minimum.",
+      "The 5% and 10% phase targets are cumulative against original capital. Balance carries from phase one into phase two.",
+      "The drawdown follows intraday equity peaks by a fixed 8% of original capital, stops at starting balance and resets after a withdrawal. Daily loss is 5% of midnight UTC balance."
+    ],
+    "sources": [
+      {
+        "label": "Propr rulebook and prices",
+        "url": "https://www.propr.xyz/rules"
+      },
+      {
+        "label": "XYZ100 fee and order limit",
+        "url": "https://www.propr.xyz/api/universe/config"
+      },
+      {
+        "label": "Funded payout terms",
+        "url": "https://www.propr.xyz/funded-terms"
+      }
+    ],
+    "phases": [
+      0.05,
+      0.1
+    ],
+    "trailing": "intraday-capped",
+    "carryPhaseBalance": true,
+    "resetTrailingOnPayout": true,
+    "resetDailyOnPayout": true
+  }
+]

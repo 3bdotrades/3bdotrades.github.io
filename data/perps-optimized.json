@@ -1,0 +1,4700 @@
+{
+  "asOf": "2026-12-11",
+  "model": {
+    "horizon": 30,
+    "stop": 25,
+    "policies": 769,
+    "variants": 486,
+    "trials": 6000,
+    "trainTrials": 72,
+    "selectionTrials": 384,
+    "shortlist": 8,
+    "blockSize": 5,
+    "stressSlip": 2,
+    "stressFundingBps": 0.05,
+    "trainingStart": "2026-07-13",
+    "trainingEnd": "2026-09-30",
+    "trainingDays": 58,
+    "trainingSignals": 1119,
+    "selectionStart": "2026-10-01",
+    "selectionEnd": "2026-11-10",
+    "selectionDays": 29,
+    "selectionSignals": 626,
+    "holdoutStart": "2026-11-11",
+    "holdoutEnd": "2026-12-08",
+    "holdoutDays": 20,
+    "holdoutSignals": 435,
+    "holdoutV2Only": 5
+  },
+  "rows": [
+    {
+      "id": "tradeify",
+      "plan": {
+        "id": "tradeify-50k-3-none-reduced",
+        "firm": "Tradeify Perps",
+        "plan": "$50K Limitless · 3% daily pause · No consistency · Reduced fees",
+        "instrument": "XYZ100",
+        "fee": 708.4,
+        "target": 0.1,
+        "staticLoss": 0.05,
+        "dailyLoss": 0.03,
+        "dailyMode": "soft",
+        "resetLabel": "4:45 p.m. New York",
+        "split": 0.8,
+        "payoutGross": 200,
+        "feeBps": 0.25,
+        "hourlyBps": 0.0625,
+        "leverage": 30,
+        "payoutMode": "partial",
+        "payoutWaitDays": 0,
+        "notes": [
+          "List price $644 plus $64.4 for the Reduced Fee Add-on. No purchase discount is applied.",
+          "The equity pause is $1,500 below start-of-day equity. The separate 5% static floor is a permanent breach at touch.",
+          "The 10% one-step target uses closed profit. There is no consistency rule.",
+          "XYZ100 is normally 30×. Tradeify applies a 5× limit during protected news windows, weekends and NYSE holidays.",
+          "The $200 gross minimum pays $160 cash at the 80% split. A separate 10% goes to the Live Fund. Payouts are on demand with no cap. Seven calendar days of inactivity can fail the account."
+        ],
+        "sources": [
+          {
+            "label": "Pricing",
+            "url": "https://help.tradeifyperps.co/en/articles/18319974-account-sizes-and-pricing"
+          },
+          {
+            "label": "Limitless plan",
+            "url": "https://help.tradeifyperps.co/en/articles/18320034-the-limitless-plan-guide"
+          },
+          {
+            "label": "Loss limits",
+            "url": "https://help.tradeifyperps.co/en/articles/18320039-loss-limits-and-the-trading-day"
+          },
+          {
+            "label": "Markets and leverage",
+            "url": "https://help.tradeifyperps.co/en/articles/18320161-markets-and-leverage"
+          },
+          {
+            "label": "Commission and swap",
+            "url": "https://help.tradeifyperps.co/en/articles/18320341-commissions-and-swap"
+          },
+          {
+            "label": "Payouts",
+            "url": "https://help.tradeifyperps.co/en/articles/18320690-payouts-and-rewards"
+          }
+        ],
+        "firmId": "tradeify",
+        "capital": 50000,
+        "consistency": 0
+      },
+      "policy": {
+        "id": 191,
+        "engine": "Both",
+        "window": [
+          570,
+          690
+        ],
+        "windowLabel": "09:30–11:30",
+        "targets": [
+          57,
+          75
+        ],
+        "risk": [
+          0.02,
+          0.0125
+        ],
+        "entries": 3,
+        "guard": 0,
+        "reserve": 0
+      },
+      "selection": {
+        "ev": 221.32,
+        "cash": 929.72,
+        "pass": 0.43229,
+        "payout": 0.24479,
+        "breach": 0.9974,
+        "active": 0.0026,
+        "profit": 0.23438,
+        "p10": -708.4,
+        "p90": 2151.48
+      },
+      "alternatives": [
+        {
+          "plan": "$50K Limitless · 3% daily pause · No consistency · Standard fees",
+          "fee": 644,
+          "ev": -518.78,
+          "stressEv": -613.72
+        }
+      ],
+      "base": {
+        "ev": 145.84,
+        "cash": 854.24,
+        "pass": 0.35367,
+        "payout": 0.1845,
+        "breach": 0.99767,
+        "active": 0.00233,
+        "profit": 0.18317,
+        "p10": -708.4,
+        "p90": 3020.07
+      },
+      "stress": {
+        "ev": -385.01,
+        "cash": 323.39,
+        "pass": 0.1335,
+        "payout": 0.104,
+        "breach": 0.998,
+        "active": 0.002,
+        "profit": 0.09917,
+        "p10": -708.4,
+        "p90": -450.79
+      },
+      "baseline": {
+        "ev": -66,
+        "cash": 0,
+        "pass": 0,
+        "payout": 0,
+        "breach": 0.99967,
+        "active": 0.00033,
+        "profit": 0,
+        "p10": -66,
+        "p90": -66
+      },
+      "holdout": {
+        "passed": false,
+        "cash": 0,
+        "net": -708.4,
+        "trades": 3,
+        "status": "evaluation breach"
+      },
+      "variants": [
+        {
+          "id": "tradeify-50k-3-none-reduced",
+          "plan": "$50K Limitless · 3% daily pause · No consistency · Reduced fees",
+          "capital": 50000,
+          "fee": 708.4,
+          "selectionEv": 221.32,
+          "policyLabel": "Both · 09:30–11:30 · 57/75 pt · 2%/1.25% risk · 3/session"
+        },
+        {
+          "id": "tradeify-25k-3-none-reduced",
+          "plan": "$25K Limitless · 3% daily pause · No consistency · Reduced fees",
+          "capital": 25000,
+          "fee": 349.8,
+          "selectionEv": 161.87,
+          "policyLabel": "V2 · 09:30–11:30 · 57/75 pt · 2%/1.25% risk · 3/session"
+        },
+        {
+          "id": "tradeify-10k-3-none-reduced",
+          "plan": "$10K Limitless · 3% daily pause · No consistency · Reduced fees",
+          "capital": 10000,
+          "fee": 141.9,
+          "selectionEv": 60.84,
+          "policyLabel": "V2 · 09:30–11:30 · 57/75 pt · 2%/1.25% risk · 3/session"
+        },
+        {
+          "id": "tradeify-5k-3-none-reduced",
+          "plan": "$5K Limitless · 3% daily pause · No consistency · Reduced fees",
+          "capital": 5000,
+          "fee": 72.6,
+          "selectionEv": 28.77,
+          "policyLabel": "V2 · 09:30–11:30 · 57/75 pt · 2%/1.25% risk · 3/session"
+        },
+        {
+          "id": "tradeify-5k-3-cons-reduced",
+          "plan": "$5K Limitless · 3% daily pause · 50% eval consistency · Reduced fees",
+          "capital": 5000,
+          "fee": 66,
+          "selectionEv": -14.5,
+          "policyLabel": "G1 · 09:30–11:30 · 38.25/57 pt · 2%/1.25% risk · 1/session"
+        },
+        {
+          "id": "tradeify-10k-3-cons-reduced",
+          "plan": "$10K Limitless · 3% daily pause · 50% eval consistency · Reduced fees",
+          "capital": 10000,
+          "fee": 128.7,
+          "selectionEv": -25.71,
+          "policyLabel": "G1 · 09:30–11:30 · 38.25/57 pt · 2%/1.25% risk · 1/session"
+        },
+        {
+          "id": "tradeify-5k-none-cons-reduced",
+          "plan": "$5K Limitless · No daily limit · 50% eval consistency · Reduced fees",
+          "capital": 5000,
+          "fee": 111.1,
+          "selectionEv": -35.63,
+          "policyLabel": "G1 · 08:00–14:30 · 38.25/38.25 pt · 2%/1.25% risk · 3/session"
+        },
+        {
+          "id": "tradeify-5k-3-cons-standard",
+          "plan": "$5K Limitless · 3% daily pause · 50% eval consistency · Standard fees",
+          "capital": 5000,
+          "fee": 60,
+          "selectionEv": -44.06,
+          "policyLabel": "G1 · 09:30–11:30 · 57/75 pt · 2%/1.25% risk · 1/session"
+        },
+        {
+          "id": "tradeify-5k-none-none-reduced",
+          "plan": "$5K Limitless · No daily limit · No consistency · Reduced fees",
+          "capital": 5000,
+          "fee": 124.3,
+          "selectionEv": -46.28,
+          "policyLabel": "G1 · 08:00–14:30 · 38.25/38.25 pt · 2%/1.25% risk · 3/session"
+        },
+        {
+          "id": "tradeify-25k-3-cons-reduced",
+          "plan": "$25K Limitless · 3% daily pause · 50% eval consistency · Reduced fees",
+          "capital": 25000,
+          "fee": 314.6,
+          "selectionEv": -57.11,
+          "policyLabel": "G1 · 09:30–11:30 · 38.25/57 pt · 2%/1.25% risk · 1/session"
+        },
+        {
+          "id": "tradeify-5k-3-none-standard",
+          "plan": "$5K Limitless · 3% daily pause · No consistency · Standard fees",
+          "capital": 5000,
+          "fee": 66,
+          "selectionEv": -57.74,
+          "policyLabel": "V2 · 08:00–14:30 · 57/75 pt · 2%/1.25% risk · 3/session"
+        },
+        {
+          "id": "tradeify-10k-none-cons-reduced",
+          "plan": "$10K Limitless · No daily limit · 50% eval consistency · Reduced fees",
+          "capital": 10000,
+          "fee": 215.6,
+          "selectionEv": -64.66,
+          "policyLabel": "G1 · 08:00–14:30 · 38.25/38.25 pt · 2%/1.25% risk · 3/session"
+        },
+        {
+          "id": "tradeify-10k-none-none-reduced",
+          "plan": "$10K Limitless · No daily limit · No consistency · Reduced fees",
+          "capital": 10000,
+          "fee": 238.7,
+          "selectionEv": -82.66,
+          "policyLabel": "G1 · 08:00–14:30 · 38.25/38.25 pt · 2%/1.25% risk · 3/session"
+        },
+        {
+          "id": "tradeify-10k-3-cons-standard",
+          "plan": "$10K Limitless · 3% daily pause · 50% eval consistency · Standard fees",
+          "capital": 10000,
+          "fee": 117,
+          "selectionEv": -85.11,
+          "policyLabel": "G1 · 09:30–11:30 · 57/75 pt · 2%/1.25% risk · 1/session"
+        },
+        {
+          "id": "tradeify-5k-none-cons-standard",
+          "plan": "$5K Limitless · No daily limit · 50% eval consistency · Standard fees",
+          "capital": 5000,
+          "fee": 101,
+          "selectionEv": -101,
+          "policyLabel": "Both · 08:00–11:00 · 38.25/57 pt · 1%/1% risk · 3/session"
+        },
+        {
+          "id": "tradeify-10k-3-none-standard",
+          "plan": "$10K Limitless · 3% daily pause · No consistency · Standard fees",
+          "capital": 10000,
+          "fee": 129,
+          "selectionEv": -112.47,
+          "policyLabel": "V2 · 08:00–14:30 · 57/75 pt · 2%/1.25% risk · 3/session"
+        },
+        {
+          "id": "tradeify-5k-none-none-standard",
+          "plan": "$5K Limitless · No daily limit · No consistency · Standard fees",
+          "capital": 5000,
+          "fee": 113,
+          "selectionEv": -113,
+          "policyLabel": "Both · 08:00–11:00 · 38.25/57 pt · 1%/1% risk · 3/session"
+        },
+        {
+          "id": "tradeify-50k-3-cons-reduced",
+          "plan": "$50K Limitless · 3% daily pause · 50% eval consistency · Reduced fees",
+          "capital": 50000,
+          "fee": 639.1,
+          "selectionEv": -124.13,
+          "policyLabel": "G1 · 09:30–11:30 · 38.25/57 pt · 2%/1.25% risk · 1/session"
+        },
+        {
+          "id": "tradeify-25k-none-cons-reduced",
+          "plan": "$25K Limitless · No daily limit · 50% eval consistency · Reduced fees",
+          "capital": 25000,
+          "fee": 534.6,
+          "selectionEv": -156.28,
+          "policyLabel": "G1 · 08:00–14:30 · 38.25/38.25 pt · 2%/1.25% risk · 3/session"
+        },
+        {
+          "id": "tradeify-10k-none-cons-standard",
+          "plan": "$10K Limitless · No daily limit · 50% eval consistency · Standard fees",
+          "capital": 10000,
+          "fee": 196,
+          "selectionEv": -196,
+          "policyLabel": "Both · 08:00–11:00 · 38.25/57 pt · 1%/1% risk · 3/session"
+        },
+        {
+          "id": "tradeify-25k-none-none-reduced",
+          "plan": "$25K Limitless · No daily limit · No consistency · Reduced fees",
+          "capital": 25000,
+          "fee": 594,
+          "selectionEv": -202.93,
+          "policyLabel": "G1 · 08:00–14:30 · 38.25/38.25 pt · 2%/1.25% risk · 3/session"
+        },
+        {
+          "id": "tradeify-25k-3-cons-standard",
+          "plan": "$25K Limitless · 3% daily pause · 50% eval consistency · Standard fees",
+          "capital": 25000,
+          "fee": 286,
+          "selectionEv": -206.28,
+          "policyLabel": "G1 · 09:30–11:30 · 57/75 pt · 2%/1.25% risk · 1/session"
+        },
+        {
+          "id": "tradeify-10k-none-none-standard",
+          "plan": "$10K Limitless · No daily limit · No consistency · Standard fees",
+          "capital": 10000,
+          "fee": 217,
+          "selectionEv": -217,
+          "policyLabel": "Both · 08:00–11:00 · 38.25/57 pt · 1%/1% risk · 3/session"
+        },
+        {
+          "id": "tradeify-25k-3-none-standard",
+          "plan": "$25K Limitless · 3% daily pause · No consistency · Standard fees",
+          "capital": 25000,
+          "fee": 318,
+          "selectionEv": -276.68,
+          "policyLabel": "V2 · 08:00–14:30 · 57/75 pt · 2%/1.25% risk · 3/session"
+        },
+        {
+          "id": "tradeify-50k-none-cons-reduced",
+          "plan": "$50K Limitless · No daily limit · 50% eval consistency · Reduced fees",
+          "capital": 50000,
+          "fee": 1084.6,
+          "selectionEv": -325.21,
+          "policyLabel": "G1 · 08:00–14:30 · 38.25/38.25 pt · 2%/1.25% risk · 3/session"
+        },
+        {
+          "id": "tradeify-50k-none-none-reduced",
+          "plan": "$50K Limitless · No daily limit · No consistency · Reduced fees",
+          "capital": 50000,
+          "fee": 1205.6,
+          "selectionEv": -418.9,
+          "policyLabel": "G1 · 08:00–14:30 · 38.25/38.25 pt · 2%/1.25% risk · 3/session"
+        },
+        {
+          "id": "tradeify-50k-3-cons-standard",
+          "plan": "$50K Limitless · 3% daily pause · 50% eval consistency · Standard fees",
+          "capital": 50000,
+          "fee": 581,
+          "selectionEv": -421.55,
+          "policyLabel": "G1 · 09:30–11:30 · 57/75 pt · 2%/1.25% risk · 1/session"
+        },
+        {
+          "id": "tradeify-25k-none-cons-standard",
+          "plan": "$25K Limitless · No daily limit · 50% eval consistency · Standard fees",
+          "capital": 25000,
+          "fee": 486,
+          "selectionEv": -486,
+          "policyLabel": "Both · 08:00–11:00 · 38.25/57 pt · 1%/1% risk · 3/session"
+        },
+        {
+          "id": "tradeify-25k-none-none-standard",
+          "plan": "$25K Limitless · No daily limit · No consistency · Standard fees",
+          "capital": 25000,
+          "fee": 540,
+          "selectionEv": -540,
+          "policyLabel": "Both · 08:00–11:00 · 38.25/57 pt · 1%/1% risk · 3/session"
+        },
+        {
+          "id": "tradeify-50k-3-none-standard",
+          "plan": "$50K Limitless · 3% daily pause · No consistency · Standard fees",
+          "capital": 50000,
+          "fee": 644,
+          "selectionEv": -561.35,
+          "policyLabel": "V2 · 08:00–14:30 · 57/75 pt · 2%/1.25% risk · 3/session"
+        },
+        {
+          "id": "tradeify-50k-none-cons-standard",
+          "plan": "$50K Limitless · No daily limit · 50% eval consistency · Standard fees",
+          "capital": 50000,
+          "fee": 986,
+          "selectionEv": -986,
+          "policyLabel": "Both · 08:00–11:00 · 38.25/57 pt · 1%/1% risk · 3/session"
+        },
+        {
+          "id": "tradeify-50k-none-none-standard",
+          "plan": "$50K Limitless · No daily limit · No consistency · Standard fees",
+          "capital": 50000,
+          "fee": 1096,
+          "selectionEv": -1096,
+          "policyLabel": "Both · 08:00–11:00 · 38.25/57 pt · 1%/1% risk · 3/session"
+        }
+      ]
+    },
+    {
+      "id": "e8",
+      "plan": {
+        "id": "e8-classic-2k-none",
+        "firm": "E8 Markets Perpetuals",
+        "plan": "$2K Classic · No daily limit",
+        "instrument": "XYZ100",
+        "fee": 36,
+        "target": 0.08,
+        "staticLoss": 0.04,
+        "publishedStaticLoss": 0.05,
+        "dailyLoss": 0,
+        "dailyMode": "none",
+        "resetLabel": "No daily loss limit",
+        "split": 0.8,
+        "payoutGross": 125,
+        "feeBps": 0.5,
+        "hourlyBps": 0,
+        "leverage": 30,
+        "payoutMode": "partial",
+        "payoutWaitDays": 0,
+        "notes": [
+          "The $36 fee uses the Help Center list price without promotions. The modeled payout split is 80%.",
+          "E8’s sales page shows a 5% static floor and its Classic Help Center shows 4%. The conservative case uses 4% and the 5% case is a sensitivity check.",
+          "The 8% target uses closed profit. This plan has no daily loss limit.",
+          "The $100 net payout minimum requires $125 gross at the modeled 80% split. Funded profits around high-impact news can be reduced to 40%.",
+          "The nominal index leverage is 30×. A separate notional cap and variable funding may apply. The account requires a trade every 60 days."
+        ],
+        "sources": [
+          {
+            "label": "Perpetuals sales page",
+            "url": "https://e8markets.com/perpetual-futures"
+          },
+          {
+            "label": "Classic plan and payouts",
+            "url": "https://help.e8markets.com/en/articles/18310577-e8-classic-v-2"
+          },
+          {
+            "label": "Daily drawdown",
+            "url": "https://help.e8markets.com/en/articles/11769446-daily-drawdown"
+          },
+          {
+            "label": "Perpetuals execution and fees",
+            "url": "https://help.e8markets.com/en/articles/16769844-what-are-perpetual-futures"
+          },
+          {
+            "label": "Index leverage",
+            "url": "https://help.e8markets.com/en/articles/5514982-how-much-leverage-do-you-offer"
+          },
+          {
+            "label": "Funded news rules",
+            "url": "https://help.e8markets.com/en/articles/9185497-can-i-trade-news"
+          }
+        ],
+        "firmId": "e8",
+        "capital": 2000
+      },
+      "policy": {
+        "id": 191,
+        "engine": "Both",
+        "window": [
+          570,
+          690
+        ],
+        "windowLabel": "09:30–11:30",
+        "targets": [
+          57,
+          75
+        ],
+        "risk": [
+          0.02,
+          0.0125
+        ],
+        "entries": 3,
+        "guard": 0,
+        "reserve": 0
+      },
+      "selection": {
+        "ev": 24.65,
+        "cash": 60.65,
+        "pass": 0.30469,
+        "payout": 0.1849,
+        "breach": 0.99219,
+        "active": 0.00781,
+        "profit": 0.1849,
+        "p10": -36,
+        "p90": 211.27
+      },
+      "alternatives": [
+        {
+          "plan": "Published 5% drawdown",
+          "fee": 36,
+          "ev": -32.82,
+          "stressEv": -35.51
+        }
+      ],
+      "base": {
+        "ev": -33.81,
+        "cash": 2.19,
+        "pass": 0.22617,
+        "payout": 0.0125,
+        "breach": 0.99983,
+        "active": 0.00017,
+        "profit": 0.0125,
+        "p10": -36,
+        "p90": -36
+      },
+      "stress": {
+        "ev": -36,
+        "cash": 0,
+        "pass": 0.12833,
+        "payout": 0,
+        "breach": 1,
+        "active": 0,
+        "profit": 0,
+        "p10": -36,
+        "p90": -36
+      },
+      "baseline": {
+        "ev": -59,
+        "cash": 0,
+        "pass": 0,
+        "payout": 0,
+        "breach": 1,
+        "active": 0,
+        "profit": 0,
+        "p10": -59,
+        "p90": -59
+      },
+      "holdout": {
+        "passed": false,
+        "cash": 0,
+        "net": -36,
+        "trades": 2,
+        "status": "evaluation breach"
+      },
+      "variants": [
+        {
+          "id": "e8-classic-2k-none",
+          "plan": "$2K Classic · No daily limit",
+          "capital": 2000,
+          "fee": 36,
+          "selectionEv": 24.65,
+          "policyLabel": "Both · 09:30–11:30 · 57/75 pt · 2%/1.25% risk · 3/session"
+        },
+        {
+          "id": "e8-classic-5k-2",
+          "plan": "$5K Classic · 2% daily limit",
+          "capital": 5000,
+          "fee": 59,
+          "selectionEv": 19.37,
+          "policyLabel": "G1 · 09:30–11:30 · 57/75 pt · 2%/1.25% risk · 3/session"
+        },
+        {
+          "id": "e8-classic-2k-2",
+          "plan": "$2K Classic · 2% daily limit",
+          "capital": 2000,
+          "fee": 29,
+          "selectionEv": 3.91,
+          "policyLabel": "G1 · 09:30–11:30 · 57/75 pt · 2%/1.25% risk · 3/session"
+        },
+        {
+          "id": "e8-one-5k-6-80",
+          "plan": "$5K One · 6% trailing · 80% split",
+          "capital": 5000,
+          "fee": 48,
+          "selectionEv": -29.07,
+          "policyLabel": "G1 · 08:00–14:30 · 38.25/38.25 pt · 2%/1.25% risk · 3/session"
+        },
+        {
+          "id": "e8-pro-5k-8-80",
+          "plan": "$5K Pro · 8% static · 80% split",
+          "capital": 5000,
+          "fee": 32,
+          "selectionEv": -31.14,
+          "policyLabel": "Both · 08:00–11:00 · 38.25/57 pt · 1%/1% risk · 3/session"
+        },
+        {
+          "id": "e8-classic-5k-none",
+          "plan": "$5K Classic · No daily limit",
+          "capital": 5000,
+          "fee": 69,
+          "selectionEv": -40.2,
+          "policyLabel": "G1 · 09:30–11:30 · 38.25/38.25 pt · 2%/1.25% risk · 1/session"
+        },
+        {
+          "id": "e8-one-200k-6-80",
+          "plan": "$200K One · 6% trailing · 80% split",
+          "capital": 200000,
+          "fee": 798,
+          "selectionEv": -40.75,
+          "policyLabel": "G1 · 08:00–14:30 · 38.25/38.25 pt · 2%/1.25% risk · 3/session"
+        },
+        {
+          "id": "e8-one-10k-6-80",
+          "plan": "$10K One · 6% trailing · 80% split",
+          "capital": 10000,
+          "fee": 88,
+          "selectionEv": -50.14,
+          "policyLabel": "G1 · 08:00–14:30 · 38.25/38.25 pt · 2%/1.25% risk · 3/session"
+        },
+        {
+          "id": "e8-classic-10k-2",
+          "plan": "$10K Classic · 2% daily limit",
+          "capital": 10000,
+          "fee": 119,
+          "selectionEv": -62,
+          "policyLabel": "G1 · 09:30–11:30 · 38.25/57 pt · 2%/1.25% risk · 3/session"
+        },
+        {
+          "id": "e8-classic-10k-none",
+          "plan": "$10K Classic · No daily limit",
+          "capital": 10000,
+          "fee": 129,
+          "selectionEv": -65.63,
+          "policyLabel": "G1 · 09:30–11:30 · 38.25/38.25 pt · 2%/1.25% risk · 1/session"
+        },
+        {
+          "id": "e8-pro-10k-8-80",
+          "plan": "$10K Pro · 8% static · 80% split",
+          "capital": 10000,
+          "fee": 68,
+          "selectionEv": -66.29,
+          "policyLabel": "Both · 08:00–11:00 · 38.25/57 pt · 1%/1% risk · 3/session"
+        },
+        {
+          "id": "e8-one-400k-6-80",
+          "plan": "$400K One · 6% trailing · 80% split",
+          "capital": 400000,
+          "fee": 1598,
+          "selectionEv": -83.5,
+          "policyLabel": "G1 · 08:00–14:30 · 38.25/38.25 pt · 2%/1.25% risk · 3/session"
+        },
+        {
+          "id": "e8-classic-25k-2",
+          "plan": "$25K Classic · 2% daily limit",
+          "capital": 25000,
+          "fee": 229,
+          "selectionEv": -86,
+          "policyLabel": "G1 · 09:30–11:30 · 38.25/57 pt · 2%/1.25% risk · 3/session"
+        },
+        {
+          "id": "e8-one-25k-6-80",
+          "plan": "$25K One · 6% trailing · 80% split",
+          "capital": 25000,
+          "fee": 188,
+          "selectionEv": -93.34,
+          "policyLabel": "G1 · 08:00–14:30 · 38.25/38.25 pt · 2%/1.25% risk · 3/session"
+        },
+        {
+          "id": "e8-one-50k-6-80",
+          "plan": "$50K One · 6% trailing · 80% split",
+          "capital": 50000,
+          "fee": 288,
+          "selectionEv": -98.69,
+          "policyLabel": "G1 · 08:00–14:30 · 38.25/38.25 pt · 2%/1.25% risk · 3/session"
+        },
+        {
+          "id": "e8-one-500k-6-80",
+          "plan": "$500K One · 6% trailing · 80% split",
+          "capital": 500000,
+          "fee": 1998,
+          "selectionEv": -104.88,
+          "policyLabel": "G1 · 08:00–14:30 · 38.25/38.25 pt · 2%/1.25% risk · 3/session"
+        },
+        {
+          "id": "e8-one-100k-6-80",
+          "plan": "$100K One · 6% trailing · 80% split",
+          "capital": 100000,
+          "fee": 488,
+          "selectionEv": -109.38,
+          "policyLabel": "G1 · 08:00–14:30 · 38.25/38.25 pt · 2%/1.25% risk · 3/session"
+        },
+        {
+          "id": "e8-pro-25k-8-80",
+          "plan": "$25K Pro · 8% static · 80% split",
+          "capital": 25000,
+          "fee": 148,
+          "selectionEv": -143.72,
+          "policyLabel": "Both · 08:00–11:00 · 38.25/57 pt · 1%/1% risk · 3/session"
+        },
+        {
+          "id": "e8-classic-50k-2",
+          "plan": "$50K Classic · 2% daily limit",
+          "capital": 50000,
+          "fee": 449,
+          "selectionEv": -162.59,
+          "policyLabel": "G1 · 09:30–11:30 · 38.25/57 pt · 2%/1.25% risk · 3/session"
+        },
+        {
+          "id": "e8-classic-25k-none",
+          "plan": "$25K Classic · No daily limit",
+          "capital": 25000,
+          "fee": 319,
+          "selectionEv": -164.06,
+          "policyLabel": "G1 · 09:30–11:30 · 38.25/38.25 pt · 2%/1.25% risk · 1/session"
+        },
+        {
+          "id": "e8-pro-50k-8-80",
+          "plan": "$50K Pro · 8% static · 80% split",
+          "capital": 50000,
+          "fee": 228,
+          "selectionEv": -219.44,
+          "policyLabel": "Both · 08:00–11:00 · 38.25/57 pt · 1%/1% risk · 3/session"
+        },
+        {
+          "id": "e8-classic-50k-none",
+          "plan": "$50K Classic · No daily limit",
+          "capital": 50000,
+          "fee": 629,
+          "selectionEv": -314.22,
+          "policyLabel": "G1 · 09:30–11:30 · 38.25/38.25 pt · 2%/1.25% risk · 1/session"
+        },
+        {
+          "id": "e8-pro-100k-8-80",
+          "plan": "$100K Pro · 8% static · 80% split",
+          "capital": 100000,
+          "fee": 488,
+          "selectionEv": -470.88,
+          "policyLabel": "Both · 08:00–11:00 · 38.25/57 pt · 1%/1% risk · 3/session"
+        },
+        {
+          "id": "e8-pro-200k-8-80",
+          "plan": "$200K Pro · 8% static · 80% split",
+          "capital": 200000,
+          "fee": 998,
+          "selectionEv": -963.76,
+          "policyLabel": "Both · 08:00–11:00 · 38.25/57 pt · 1%/1% risk · 3/session"
+        },
+        {
+          "id": "e8-pro-400k-8-80",
+          "plan": "$400K Pro · 8% static · 80% split",
+          "capital": 400000,
+          "fee": 2098,
+          "selectionEv": -2029.52,
+          "policyLabel": "Both · 08:00–11:00 · 38.25/57 pt · 1%/1% risk · 3/session"
+        },
+        {
+          "id": "e8-pro-500k-8-80",
+          "plan": "$500K Pro · 8% static · 80% split",
+          "capital": 500000,
+          "fee": 2598,
+          "selectionEv": -2512.4,
+          "policyLabel": "Both · 08:00–11:00 · 38.25/57 pt · 1%/1% risk · 3/session"
+        }
+      ]
+    },
+    {
+      "id": "propr",
+      "plan": {
+        "id": "propr-classic-2step-100000",
+        "firm": "Propr",
+        "plan": "$100K Classic 2-Step",
+        "instrument": "XYZ100",
+        "fee": 749,
+        "target": 0.1,
+        "staticLoss": 0.08,
+        "dailyLoss": 0.05,
+        "dailyMode": "hard",
+        "resetLabel": "Midnight UTC",
+        "split": 0.8,
+        "payoutGross": 25,
+        "feeBps": 0.9,
+        "hourlyBps": 0,
+        "leverage": 10,
+        "payoutMode": "all",
+        "payoutWaitDays": 0,
+        "notes": [
+          "XYZ100 uses 10× leverage and 0.90 bps in taker fees per fill. The standard maximum order is $1 million.",
+          "Variable Hyperliquid funding may be a cost or credit and is outside default EV.",
+          "No evaluation consistency rule or minimum trading days. Payouts require a flat account and sweep all available profit, with a $20 net minimum.",
+          "The 5% and 10% phase targets are cumulative against original capital. Balance carries from phase one into phase two.",
+          "The drawdown follows intraday equity peaks by a fixed 8% of original capital, stops at starting balance and resets after a withdrawal. Daily loss is 5% of midnight UTC balance."
+        ],
+        "sources": [
+          {
+            "label": "Propr rulebook and prices",
+            "url": "https://www.propr.xyz/rules"
+          },
+          {
+            "label": "1-Step Max plan",
+            "url": "https://www.propr.xyz/max"
+          },
+          {
+            "label": "XYZ100 fee and order limit",
+            "url": "https://www.propr.xyz/api/universe/config"
+          },
+          {
+            "label": "Funded payout terms",
+            "url": "https://www.propr.xyz/funded-terms"
+          }
+        ],
+        "firmId": "propr",
+        "capital": 100000,
+        "targetBasis": "equity",
+        "maxOrderNotional": 1000000,
+        "phases": [
+          0.05,
+          0.1
+        ],
+        "trailing": "intraday-capped",
+        "carryPhaseBalance": true,
+        "resetTrailingOnPayout": true,
+        "resetDailyOnPayout": true
+      },
+      "policy": {
+        "id": 183,
+        "engine": "Both",
+        "window": [
+          570,
+          690
+        ],
+        "windowLabel": "09:30–11:30",
+        "targets": [
+          57,
+          75
+        ],
+        "risk": [
+          0.01,
+          0.01
+        ],
+        "entries": 3,
+        "guard": 0,
+        "reserve": 0
+      },
+      "selection": {
+        "ev": 1941.02,
+        "cash": 2690.02,
+        "pass": 0.32292,
+        "payout": 0.28125,
+        "breach": 0.92708,
+        "active": 0.07292,
+        "profit": 0.27344,
+        "p10": -749,
+        "p90": 9155.82
+      },
+      "alternatives": [],
+      "base": {
+        "ev": -747.89,
+        "cash": 1.11,
+        "pass": 0.00017,
+        "payout": 0.00017,
+        "breach": 0.9995,
+        "active": 0.0005,
+        "profit": 0.00017,
+        "p10": -749,
+        "p90": -749
+      },
+      "stress": {
+        "ev": -749,
+        "cash": 0,
+        "pass": 0,
+        "payout": 0,
+        "breach": 1,
+        "active": 0,
+        "profit": 0,
+        "p10": -749,
+        "p90": -749
+      },
+      "baseline": {
+        "ev": -48.92,
+        "cash": 0.08,
+        "pass": 0.03617,
+        "payout": 0.00267,
+        "breach": 0.9605,
+        "active": 0.0395,
+        "profit": 0.00017,
+        "p10": -49,
+        "p90": -49
+      },
+      "holdout": {
+        "passed": false,
+        "cash": 0,
+        "net": -749,
+        "trades": 11,
+        "status": "evaluation breach"
+      },
+      "variants": [
+        {
+          "id": "propr-classic-2step-100000",
+          "plan": "$100K Classic 2-Step",
+          "capital": 100000,
+          "fee": 749,
+          "selectionEv": 1941.02,
+          "policyLabel": "Both · 09:30–11:30 · 57/75 pt · 1%/1% risk · 3/session"
+        },
+        {
+          "id": "propr-classic-100000",
+          "plan": "$100K Classic 1-Step",
+          "capital": 100000,
+          "fee": 999,
+          "selectionEv": 1306.01,
+          "policyLabel": "Both · 08:00–11:00 · 57/75 pt · 2%/1.25% risk · 3/session"
+        },
+        {
+          "id": "propr-classic-2step-50000",
+          "plan": "$50K Classic 2-Step",
+          "capital": 50000,
+          "fee": 450,
+          "selectionEv": 895.01,
+          "policyLabel": "Both · 09:30–11:30 · 57/75 pt · 1%/1% risk · 3/session"
+        },
+        {
+          "id": "propr-classic-50000",
+          "plan": "$50K Classic 1-Step",
+          "capital": 50000,
+          "fee": 495,
+          "selectionEv": 657.51,
+          "policyLabel": "Both · 08:00–11:00 · 57/75 pt · 2%/1.25% risk · 3/session"
+        },
+        {
+          "id": "propr-classic-2step-25000",
+          "plan": "$25K Classic 2-Step",
+          "capital": 25000,
+          "fee": 250,
+          "selectionEv": 422.5,
+          "policyLabel": "Both · 09:30–11:30 · 57/75 pt · 1%/1% risk · 3/session"
+        },
+        {
+          "id": "propr-classic-25000",
+          "plan": "$25K Classic 1-Step",
+          "capital": 25000,
+          "fee": 275,
+          "selectionEv": 301.25,
+          "policyLabel": "Both · 08:00–11:00 · 57/75 pt · 2%/1.25% risk · 3/session"
+        },
+        {
+          "id": "propr-max-50000-dll3",
+          "plan": "$50K 1-Step Max · 3% daily limit",
+          "capital": 50000,
+          "fee": 495,
+          "selectionEv": 190.49,
+          "policyLabel": "G1 · 09:30–11:30 · 38.25/57 pt · 2%/1.25% risk · 1/session"
+        },
+        {
+          "id": "propr-classic-2step-10000",
+          "plan": "$10K Classic 2-Step",
+          "capital": 10000,
+          "fee": 100,
+          "selectionEv": 169.01,
+          "policyLabel": "Both · 09:30–11:30 · 57/75 pt · 1%/1% risk · 3/session"
+        },
+        {
+          "id": "propr-max-50000-no-dll",
+          "plan": "$50K 1-Step Max · No daily limit",
+          "capital": 50000,
+          "fee": 872,
+          "selectionEv": 122.5,
+          "policyLabel": "Both · 08:00–11:00 · 38.25/57 pt · 1%/1% risk · 3/session"
+        },
+        {
+          "id": "propr-classic-10000",
+          "plan": "$10K Classic 1-Step",
+          "capital": 10000,
+          "fee": 110,
+          "selectionEv": 120.47,
+          "policyLabel": "Both · 08:00–11:00 · 57/75 pt · 2%/1.25% risk · 3/session"
+        },
+        {
+          "id": "propr-max-25000-dll3",
+          "plan": "$25K 1-Step Max · 3% daily limit",
+          "capital": 25000,
+          "fee": 249,
+          "selectionEv": 93.74,
+          "policyLabel": "G1 · 09:30–11:30 · 38.25/57 pt · 2%/1.25% risk · 1/session"
+        },
+        {
+          "id": "propr-classic-2step-5000",
+          "plan": "$5K Classic 2-Step",
+          "capital": 5000,
+          "fee": 50,
+          "selectionEv": 78.18,
+          "policyLabel": "Both · 09:30–11:30 · 57/75 pt · 1%/1% risk · 3/session"
+        },
+        {
+          "id": "propr-max-25000-no-dll",
+          "plan": "$25K 1-Step Max · No daily limit",
+          "capital": 25000,
+          "fee": 438,
+          "selectionEv": 59.25,
+          "policyLabel": "Both · 08:00–11:00 · 38.25/57 pt · 1%/1% risk · 3/session"
+        },
+        {
+          "id": "propr-classic-5000",
+          "plan": "$5K Classic 1-Step",
+          "capital": 5000,
+          "fee": 60,
+          "selectionEv": 54.85,
+          "policyLabel": "Both · 08:00–11:00 · 57/75 pt · 2%/1.25% risk · 3/session"
+        },
+        {
+          "id": "propr-max-10000-dll3",
+          "plan": "$10K 1-Step Max · 3% daily limit",
+          "capital": 10000,
+          "fee": 95,
+          "selectionEv": 41.15,
+          "policyLabel": "G1 · 09:30–11:30 · 38.25/57 pt · 2%/1.25% risk · 1/session"
+        },
+        {
+          "id": "propr-max-10000-no-dll",
+          "plan": "$10K 1-Step Max · No daily limit",
+          "capital": 10000,
+          "fee": 177,
+          "selectionEv": 20.11,
+          "policyLabel": "Both · 08:00–11:00 · 38.25/57 pt · 1%/1% risk · 3/session"
+        },
+        {
+          "id": "propr-max-5000-dll3",
+          "plan": "$5K 1-Step Max · 3% daily limit",
+          "capital": 5000,
+          "fee": 49,
+          "selectionEv": 18.84,
+          "policyLabel": "G1 · 09:30–11:30 · 38.25/57 pt · 2%/1.25% risk · 1/session"
+        },
+        {
+          "id": "propr-max-5000-no-dll",
+          "plan": "$5K 1-Step Max · No daily limit",
+          "capital": 5000,
+          "fee": 91,
+          "selectionEv": 7.24,
+          "policyLabel": "Both · 08:00–11:00 · 38.25/57 pt · 1%/1% risk · 3/session"
+        },
+        {
+          "id": "propr-turbo-5000",
+          "plan": "$5K Turbo 1-Step",
+          "capital": 5000,
+          "fee": 25,
+          "selectionEv": -19.8,
+          "policyLabel": "G1 · 09:30–11:30 · 57/75 pt · 1%/1% risk · 1/session"
+        },
+        {
+          "id": "propr-turbo-10000",
+          "plan": "$10K Turbo 1-Step",
+          "capital": 10000,
+          "fee": 50,
+          "selectionEv": -39.6,
+          "policyLabel": "G1 · 09:30–11:30 · 57/75 pt · 1%/1% risk · 1/session"
+        },
+        {
+          "id": "propr-pro-5000",
+          "plan": "$5K Pro 1-Step",
+          "capital": 5000,
+          "fee": 45,
+          "selectionEv": -42.14,
+          "policyLabel": "G1 · 08:00–14:30 · 38.25/57 pt · 1%/1% risk · 3/session"
+        },
+        {
+          "id": "propr-pro-10000",
+          "plan": "$10K Pro 1-Step",
+          "capital": 10000,
+          "fee": 85,
+          "selectionEv": -79.11,
+          "policyLabel": "G1 · 08:00–14:30 · 38.25/57 pt · 1%/1% risk · 3/session"
+        },
+        {
+          "id": "propr-turbo-25000",
+          "plan": "$25K Turbo 1-Step",
+          "capital": 25000,
+          "fee": 125,
+          "selectionEv": -98.89,
+          "policyLabel": "G1 · 09:30–11:30 · 57/75 pt · 1%/1% risk · 1/session"
+        },
+        {
+          "id": "propr-pro-25000",
+          "plan": "$25K Pro 1-Step",
+          "capital": 25000,
+          "fee": 185,
+          "selectionEv": -170.27,
+          "policyLabel": "G1 · 08:00–14:30 · 38.25/57 pt · 1%/1% risk · 3/session"
+        },
+        {
+          "id": "propr-turbo-50000",
+          "plan": "$50K Turbo 1-Step",
+          "capital": 50000,
+          "fee": 245,
+          "selectionEv": -192.78,
+          "policyLabel": "G1 · 09:30–11:30 · 57/75 pt · 1%/1% risk · 1/session"
+        },
+        {
+          "id": "propr-pro-50000",
+          "plan": "$50K Pro 1-Step",
+          "capital": 50000,
+          "fee": 355,
+          "selectionEv": -325.54,
+          "policyLabel": "G1 · 08:00–14:30 · 38.25/57 pt · 1%/1% risk · 3/session"
+        },
+        {
+          "id": "propr-turbo-100000",
+          "plan": "$100K Turbo 1-Step",
+          "capital": 100000,
+          "fee": 450,
+          "selectionEv": -345.57,
+          "policyLabel": "G1 · 09:30–11:30 · 57/75 pt · 1%/1% risk · 1/session"
+        },
+        {
+          "id": "propr-classic-2step-200000",
+          "plan": "$200K Classic 2-Step",
+          "capital": 200000,
+          "fee": 1499,
+          "selectionEv": -437.92,
+          "policyLabel": "Both · 08:00–11:00 · 57/75 pt · 1%/1% risk · 3/session"
+        },
+        {
+          "id": "propr-pro-100000",
+          "plan": "$100K Pro 1-Step",
+          "capital": 100000,
+          "fee": 699,
+          "selectionEv": -640.07,
+          "policyLabel": "G1 · 08:00–14:30 · 38.25/57 pt · 1%/1% risk · 3/session"
+        },
+        {
+          "id": "propr-turbo-200000",
+          "plan": "$200K Turbo 1-Step",
+          "capital": 200000,
+          "fee": 899,
+          "selectionEv": -899,
+          "policyLabel": "Both · 03:00–08:00 · 25/38.25 pt · 0.5%/0.5% risk · 1/session"
+        },
+        {
+          "id": "propr-pro-200000",
+          "plan": "$200K Pro 1-Step",
+          "capital": 200000,
+          "fee": 1399,
+          "selectionEv": -1399,
+          "policyLabel": "Both · 03:00–08:00 · 25/38.25 pt · 0.5%/0.5% risk · 1/session"
+        },
+        {
+          "id": "propr-classic-200000",
+          "plan": "$200K Classic 1-Step",
+          "capital": 200000,
+          "fee": 1998,
+          "selectionEv": -1998,
+          "policyLabel": "Both · 03:00–08:00 · 25/38.25 pt · 0.5%/0.5% risk · 1/session"
+        }
+      ]
+    },
+    {
+      "id": "mfp",
+      "plan": {
+        "id": "mfp-direct-25000",
+        "firm": "MyFundedPerps",
+        "plan": "$25K Direct · Instant funded",
+        "instrument": "NAS100 Composite",
+        "fee": 1000,
+        "target": 0,
+        "staticLoss": 0.04,
+        "dailyLoss": 0,
+        "dailyMode": "none",
+        "resetLabel": "No daily loss limit",
+        "split": 0.95,
+        "payoutGross": 50,
+        "feeBps": 0.25,
+        "hourlyBps": 0.0625,
+        "leverage": 40,
+        "payoutMode": "partial",
+        "payoutWaitDays": 0,
+        "notes": [
+          "Starts simulated funded with no evaluation, target or daily loss limit. Identity verification and the funded agreement must be completed before trading.",
+          "The static loss floor is 4% below starting balance. Only a drop below the floor breaches the account. The floor does not move after a payout.",
+          "On-demand payouts allow partial withdrawals and use the fixed 95% cash split.",
+          "One open Direct account is permitted. Funded news rules, payout reviews and seven-day inactivity rules apply.",
+          "The current FAQ lists a $50 cash minimum for this size. The dedicated Direct guide still lists $100."
+        ],
+        "sources": [
+          {
+            "label": "Elite plan and pricing",
+            "url": "https://docs.myfundedperpetuals.com/guides/elite-accounts"
+          },
+          {
+            "label": "Risk and news rules",
+            "url": "https://docs.myfundedperpetuals.com/guides/challenges-and-rules"
+          },
+          {
+            "label": "Fee schedule",
+            "url": "https://docs.myfundedperpetuals.com/guides/commissions-and-fees"
+          },
+          {
+            "label": "Composite and execution",
+            "url": "https://docs.myfundedperpetuals.com/guides/trading-guide"
+          },
+          {
+            "label": "Current payout amounts and account rules",
+            "url": "https://myfundedperpetuals.com/faq"
+          },
+          {
+            "label": "Direct terms and eligibility",
+            "url": "https://docs.myfundedperpetuals.com/guides/direct-accounts"
+          },
+          {
+            "label": "Current checkout and add-ons",
+            "url": "https://docs.myfundedperpetuals.com/guides/challenge-lifecycle/buying-a-challenge"
+          }
+        ],
+        "firmId": "mfp",
+        "capital": 25000,
+        "phases": [],
+        "strictFloor": true
+      },
+      "policy": {
+        "id": "original",
+        "engine": "Both",
+        "window": [
+          480,
+          660
+        ],
+        "windowLabel": "08:00–11:00",
+        "targets": [
+          38.25,
+          57
+        ],
+        "risk": [
+          0.01,
+          0.01
+        ],
+        "entries": 3,
+        "guard": 0,
+        "reserve": 0.02
+      },
+      "selection": {
+        "ev": 605.97,
+        "cash": 1605.97,
+        "pass": null,
+        "payout": 0.61979,
+        "breach": 0.96094,
+        "active": 0.03906,
+        "profit": 0.38542,
+        "p10": -1000,
+        "p90": 4609.65
+      },
+      "alternatives": [],
+      "base": {
+        "ev": -917.41,
+        "cash": 82.59,
+        "pass": null,
+        "payout": 0.26683,
+        "breach": 1,
+        "active": 0,
+        "profit": 0,
+        "p10": -1000,
+        "p90": -703.04
+      },
+      "stress": {
+        "ev": -957.42,
+        "cash": 42.58,
+        "pass": null,
+        "payout": 0.25183,
+        "breach": 1,
+        "active": 0,
+        "profit": 0,
+        "p10": -1000,
+        "p90": -823.41
+      },
+      "baseline": {
+        "ev": -54,
+        "cash": 0,
+        "pass": 0.00267,
+        "payout": 0,
+        "breach": 1,
+        "active": 0,
+        "profit": 0,
+        "p10": -54,
+        "p90": -54
+      },
+      "holdout": {
+        "passed": true,
+        "cash": 0,
+        "net": -1000,
+        "trades": 4,
+        "status": "funded breach"
+      },
+      "variants": [
+        {
+          "id": "mfp-direct-25000",
+          "plan": "$25K Direct · Instant funded",
+          "capital": 25000,
+          "fee": 1000,
+          "selectionEv": 605.97,
+          "policyLabel": "Both · 08:00–11:00 · 38.25/57 pt · 1%/1% risk · 3/session"
+        },
+        {
+          "id": "mfp-direct-10000",
+          "plan": "$10K Direct · Instant funded",
+          "capital": 10000,
+          "fee": 400,
+          "selectionEv": 240.54,
+          "policyLabel": "Both · 08:00–11:00 · 38.25/57 pt · 1%/1% risk · 3/session"
+        },
+        {
+          "id": "mfp-direct-5000",
+          "plan": "$5K Direct · Instant funded",
+          "capital": 5000,
+          "fee": 200,
+          "selectionEv": 121.04,
+          "policyLabel": "Both · 08:00–11:00 · 38.25/57 pt · 1%/1% risk · 3/session"
+        },
+        {
+          "id": "mfp-elite-50000-dll3-80-reduced",
+          "plan": "$50K Elite · 3% daily limit · 80% split · Reduced fees",
+          "capital": 50000,
+          "fee": 599.5,
+          "selectionEv": 84.36,
+          "policyLabel": "G1 · 09:30–11:30 · 38.25/38.25 pt · 2%/1.25% risk · 1/session"
+        },
+        {
+          "id": "mfp-elite-50000-dll3-90-reduced",
+          "plan": "$50K Elite · 3% daily limit · 90% split · Reduced fees",
+          "capital": 50000,
+          "fee": 708.5,
+          "selectionEv": 60.85,
+          "policyLabel": "G1 · 09:30–11:30 · 38.25/38.25 pt · 2%/1.25% risk · 1/session"
+        },
+        {
+          "id": "mfp-direct-2500",
+          "plan": "$2.5K Direct · Instant funded",
+          "capital": 2500,
+          "fee": 100,
+          "selectionEv": 60.52,
+          "policyLabel": "Both · 08:00–11:00 · 38.25/57 pt · 1%/1% risk · 3/session"
+        },
+        {
+          "id": "mfp-elite-25000-dll3-80-reduced",
+          "plan": "$25K Elite · 3% daily limit · 80% split · Reduced fees",
+          "capital": 25000,
+          "fee": 301.4,
+          "selectionEv": 40.53,
+          "policyLabel": "G1 · 09:30–11:30 · 38.25/38.25 pt · 2%/1.25% risk · 1/session"
+        },
+        {
+          "id": "mfp-elite-25000-dll3-90-reduced",
+          "plan": "$25K Elite · 3% daily limit · 90% split · Reduced fees",
+          "capital": 25000,
+          "fee": 356.4,
+          "selectionEv": 28.27,
+          "policyLabel": "G1 · 09:30–11:30 · 38.25/38.25 pt · 2%/1.25% risk · 1/session"
+        },
+        {
+          "id": "mfp-elite-10000-dll3-80-reduced",
+          "plan": "$10K Elite · 3% daily limit · 80% split · Reduced fees",
+          "capital": 10000,
+          "fee": 115.5,
+          "selectionEv": 21.1,
+          "policyLabel": "G1 · 09:30–11:30 · 38.25/38.25 pt · 2%/1.25% risk · 1/session"
+        },
+        {
+          "id": "mfp-elite-10000-dll3-90-reduced",
+          "plan": "$10K Elite · 3% daily limit · 90% split · Reduced fees",
+          "capital": 10000,
+          "fee": 136.5,
+          "selectionEv": 17.18,
+          "policyLabel": "G1 · 09:30–11:30 · 38.25/38.25 pt · 2%/1.25% risk · 1/session"
+        },
+        {
+          "id": "mfp-select-100000-80-standard",
+          "plan": "$100K Select · 80% split · Standard fees",
+          "capital": 100000,
+          "fee": 360,
+          "selectionEv": 6.56,
+          "policyLabel": "Both · 09:30–11:30 · 57/75 pt · 2%/1.25% risk · 3/session"
+        },
+        {
+          "id": "mfp-elite-5000-dll3-80-reduced",
+          "plan": "$5K Elite · 3% daily limit · 80% split · Reduced fees",
+          "capital": 5000,
+          "fee": 64,
+          "selectionEv": 3.42,
+          "policyLabel": "G1 · 09:30–11:30 · 38.25/38.25 pt · 2%/1.25% risk · 1/session"
+        },
+        {
+          "id": "mfp-elite-10000-dll3-80-standard",
+          "plan": "$10K Elite · 3% daily limit · 80% split · Standard fees",
+          "capital": 10000,
+          "fee": 105,
+          "selectionEv": 2.19,
+          "policyLabel": "G1 · 09:30–11:30 · 38.25/38.25 pt · 2%/1.25% risk · 1/session"
+        },
+        {
+          "id": "mfp-elite-5000-dll3-90-reduced",
+          "plan": "$5K Elite · 3% daily limit · 90% split · Reduced fees",
+          "capital": 5000,
+          "fee": 75,
+          "selectionEv": 0.85,
+          "policyLabel": "G1 · 09:30–11:30 · 38.25/38.25 pt · 2%/1.25% risk · 1/session"
+        },
+        {
+          "id": "mfp-elite-50000-dll3-80-standard",
+          "plan": "$50K Elite · 3% daily limit · 80% split · Standard fees",
+          "capital": 50000,
+          "fee": 545,
+          "selectionEv": 0.07,
+          "policyLabel": "G1 · 09:30–11:30 · 38.25/38.25 pt · 2%/1.25% risk · 1/session"
+        },
+        {
+          "id": "mfp-elite-5000-dll3-80-standard",
+          "plan": "$5K Elite · 3% daily limit · 80% split · Standard fees",
+          "capital": 5000,
+          "fee": 54,
+          "selectionEv": -1.21,
+          "policyLabel": "G1 · 09:30–11:30 · 38.25/38.25 pt · 2%/1.25% risk · 1/session"
+        },
+        {
+          "id": "mfp-elite-25000-dll3-80-standard",
+          "plan": "$25K Elite · 3% daily limit · 80% split · Standard fees",
+          "capital": 25000,
+          "fee": 274,
+          "selectionEv": -1.63,
+          "policyLabel": "G1 · 09:30–11:30 · 38.25/38.25 pt · 2%/1.25% risk · 1/session"
+        },
+        {
+          "id": "mfp-select-10000-80-standard",
+          "plan": "$10K Select · 80% split · Standard fees",
+          "capital": 10000,
+          "fee": 40,
+          "selectionEv": -2.86,
+          "policyLabel": "Both · 09:30–11:30 · 57/75 pt · 2%/1.25% risk · 3/session"
+        },
+        {
+          "id": "mfp-select-50000-80-standard",
+          "plan": "$50K Select · 80% split · Standard fees",
+          "capital": 50000,
+          "fee": 190,
+          "selectionEv": -4.31,
+          "policyLabel": "Both · 09:30–11:30 · 57/75 pt · 2%/1.25% risk · 3/session"
+        },
+        {
+          "id": "mfp-elite-10000-dll3-90-standard",
+          "plan": "$10K Elite · 3% daily limit · 90% split · Standard fees",
+          "capital": 10000,
+          "fee": 126,
+          "selectionEv": -5.41,
+          "policyLabel": "G1 · 09:30–11:30 · 38.25/38.25 pt · 2%/1.25% risk · 1/session"
+        },
+        {
+          "id": "mfp-elite-5000-dll3-90-standard",
+          "plan": "$5K Elite · 3% daily limit · 90% split · Standard fees",
+          "capital": 5000,
+          "fee": 65,
+          "selectionEv": -5.61,
+          "policyLabel": "G1 · 09:30–11:30 · 38.25/38.25 pt · 2%/1.25% risk · 1/session"
+        },
+        {
+          "id": "mfp-select-25000-80-standard",
+          "plan": "$25K Select · 80% split · Standard fees",
+          "capital": 25000,
+          "fee": 100,
+          "selectionEv": -7.16,
+          "policyLabel": "Both · 09:30–11:30 · 57/75 pt · 2%/1.25% risk · 3/session"
+        },
+        {
+          "id": "mfp-select-10000-90-standard",
+          "plan": "$10K Select · 90% split · Standard fees",
+          "capital": 10000,
+          "fee": 50,
+          "selectionEv": -8.22,
+          "policyLabel": "Both · 09:30–11:30 · 57/75 pt · 2%/1.25% risk · 3/session"
+        },
+        {
+          "id": "mfp-select-25000-90-standard",
+          "plan": "$25K Select · 90% split · Standard fees",
+          "capital": 25000,
+          "fee": 120,
+          "selectionEv": -15.55,
+          "policyLabel": "Both · 09:30–11:30 · 57/75 pt · 2%/1.25% risk · 3/session"
+        },
+        {
+          "id": "mfp-select-100000-90-standard",
+          "plan": "$100K Select · 90% split · Standard fees",
+          "capital": 100000,
+          "fee": 430,
+          "selectionEv": -17.62,
+          "policyLabel": "Both · 09:30–11:30 · 57/75 pt · 2%/1.25% risk · 3/session"
+        },
+        {
+          "id": "mfp-select-10000-80-reduced",
+          "plan": "$10K Select · 80% split · Reduced fees",
+          "capital": 10000,
+          "fee": 50,
+          "selectionEv": -17.82,
+          "policyLabel": "G1 · 09:30–11:30 · 38.25/38.25 pt · 1.5%/0.75% risk · 3/session"
+        },
+        {
+          "id": "mfp-select-50000-90-standard",
+          "plan": "$50K Select · 90% split · Standard fees",
+          "capital": 50000,
+          "fee": 230,
+          "selectionEv": -21.1,
+          "policyLabel": "Both · 09:30–11:30 · 57/75 pt · 2%/1.25% risk · 3/session"
+        },
+        {
+          "id": "mfp-elite-25000-dll3-90-standard",
+          "plan": "$25K Elite · 3% daily limit · 90% split · Standard fees",
+          "capital": 25000,
+          "fee": 329,
+          "selectionEv": -22.58,
+          "policyLabel": "G1 · 09:30–11:30 · 38.25/38.25 pt · 2%/1.25% risk · 1/session"
+        },
+        {
+          "id": "mfp-select-10000-90-reduced",
+          "plan": "$10K Select · 90% split · Reduced fees",
+          "capital": 10000,
+          "fee": 60,
+          "selectionEv": -23.8,
+          "policyLabel": "G1 · 09:30–11:30 · 38.25/38.25 pt · 1.5%/0.75% risk · 3/session"
+        },
+        {
+          "id": "mfp-elite-5000-no-dll-80-reduced",
+          "plan": "$5K Elite · No daily limit · 80% split · Reduced fees",
+          "capital": 5000,
+          "fee": 109,
+          "selectionEv": -27.66,
+          "policyLabel": "Both · 08:00–11:00 · 38.25/57 pt · 1%/1% risk · 3/session"
+        },
+        {
+          "id": "mfp-elite-5000-no-dll-90-reduced",
+          "plan": "$5K Elite · No daily limit · 90% split · Reduced fees",
+          "capital": 5000,
+          "fee": 129,
+          "selectionEv": -37.49,
+          "policyLabel": "Both · 08:00–11:00 · 38.25/57 pt · 1%/1% risk · 3/session"
+        },
+        {
+          "id": "mfp-select-25000-80-reduced",
+          "plan": "$25K Select · 80% split · Reduced fees",
+          "capital": 25000,
+          "fee": 110,
+          "selectionEv": -38.78,
+          "policyLabel": "G1 · 09:30–11:30 · 38.25/38.25 pt · 1.5%/0.75% risk · 3/session"
+        },
+        {
+          "id": "mfp-elite-50000-dll3-90-standard",
+          "plan": "$50K Elite · 3% daily limit · 90% split · Standard fees",
+          "capital": 50000,
+          "fee": 654,
+          "selectionEv": -40.8,
+          "policyLabel": "G1 · 09:30–11:30 · 38.25/38.25 pt · 2%/1.25% risk · 1/session"
+        },
+        {
+          "id": "mfp-elite-5000-no-dll-80-standard",
+          "plan": "$5K Elite · No daily limit · 80% split · Standard fees",
+          "capital": 5000,
+          "fee": 99,
+          "selectionEv": -45.41,
+          "policyLabel": "Both · 08:00–11:00 · 38.25/57 pt · 1%/1% risk · 3/session"
+        },
+        {
+          "id": "mfp-elite-10000-no-dll-80-reduced",
+          "plan": "$10K Elite · No daily limit · 80% split · Reduced fees",
+          "capital": 10000,
+          "fee": 213.4,
+          "selectionEv": -49.41,
+          "policyLabel": "Both · 08:00–11:00 · 38.25/57 pt · 1%/1% risk · 3/session"
+        },
+        {
+          "id": "mfp-select-25000-90-reduced",
+          "plan": "$25K Select · 90% split · Reduced fees",
+          "capital": 25000,
+          "fee": 130,
+          "selectionEv": -49.88,
+          "policyLabel": "G1 · 09:30–11:30 · 38.25/38.25 pt · 1.5%/0.75% risk · 3/session"
+        },
+        {
+          "id": "mfp-elite-5000-no-dll-90-standard",
+          "plan": "$5K Elite · No daily limit · 90% split · Standard fees",
+          "capital": 5000,
+          "fee": 119,
+          "selectionEv": -58.71,
+          "policyLabel": "Both · 08:00–11:00 · 38.25/57 pt · 1%/1% risk · 3/session"
+        },
+        {
+          "id": "mfp-select-50000-80-reduced",
+          "plan": "$50K Select · 80% split · Reduced fees",
+          "capital": 50000,
+          "fee": 209,
+          "selectionEv": -66.61,
+          "policyLabel": "G1 · 09:30–11:30 · 38.25/38.25 pt · 1.5%/0.75% risk · 3/session"
+        },
+        {
+          "id": "mfp-elite-10000-no-dll-90-reduced",
+          "plan": "$10K Elite · No daily limit · 90% split · Reduced fees",
+          "capital": 10000,
+          "fee": 252.4,
+          "selectionEv": -67.91,
+          "policyLabel": "Both · 08:00–11:00 · 38.25/57 pt · 1%/1% risk · 3/session"
+        },
+        {
+          "id": "mfp-elite-10000-no-dll-80-standard",
+          "plan": "$10K Elite · No daily limit · 80% split · Standard fees",
+          "capital": 10000,
+          "fee": 194,
+          "selectionEv": -86.71,
+          "policyLabel": "Both · 08:00–11:00 · 38.25/57 pt · 1%/1% risk · 3/session"
+        },
+        {
+          "id": "mfp-select-50000-90-reduced",
+          "plan": "$50K Select · 90% split · Reduced fees",
+          "capital": 50000,
+          "fee": 249,
+          "selectionEv": -88.81,
+          "policyLabel": "G1 · 09:30–11:30 · 38.25/38.25 pt · 1.5%/0.75% risk · 3/session"
+        },
+        {
+          "id": "mfp-select-100000-80-reduced",
+          "plan": "$100K Select · 80% split · Reduced fees",
+          "capital": 100000,
+          "fee": 396,
+          "selectionEv": -111.03,
+          "policyLabel": "G1 · 09:30–11:30 · 38.25/38.25 pt · 1.5%/0.75% risk · 3/session"
+        },
+        {
+          "id": "mfp-elite-10000-no-dll-90-standard",
+          "plan": "$10K Elite · No daily limit · 90% split · Standard fees",
+          "capital": 10000,
+          "fee": 233,
+          "selectionEv": -112.3,
+          "policyLabel": "Both · 08:00–11:00 · 38.25/57 pt · 1%/1% risk · 3/session"
+        },
+        {
+          "id": "mfp-elite-25000-no-dll-80-reduced",
+          "plan": "$25K Elite · No daily limit · 80% split · Reduced fees",
+          "capital": 25000,
+          "fee": 530.2,
+          "selectionEv": -118.8,
+          "policyLabel": "Both · 08:00–11:00 · 38.25/57 pt · 1%/1% risk · 3/session"
+        },
+        {
+          "id": "mfp-select-100000-90-reduced",
+          "plan": "$100K Select · 90% split · Reduced fees",
+          "capital": 100000,
+          "fee": 466,
+          "selectionEv": -145.41,
+          "policyLabel": "G1 · 09:30–11:30 · 38.25/38.25 pt · 1.5%/0.75% risk · 3/session"
+        },
+        {
+          "id": "mfp-elite-25000-no-dll-90-reduced",
+          "plan": "$25K Elite · No daily limit · 90% split · Reduced fees",
+          "capital": 25000,
+          "fee": 626.2,
+          "selectionEv": -163.38,
+          "policyLabel": "Both · 08:00–11:00 · 38.25/57 pt · 1%/1% risk · 3/session"
+        },
+        {
+          "id": "mfp-elite-25000-no-dll-80-standard",
+          "plan": "$25K Elite · No daily limit · 80% split · Standard fees",
+          "capital": 25000,
+          "fee": 482,
+          "selectionEv": -209.63,
+          "policyLabel": "G1 · 09:30–11:30 · 38.25/38.25 pt · 2%/1.25% risk · 1/session"
+        },
+        {
+          "id": "mfp-elite-50000-no-dll-80-reduced",
+          "plan": "$50K Elite · No daily limit · 80% split · Reduced fees",
+          "capital": 50000,
+          "fee": 1054.9,
+          "selectionEv": -227.83,
+          "policyLabel": "Both · 08:00–11:00 · 38.25/57 pt · 1%/1% risk · 3/session"
+        },
+        {
+          "id": "mfp-elite-25000-no-dll-90-standard",
+          "plan": "$25K Elite · No daily limit · 90% split · Standard fees",
+          "capital": 25000,
+          "fee": 578,
+          "selectionEv": -271.58,
+          "policyLabel": "G1 · 09:30–11:30 · 38.25/38.25 pt · 2%/1.25% risk · 1/session"
+        },
+        {
+          "id": "mfp-elite-50000-no-dll-90-reduced",
+          "plan": "$50K Elite · No daily limit · 90% split · Reduced fees",
+          "capital": 50000,
+          "fee": 1253.9,
+          "selectionEv": -323.45,
+          "policyLabel": "Both · 08:00–11:00 · 38.25/57 pt · 1%/1% risk · 3/session"
+        },
+        {
+          "id": "mfp-elite-50000-no-dll-80-standard",
+          "plan": "$50K Elite · No daily limit · 80% split · Standard fees",
+          "capital": 50000,
+          "fee": 959,
+          "selectionEv": -413.93,
+          "policyLabel": "G1 · 09:30–11:30 · 38.25/38.25 pt · 2%/1.25% risk · 1/session"
+        },
+        {
+          "id": "mfp-elite-50000-no-dll-90-standard",
+          "plan": "$50K Elite · No daily limit · 90% split · Standard fees",
+          "capital": 50000,
+          "fee": 1158,
+          "selectionEv": -544.8,
+          "policyLabel": "G1 · 09:30–11:30 · 38.25/38.25 pt · 2%/1.25% risk · 1/session"
+        }
+      ]
+    },
+    {
+      "id": "vest",
+      "plan": {
+        "id": "vest-instant-100000",
+        "firm": "Vest",
+        "plan": "Instant · $100,000 · 4% max drawdown · 95% split",
+        "instrument": "NAS100-PERP",
+        "fee": 4000,
+        "target": 0,
+        "staticLoss": 0.04,
+        "dailyLoss": 0,
+        "dailyMode": "none",
+        "resetLabel": "No required daily limit",
+        "split": 0.95,
+        "payoutGross": 0,
+        "feeBps": 0.25,
+        "hourlyBps": 0,
+        "leverage": 5,
+        "payoutMode": "all",
+        "payoutWaitDays": 1,
+        "notes": [
+          "The replay uses the checkout product’s 5× leverage cap. Vest’s market guide quotes up to 50× for NAS100-PERP.",
+          "Vest requires a verified profile to unlock this $100,000 tier.",
+          "Starts in the funded phase. The static loss allowance equals the one-time fee."
+        ],
+        "sources": [
+          {
+            "label": "Account tiers",
+            "url": "https://docs.vestmarkets.com/vest-capital/account-tiers"
+          },
+          {
+            "label": "Loss limits",
+            "url": "https://docs.vestmarkets.com/vest-capital/loss-limits"
+          },
+          {
+            "label": "Program and claim threshold",
+            "url": "https://next.vestmarkets.com/vest-capital"
+          },
+          {
+            "label": "Claim rules",
+            "url": "https://docs.vestmarkets.com/vest-capital/claiming-profit"
+          },
+          {
+            "label": "Withdrawals",
+            "url": "https://docs.vestmarkets.com/platform/withdrawals"
+          },
+          {
+            "label": "NAS100 leverage",
+            "url": "https://docs.vestmarkets.com/trading/cross-margin-and-leverage"
+          },
+          {
+            "label": "Trading fees",
+            "url": "https://docs.vestmarkets.com/trading/markets#fees"
+          },
+          {
+            "label": "Contract and funding",
+            "url": "https://docs.vestmarkets.com/platform/perpetual-contract-specifications"
+          },
+          {
+            "label": "Vest live price catalog",
+            "url": "https://api-gateway.hz.vestmarkets.com/v3/payments/catalog"
+          }
+        ],
+        "firmId": "vest",
+        "capital": 100000,
+        "phases": []
+      },
+      "policy": {
+        "id": "original",
+        "engine": "Both",
+        "window": [
+          480,
+          660
+        ],
+        "windowLabel": "08:00–11:00",
+        "targets": [
+          38.25,
+          57
+        ],
+        "risk": [
+          0.01,
+          0.01
+        ],
+        "entries": 3,
+        "guard": 0,
+        "reserve": 0.02
+      },
+      "selection": {
+        "ev": 2231.55,
+        "cash": 6231.55,
+        "pass": null,
+        "payout": 0.92969,
+        "breach": 0.78906,
+        "active": 0.21094,
+        "profit": 0.57031,
+        "p10": -3972.19,
+        "p90": 10573.87
+      },
+      "alternatives": [],
+      "base": {
+        "ev": -3531.54,
+        "cash": 468.46,
+        "pass": null,
+        "payout": 0.748,
+        "breach": 0.9995,
+        "active": 0.0005,
+        "profit": 0,
+        "p10": -4000,
+        "p90": -2473.09
+      },
+      "stress": {
+        "ev": -3650.93,
+        "cash": 349.07,
+        "pass": null,
+        "payout": 0.26683,
+        "breach": 1,
+        "active": 0,
+        "profit": 0,
+        "p10": -4000,
+        "p90": -2655.34
+      },
+      "baseline": {
+        "ev": -89.97,
+        "cash": 0.03,
+        "pass": 0.01367,
+        "payout": 0.00533,
+        "breach": 0.93067,
+        "active": 0.06933,
+        "profit": 0,
+        "p10": -90,
+        "p90": -90
+      },
+      "holdout": {
+        "passed": true,
+        "cash": 117.51,
+        "net": -3882.49,
+        "trades": 36,
+        "status": "funded breach"
+      },
+      "variants": [
+        {
+          "id": "vest-instant-100000",
+          "plan": "Instant · $100,000 · 4% max drawdown · 95% split",
+          "capital": 100000,
+          "fee": 4000,
+          "selectionEv": 2231.55,
+          "policyLabel": "Both · 08:00–11:00 · 38.25/57 pt · 1%/1% risk · 3/session"
+        },
+        {
+          "id": "vest-instant-50000",
+          "plan": "Instant · $50,000 · 4% max drawdown · 95% split",
+          "capital": 50000,
+          "fee": 2000,
+          "selectionEv": 1115.78,
+          "policyLabel": "Both · 08:00–11:00 · 38.25/57 pt · 1%/1% risk · 3/session"
+        },
+        {
+          "id": "vest-instant-25000",
+          "plan": "Instant · $25,000 · 4% max drawdown · 95% split",
+          "capital": 25000,
+          "fee": 1000,
+          "selectionEv": 557.89,
+          "policyLabel": "Both · 08:00–11:00 · 38.25/57 pt · 1%/1% risk · 3/session"
+        },
+        {
+          "id": "vest-instant-10000",
+          "plan": "Instant · $10,000 · 4% max drawdown · 95% split",
+          "capital": 10000,
+          "fee": 400,
+          "selectionEv": 223.16,
+          "policyLabel": "Both · 08:00–11:00 · 38.25/57 pt · 1%/1% risk · 3/session"
+        },
+        {
+          "id": "vest-instant-5000",
+          "plan": "Instant · $5,000 · 4% max drawdown · 95% split",
+          "capital": 5000,
+          "fee": 200,
+          "selectionEv": 111.58,
+          "policyLabel": "Both · 08:00–11:00 · 38.25/57 pt · 1%/1% risk · 3/session"
+        },
+        {
+          "id": "vest-instant-2500",
+          "plan": "Instant · $2,500 · 4% max drawdown · 95% split",
+          "capital": 2500,
+          "fee": 100,
+          "selectionEv": 55.79,
+          "policyLabel": "Both · 08:00–11:00 · 38.25/57 pt · 1%/1% risk · 3/session"
+        },
+        {
+          "id": "vest-instant-1000",
+          "plan": "Instant · $1,000 · 4% max drawdown · 95% split",
+          "capital": 1000,
+          "fee": 40,
+          "selectionEv": 22.32,
+          "policyLabel": "Both · 08:00–11:00 · 38.25/57 pt · 1%/1% risk · 3/session"
+        },
+        {
+          "id": "vest-instant-500",
+          "plan": "Instant · $500 · 2% max drawdown · 95% split",
+          "capital": 500,
+          "fee": 10,
+          "selectionEv": 9.35,
+          "policyLabel": "Both · 08:00–11:00 · 38.25/57 pt · 1%/1% risk · 3/session"
+        },
+        {
+          "id": "vest-1step-1000-t20-d6-s70",
+          "plan": "1-Step · $1,000 · 20% target · 6% max drawdown · 70% split",
+          "capital": 1000,
+          "fee": 13,
+          "selectionEv": -13,
+          "policyLabel": "Both · 03:00–08:00 · 25/38.25 pt · 0.5%/0.5% risk · 1/session"
+        },
+        {
+          "id": "vest-1step-1000-t20-d6-s80",
+          "plan": "1-Step · $1,000 · 20% target · 6% max drawdown · 80% split",
+          "capital": 1000,
+          "fee": 15,
+          "selectionEv": -15,
+          "policyLabel": "Both · 03:00–08:00 · 25/38.25 pt · 0.5%/0.5% risk · 1/session"
+        },
+        {
+          "id": "vest-1step-1000-t15-d6-s70",
+          "plan": "1-Step · $1,000 · 15% target · 6% max drawdown · 70% split",
+          "capital": 1000,
+          "fee": 18,
+          "selectionEv": -18,
+          "policyLabel": "Both · 03:00–08:00 · 25/38.25 pt · 0.5%/0.5% risk · 1/session"
+        },
+        {
+          "id": "vest-1step-1000-t20-d6-s90",
+          "plan": "1-Step · $1,000 · 20% target · 6% max drawdown · 90% split",
+          "capital": 1000,
+          "fee": 18,
+          "selectionEv": -18,
+          "policyLabel": "Both · 03:00–08:00 · 25/38.25 pt · 0.5%/0.5% risk · 1/session"
+        },
+        {
+          "id": "vest-1step-1000-t20-d7-s70",
+          "plan": "1-Step · $1,000 · 20% target · 7% max drawdown · 70% split",
+          "capital": 1000,
+          "fee": 19,
+          "selectionEv": -19,
+          "policyLabel": "Both · 03:00–08:00 · 25/38.25 pt · 0.5%/0.5% risk · 1/session"
+        },
+        {
+          "id": "vest-1step-1000-t10-d6-s70",
+          "plan": "1-Step · $1,000 · 10% target · 6% max drawdown · 70% split",
+          "capital": 1000,
+          "fee": 20,
+          "selectionEv": -19.74,
+          "policyLabel": "G1 · 08:00–14:30 · 38.25/38.25 pt · 0.5%/0.5% risk · 3/session"
+        },
+        {
+          "id": "vest-1step-1000-t15-d6-s80",
+          "plan": "1-Step · $1,000 · 15% target · 6% max drawdown · 80% split",
+          "capital": 1000,
+          "fee": 20,
+          "selectionEv": -20,
+          "policyLabel": "Both · 03:00–08:00 · 25/38.25 pt · 0.5%/0.5% risk · 1/session"
+        },
+        {
+          "id": "vest-1step-1000-t20-d6-s95",
+          "plan": "1-Step · $1,000 · 20% target · 6% max drawdown · 95% split",
+          "capital": 1000,
+          "fee": 20,
+          "selectionEv": -20,
+          "policyLabel": "Both · 03:00–08:00 · 25/38.25 pt · 0.5%/0.5% risk · 1/session"
+        },
+        {
+          "id": "vest-1step-1000-t20-d7-s80",
+          "plan": "1-Step · $1,000 · 20% target · 7% max drawdown · 80% split",
+          "capital": 1000,
+          "fee": 20,
+          "selectionEv": -20,
+          "policyLabel": "Both · 03:00–08:00 · 25/38.25 pt · 0.5%/0.5% risk · 1/session"
+        },
+        {
+          "id": "vest-1step-1000-t10-d6-s80",
+          "plan": "1-Step · $1,000 · 10% target · 6% max drawdown · 80% split",
+          "capital": 1000,
+          "fee": 22,
+          "selectionEv": -21.7,
+          "policyLabel": "G1 · 08:00–14:30 · 38.25/38.25 pt · 0.5%/0.5% risk · 3/session"
+        },
+        {
+          "id": "vest-1step-1000-t15-d7-s70",
+          "plan": "1-Step · $1,000 · 15% target · 7% max drawdown · 70% split",
+          "capital": 1000,
+          "fee": 22,
+          "selectionEv": -22,
+          "policyLabel": "Both · 03:00–08:00 · 25/38.25 pt · 0.5%/0.5% risk · 1/session"
+        },
+        {
+          "id": "vest-1step-1000-t15-d6-s90",
+          "plan": "1-Step · $1,000 · 15% target · 6% max drawdown · 90% split",
+          "capital": 1000,
+          "fee": 23,
+          "selectionEv": -23,
+          "policyLabel": "Both · 03:00–08:00 · 25/38.25 pt · 0.5%/0.5% risk · 1/session"
+        },
+        {
+          "id": "vest-1step-1000-t20-d8-s70",
+          "plan": "1-Step · $1,000 · 20% target · 8% max drawdown · 70% split",
+          "capital": 1000,
+          "fee": 23,
+          "selectionEv": -23,
+          "policyLabel": "Both · 03:00–08:00 · 25/38.25 pt · 0.5%/0.5% risk · 1/session"
+        },
+        {
+          "id": "vest-1step-1000-t15-d6-s95",
+          "plan": "1-Step · $1,000 · 15% target · 6% max drawdown · 95% split",
+          "capital": 1000,
+          "fee": 25,
+          "selectionEv": -25,
+          "policyLabel": "Both · 03:00–08:00 · 25/38.25 pt · 0.5%/0.5% risk · 1/session"
+        },
+        {
+          "id": "vest-1step-1000-t15-d7-s80",
+          "plan": "1-Step · $1,000 · 15% target · 7% max drawdown · 80% split",
+          "capital": 1000,
+          "fee": 25,
+          "selectionEv": -25,
+          "policyLabel": "Both · 03:00–08:00 · 25/38.25 pt · 0.5%/0.5% risk · 1/session"
+        },
+        {
+          "id": "vest-1step-1000-t20-d7-s90",
+          "plan": "1-Step · $1,000 · 20% target · 7% max drawdown · 90% split",
+          "capital": 1000,
+          "fee": 25,
+          "selectionEv": -25,
+          "policyLabel": "Both · 03:00–08:00 · 25/38.25 pt · 0.5%/0.5% risk · 1/session"
+        },
+        {
+          "id": "vest-1step-1000-t10-d6-s90",
+          "plan": "1-Step · $1,000 · 10% target · 6% max drawdown · 90% split",
+          "capital": 1000,
+          "fee": 26,
+          "selectionEv": -25.66,
+          "policyLabel": "G1 · 08:00–14:30 · 38.25/38.25 pt · 0.5%/0.5% risk · 3/session"
+        },
+        {
+          "id": "vest-1step-1000-t10-d7-s70",
+          "plan": "1-Step · $1,000 · 10% target · 7% max drawdown · 70% split",
+          "capital": 1000,
+          "fee": 26,
+          "selectionEv": -25.74,
+          "policyLabel": "G1 · 08:00–14:30 · 38.25/38.25 pt · 0.5%/0.5% risk · 3/session"
+        },
+        {
+          "id": "vest-1step-1000-t20-d7-s95",
+          "plan": "1-Step · $1,000 · 20% target · 7% max drawdown · 95% split",
+          "capital": 1000,
+          "fee": 26,
+          "selectionEv": -26,
+          "policyLabel": "Both · 03:00–08:00 · 25/38.25 pt · 0.5%/0.5% risk · 1/session"
+        },
+        {
+          "id": "vest-1step-1000-t20-d8-s80",
+          "plan": "1-Step · $1,000 · 20% target · 8% max drawdown · 80% split",
+          "capital": 1000,
+          "fee": 26,
+          "selectionEv": -26,
+          "policyLabel": "Both · 03:00–08:00 · 25/38.25 pt · 0.5%/0.5% risk · 1/session"
+        },
+        {
+          "id": "vest-1step-1000-t15-d8-s70",
+          "plan": "1-Step · $1,000 · 15% target · 8% max drawdown · 70% split",
+          "capital": 1000,
+          "fee": 28,
+          "selectionEv": -28,
+          "policyLabel": "Both · 03:00–08:00 · 25/38.25 pt · 0.5%/0.5% risk · 1/session"
+        },
+        {
+          "id": "vest-1step-1000-t10-d6-s95",
+          "plan": "1-Step · $1,000 · 10% target · 6% max drawdown · 95% split",
+          "capital": 1000,
+          "fee": 29,
+          "selectionEv": -28.64,
+          "policyLabel": "G1 · 08:00–14:30 · 38.25/38.25 pt · 0.5%/0.5% risk · 3/session"
+        },
+        {
+          "id": "vest-1step-1000-t5-d6-s70",
+          "plan": "1-Step · $1,000 · 5% target · 6% max drawdown · 70% split",
+          "capital": 1000,
+          "fee": 35,
+          "selectionEv": -29.66,
+          "policyLabel": "Both · 08:00–11:00 · 38.25/57 pt · 1%/1% risk · 3/session"
+        },
+        {
+          "id": "vest-1step-2500-t20-d6-s70",
+          "plan": "1-Step · $2,500 · 20% target · 6% max drawdown · 70% split",
+          "capital": 2500,
+          "fee": 30,
+          "selectionEv": -30,
+          "policyLabel": "Both · 03:00–08:00 · 25/38.25 pt · 0.5%/0.5% risk · 1/session"
+        },
+        {
+          "id": "vest-1step-1000-t5-d6-s80",
+          "plan": "1-Step · $1,000 · 5% target · 6% max drawdown · 80% split",
+          "capital": 1000,
+          "fee": 40,
+          "selectionEv": -33.9,
+          "policyLabel": "Both · 08:00–11:00 · 38.25/57 pt · 1%/1% risk · 3/session"
+        },
+        {
+          "id": "vest-1step-1000-t5-d7-s70",
+          "plan": "1-Step · $1,000 · 5% target · 7% max drawdown · 70% split",
+          "capital": 1000,
+          "fee": 40,
+          "selectionEv": -34.66,
+          "policyLabel": "Both · 08:00–11:00 · 38.25/57 pt · 1%/1% risk · 3/session"
+        },
+        {
+          "id": "vest-1step-1000-t10-d7-s80",
+          "plan": "1-Step · $1,000 · 10% target · 7% max drawdown · 80% split",
+          "capital": 1000,
+          "fee": 35,
+          "selectionEv": -34.7,
+          "policyLabel": "G1 · 08:00–14:30 · 38.25/38.25 pt · 0.5%/0.5% risk · 3/session"
+        },
+        {
+          "id": "vest-1step-1000-t10-d8-s70",
+          "plan": "1-Step · $1,000 · 10% target · 8% max drawdown · 70% split",
+          "capital": 1000,
+          "fee": 35,
+          "selectionEv": -34.74,
+          "policyLabel": "G1 · 08:00–14:30 · 38.25/38.25 pt · 0.5%/0.5% risk · 3/session"
+        },
+        {
+          "id": "vest-1step-1000-t15-d7-s90",
+          "plan": "1-Step · $1,000 · 15% target · 7% max drawdown · 90% split",
+          "capital": 1000,
+          "fee": 35,
+          "selectionEv": -35,
+          "policyLabel": "Both · 03:00–08:00 · 25/38.25 pt · 0.5%/0.5% risk · 1/session"
+        },
+        {
+          "id": "vest-1step-1000-t15-d8-s80",
+          "plan": "1-Step · $1,000 · 15% target · 8% max drawdown · 80% split",
+          "capital": 1000,
+          "fee": 35,
+          "selectionEv": -35,
+          "policyLabel": "Both · 03:00–08:00 · 25/38.25 pt · 0.5%/0.5% risk · 1/session"
+        },
+        {
+          "id": "vest-1step-1000-t20-d8-s90",
+          "plan": "1-Step · $1,000 · 20% target · 8% max drawdown · 90% split",
+          "capital": 1000,
+          "fee": 35,
+          "selectionEv": -35,
+          "policyLabel": "Both · 03:00–08:00 · 25/38.25 pt · 0.5%/0.5% risk · 1/session"
+        },
+        {
+          "id": "vest-1step-2500-t20-d6-s80",
+          "plan": "1-Step · $2,500 · 20% target · 6% max drawdown · 80% split",
+          "capital": 2500,
+          "fee": 35,
+          "selectionEv": -35,
+          "policyLabel": "Both · 03:00–08:00 · 25/38.25 pt · 0.5%/0.5% risk · 1/session"
+        },
+        {
+          "id": "vest-1step-1000-t5-d6-s90",
+          "plan": "1-Step · $1,000 · 5% target · 6% max drawdown · 90% split",
+          "capital": 1000,
+          "fee": 45,
+          "selectionEv": -38.14,
+          "policyLabel": "Both · 08:00–11:00 · 38.25/57 pt · 1%/1% risk · 3/session"
+        },
+        {
+          "id": "vest-1step-1000-t5-d7-s80",
+          "plan": "1-Step · $1,000 · 5% target · 7% max drawdown · 80% split",
+          "capital": 1000,
+          "fee": 45,
+          "selectionEv": -38.9,
+          "policyLabel": "Both · 08:00–11:00 · 38.25/57 pt · 1%/1% risk · 3/session"
+        },
+        {
+          "id": "vest-1step-1000-t10-d7-s90",
+          "plan": "1-Step · $1,000 · 10% target · 7% max drawdown · 90% split",
+          "capital": 1000,
+          "fee": 40,
+          "selectionEv": -39.66,
+          "policyLabel": "G1 · 08:00–14:30 · 38.25/38.25 pt · 0.5%/0.5% risk · 3/session"
+        },
+        {
+          "id": "vest-1step-1000-t10-d8-s80",
+          "plan": "1-Step · $1,000 · 10% target · 8% max drawdown · 80% split",
+          "capital": 1000,
+          "fee": 40,
+          "selectionEv": -39.7,
+          "policyLabel": "G1 · 08:00–14:30 · 38.25/38.25 pt · 0.5%/0.5% risk · 3/session"
+        },
+        {
+          "id": "vest-1step-1000-t15-d7-s95",
+          "plan": "1-Step · $1,000 · 15% target · 7% max drawdown · 95% split",
+          "capital": 1000,
+          "fee": 40,
+          "selectionEv": -40,
+          "policyLabel": "Both · 03:00–08:00 · 25/38.25 pt · 0.5%/0.5% risk · 1/session"
+        },
+        {
+          "id": "vest-1step-1000-t15-d8-s90",
+          "plan": "1-Step · $1,000 · 15% target · 8% max drawdown · 90% split",
+          "capital": 1000,
+          "fee": 40,
+          "selectionEv": -40,
+          "policyLabel": "Both · 03:00–08:00 · 25/38.25 pt · 0.5%/0.5% risk · 1/session"
+        },
+        {
+          "id": "vest-1step-1000-t20-d8-s95",
+          "plan": "1-Step · $1,000 · 20% target · 8% max drawdown · 95% split",
+          "capital": 1000,
+          "fee": 40,
+          "selectionEv": -40,
+          "policyLabel": "Both · 03:00–08:00 · 25/38.25 pt · 0.5%/0.5% risk · 1/session"
+        },
+        {
+          "id": "vest-1step-2500-t15-d6-s70",
+          "plan": "1-Step · $2,500 · 15% target · 6% max drawdown · 70% split",
+          "capital": 2500,
+          "fee": 40,
+          "selectionEv": -40,
+          "policyLabel": "Both · 03:00–08:00 · 25/38.25 pt · 0.5%/0.5% risk · 1/session"
+        },
+        {
+          "id": "vest-1step-2500-t20-d6-s90",
+          "plan": "1-Step · $2,500 · 20% target · 6% max drawdown · 90% split",
+          "capital": 2500,
+          "fee": 40,
+          "selectionEv": -40,
+          "policyLabel": "Both · 03:00–08:00 · 25/38.25 pt · 0.5%/0.5% risk · 1/session"
+        },
+        {
+          "id": "vest-1step-1000-t5-d6-s95",
+          "plan": "1-Step · $1,000 · 5% target · 6% max drawdown · 95% split",
+          "capital": 1000,
+          "fee": 50,
+          "selectionEv": -42.75,
+          "policyLabel": "Both · 08:00–11:00 · 38.25/57 pt · 1%/1% risk · 3/session"
+        },
+        {
+          "id": "vest-1step-1000-t10-d7-s95",
+          "plan": "1-Step · $1,000 · 10% target · 7% max drawdown · 95% split",
+          "capital": 1000,
+          "fee": 45,
+          "selectionEv": -44.64,
+          "policyLabel": "G1 · 08:00–14:30 · 38.25/38.25 pt · 0.5%/0.5% risk · 3/session"
+        },
+        {
+          "id": "vest-1step-1000-t5-d8-s70",
+          "plan": "1-Step · $1,000 · 5% target · 8% max drawdown · 70% split",
+          "capital": 1000,
+          "fee": 50,
+          "selectionEv": -44.66,
+          "policyLabel": "Both · 08:00–11:00 · 38.25/57 pt · 1%/1% risk · 3/session"
+        },
+        {
+          "id": "vest-1step-1000-t10-d8-s90",
+          "plan": "1-Step · $1,000 · 10% target · 8% max drawdown · 90% split",
+          "capital": 1000,
+          "fee": 45,
+          "selectionEv": -44.66,
+          "policyLabel": "G1 · 08:00–14:30 · 38.25/38.25 pt · 0.5%/0.5% risk · 3/session"
+        },
+        {
+          "id": "vest-1step-1000-t15-d8-s95",
+          "plan": "1-Step · $1,000 · 15% target · 8% max drawdown · 95% split",
+          "capital": 1000,
+          "fee": 45,
+          "selectionEv": -45,
+          "policyLabel": "Both · 03:00–08:00 · 25/38.25 pt · 0.5%/0.5% risk · 1/session"
+        },
+        {
+          "id": "vest-1step-2500-t20-d7-s70",
+          "plan": "1-Step · $2,500 · 20% target · 7% max drawdown · 70% split",
+          "capital": 2500,
+          "fee": 45,
+          "selectionEv": -45,
+          "policyLabel": "Both · 03:00–08:00 · 25/38.25 pt · 0.5%/0.5% risk · 1/session"
+        },
+        {
+          "id": "vest-1step-1000-t5-d7-s90",
+          "plan": "1-Step · $1,000 · 5% target · 7% max drawdown · 90% split",
+          "capital": 1000,
+          "fee": 55,
+          "selectionEv": -48.14,
+          "policyLabel": "Both · 08:00–11:00 · 38.25/57 pt · 1%/1% risk · 3/session"
+        },
+        {
+          "id": "vest-1step-1000-t5-d8-s80",
+          "plan": "1-Step · $1,000 · 5% target · 8% max drawdown · 80% split",
+          "capital": 1000,
+          "fee": 55,
+          "selectionEv": -48.9,
+          "policyLabel": "Both · 08:00–11:00 · 38.25/57 pt · 1%/1% risk · 3/session"
+        },
+        {
+          "id": "vest-1step-2500-t10-d6-s70",
+          "plan": "1-Step · $2,500 · 10% target · 6% max drawdown · 70% split",
+          "capital": 2500,
+          "fee": 50,
+          "selectionEv": -49.34,
+          "policyLabel": "G1 · 08:00–14:30 · 38.25/38.25 pt · 0.5%/0.5% risk · 3/session"
+        },
+        {
+          "id": "vest-1step-1000-t10-d8-s95",
+          "plan": "1-Step · $1,000 · 10% target · 8% max drawdown · 95% split",
+          "capital": 1000,
+          "fee": 50,
+          "selectionEv": -49.64,
+          "policyLabel": "G1 · 08:00–14:30 · 38.25/38.25 pt · 0.5%/0.5% risk · 3/session"
+        },
+        {
+          "id": "vest-1step-2500-t15-d6-s80",
+          "plan": "1-Step · $2,500 · 15% target · 6% max drawdown · 80% split",
+          "capital": 2500,
+          "fee": 50,
+          "selectionEv": -50,
+          "policyLabel": "Both · 03:00–08:00 · 25/38.25 pt · 0.5%/0.5% risk · 1/session"
+        },
+        {
+          "id": "vest-1step-2500-t15-d7-s70",
+          "plan": "1-Step · $2,500 · 15% target · 7% max drawdown · 70% split",
+          "capital": 2500,
+          "fee": 50,
+          "selectionEv": -50,
+          "policyLabel": "Both · 03:00–08:00 · 25/38.25 pt · 0.5%/0.5% risk · 1/session"
+        },
+        {
+          "id": "vest-1step-2500-t20-d6-s95",
+          "plan": "1-Step · $2,500 · 20% target · 6% max drawdown · 95% split",
+          "capital": 2500,
+          "fee": 50,
+          "selectionEv": -50,
+          "policyLabel": "Both · 03:00–08:00 · 25/38.25 pt · 0.5%/0.5% risk · 1/session"
+        },
+        {
+          "id": "vest-1step-2500-t20-d7-s80",
+          "plan": "1-Step · $2,500 · 20% target · 7% max drawdown · 80% split",
+          "capital": 2500,
+          "fee": 50,
+          "selectionEv": -50,
+          "policyLabel": "Both · 03:00–08:00 · 25/38.25 pt · 0.5%/0.5% risk · 1/session"
+        },
+        {
+          "id": "vest-1step-1000-t5-d7-s95",
+          "plan": "1-Step · $1,000 · 5% target · 7% max drawdown · 95% split",
+          "capital": 1000,
+          "fee": 60,
+          "selectionEv": -52.75,
+          "policyLabel": "Both · 08:00–11:00 · 38.25/57 pt · 1%/1% risk · 3/session"
+        },
+        {
+          "id": "vest-1step-1000-t5-d8-s90",
+          "plan": "1-Step · $1,000 · 5% target · 8% max drawdown · 90% split",
+          "capital": 1000,
+          "fee": 60,
+          "selectionEv": -53.14,
+          "policyLabel": "Both · 08:00–11:00 · 38.25/57 pt · 1%/1% risk · 3/session"
+        },
+        {
+          "id": "vest-1step-2500-t10-d6-s80",
+          "plan": "1-Step · $2,500 · 10% target · 6% max drawdown · 80% split",
+          "capital": 2500,
+          "fee": 55,
+          "selectionEv": -54.25,
+          "policyLabel": "G1 · 08:00–14:30 · 38.25/38.25 pt · 0.5%/0.5% risk · 3/session"
+        },
+        {
+          "id": "vest-1step-2500-t15-d6-s90",
+          "plan": "1-Step · $2,500 · 15% target · 6% max drawdown · 90% split",
+          "capital": 2500,
+          "fee": 55,
+          "selectionEv": -55,
+          "policyLabel": "Both · 03:00–08:00 · 25/38.25 pt · 0.5%/0.5% risk · 1/session"
+        },
+        {
+          "id": "vest-1step-2500-t20-d8-s70",
+          "plan": "1-Step · $2,500 · 20% target · 8% max drawdown · 70% split",
+          "capital": 2500,
+          "fee": 55,
+          "selectionEv": -55,
+          "policyLabel": "Both · 03:00–08:00 · 25/38.25 pt · 0.5%/0.5% risk · 1/session"
+        },
+        {
+          "id": "vest-1step-5000-t20-d6-s70",
+          "plan": "1-Step · $5,000 · 20% target · 6% max drawdown · 70% split",
+          "capital": 5000,
+          "fee": 55,
+          "selectionEv": -55,
+          "policyLabel": "Both · 03:00–08:00 · 25/38.25 pt · 0.5%/0.5% risk · 1/session"
+        },
+        {
+          "id": "vest-1step-1000-t5-d8-s95",
+          "plan": "1-Step · $1,000 · 5% target · 8% max drawdown · 95% split",
+          "capital": 1000,
+          "fee": 65,
+          "selectionEv": -57.75,
+          "policyLabel": "Both · 08:00–11:00 · 38.25/57 pt · 1%/1% risk · 3/session"
+        },
+        {
+          "id": "vest-1step-2500-t10-d6-s90",
+          "plan": "1-Step · $2,500 · 10% target · 6% max drawdown · 90% split",
+          "capital": 2500,
+          "fee": 60,
+          "selectionEv": -59.16,
+          "policyLabel": "G1 · 08:00–14:30 · 38.25/38.25 pt · 0.5%/0.5% risk · 3/session"
+        },
+        {
+          "id": "vest-1step-2500-t10-d7-s70",
+          "plan": "1-Step · $2,500 · 10% target · 7% max drawdown · 70% split",
+          "capital": 2500,
+          "fee": 60,
+          "selectionEv": -59.34,
+          "policyLabel": "G1 · 08:00–14:30 · 38.25/38.25 pt · 0.5%/0.5% risk · 3/session"
+        },
+        {
+          "id": "vest-1step-2500-t15-d6-s95",
+          "plan": "1-Step · $2,500 · 15% target · 6% max drawdown · 95% split",
+          "capital": 2500,
+          "fee": 60,
+          "selectionEv": -60,
+          "policyLabel": "Both · 03:00–08:00 · 25/38.25 pt · 0.5%/0.5% risk · 1/session"
+        },
+        {
+          "id": "vest-1step-2500-t15-d7-s80",
+          "plan": "1-Step · $2,500 · 15% target · 7% max drawdown · 80% split",
+          "capital": 2500,
+          "fee": 60,
+          "selectionEv": -60,
+          "policyLabel": "Both · 03:00–08:00 · 25/38.25 pt · 0.5%/0.5% risk · 1/session"
+        },
+        {
+          "id": "vest-1step-2500-t20-d7-s90",
+          "plan": "1-Step · $2,500 · 20% target · 7% max drawdown · 90% split",
+          "capital": 2500,
+          "fee": 60,
+          "selectionEv": -60,
+          "policyLabel": "Both · 03:00–08:00 · 25/38.25 pt · 0.5%/0.5% risk · 1/session"
+        },
+        {
+          "id": "vest-1step-2500-t20-d8-s80",
+          "plan": "1-Step · $2,500 · 20% target · 8% max drawdown · 80% split",
+          "capital": 2500,
+          "fee": 60,
+          "selectionEv": -60,
+          "policyLabel": "Both · 03:00–08:00 · 25/38.25 pt · 0.5%/0.5% risk · 1/session"
+        },
+        {
+          "id": "vest-1step-5000-t20-d6-s80",
+          "plan": "1-Step · $5,000 · 20% target · 6% max drawdown · 80% split",
+          "capital": 5000,
+          "fee": 60,
+          "selectionEv": -60,
+          "policyLabel": "Both · 03:00–08:00 · 25/38.25 pt · 0.5%/0.5% risk · 1/session"
+        },
+        {
+          "id": "vest-1step-2500-t5-d6-s70",
+          "plan": "1-Step · $2,500 · 5% target · 6% max drawdown · 70% split",
+          "capital": 2500,
+          "fee": 75,
+          "selectionEv": -61.65,
+          "policyLabel": "Both · 08:00–11:00 · 38.25/57 pt · 1%/1% risk · 3/session"
+        },
+        {
+          "id": "vest-1step-2500-t5-d6-s80",
+          "plan": "1-Step · $2,500 · 5% target · 6% max drawdown · 80% split",
+          "capital": 2500,
+          "fee": 80,
+          "selectionEv": -64.75,
+          "policyLabel": "Both · 08:00–11:00 · 38.25/57 pt · 1%/1% risk · 3/session"
+        },
+        {
+          "id": "vest-1step-2500-t15-d8-s70",
+          "plan": "1-Step · $2,500 · 15% target · 8% max drawdown · 70% split",
+          "capital": 2500,
+          "fee": 65,
+          "selectionEv": -65,
+          "policyLabel": "Both · 03:00–08:00 · 25/38.25 pt · 0.5%/0.5% risk · 1/session"
+        },
+        {
+          "id": "vest-1step-2500-t20-d7-s95",
+          "plan": "1-Step · $2,500 · 20% target · 7% max drawdown · 95% split",
+          "capital": 2500,
+          "fee": 65,
+          "selectionEv": -65,
+          "policyLabel": "Both · 03:00–08:00 · 25/38.25 pt · 0.5%/0.5% risk · 1/session"
+        },
+        {
+          "id": "vest-1step-2500-t10-d6-s95",
+          "plan": "1-Step · $2,500 · 10% target · 6% max drawdown · 95% split",
+          "capital": 2500,
+          "fee": 70,
+          "selectionEv": -69.11,
+          "policyLabel": "G1 · 08:00–14:30 · 38.25/38.25 pt · 0.5%/0.5% risk · 3/session"
+        },
+        {
+          "id": "vest-1step-5000-t15-d6-s70",
+          "plan": "1-Step · $5,000 · 15% target · 6% max drawdown · 70% split",
+          "capital": 5000,
+          "fee": 70,
+          "selectionEv": -70,
+          "policyLabel": "Both · 03:00–08:00 · 25/38.25 pt · 0.5%/0.5% risk · 1/session"
+        },
+        {
+          "id": "vest-1step-5000-t20-d6-s90",
+          "plan": "1-Step · $5,000 · 20% target · 6% max drawdown · 90% split",
+          "capital": 5000,
+          "fee": 70,
+          "selectionEv": -70,
+          "policyLabel": "Both · 03:00–08:00 · 25/38.25 pt · 0.5%/0.5% risk · 1/session"
+        },
+        {
+          "id": "vest-1step-2500-t10-d7-s80",
+          "plan": "1-Step · $2,500 · 10% target · 7% max drawdown · 80% split",
+          "capital": 2500,
+          "fee": 75,
+          "selectionEv": -74.25,
+          "policyLabel": "G1 · 08:00–14:30 · 38.25/38.25 pt · 0.5%/0.5% risk · 3/session"
+        },
+        {
+          "id": "vest-1step-2500-t10-d8-s70",
+          "plan": "1-Step · $2,500 · 10% target · 8% max drawdown · 70% split",
+          "capital": 2500,
+          "fee": 75,
+          "selectionEv": -74.34,
+          "policyLabel": "G1 · 08:00–14:30 · 38.25/38.25 pt · 0.5%/0.5% risk · 3/session"
+        },
+        {
+          "id": "vest-1step-2500-t15-d7-s90",
+          "plan": "1-Step · $2,500 · 15% target · 7% max drawdown · 90% split",
+          "capital": 2500,
+          "fee": 75,
+          "selectionEv": -75,
+          "policyLabel": "Both · 03:00–08:00 · 25/38.25 pt · 0.5%/0.5% risk · 1/session"
+        },
+        {
+          "id": "vest-1step-2500-t15-d8-s80",
+          "plan": "1-Step · $2,500 · 15% target · 8% max drawdown · 80% split",
+          "capital": 2500,
+          "fee": 75,
+          "selectionEv": -75,
+          "policyLabel": "Both · 03:00–08:00 · 25/38.25 pt · 0.5%/0.5% risk · 1/session"
+        },
+        {
+          "id": "vest-1step-2500-t20-d8-s90",
+          "plan": "1-Step · $2,500 · 20% target · 8% max drawdown · 90% split",
+          "capital": 2500,
+          "fee": 75,
+          "selectionEv": -75,
+          "policyLabel": "Both · 03:00–08:00 · 25/38.25 pt · 0.5%/0.5% risk · 1/session"
+        },
+        {
+          "id": "vest-1step-5000-t20-d7-s70",
+          "plan": "1-Step · $5,000 · 20% target · 7% max drawdown · 70% split",
+          "capital": 5000,
+          "fee": 75,
+          "selectionEv": -75,
+          "policyLabel": "Both · 03:00–08:00 · 25/38.25 pt · 0.5%/0.5% risk · 1/session"
+        },
+        {
+          "id": "vest-1step-2500-t5-d7-s70",
+          "plan": "1-Step · $2,500 · 5% target · 7% max drawdown · 70% split",
+          "capital": 2500,
+          "fee": 90,
+          "selectionEv": -76.65,
+          "policyLabel": "Both · 08:00–11:00 · 38.25/57 pt · 1%/1% risk · 3/session"
+        },
+        {
+          "id": "vest-1step-5000-t10-d6-s70",
+          "plan": "1-Step · $5,000 · 10% target · 6% max drawdown · 70% split",
+          "capital": 5000,
+          "fee": 80,
+          "selectionEv": -78.69,
+          "policyLabel": "G1 · 08:00–14:30 · 38.25/38.25 pt · 0.5%/0.5% risk · 3/session"
+        },
+        {
+          "id": "vest-1step-2500-t15-d7-s95",
+          "plan": "1-Step · $2,500 · 15% target · 7% max drawdown · 95% split",
+          "capital": 2500,
+          "fee": 80,
+          "selectionEv": -80,
+          "policyLabel": "Both · 03:00–08:00 · 25/38.25 pt · 0.5%/0.5% risk · 1/session"
+        },
+        {
+          "id": "vest-1step-2500-t20-d8-s95",
+          "plan": "1-Step · $2,500 · 20% target · 8% max drawdown · 95% split",
+          "capital": 2500,
+          "fee": 80,
+          "selectionEv": -80,
+          "policyLabel": "Both · 03:00–08:00 · 25/38.25 pt · 0.5%/0.5% risk · 1/session"
+        },
+        {
+          "id": "vest-1step-5000-t15-d6-s80",
+          "plan": "1-Step · $5,000 · 15% target · 6% max drawdown · 80% split",
+          "capital": 5000,
+          "fee": 80,
+          "selectionEv": -80,
+          "policyLabel": "Both · 03:00–08:00 · 25/38.25 pt · 0.5%/0.5% risk · 1/session"
+        },
+        {
+          "id": "vest-1step-5000-t20-d6-s95",
+          "plan": "1-Step · $5,000 · 20% target · 6% max drawdown · 95% split",
+          "capital": 5000,
+          "fee": 80,
+          "selectionEv": -80,
+          "policyLabel": "Both · 03:00–08:00 · 25/38.25 pt · 0.5%/0.5% risk · 1/session"
+        },
+        {
+          "id": "vest-1step-5000-t20-d7-s80",
+          "plan": "1-Step · $5,000 · 20% target · 7% max drawdown · 80% split",
+          "capital": 5000,
+          "fee": 80,
+          "selectionEv": -80,
+          "policyLabel": "Both · 03:00–08:00 · 25/38.25 pt · 0.5%/0.5% risk · 1/session"
+        },
+        {
+          "id": "vest-1step-2500-t5-d6-s90",
+          "plan": "1-Step · $2,500 · 5% target · 6% max drawdown · 90% split",
+          "capital": 2500,
+          "fee": 100,
+          "selectionEv": -82.84,
+          "policyLabel": "Both · 08:00–11:00 · 38.25/57 pt · 1%/1% risk · 3/session"
+        },
+        {
+          "id": "vest-1step-2500-t5-d7-s80",
+          "plan": "1-Step · $2,500 · 5% target · 7% max drawdown · 80% split",
+          "capital": 2500,
+          "fee": 100,
+          "selectionEv": -84.75,
+          "policyLabel": "Both · 08:00–11:00 · 38.25/57 pt · 1%/1% risk · 3/session"
+        },
+        {
+          "id": "vest-1step-5000-t10-d6-s80",
+          "plan": "1-Step · $5,000 · 10% target · 6% max drawdown · 80% split",
+          "capital": 5000,
+          "fee": 90,
+          "selectionEv": -88.5,
+          "policyLabel": "G1 · 08:00–14:30 · 38.25/38.25 pt · 0.5%/0.5% risk · 3/session"
+        },
+        {
+          "id": "vest-1step-2500-t10-d7-s90",
+          "plan": "1-Step · $2,500 · 10% target · 7% max drawdown · 90% split",
+          "capital": 2500,
+          "fee": 90,
+          "selectionEv": -89.16,
+          "policyLabel": "G1 · 08:00–14:30 · 38.25/38.25 pt · 0.5%/0.5% risk · 3/session"
+        },
+        {
+          "id": "vest-1step-2500-t10-d8-s80",
+          "plan": "1-Step · $2,500 · 10% target · 8% max drawdown · 80% split",
+          "capital": 2500,
+          "fee": 90,
+          "selectionEv": -89.25,
+          "policyLabel": "G1 · 08:00–14:30 · 38.25/38.25 pt · 0.5%/0.5% risk · 3/session"
+        },
+        {
+          "id": "vest-1step-2500-t15-d8-s90",
+          "plan": "1-Step · $2,500 · 15% target · 8% max drawdown · 90% split",
+          "capital": 2500,
+          "fee": 90,
+          "selectionEv": -90,
+          "policyLabel": "Both · 03:00–08:00 · 25/38.25 pt · 0.5%/0.5% risk · 1/session"
+        },
+        {
+          "id": "vest-1step-5000-t15-d7-s70",
+          "plan": "1-Step · $5,000 · 15% target · 7% max drawdown · 70% split",
+          "capital": 5000,
+          "fee": 90,
+          "selectionEv": -90,
+          "policyLabel": "Both · 03:00–08:00 · 25/38.25 pt · 0.5%/0.5% risk · 1/session"
+        },
+        {
+          "id": "vest-1step-2500-t5-d6-s95",
+          "plan": "1-Step · $2,500 · 5% target · 6% max drawdown · 95% split",
+          "capital": 2500,
+          "fee": 110,
+          "selectionEv": -91.88,
+          "policyLabel": "Both · 08:00–11:00 · 38.25/57 pt · 1%/1% risk · 3/session"
+        },
+        {
+          "id": "vest-1step-2500-t10-d7-s95",
+          "plan": "1-Step · $2,500 · 10% target · 7% max drawdown · 95% split",
+          "capital": 2500,
+          "fee": 95,
+          "selectionEv": -94.11,
+          "policyLabel": "G1 · 08:00–14:30 · 38.25/38.25 pt · 0.5%/0.5% risk · 3/session"
+        },
+        {
+          "id": "vest-1step-2500-t15-d8-s95",
+          "plan": "1-Step · $2,500 · 15% target · 8% max drawdown · 95% split",
+          "capital": 2500,
+          "fee": 95,
+          "selectionEv": -95,
+          "policyLabel": "Both · 03:00–08:00 · 25/38.25 pt · 0.5%/0.5% risk · 1/session"
+        },
+        {
+          "id": "vest-1step-5000-t15-d6-s90",
+          "plan": "1-Step · $5,000 · 15% target · 6% max drawdown · 90% split",
+          "capital": 5000,
+          "fee": 95,
+          "selectionEv": -95,
+          "policyLabel": "Both · 03:00–08:00 · 25/38.25 pt · 0.5%/0.5% risk · 1/session"
+        },
+        {
+          "id": "vest-1step-5000-t20-d8-s70",
+          "plan": "1-Step · $5,000 · 20% target · 8% max drawdown · 70% split",
+          "capital": 5000,
+          "fee": 95,
+          "selectionEv": -95,
+          "policyLabel": "Both · 03:00–08:00 · 25/38.25 pt · 0.5%/0.5% risk · 1/session"
+        },
+        {
+          "id": "vest-1step-2500-t5-d8-s70",
+          "plan": "1-Step · $2,500 · 5% target · 8% max drawdown · 70% split",
+          "capital": 2500,
+          "fee": 110,
+          "selectionEv": -96.65,
+          "policyLabel": "Both · 08:00–11:00 · 38.25/57 pt · 1%/1% risk · 3/session"
+        },
+        {
+          "id": "vest-1step-2500-t10-d8-s90",
+          "plan": "1-Step · $2,500 · 10% target · 8% max drawdown · 90% split",
+          "capital": 2500,
+          "fee": 100,
+          "selectionEv": -99.16,
+          "policyLabel": "G1 · 08:00–14:30 · 38.25/38.25 pt · 0.5%/0.5% risk · 3/session"
+        },
+        {
+          "id": "vest-1step-5000-t15-d6-s95",
+          "plan": "1-Step · $5,000 · 15% target · 6% max drawdown · 95% split",
+          "capital": 5000,
+          "fee": 100,
+          "selectionEv": -100,
+          "policyLabel": "Both · 03:00–08:00 · 25/38.25 pt · 0.5%/0.5% risk · 1/session"
+        },
+        {
+          "id": "vest-1step-5000-t15-d7-s80",
+          "plan": "1-Step · $5,000 · 15% target · 7% max drawdown · 80% split",
+          "capital": 5000,
+          "fee": 100,
+          "selectionEv": -100,
+          "policyLabel": "Both · 03:00–08:00 · 25/38.25 pt · 0.5%/0.5% risk · 1/session"
+        },
+        {
+          "id": "vest-1step-5000-t20-d7-s90",
+          "plan": "1-Step · $5,000 · 20% target · 7% max drawdown · 90% split",
+          "capital": 5000,
+          "fee": 100,
+          "selectionEv": -100,
+          "policyLabel": "Both · 03:00–08:00 · 25/38.25 pt · 0.5%/0.5% risk · 1/session"
+        },
+        {
+          "id": "vest-1step-2500-t5-d7-s90",
+          "plan": "1-Step · $2,500 · 5% target · 7% max drawdown · 90% split",
+          "capital": 2500,
+          "fee": 120,
+          "selectionEv": -102.84,
+          "policyLabel": "Both · 08:00–11:00 · 38.25/57 pt · 1%/1% risk · 3/session"
+        },
+        {
+          "id": "vest-1step-5000-t5-d6-s70",
+          "plan": "1-Step · $5,000 · 5% target · 6% max drawdown · 70% split",
+          "capital": 5000,
+          "fee": 130,
+          "selectionEv": -103.3,
+          "policyLabel": "Both · 08:00–11:00 · 38.25/57 pt · 1%/1% risk · 3/session"
+        },
+        {
+          "id": "vest-1step-2500-t5-d8-s80",
+          "plan": "1-Step · $2,500 · 5% target · 8% max drawdown · 80% split",
+          "capital": 2500,
+          "fee": 120,
+          "selectionEv": -104.75,
+          "policyLabel": "Both · 08:00–11:00 · 38.25/57 pt · 1%/1% risk · 3/session"
+        },
+        {
+          "id": "vest-1step-5000-t10-d6-s90",
+          "plan": "1-Step · $5,000 · 10% target · 6% max drawdown · 90% split",
+          "capital": 5000,
+          "fee": 110,
+          "selectionEv": -108.31,
+          "policyLabel": "G1 · 08:00–14:30 · 38.25/38.25 pt · 0.5%/0.5% risk · 3/session"
+        },
+        {
+          "id": "vest-1step-5000-t10-d7-s70",
+          "plan": "1-Step · $5,000 · 10% target · 7% max drawdown · 70% split",
+          "capital": 5000,
+          "fee": 110,
+          "selectionEv": -108.69,
+          "policyLabel": "G1 · 08:00–14:30 · 38.25/38.25 pt · 0.5%/0.5% risk · 3/session"
+        },
+        {
+          "id": "vest-1step-2500-t10-d8-s95",
+          "plan": "1-Step · $2,500 · 10% target · 8% max drawdown · 95% split",
+          "capital": 2500,
+          "fee": 110,
+          "selectionEv": -109.11,
+          "policyLabel": "G1 · 08:00–14:30 · 38.25/38.25 pt · 0.5%/0.5% risk · 3/session"
+        },
+        {
+          "id": "vest-1step-5000-t5-d6-s80",
+          "plan": "1-Step · $5,000 · 5% target · 6% max drawdown · 80% split",
+          "capital": 5000,
+          "fee": 140,
+          "selectionEv": -109.49,
+          "policyLabel": "Both · 08:00–11:00 · 38.25/57 pt · 1%/1% risk · 3/session"
+        },
+        {
+          "id": "vest-1step-5000-t15-d8-s70",
+          "plan": "1-Step · $5,000 · 15% target · 8% max drawdown · 70% split",
+          "capital": 5000,
+          "fee": 110,
+          "selectionEv": -110,
+          "policyLabel": "Both · 03:00–08:00 · 25/38.25 pt · 0.5%/0.5% risk · 1/session"
+        },
+        {
+          "id": "vest-1step-5000-t20-d7-s95",
+          "plan": "1-Step · $5,000 · 20% target · 7% max drawdown · 95% split",
+          "capital": 5000,
+          "fee": 110,
+          "selectionEv": -110,
+          "policyLabel": "Both · 03:00–08:00 · 25/38.25 pt · 0.5%/0.5% risk · 1/session"
+        },
+        {
+          "id": "vest-1step-5000-t20-d8-s80",
+          "plan": "1-Step · $5,000 · 20% target · 8% max drawdown · 80% split",
+          "capital": 5000,
+          "fee": 110,
+          "selectionEv": -110,
+          "policyLabel": "Both · 03:00–08:00 · 25/38.25 pt · 0.5%/0.5% risk · 1/session"
+        },
+        {
+          "id": "vest-1step-10000-t20-d6-s70",
+          "plan": "1-Step · $10,000 · 20% target · 6% max drawdown · 70% split",
+          "capital": 10000,
+          "fee": 110,
+          "selectionEv": -110,
+          "policyLabel": "Both · 03:00–08:00 · 25/38.25 pt · 0.5%/0.5% risk · 1/session"
+        },
+        {
+          "id": "vest-1step-2500-t5-d7-s95",
+          "plan": "1-Step · $2,500 · 5% target · 7% max drawdown · 95% split",
+          "capital": 2500,
+          "fee": 130,
+          "selectionEv": -111.88,
+          "policyLabel": "Both · 08:00–11:00 · 38.25/57 pt · 1%/1% risk · 3/session"
+        },
+        {
+          "id": "vest-1step-5000-t10-d6-s95",
+          "plan": "1-Step · $5,000 · 10% target · 6% max drawdown · 95% split",
+          "capital": 5000,
+          "fee": 120,
+          "selectionEv": -118.22,
+          "policyLabel": "G1 · 08:00–14:30 · 38.25/38.25 pt · 0.5%/0.5% risk · 3/session"
+        },
+        {
+          "id": "vest-1step-10000-t20-d6-s80",
+          "plan": "1-Step · $10,000 · 20% target · 6% max drawdown · 80% split",
+          "capital": 10000,
+          "fee": 120,
+          "selectionEv": -120,
+          "policyLabel": "Both · 03:00–08:00 · 25/38.25 pt · 0.5%/0.5% risk · 1/session"
+        },
+        {
+          "id": "vest-1step-2500-t5-d8-s90",
+          "plan": "1-Step · $2,500 · 5% target · 8% max drawdown · 90% split",
+          "capital": 2500,
+          "fee": 140,
+          "selectionEv": -122.84,
+          "policyLabel": "Both · 08:00–11:00 · 38.25/57 pt · 1%/1% risk · 3/session"
+        },
+        {
+          "id": "vest-1step-5000-t5-d7-s70",
+          "plan": "1-Step · $5,000 · 5% target · 7% max drawdown · 70% split",
+          "capital": 5000,
+          "fee": 150,
+          "selectionEv": -123.3,
+          "policyLabel": "Both · 08:00–11:00 · 38.25/57 pt · 1%/1% risk · 3/session"
+        },
+        {
+          "id": "vest-1step-5000-t10-d7-s80",
+          "plan": "1-Step · $5,000 · 10% target · 7% max drawdown · 80% split",
+          "capital": 5000,
+          "fee": 130,
+          "selectionEv": -128.5,
+          "policyLabel": "G1 · 08:00–14:30 · 38.25/38.25 pt · 0.5%/0.5% risk · 3/session"
+        },
+        {
+          "id": "vest-1step-5000-t10-d8-s70",
+          "plan": "1-Step · $5,000 · 10% target · 8% max drawdown · 70% split",
+          "capital": 5000,
+          "fee": 130,
+          "selectionEv": -128.69,
+          "policyLabel": "G1 · 08:00–14:30 · 38.25/38.25 pt · 0.5%/0.5% risk · 3/session"
+        },
+        {
+          "id": "vest-1step-5000-t15-d7-s90",
+          "plan": "1-Step · $5,000 · 15% target · 7% max drawdown · 90% split",
+          "capital": 5000,
+          "fee": 130,
+          "selectionEv": -130,
+          "policyLabel": "Both · 03:00–08:00 · 25/38.25 pt · 0.5%/0.5% risk · 1/session"
+        },
+        {
+          "id": "vest-1step-5000-t15-d8-s80",
+          "plan": "1-Step · $5,000 · 15% target · 8% max drawdown · 80% split",
+          "capital": 5000,
+          "fee": 130,
+          "selectionEv": -130,
+          "policyLabel": "Both · 03:00–08:00 · 25/38.25 pt · 0.5%/0.5% risk · 1/session"
+        },
+        {
+          "id": "vest-1step-5000-t20-d8-s90",
+          "plan": "1-Step · $5,000 · 20% target · 8% max drawdown · 90% split",
+          "capital": 5000,
+          "fee": 130,
+          "selectionEv": -130,
+          "policyLabel": "Both · 03:00–08:00 · 25/38.25 pt · 0.5%/0.5% risk · 1/session"
+        },
+        {
+          "id": "vest-1step-2500-t5-d8-s95",
+          "plan": "1-Step · $2,500 · 5% target · 8% max drawdown · 95% split",
+          "capital": 2500,
+          "fee": 150,
+          "selectionEv": -131.88,
+          "policyLabel": "Both · 08:00–11:00 · 38.25/57 pt · 1%/1% risk · 3/session"
+        },
+        {
+          "id": "vest-1step-5000-t15-d7-s95",
+          "plan": "1-Step · $5,000 · 15% target · 7% max drawdown · 95% split",
+          "capital": 5000,
+          "fee": 140,
+          "selectionEv": -140,
+          "policyLabel": "Both · 03:00–08:00 · 25/38.25 pt · 0.5%/0.5% risk · 1/session"
+        },
+        {
+          "id": "vest-1step-5000-t20-d8-s95",
+          "plan": "1-Step · $5,000 · 20% target · 8% max drawdown · 95% split",
+          "capital": 5000,
+          "fee": 140,
+          "selectionEv": -140,
+          "policyLabel": "Both · 03:00–08:00 · 25/38.25 pt · 0.5%/0.5% risk · 1/session"
+        },
+        {
+          "id": "vest-1step-10000-t15-d6-s70",
+          "plan": "1-Step · $10,000 · 15% target · 6% max drawdown · 70% split",
+          "capital": 10000,
+          "fee": 140,
+          "selectionEv": -140,
+          "policyLabel": "Both · 03:00–08:00 · 25/38.25 pt · 0.5%/0.5% risk · 1/session"
+        },
+        {
+          "id": "vest-1step-10000-t20-d6-s90",
+          "plan": "1-Step · $10,000 · 20% target · 6% max drawdown · 90% split",
+          "capital": 10000,
+          "fee": 140,
+          "selectionEv": -140,
+          "policyLabel": "Both · 03:00–08:00 · 25/38.25 pt · 0.5%/0.5% risk · 1/session"
+        },
+        {
+          "id": "vest-1step-5000-t5-d6-s90",
+          "plan": "1-Step · $5,000 · 5% target · 6% max drawdown · 90% split",
+          "capital": 5000,
+          "fee": 180,
+          "selectionEv": -145.68,
+          "policyLabel": "Both · 08:00–11:00 · 38.25/57 pt · 1%/1% risk · 3/session"
+        },
+        {
+          "id": "vest-1step-5000-t10-d7-s90",
+          "plan": "1-Step · $5,000 · 10% target · 7% max drawdown · 90% split",
+          "capital": 5000,
+          "fee": 150,
+          "selectionEv": -148.31,
+          "policyLabel": "G1 · 08:00–14:30 · 38.25/38.25 pt · 0.5%/0.5% risk · 3/session"
+        },
+        {
+          "id": "vest-1step-5000-t10-d8-s80",
+          "plan": "1-Step · $5,000 · 10% target · 8% max drawdown · 80% split",
+          "capital": 5000,
+          "fee": 150,
+          "selectionEv": -148.5,
+          "policyLabel": "G1 · 08:00–14:30 · 38.25/38.25 pt · 0.5%/0.5% risk · 3/session"
+        },
+        {
+          "id": "vest-1step-5000-t5-d7-s80",
+          "plan": "1-Step · $5,000 · 5% target · 7% max drawdown · 80% split",
+          "capital": 5000,
+          "fee": 180,
+          "selectionEv": -149.49,
+          "policyLabel": "Both · 08:00–11:00 · 38.25/57 pt · 1%/1% risk · 3/session"
+        },
+        {
+          "id": "vest-1step-5000-t15-d8-s90",
+          "plan": "1-Step · $5,000 · 15% target · 8% max drawdown · 90% split",
+          "capital": 5000,
+          "fee": 150,
+          "selectionEv": -150,
+          "policyLabel": "Both · 03:00–08:00 · 25/38.25 pt · 0.5%/0.5% risk · 1/session"
+        },
+        {
+          "id": "vest-1step-10000-t20-d7-s70",
+          "plan": "1-Step · $10,000 · 20% target · 7% max drawdown · 70% split",
+          "capital": 10000,
+          "fee": 150,
+          "selectionEv": -150,
+          "policyLabel": "Both · 03:00–08:00 · 25/38.25 pt · 0.5%/0.5% risk · 1/session"
+        },
+        {
+          "id": "vest-1step-5000-t5-d6-s95",
+          "plan": "1-Step · $5,000 · 5% target · 6% max drawdown · 95% split",
+          "capital": 5000,
+          "fee": 190,
+          "selectionEv": -153.77,
+          "policyLabel": "Both · 08:00–11:00 · 38.25/57 pt · 1%/1% risk · 3/session"
+        },
+        {
+          "id": "vest-1step-10000-t10-d6-s70",
+          "plan": "1-Step · $10,000 · 10% target · 6% max drawdown · 70% split",
+          "capital": 10000,
+          "fee": 160,
+          "selectionEv": -157.38,
+          "policyLabel": "G1 · 08:00–14:30 · 38.25/38.25 pt · 0.5%/0.5% risk · 3/session"
+        },
+        {
+          "id": "vest-1step-5000-t10-d7-s95",
+          "plan": "1-Step · $5,000 · 10% target · 7% max drawdown · 95% split",
+          "capital": 5000,
+          "fee": 160,
+          "selectionEv": -158.22,
+          "policyLabel": "G1 · 08:00–14:30 · 38.25/38.25 pt · 0.5%/0.5% risk · 3/session"
+        },
+        {
+          "id": "vest-1step-5000-t15-d8-s95",
+          "plan": "1-Step · $5,000 · 15% target · 8% max drawdown · 95% split",
+          "capital": 5000,
+          "fee": 160,
+          "selectionEv": -160,
+          "policyLabel": "Both · 03:00–08:00 · 25/38.25 pt · 0.5%/0.5% risk · 1/session"
+        },
+        {
+          "id": "vest-1step-10000-t15-d6-s80",
+          "plan": "1-Step · $10,000 · 15% target · 6% max drawdown · 80% split",
+          "capital": 10000,
+          "fee": 160,
+          "selectionEv": -160,
+          "policyLabel": "Both · 03:00–08:00 · 25/38.25 pt · 0.5%/0.5% risk · 1/session"
+        },
+        {
+          "id": "vest-1step-10000-t20-d6-s95",
+          "plan": "1-Step · $10,000 · 20% target · 6% max drawdown · 95% split",
+          "capital": 10000,
+          "fee": 160,
+          "selectionEv": -160,
+          "policyLabel": "Both · 03:00–08:00 · 25/38.25 pt · 0.5%/0.5% risk · 1/session"
+        },
+        {
+          "id": "vest-1step-10000-t20-d7-s80",
+          "plan": "1-Step · $10,000 · 20% target · 7% max drawdown · 80% split",
+          "capital": 10000,
+          "fee": 160,
+          "selectionEv": -160,
+          "policyLabel": "Both · 03:00–08:00 · 25/38.25 pt · 0.5%/0.5% risk · 1/session"
+        },
+        {
+          "id": "vest-1step-5000-t5-d8-s70",
+          "plan": "1-Step · $5,000 · 5% target · 8% max drawdown · 70% split",
+          "capital": 5000,
+          "fee": 190,
+          "selectionEv": -163.3,
+          "policyLabel": "Both · 08:00–11:00 · 38.25/57 pt · 1%/1% risk · 3/session"
+        },
+        {
+          "id": "vest-1step-5000-t5-d7-s90",
+          "plan": "1-Step · $5,000 · 5% target · 7% max drawdown · 90% split",
+          "capital": 5000,
+          "fee": 210,
+          "selectionEv": -175.68,
+          "policyLabel": "Both · 08:00–11:00 · 38.25/57 pt · 1%/1% risk · 3/session"
+        },
+        {
+          "id": "vest-1step-10000-t10-d6-s80",
+          "plan": "1-Step · $10,000 · 10% target · 6% max drawdown · 80% split",
+          "capital": 10000,
+          "fee": 180,
+          "selectionEv": -177,
+          "policyLabel": "G1 · 08:00–14:30 · 38.25/38.25 pt · 0.5%/0.5% risk · 3/session"
+        },
+        {
+          "id": "vest-1step-5000-t10-d8-s90",
+          "plan": "1-Step · $5,000 · 10% target · 8% max drawdown · 90% split",
+          "capital": 5000,
+          "fee": 180,
+          "selectionEv": -178.31,
+          "policyLabel": "G1 · 08:00–14:30 · 38.25/38.25 pt · 0.5%/0.5% risk · 3/session"
+        },
+        {
+          "id": "vest-1step-5000-t5-d8-s80",
+          "plan": "1-Step · $5,000 · 5% target · 8% max drawdown · 80% split",
+          "capital": 5000,
+          "fee": 210,
+          "selectionEv": -179.49,
+          "policyLabel": "Both · 08:00–11:00 · 38.25/57 pt · 1%/1% risk · 3/session"
+        },
+        {
+          "id": "vest-1step-10000-t15-d7-s70",
+          "plan": "1-Step · $10,000 · 15% target · 7% max drawdown · 70% split",
+          "capital": 10000,
+          "fee": 180,
+          "selectionEv": -180,
+          "policyLabel": "Both · 03:00–08:00 · 25/38.25 pt · 0.5%/0.5% risk · 1/session"
+        },
+        {
+          "id": "vest-1step-10000-t20-d8-s70",
+          "plan": "1-Step · $10,000 · 20% target · 8% max drawdown · 70% split",
+          "capital": 10000,
+          "fee": 180,
+          "selectionEv": -180,
+          "policyLabel": "Both · 03:00–08:00 · 25/38.25 pt · 0.5%/0.5% risk · 1/session"
+        },
+        {
+          "id": "vest-1step-5000-t5-d7-s95",
+          "plan": "1-Step · $5,000 · 5% target · 7% max drawdown · 95% split",
+          "capital": 5000,
+          "fee": 220,
+          "selectionEv": -183.77,
+          "policyLabel": "Both · 08:00–11:00 · 38.25/57 pt · 1%/1% risk · 3/session"
+        },
+        {
+          "id": "vest-1step-10000-t5-d6-s70",
+          "plan": "1-Step · $10,000 · 5% target · 6% max drawdown · 70% split",
+          "capital": 10000,
+          "fee": 240,
+          "selectionEv": -186.61,
+          "policyLabel": "Both · 08:00–11:00 · 38.25/57 pt · 1%/1% risk · 3/session"
+        },
+        {
+          "id": "vest-1step-5000-t10-d8-s95",
+          "plan": "1-Step · $5,000 · 10% target · 8% max drawdown · 95% split",
+          "capital": 5000,
+          "fee": 190,
+          "selectionEv": -188.22,
+          "policyLabel": "G1 · 08:00–14:30 · 38.25/38.25 pt · 0.5%/0.5% risk · 3/session"
+        },
+        {
+          "id": "vest-1step-10000-t15-d6-s90",
+          "plan": "1-Step · $10,000 · 15% target · 6% max drawdown · 90% split",
+          "capital": 10000,
+          "fee": 190,
+          "selectionEv": -190,
+          "policyLabel": "Both · 03:00–08:00 · 25/38.25 pt · 0.5%/0.5% risk · 1/session"
+        },
+        {
+          "id": "vest-1step-10000-t15-d6-s95",
+          "plan": "1-Step · $10,000 · 15% target · 6% max drawdown · 95% split",
+          "capital": 10000,
+          "fee": 200,
+          "selectionEv": -200,
+          "policyLabel": "Both · 03:00–08:00 · 25/38.25 pt · 0.5%/0.5% risk · 1/session"
+        },
+        {
+          "id": "vest-1step-10000-t15-d7-s80",
+          "plan": "1-Step · $10,000 · 15% target · 7% max drawdown · 80% split",
+          "capital": 10000,
+          "fee": 200,
+          "selectionEv": -200,
+          "policyLabel": "Both · 03:00–08:00 · 25/38.25 pt · 0.5%/0.5% risk · 1/session"
+        },
+        {
+          "id": "vest-1step-10000-t20-d7-s90",
+          "plan": "1-Step · $10,000 · 20% target · 7% max drawdown · 90% split",
+          "capital": 10000,
+          "fee": 200,
+          "selectionEv": -200,
+          "policyLabel": "Both · 03:00–08:00 · 25/38.25 pt · 0.5%/0.5% risk · 1/session"
+        },
+        {
+          "id": "vest-1step-5000-t5-d8-s90",
+          "plan": "1-Step · $5,000 · 5% target · 8% max drawdown · 90% split",
+          "capital": 5000,
+          "fee": 240,
+          "selectionEv": -205.68,
+          "policyLabel": "Both · 08:00–11:00 · 38.25/57 pt · 1%/1% risk · 3/session"
+        },
+        {
+          "id": "vest-1step-10000-t10-d6-s90",
+          "plan": "1-Step · $10,000 · 10% target · 6% max drawdown · 90% split",
+          "capital": 10000,
+          "fee": 210,
+          "selectionEv": -206.63,
+          "policyLabel": "G1 · 08:00–14:30 · 38.25/38.25 pt · 0.5%/0.5% risk · 3/session"
+        },
+        {
+          "id": "vest-1step-10000-t10-d7-s70",
+          "plan": "1-Step · $10,000 · 10% target · 7% max drawdown · 70% split",
+          "capital": 10000,
+          "fee": 210,
+          "selectionEv": -207.38,
+          "policyLabel": "G1 · 08:00–14:30 · 38.25/38.25 pt · 0.5%/0.5% risk · 3/session"
+        },
+        {
+          "id": "vest-1step-10000-t5-d6-s80",
+          "plan": "1-Step · $10,000 · 5% target · 6% max drawdown · 80% split",
+          "capital": 10000,
+          "fee": 270,
+          "selectionEv": -208.98,
+          "policyLabel": "Both · 08:00–11:00 · 38.25/57 pt · 1%/1% risk · 3/session"
+        },
+        {
+          "id": "vest-1step-10000-t20-d7-s95",
+          "plan": "1-Step · $10,000 · 20% target · 7% max drawdown · 95% split",
+          "capital": 10000,
+          "fee": 210,
+          "selectionEv": -210,
+          "policyLabel": "Both · 03:00–08:00 · 25/38.25 pt · 0.5%/0.5% risk · 1/session"
+        },
+        {
+          "id": "vest-1step-10000-t20-d8-s80",
+          "plan": "1-Step · $10,000 · 20% target · 8% max drawdown · 80% split",
+          "capital": 10000,
+          "fee": 210,
+          "selectionEv": -210,
+          "policyLabel": "Both · 03:00–08:00 · 25/38.25 pt · 0.5%/0.5% risk · 1/session"
+        },
+        {
+          "id": "vest-1step-10000-t15-d8-s70",
+          "plan": "1-Step · $10,000 · 15% target · 8% max drawdown · 70% split",
+          "capital": 10000,
+          "fee": 220,
+          "selectionEv": -220,
+          "policyLabel": "Both · 03:00–08:00 · 25/38.25 pt · 0.5%/0.5% risk · 1/session"
+        },
+        {
+          "id": "vest-1step-5000-t5-d8-s95",
+          "plan": "1-Step · $5,000 · 5% target · 8% max drawdown · 95% split",
+          "capital": 5000,
+          "fee": 260,
+          "selectionEv": -223.77,
+          "policyLabel": "Both · 08:00–11:00 · 38.25/57 pt · 1%/1% risk · 3/session"
+        },
+        {
+          "id": "vest-1step-10000-t10-d6-s95",
+          "plan": "1-Step · $10,000 · 10% target · 6% max drawdown · 95% split",
+          "capital": 10000,
+          "fee": 230,
+          "selectionEv": -226.44,
+          "policyLabel": "G1 · 08:00–14:30 · 38.25/38.25 pt · 0.5%/0.5% risk · 3/session"
+        },
+        {
+          "id": "vest-1step-10000-t10-d7-s80",
+          "plan": "1-Step · $10,000 · 10% target · 7% max drawdown · 80% split",
+          "capital": 10000,
+          "fee": 240,
+          "selectionEv": -237,
+          "policyLabel": "G1 · 08:00–14:30 · 38.25/38.25 pt · 0.5%/0.5% risk · 3/session"
+        },
+        {
+          "id": "vest-1step-10000-t15-d7-s90",
+          "plan": "1-Step · $10,000 · 15% target · 7% max drawdown · 90% split",
+          "capital": 10000,
+          "fee": 240,
+          "selectionEv": -240,
+          "policyLabel": "Both · 03:00–08:00 · 25/38.25 pt · 0.5%/0.5% risk · 1/session"
+        },
+        {
+          "id": "vest-1step-10000-t20-d8-s90",
+          "plan": "1-Step · $10,000 · 20% target · 8% max drawdown · 90% split",
+          "capital": 10000,
+          "fee": 240,
+          "selectionEv": -240,
+          "policyLabel": "Both · 03:00–08:00 · 25/38.25 pt · 0.5%/0.5% risk · 1/session"
+        },
+        {
+          "id": "vest-1step-10000-t5-d7-s70",
+          "plan": "1-Step · $10,000 · 5% target · 7% max drawdown · 70% split",
+          "capital": 10000,
+          "fee": 300,
+          "selectionEv": -246.61,
+          "policyLabel": "Both · 08:00–11:00 · 38.25/57 pt · 1%/1% risk · 3/session"
+        },
+        {
+          "id": "vest-1step-10000-t15-d8-s80",
+          "plan": "1-Step · $10,000 · 15% target · 8% max drawdown · 80% split",
+          "capital": 10000,
+          "fee": 250,
+          "selectionEv": -250,
+          "policyLabel": "Both · 03:00–08:00 · 25/38.25 pt · 0.5%/0.5% risk · 1/session"
+        },
+        {
+          "id": "vest-1step-10000-t5-d6-s90",
+          "plan": "1-Step · $10,000 · 5% target · 6% max drawdown · 90% split",
+          "capital": 10000,
+          "fee": 320,
+          "selectionEv": -251.35,
+          "policyLabel": "Both · 08:00–11:00 · 38.25/57 pt · 1%/1% risk · 3/session"
+        },
+        {
+          "id": "vest-1step-10000-t10-d8-s70",
+          "plan": "1-Step · $10,000 · 10% target · 8% max drawdown · 70% split",
+          "capital": 10000,
+          "fee": 260,
+          "selectionEv": -257.38,
+          "policyLabel": "G1 · 08:00–14:30 · 38.25/38.25 pt · 0.5%/0.5% risk · 3/session"
+        },
+        {
+          "id": "vest-1step-10000-t15-d7-s95",
+          "plan": "1-Step · $10,000 · 15% target · 7% max drawdown · 95% split",
+          "capital": 10000,
+          "fee": 260,
+          "selectionEv": -260,
+          "policyLabel": "Both · 03:00–08:00 · 25/38.25 pt · 0.5%/0.5% risk · 1/session"
+        },
+        {
+          "id": "vest-1step-10000-t20-d8-s95",
+          "plan": "1-Step · $10,000 · 20% target · 8% max drawdown · 95% split",
+          "capital": 10000,
+          "fee": 260,
+          "selectionEv": -260,
+          "policyLabel": "Both · 03:00–08:00 · 25/38.25 pt · 0.5%/0.5% risk · 1/session"
+        },
+        {
+          "id": "vest-1step-25000-t20-d6-s70",
+          "plan": "1-Step · $25,000 · 20% target · 6% max drawdown · 70% split",
+          "capital": 25000,
+          "fee": 270,
+          "selectionEv": -270,
+          "policyLabel": "Both · 03:00–08:00 · 25/38.25 pt · 0.5%/0.5% risk · 1/session"
+        },
+        {
+          "id": "vest-1step-10000-t5-d6-s95",
+          "plan": "1-Step · $10,000 · 5% target · 6% max drawdown · 95% split",
+          "capital": 10000,
+          "fee": 350,
+          "selectionEv": -277.54,
+          "policyLabel": "Both · 08:00–11:00 · 38.25/57 pt · 1%/1% risk · 3/session"
+        },
+        {
+          "id": "vest-1step-10000-t5-d7-s80",
+          "plan": "1-Step · $10,000 · 5% target · 7% max drawdown · 80% split",
+          "capital": 10000,
+          "fee": 340,
+          "selectionEv": -278.98,
+          "policyLabel": "Both · 08:00–11:00 · 38.25/57 pt · 1%/1% risk · 3/session"
+        },
+        {
+          "id": "vest-1step-10000-t10-d7-s90",
+          "plan": "1-Step · $10,000 · 10% target · 7% max drawdown · 90% split",
+          "capital": 10000,
+          "fee": 290,
+          "selectionEv": -286.63,
+          "policyLabel": "G1 · 08:00–14:30 · 38.25/38.25 pt · 0.5%/0.5% risk · 3/session"
+        },
+        {
+          "id": "vest-1step-10000-t10-d8-s80",
+          "plan": "1-Step · $10,000 · 10% target · 8% max drawdown · 80% split",
+          "capital": 10000,
+          "fee": 290,
+          "selectionEv": -287,
+          "policyLabel": "G1 · 08:00–14:30 · 38.25/38.25 pt · 0.5%/0.5% risk · 3/session"
+        },
+        {
+          "id": "vest-1step-25000-t20-d6-s80",
+          "plan": "1-Step · $25,000 · 20% target · 6% max drawdown · 80% split",
+          "capital": 25000,
+          "fee": 290,
+          "selectionEv": -290,
+          "policyLabel": "Both · 03:00–08:00 · 25/38.25 pt · 0.5%/0.5% risk · 1/session"
+        },
+        {
+          "id": "vest-1step-10000-t10-d7-s95",
+          "plan": "1-Step · $10,000 · 10% target · 7% max drawdown · 95% split",
+          "capital": 10000,
+          "fee": 300,
+          "selectionEv": -296.44,
+          "policyLabel": "G1 · 08:00–14:30 · 38.25/38.25 pt · 0.5%/0.5% risk · 3/session"
+        },
+        {
+          "id": "vest-1step-10000-t15-d8-s90",
+          "plan": "1-Step · $10,000 · 15% target · 8% max drawdown · 90% split",
+          "capital": 10000,
+          "fee": 300,
+          "selectionEv": -300,
+          "policyLabel": "Both · 03:00–08:00 · 25/38.25 pt · 0.5%/0.5% risk · 1/session"
+        },
+        {
+          "id": "vest-1step-10000-t5-d8-s70",
+          "plan": "1-Step · $10,000 · 5% target · 8% max drawdown · 70% split",
+          "capital": 10000,
+          "fee": 360,
+          "selectionEv": -306.61,
+          "policyLabel": "Both · 08:00–11:00 · 38.25/57 pt · 1%/1% risk · 3/session"
+        },
+        {
+          "id": "vest-1step-10000-t15-d8-s95",
+          "plan": "1-Step · $10,000 · 15% target · 8% max drawdown · 95% split",
+          "capital": 10000,
+          "fee": 310,
+          "selectionEv": -310,
+          "policyLabel": "Both · 03:00–08:00 · 25/38.25 pt · 0.5%/0.5% risk · 1/session"
+        },
+        {
+          "id": "vest-1step-10000-t5-d7-s90",
+          "plan": "1-Step · $10,000 · 5% target · 7% max drawdown · 90% split",
+          "capital": 10000,
+          "fee": 400,
+          "selectionEv": -331.35,
+          "policyLabel": "Both · 08:00–11:00 · 38.25/57 pt · 1%/1% risk · 3/session"
+        },
+        {
+          "id": "vest-1step-10000-t5-d8-s80",
+          "plan": "1-Step · $10,000 · 5% target · 8% max drawdown · 80% split",
+          "capital": 10000,
+          "fee": 400,
+          "selectionEv": -338.98,
+          "policyLabel": "Both · 08:00–11:00 · 38.25/57 pt · 1%/1% risk · 3/session"
+        },
+        {
+          "id": "vest-1step-25000-t15-d6-s70",
+          "plan": "1-Step · $25,000 · 15% target · 6% max drawdown · 70% split",
+          "capital": 25000,
+          "fee": 340,
+          "selectionEv": -340,
+          "policyLabel": "Both · 03:00–08:00 · 25/38.25 pt · 0.5%/0.5% risk · 1/session"
+        },
+        {
+          "id": "vest-1step-10000-t10-d8-s90",
+          "plan": "1-Step · $10,000 · 10% target · 8% max drawdown · 90% split",
+          "capital": 10000,
+          "fee": 350,
+          "selectionEv": -346.63,
+          "policyLabel": "G1 · 08:00–14:30 · 38.25/38.25 pt · 0.5%/0.5% risk · 3/session"
+        },
+        {
+          "id": "vest-1step-25000-t20-d6-s90",
+          "plan": "1-Step · $25,000 · 20% target · 6% max drawdown · 90% split",
+          "capital": 25000,
+          "fee": 350,
+          "selectionEv": -350,
+          "policyLabel": "Both · 03:00–08:00 · 25/38.25 pt · 0.5%/0.5% risk · 1/session"
+        },
+        {
+          "id": "vest-1step-10000-t5-d7-s95",
+          "plan": "1-Step · $10,000 · 5% target · 7% max drawdown · 95% split",
+          "capital": 10000,
+          "fee": 430,
+          "selectionEv": -357.54,
+          "policyLabel": "Both · 08:00–11:00 · 38.25/57 pt · 1%/1% risk · 3/session"
+        },
+        {
+          "id": "vest-1step-25000-t20-d7-s70",
+          "plan": "1-Step · $25,000 · 20% target · 7% max drawdown · 70% split",
+          "capital": 25000,
+          "fee": 360,
+          "selectionEv": -360,
+          "policyLabel": "Both · 03:00–08:00 · 25/38.25 pt · 0.5%/0.5% risk · 1/session"
+        },
+        {
+          "id": "vest-1step-10000-t10-d8-s95",
+          "plan": "1-Step · $10,000 · 10% target · 8% max drawdown · 95% split",
+          "capital": 10000,
+          "fee": 370,
+          "selectionEv": -366.44,
+          "policyLabel": "G1 · 08:00–14:30 · 38.25/38.25 pt · 0.5%/0.5% risk · 3/session"
+        },
+        {
+          "id": "vest-1step-25000-t15-d6-s80",
+          "plan": "1-Step · $25,000 · 15% target · 6% max drawdown · 80% split",
+          "capital": 25000,
+          "fee": 380,
+          "selectionEv": -380,
+          "policyLabel": "Both · 03:00–08:00 · 25/38.25 pt · 0.5%/0.5% risk · 1/session"
+        },
+        {
+          "id": "vest-1step-25000-t20-d6-s95",
+          "plan": "1-Step · $25,000 · 20% target · 6% max drawdown · 95% split",
+          "capital": 25000,
+          "fee": 390,
+          "selectionEv": -390,
+          "policyLabel": "Both · 03:00–08:00 · 25/38.25 pt · 0.5%/0.5% risk · 1/session"
+        },
+        {
+          "id": "vest-1step-25000-t10-d6-s70",
+          "plan": "1-Step · $25,000 · 10% target · 6% max drawdown · 70% split",
+          "capital": 25000,
+          "fee": 400,
+          "selectionEv": -393.45,
+          "policyLabel": "G1 · 08:00–14:30 · 38.25/38.25 pt · 0.5%/0.5% risk · 3/session"
+        },
+        {
+          "id": "vest-1step-25000-t20-d7-s80",
+          "plan": "1-Step · $25,000 · 20% target · 7% max drawdown · 80% split",
+          "capital": 25000,
+          "fee": 400,
+          "selectionEv": -400,
+          "policyLabel": "Both · 03:00–08:00 · 25/38.25 pt · 0.5%/0.5% risk · 1/session"
+        },
+        {
+          "id": "vest-1step-10000-t5-d8-s90",
+          "plan": "1-Step · $10,000 · 5% target · 8% max drawdown · 90% split",
+          "capital": 10000,
+          "fee": 480,
+          "selectionEv": -411.35,
+          "policyLabel": "Both · 08:00–11:00 · 38.25/57 pt · 1%/1% risk · 3/session"
+        },
+        {
+          "id": "vest-1step-25000-t10-d6-s80",
+          "plan": "1-Step · $25,000 · 10% target · 6% max drawdown · 80% split",
+          "capital": 25000,
+          "fee": 430,
+          "selectionEv": -422.51,
+          "policyLabel": "G1 · 08:00–14:30 · 38.25/38.25 pt · 0.5%/0.5% risk · 3/session"
+        },
+        {
+          "id": "vest-1step-10000-t5-d8-s95",
+          "plan": "1-Step · $10,000 · 5% target · 8% max drawdown · 95% split",
+          "capital": 10000,
+          "fee": 510,
+          "selectionEv": -437.54,
+          "policyLabel": "Both · 08:00–11:00 · 38.25/57 pt · 1%/1% risk · 3/session"
+        },
+        {
+          "id": "vest-1step-25000-t15-d7-s70",
+          "plan": "1-Step · $25,000 · 15% target · 7% max drawdown · 70% split",
+          "capital": 25000,
+          "fee": 440,
+          "selectionEv": -440,
+          "policyLabel": "Both · 03:00–08:00 · 25/38.25 pt · 0.5%/0.5% risk · 1/session"
+        },
+        {
+          "id": "vest-1step-25000-t20-d8-s70",
+          "plan": "1-Step · $25,000 · 20% target · 8% max drawdown · 70% split",
+          "capital": 25000,
+          "fee": 440,
+          "selectionEv": -440,
+          "policyLabel": "Both · 03:00–08:00 · 25/38.25 pt · 0.5%/0.5% risk · 1/session"
+        },
+        {
+          "id": "vest-1step-25000-t5-d6-s70",
+          "plan": "1-Step · $25,000 · 5% target · 6% max drawdown · 70% split",
+          "capital": 25000,
+          "fee": 590,
+          "selectionEv": -456.52,
+          "policyLabel": "Both · 08:00–11:00 · 38.25/57 pt · 1%/1% risk · 3/session"
+        },
+        {
+          "id": "vest-1step-25000-t15-d6-s90",
+          "plan": "1-Step · $25,000 · 15% target · 6% max drawdown · 90% split",
+          "capital": 25000,
+          "fee": 460,
+          "selectionEv": -460,
+          "policyLabel": "Both · 03:00–08:00 · 25/38.25 pt · 0.5%/0.5% risk · 1/session"
+        },
+        {
+          "id": "vest-1step-25000-t15-d6-s95",
+          "plan": "1-Step · $25,000 · 15% target · 6% max drawdown · 95% split",
+          "capital": 25000,
+          "fee": 480,
+          "selectionEv": -480,
+          "policyLabel": "Both · 03:00–08:00 · 25/38.25 pt · 0.5%/0.5% risk · 1/session"
+        },
+        {
+          "id": "vest-1step-25000-t20-d7-s90",
+          "plan": "1-Step · $25,000 · 20% target · 7% max drawdown · 90% split",
+          "capital": 25000,
+          "fee": 480,
+          "selectionEv": -480,
+          "policyLabel": "Both · 03:00–08:00 · 25/38.25 pt · 0.5%/0.5% risk · 1/session"
+        },
+        {
+          "id": "vest-1step-25000-t15-d7-s80",
+          "plan": "1-Step · $25,000 · 15% target · 7% max drawdown · 80% split",
+          "capital": 25000,
+          "fee": 490,
+          "selectionEv": -490,
+          "policyLabel": "Both · 03:00–08:00 · 25/38.25 pt · 0.5%/0.5% risk · 1/session"
+        },
+        {
+          "id": "vest-1step-25000-t20-d7-s95",
+          "plan": "1-Step · $25,000 · 20% target · 7% max drawdown · 95% split",
+          "capital": 25000,
+          "fee": 510,
+          "selectionEv": -510,
+          "policyLabel": "Both · 03:00–08:00 · 25/38.25 pt · 0.5%/0.5% risk · 1/session"
+        },
+        {
+          "id": "vest-1step-25000-t20-d8-s80",
+          "plan": "1-Step · $25,000 · 20% target · 8% max drawdown · 80% split",
+          "capital": 25000,
+          "fee": 510,
+          "selectionEv": -510,
+          "policyLabel": "Both · 03:00–08:00 · 25/38.25 pt · 0.5%/0.5% risk · 1/session"
+        },
+        {
+          "id": "vest-1step-25000-t10-d6-s90",
+          "plan": "1-Step · $25,000 · 10% target · 6% max drawdown · 90% split",
+          "capital": 25000,
+          "fee": 520,
+          "selectionEv": -511.57,
+          "policyLabel": "G1 · 08:00–14:30 · 38.25/38.25 pt · 0.5%/0.5% risk · 3/session"
+        },
+        {
+          "id": "vest-1step-25000-t10-d7-s70",
+          "plan": "1-Step · $25,000 · 10% target · 7% max drawdown · 70% split",
+          "capital": 25000,
+          "fee": 520,
+          "selectionEv": -513.45,
+          "policyLabel": "G1 · 08:00–14:30 · 38.25/38.25 pt · 0.5%/0.5% risk · 3/session"
+        },
+        {
+          "id": "vest-1step-25000-t5-d6-s80",
+          "plan": "1-Step · $25,000 · 5% target · 6% max drawdown · 80% split",
+          "capital": 25000,
+          "fee": 670,
+          "selectionEv": -517.45,
+          "policyLabel": "Both · 08:00–11:00 · 38.25/57 pt · 1%/1% risk · 3/session"
+        },
+        {
+          "id": "vest-1step-50000-t20-d6-s70",
+          "plan": "1-Step · $50,000 · 20% target · 6% max drawdown · 70% split",
+          "capital": 50000,
+          "fee": 530,
+          "selectionEv": -530,
+          "policyLabel": "Both · 03:00–08:00 · 25/38.25 pt · 0.5%/0.5% risk · 1/session"
+        },
+        {
+          "id": "vest-1step-25000-t15-d8-s70",
+          "plan": "1-Step · $25,000 · 15% target · 8% max drawdown · 70% split",
+          "capital": 25000,
+          "fee": 540,
+          "selectionEv": -540,
+          "policyLabel": "Both · 03:00–08:00 · 25/38.25 pt · 0.5%/0.5% risk · 1/session"
+        },
+        {
+          "id": "vest-1step-25000-t10-d6-s95",
+          "plan": "1-Step · $25,000 · 10% target · 6% max drawdown · 95% split",
+          "capital": 25000,
+          "fee": 570,
+          "selectionEv": -561.1,
+          "policyLabel": "G1 · 08:00–14:30 · 38.25/38.25 pt · 0.5%/0.5% risk · 3/session"
+        },
+        {
+          "id": "vest-1step-50000-t20-d6-s80",
+          "plan": "1-Step · $50,000 · 20% target · 6% max drawdown · 80% split",
+          "capital": 50000,
+          "fee": 570,
+          "selectionEv": -570,
+          "policyLabel": "Both · 03:00–08:00 · 25/38.25 pt · 0.5%/0.5% risk · 1/session"
+        },
+        {
+          "id": "vest-1step-25000-t10-d7-s80",
+          "plan": "1-Step · $25,000 · 10% target · 7% max drawdown · 80% split",
+          "capital": 25000,
+          "fee": 590,
+          "selectionEv": -582.51,
+          "policyLabel": "G1 · 08:00–14:30 · 38.25/38.25 pt · 0.5%/0.5% risk · 3/session"
+        },
+        {
+          "id": "vest-1step-25000-t5-d7-s70",
+          "plan": "1-Step · $25,000 · 5% target · 7% max drawdown · 70% split",
+          "capital": 25000,
+          "fee": 720,
+          "selectionEv": -586.52,
+          "policyLabel": "Both · 08:00–11:00 · 38.25/57 pt · 1%/1% risk · 3/session"
+        },
+        {
+          "id": "vest-1step-25000-t15-d7-s90",
+          "plan": "1-Step · $25,000 · 15% target · 7% max drawdown · 90% split",
+          "capital": 25000,
+          "fee": 590,
+          "selectionEv": -590,
+          "policyLabel": "Both · 03:00–08:00 · 25/38.25 pt · 0.5%/0.5% risk · 1/session"
+        },
+        {
+          "id": "vest-1step-25000-t20-d8-s90",
+          "plan": "1-Step · $25,000 · 20% target · 8% max drawdown · 90% split",
+          "capital": 25000,
+          "fee": 600,
+          "selectionEv": -600,
+          "policyLabel": "Both · 03:00–08:00 · 25/38.25 pt · 0.5%/0.5% risk · 1/session"
+        },
+        {
+          "id": "vest-1step-25000-t15-d8-s80",
+          "plan": "1-Step · $25,000 · 15% target · 8% max drawdown · 80% split",
+          "capital": 25000,
+          "fee": 610,
+          "selectionEv": -610,
+          "policyLabel": "Both · 03:00–08:00 · 25/38.25 pt · 0.5%/0.5% risk · 1/session"
+        },
+        {
+          "id": "vest-1step-25000-t5-d6-s90",
+          "plan": "1-Step · $25,000 · 5% target · 6% max drawdown · 90% split",
+          "capital": 25000,
+          "fee": 790,
+          "selectionEv": -618.38,
+          "policyLabel": "Both · 08:00–11:00 · 38.25/57 pt · 1%/1% risk · 3/session"
+        },
+        {
+          "id": "vest-1step-25000-t15-d7-s95",
+          "plan": "1-Step · $25,000 · 15% target · 7% max drawdown · 95% split",
+          "capital": 25000,
+          "fee": 620,
+          "selectionEv": -620,
+          "policyLabel": "Both · 03:00–08:00 · 25/38.25 pt · 0.5%/0.5% risk · 1/session"
+        },
+        {
+          "id": "vest-1step-25000-t10-d8-s70",
+          "plan": "1-Step · $25,000 · 10% target · 8% max drawdown · 70% split",
+          "capital": 25000,
+          "fee": 630,
+          "selectionEv": -623.45,
+          "policyLabel": "G1 · 08:00–14:30 · 38.25/38.25 pt · 0.5%/0.5% risk · 3/session"
+        },
+        {
+          "id": "vest-1step-25000-t20-d8-s95",
+          "plan": "1-Step · $25,000 · 20% target · 8% max drawdown · 95% split",
+          "capital": 25000,
+          "fee": 630,
+          "selectionEv": -630,
+          "policyLabel": "Both · 03:00–08:00 · 25/38.25 pt · 0.5%/0.5% risk · 1/session"
+        },
+        {
+          "id": "vest-1step-50000-t15-d6-s70",
+          "plan": "1-Step · $50,000 · 15% target · 6% max drawdown · 70% split",
+          "capital": 50000,
+          "fee": 650,
+          "selectionEv": -650,
+          "policyLabel": "Both · 03:00–08:00 · 25/38.25 pt · 0.5%/0.5% risk · 1/session"
+        },
+        {
+          "id": "vest-1step-25000-t5-d6-s95",
+          "plan": "1-Step · $25,000 · 5% target · 6% max drawdown · 95% split",
+          "capital": 25000,
+          "fee": 840,
+          "selectionEv": -658.85,
+          "policyLabel": "Both · 08:00–11:00 · 38.25/57 pt · 1%/1% risk · 3/session"
+        },
+        {
+          "id": "vest-1step-25000-t5-d7-s80",
+          "plan": "1-Step · $25,000 · 5% target · 7% max drawdown · 80% split",
+          "capital": 25000,
+          "fee": 830,
+          "selectionEv": -677.45,
+          "policyLabel": "Both · 08:00–11:00 · 38.25/57 pt · 1%/1% risk · 3/session"
+        },
+        {
+          "id": "vest-1step-50000-t20-d6-s90",
+          "plan": "1-Step · $50,000 · 20% target · 6% max drawdown · 90% split",
+          "capital": 50000,
+          "fee": 680,
+          "selectionEv": -680,
+          "policyLabel": "Both · 03:00–08:00 · 25/38.25 pt · 0.5%/0.5% risk · 1/session"
+        },
+        {
+          "id": "vest-1step-50000-t20-d7-s70",
+          "plan": "1-Step · $50,000 · 20% target · 7% max drawdown · 70% split",
+          "capital": 50000,
+          "fee": 690,
+          "selectionEv": -690,
+          "policyLabel": "Both · 03:00–08:00 · 25/38.25 pt · 0.5%/0.5% risk · 1/session"
+        },
+        {
+          "id": "vest-1step-25000-t10-d7-s90",
+          "plan": "1-Step · $25,000 · 10% target · 7% max drawdown · 90% split",
+          "capital": 25000,
+          "fee": 700,
+          "selectionEv": -691.57,
+          "policyLabel": "G1 · 08:00–14:30 · 38.25/38.25 pt · 0.5%/0.5% risk · 3/session"
+        },
+        {
+          "id": "vest-1step-25000-t10-d8-s80",
+          "plan": "1-Step · $25,000 · 10% target · 8% max drawdown · 80% split",
+          "capital": 25000,
+          "fee": 720,
+          "selectionEv": -712.51,
+          "policyLabel": "G1 · 08:00–14:30 · 38.25/38.25 pt · 0.5%/0.5% risk · 3/session"
+        },
+        {
+          "id": "vest-1step-25000-t10-d7-s95",
+          "plan": "1-Step · $25,000 · 10% target · 7% max drawdown · 95% split",
+          "capital": 25000,
+          "fee": 730,
+          "selectionEv": -721.1,
+          "policyLabel": "G1 · 08:00–14:30 · 38.25/38.25 pt · 0.5%/0.5% risk · 3/session"
+        },
+        {
+          "id": "vest-1step-25000-t15-d8-s90",
+          "plan": "1-Step · $25,000 · 15% target · 8% max drawdown · 90% split",
+          "capital": 25000,
+          "fee": 730,
+          "selectionEv": -730,
+          "policyLabel": "Both · 03:00–08:00 · 25/38.25 pt · 0.5%/0.5% risk · 1/session"
+        },
+        {
+          "id": "vest-1step-25000-t5-d8-s70",
+          "plan": "1-Step · $25,000 · 5% target · 8% max drawdown · 70% split",
+          "capital": 25000,
+          "fee": 870,
+          "selectionEv": -736.52,
+          "policyLabel": "Both · 08:00–11:00 · 38.25/57 pt · 1%/1% risk · 3/session"
+        },
+        {
+          "id": "vest-1step-50000-t15-d6-s80",
+          "plan": "1-Step · $50,000 · 15% target · 6% max drawdown · 80% split",
+          "capital": 50000,
+          "fee": 760,
+          "selectionEv": -760,
+          "policyLabel": "Both · 03:00–08:00 · 25/38.25 pt · 0.5%/0.5% risk · 1/session"
+        },
+        {
+          "id": "vest-1step-50000-t20-d6-s95",
+          "plan": "1-Step · $50,000 · 20% target · 6% max drawdown · 95% split",
+          "capital": 50000,
+          "fee": 760,
+          "selectionEv": -760,
+          "policyLabel": "Both · 03:00–08:00 · 25/38.25 pt · 0.5%/0.5% risk · 1/session"
+        },
+        {
+          "id": "vest-1step-25000-t15-d8-s95",
+          "plan": "1-Step · $25,000 · 15% target · 8% max drawdown · 95% split",
+          "capital": 25000,
+          "fee": 770,
+          "selectionEv": -770,
+          "policyLabel": "Both · 03:00–08:00 · 25/38.25 pt · 0.5%/0.5% risk · 1/session"
+        },
+        {
+          "id": "vest-1step-50000-t10-d6-s70",
+          "plan": "1-Step · $50,000 · 10% target · 6% max drawdown · 70% split",
+          "capital": 50000,
+          "fee": 790,
+          "selectionEv": -776.89,
+          "policyLabel": "G1 · 08:00–14:30 · 38.25/38.25 pt · 0.5%/0.5% risk · 3/session"
+        },
+        {
+          "id": "vest-1step-50000-t20-d7-s80",
+          "plan": "1-Step · $50,000 · 20% target · 7% max drawdown · 80% split",
+          "capital": 50000,
+          "fee": 790,
+          "selectionEv": -790,
+          "policyLabel": "Both · 03:00–08:00 · 25/38.25 pt · 0.5%/0.5% risk · 1/session"
+        },
+        {
+          "id": "vest-1step-25000-t5-d7-s90",
+          "plan": "1-Step · $25,000 · 5% target · 7% max drawdown · 90% split",
+          "capital": 25000,
+          "fee": 980,
+          "selectionEv": -808.38,
+          "policyLabel": "Both · 08:00–11:00 · 38.25/57 pt · 1%/1% risk · 3/session"
+        },
+        {
+          "id": "vest-1step-50000-t10-d6-s80",
+          "plan": "1-Step · $50,000 · 10% target · 6% max drawdown · 80% split",
+          "capital": 50000,
+          "fee": 850,
+          "selectionEv": -835.02,
+          "policyLabel": "G1 · 08:00–14:30 · 38.25/38.25 pt · 0.5%/0.5% risk · 3/session"
+        },
+        {
+          "id": "vest-1step-25000-t5-d8-s80",
+          "plan": "1-Step · $25,000 · 5% target · 8% max drawdown · 80% split",
+          "capital": 25000,
+          "fee": 1000,
+          "selectionEv": -847.45,
+          "policyLabel": "Both · 08:00–11:00 · 38.25/57 pt · 1%/1% risk · 3/session"
+        },
+        {
+          "id": "vest-1step-50000-t15-d7-s70",
+          "plan": "1-Step · $50,000 · 15% target · 7% max drawdown · 70% split",
+          "capital": 50000,
+          "fee": 850,
+          "selectionEv": -850,
+          "policyLabel": "Both · 03:00–08:00 · 25/38.25 pt · 0.5%/0.5% risk · 1/session"
+        },
+        {
+          "id": "vest-1step-25000-t10-d8-s90",
+          "plan": "1-Step · $25,000 · 10% target · 8% max drawdown · 90% split",
+          "capital": 25000,
+          "fee": 860,
+          "selectionEv": -851.57,
+          "policyLabel": "G1 · 08:00–14:30 · 38.25/38.25 pt · 0.5%/0.5% risk · 3/session"
+        },
+        {
+          "id": "vest-1step-25000-t5-d7-s95",
+          "plan": "1-Step · $25,000 · 5% target · 7% max drawdown · 95% split",
+          "capital": 25000,
+          "fee": 1040,
+          "selectionEv": -858.85,
+          "policyLabel": "Both · 08:00–11:00 · 38.25/57 pt · 1%/1% risk · 3/session"
+        },
+        {
+          "id": "vest-1step-50000-t20-d8-s70",
+          "plan": "1-Step · $50,000 · 20% target · 8% max drawdown · 70% split",
+          "capital": 50000,
+          "fee": 870,
+          "selectionEv": -870,
+          "policyLabel": "Both · 03:00–08:00 · 25/38.25 pt · 0.5%/0.5% risk · 1/session"
+        },
+        {
+          "id": "vest-1step-50000-t5-d6-s70",
+          "plan": "1-Step · $50,000 · 5% target · 6% max drawdown · 70% split",
+          "capital": 50000,
+          "fee": 1140,
+          "selectionEv": -873.04,
+          "policyLabel": "Both · 08:00–11:00 · 38.25/57 pt · 1%/1% risk · 3/session"
+        },
+        {
+          "id": "vest-1step-25000-t10-d8-s95",
+          "plan": "1-Step · $25,000 · 10% target · 8% max drawdown · 95% split",
+          "capital": 25000,
+          "fee": 910,
+          "selectionEv": -901.1,
+          "policyLabel": "G1 · 08:00–14:30 · 38.25/38.25 pt · 0.5%/0.5% risk · 3/session"
+        },
+        {
+          "id": "vest-1step-50000-t15-d6-s90",
+          "plan": "1-Step · $50,000 · 15% target · 6% max drawdown · 90% split",
+          "capital": 50000,
+          "fee": 910,
+          "selectionEv": -910,
+          "policyLabel": "Both · 03:00–08:00 · 25/38.25 pt · 0.5%/0.5% risk · 1/session"
+        },
+        {
+          "id": "vest-1step-50000-t20-d7-s90",
+          "plan": "1-Step · $50,000 · 20% target · 7% max drawdown · 90% split",
+          "capital": 50000,
+          "fee": 940,
+          "selectionEv": -940,
+          "policyLabel": "Both · 03:00–08:00 · 25/38.25 pt · 0.5%/0.5% risk · 1/session"
+        },
+        {
+          "id": "vest-1step-50000-t15-d6-s95",
+          "plan": "1-Step · $50,000 · 15% target · 6% max drawdown · 95% split",
+          "capital": 50000,
+          "fee": 950,
+          "selectionEv": -950,
+          "policyLabel": "Both · 03:00–08:00 · 25/38.25 pt · 0.5%/0.5% risk · 1/session"
+        },
+        {
+          "id": "vest-1step-50000-t15-d7-s80",
+          "plan": "1-Step · $50,000 · 15% target · 7% max drawdown · 80% split",
+          "capital": 50000,
+          "fee": 970,
+          "selectionEv": -970,
+          "policyLabel": "Both · 03:00–08:00 · 25/38.25 pt · 0.5%/0.5% risk · 1/session"
+        },
+        {
+          "id": "vest-1step-50000-t20-d8-s80",
+          "plan": "1-Step · $50,000 · 20% target · 8% max drawdown · 80% split",
+          "capital": 50000,
+          "fee": 980,
+          "selectionEv": -980,
+          "policyLabel": "Both · 03:00–08:00 · 25/38.25 pt · 0.5%/0.5% risk · 1/session"
+        },
+        {
+          "id": "vest-1step-50000-t5-d6-s80",
+          "plan": "1-Step · $50,000 · 5% target · 6% max drawdown · 80% split",
+          "capital": 50000,
+          "fee": 1300,
+          "selectionEv": -994.9,
+          "policyLabel": "Both · 08:00–11:00 · 38.25/57 pt · 1%/1% risk · 3/session"
+        },
+        {
+          "id": "vest-1step-50000-t10-d7-s70",
+          "plan": "1-Step · $50,000 · 10% target · 7% max drawdown · 70% split",
+          "capital": 50000,
+          "fee": 1010,
+          "selectionEv": -996.89,
+          "policyLabel": "G1 · 08:00–14:30 · 38.25/38.25 pt · 0.5%/0.5% risk · 3/session"
+        },
+        {
+          "id": "vest-1step-50000-t20-d7-s95",
+          "plan": "1-Step · $50,000 · 20% target · 7% max drawdown · 95% split",
+          "capital": 50000,
+          "fee": 1000,
+          "selectionEv": -1000,
+          "policyLabel": "Both · 03:00–08:00 · 25/38.25 pt · 0.5%/0.5% risk · 1/session"
+        },
+        {
+          "id": "vest-1step-50000-t10-d6-s90",
+          "plan": "1-Step · $50,000 · 10% target · 6% max drawdown · 90% split",
+          "capital": 50000,
+          "fee": 1020,
+          "selectionEv": -1003.15,
+          "policyLabel": "G1 · 08:00–14:30 · 38.25/38.25 pt · 0.5%/0.5% risk · 3/session"
+        },
+        {
+          "id": "vest-1step-25000-t5-d8-s90",
+          "plan": "1-Step · $25,000 · 5% target · 8% max drawdown · 90% split",
+          "capital": 25000,
+          "fee": 1190,
+          "selectionEv": -1018.38,
+          "policyLabel": "Both · 08:00–11:00 · 38.25/57 pt · 1%/1% risk · 3/session"
+        },
+        {
+          "id": "vest-1step-50000-t15-d8-s70",
+          "plan": "1-Step · $50,000 · 15% target · 8% max drawdown · 70% split",
+          "capital": 50000,
+          "fee": 1050,
+          "selectionEv": -1050,
+          "policyLabel": "Both · 03:00–08:00 · 25/38.25 pt · 0.5%/0.5% risk · 1/session"
+        },
+        {
+          "id": "vest-1step-25000-t5-d8-s95",
+          "plan": "1-Step · $25,000 · 5% target · 8% max drawdown · 95% split",
+          "capital": 25000,
+          "fee": 1260,
+          "selectionEv": -1078.85,
+          "policyLabel": "Both · 08:00–11:00 · 38.25/57 pt · 1%/1% risk · 3/session"
+        },
+        {
+          "id": "vest-1step-100000-t20-d6-s70",
+          "plan": "1-Step · $100,000 · 20% target · 6% max drawdown · 70% split",
+          "capital": 100000,
+          "fee": 1110,
+          "selectionEv": -1110,
+          "policyLabel": "Both · 03:00–08:00 · 25/38.25 pt · 0.5%/0.5% risk · 1/session"
+        },
+        {
+          "id": "vest-1step-50000-t10-d6-s95",
+          "plan": "1-Step · $50,000 · 10% target · 6% max drawdown · 95% split",
+          "capital": 50000,
+          "fee": 1140,
+          "selectionEv": -1122.21,
+          "policyLabel": "G1 · 08:00–14:30 · 38.25/38.25 pt · 0.5%/0.5% risk · 3/session"
+        },
+        {
+          "id": "vest-1step-50000-t10-d7-s80",
+          "plan": "1-Step · $50,000 · 10% target · 7% max drawdown · 80% split",
+          "capital": 50000,
+          "fee": 1160,
+          "selectionEv": -1145.02,
+          "policyLabel": "G1 · 08:00–14:30 · 38.25/38.25 pt · 0.5%/0.5% risk · 3/session"
+        },
+        {
+          "id": "vest-1step-50000-t5-d7-s70",
+          "plan": "1-Step · $50,000 · 5% target · 7% max drawdown · 70% split",
+          "capital": 50000,
+          "fee": 1430,
+          "selectionEv": -1163.04,
+          "policyLabel": "Both · 08:00–11:00 · 38.25/57 pt · 1%/1% risk · 3/session"
+        },
+        {
+          "id": "vest-1step-50000-t15-d7-s90",
+          "plan": "1-Step · $50,000 · 15% target · 7% max drawdown · 90% split",
+          "capital": 50000,
+          "fee": 1170,
+          "selectionEv": -1170,
+          "policyLabel": "Both · 03:00–08:00 · 25/38.25 pt · 0.5%/0.5% risk · 1/session"
+        },
+        {
+          "id": "vest-1step-50000-t20-d8-s90",
+          "plan": "1-Step · $50,000 · 20% target · 8% max drawdown · 90% split",
+          "capital": 50000,
+          "fee": 1180,
+          "selectionEv": -1180,
+          "policyLabel": "Both · 03:00–08:00 · 25/38.25 pt · 0.5%/0.5% risk · 1/session"
+        },
+        {
+          "id": "vest-1step-100000-t20-d6-s80",
+          "plan": "1-Step · $100,000 · 20% target · 6% max drawdown · 80% split",
+          "capital": 100000,
+          "fee": 1190,
+          "selectionEv": -1190,
+          "policyLabel": "Both · 03:00–08:00 · 25/38.25 pt · 0.5%/0.5% risk · 1/session"
+        },
+        {
+          "id": "vest-1step-50000-t15-d8-s80",
+          "plan": "1-Step · $50,000 · 15% target · 8% max drawdown · 80% split",
+          "capital": 50000,
+          "fee": 1200,
+          "selectionEv": -1200,
+          "policyLabel": "Both · 03:00–08:00 · 25/38.25 pt · 0.5%/0.5% risk · 1/session"
+        },
+        {
+          "id": "vest-1step-50000-t15-d7-s95",
+          "plan": "1-Step · $50,000 · 15% target · 7% max drawdown · 95% split",
+          "capital": 50000,
+          "fee": 1220,
+          "selectionEv": -1220,
+          "policyLabel": "Both · 03:00–08:00 · 25/38.25 pt · 0.5%/0.5% risk · 1/session"
+        },
+        {
+          "id": "vest-1step-50000-t5-d6-s90",
+          "plan": "1-Step · $50,000 · 5% target · 6% max drawdown · 90% split",
+          "capital": 50000,
+          "fee": 1570,
+          "selectionEv": -1226.77,
+          "policyLabel": "Both · 08:00–11:00 · 38.25/57 pt · 1%/1% risk · 3/session"
+        },
+        {
+          "id": "vest-1step-50000-t10-d8-s70",
+          "plan": "1-Step · $50,000 · 10% target · 8% max drawdown · 70% split",
+          "capital": 50000,
+          "fee": 1250,
+          "selectionEv": -1236.89,
+          "policyLabel": "G1 · 08:00–14:30 · 38.25/38.25 pt · 0.5%/0.5% risk · 3/session"
+        },
+        {
+          "id": "vest-1step-50000-t20-d8-s95",
+          "plan": "1-Step · $50,000 · 20% target · 8% max drawdown · 95% split",
+          "capital": 50000,
+          "fee": 1250,
+          "selectionEv": -1250,
+          "policyLabel": "Both · 03:00–08:00 · 25/38.25 pt · 0.5%/0.5% risk · 1/session"
+        },
+        {
+          "id": "vest-1step-50000-t5-d6-s95",
+          "plan": "1-Step · $50,000 · 5% target · 6% max drawdown · 95% split",
+          "capital": 50000,
+          "fee": 1660,
+          "selectionEv": -1297.7,
+          "policyLabel": "Both · 08:00–11:00 · 38.25/57 pt · 1%/1% risk · 3/session"
+        },
+        {
+          "id": "vest-1step-50000-t5-d7-s80",
+          "plan": "1-Step · $50,000 · 5% target · 7% max drawdown · 80% split",
+          "capital": 50000,
+          "fee": 1620,
+          "selectionEv": -1314.9,
+          "policyLabel": "Both · 08:00–11:00 · 38.25/57 pt · 1%/1% risk · 3/session"
+        },
+        {
+          "id": "vest-1step-50000-t10-d7-s90",
+          "plan": "1-Step · $50,000 · 10% target · 7% max drawdown · 90% split",
+          "capital": 50000,
+          "fee": 1380,
+          "selectionEv": -1363.15,
+          "policyLabel": "G1 · 08:00–14:30 · 38.25/38.25 pt · 0.5%/0.5% risk · 3/session"
+        },
+        {
+          "id": "vest-1step-100000-t15-d6-s70",
+          "plan": "1-Step · $100,000 · 15% target · 6% max drawdown · 70% split",
+          "capital": 100000,
+          "fee": 1370,
+          "selectionEv": -1370,
+          "policyLabel": "Both · 03:00–08:00 · 25/38.25 pt · 0.5%/0.5% risk · 1/session"
+        },
+        {
+          "id": "vest-1step-50000-t10-d8-s80",
+          "plan": "1-Step · $50,000 · 10% target · 8% max drawdown · 80% split",
+          "capital": 50000,
+          "fee": 1420,
+          "selectionEv": -1405.02,
+          "policyLabel": "G1 · 08:00–14:30 · 38.25/38.25 pt · 0.5%/0.5% risk · 3/session"
+        },
+        {
+          "id": "vest-1step-100000-t20-d6-s90",
+          "plan": "1-Step · $100,000 · 20% target · 6% max drawdown · 90% split",
+          "capital": 100000,
+          "fee": 1430,
+          "selectionEv": -1430,
+          "policyLabel": "Both · 03:00–08:00 · 25/38.25 pt · 0.5%/0.5% risk · 1/session"
+        },
+        {
+          "id": "vest-1step-50000-t10-d7-s95",
+          "plan": "1-Step · $50,000 · 10% target · 7% max drawdown · 95% split",
+          "capital": 50000,
+          "fee": 1450,
+          "selectionEv": -1432.21,
+          "policyLabel": "G1 · 08:00–14:30 · 38.25/38.25 pt · 0.5%/0.5% risk · 3/session"
+        },
+        {
+          "id": "vest-1step-50000-t15-d8-s90",
+          "plan": "1-Step · $50,000 · 15% target · 8% max drawdown · 90% split",
+          "capital": 50000,
+          "fee": 1440,
+          "selectionEv": -1440,
+          "policyLabel": "Both · 03:00–08:00 · 25/38.25 pt · 0.5%/0.5% risk · 1/session"
+        },
+        {
+          "id": "vest-1step-100000-t20-d7-s70",
+          "plan": "1-Step · $100,000 · 20% target · 7% max drawdown · 70% split",
+          "capital": 100000,
+          "fee": 1440,
+          "selectionEv": -1440,
+          "policyLabel": "Both · 03:00–08:00 · 25/38.25 pt · 0.5%/0.5% risk · 1/session"
+        },
+        {
+          "id": "vest-1step-50000-t5-d8-s70",
+          "plan": "1-Step · $50,000 · 5% target · 8% max drawdown · 70% split",
+          "capital": 50000,
+          "fee": 1710,
+          "selectionEv": -1443.04,
+          "policyLabel": "Both · 08:00–11:00 · 38.25/57 pt · 1%/1% risk · 3/session"
+        },
+        {
+          "id": "vest-1step-50000-t15-d8-s95",
+          "plan": "1-Step · $50,000 · 15% target · 8% max drawdown · 95% split",
+          "capital": 50000,
+          "fee": 1520,
+          "selectionEv": -1520,
+          "policyLabel": "Both · 03:00–08:00 · 25/38.25 pt · 0.5%/0.5% risk · 1/session"
+        },
+        {
+          "id": "vest-1step-100000-t15-d6-s80",
+          "plan": "1-Step · $100,000 · 15% target · 6% max drawdown · 80% split",
+          "capital": 100000,
+          "fee": 1580,
+          "selectionEv": -1580,
+          "policyLabel": "Both · 03:00–08:00 · 25/38.25 pt · 0.5%/0.5% risk · 1/session"
+        },
+        {
+          "id": "vest-1step-100000-t20-d6-s95",
+          "plan": "1-Step · $100,000 · 20% target · 6% max drawdown · 95% split",
+          "capital": 100000,
+          "fee": 1580,
+          "selectionEv": -1580,
+          "policyLabel": "Both · 03:00–08:00 · 25/38.25 pt · 0.5%/0.5% risk · 1/session"
+        },
+        {
+          "id": "vest-1step-50000-t5-d7-s90",
+          "plan": "1-Step · $50,000 · 5% target · 7% max drawdown · 90% split",
+          "capital": 50000,
+          "fee": 1950,
+          "selectionEv": -1606.77,
+          "policyLabel": "Both · 08:00–11:00 · 38.25/57 pt · 1%/1% risk · 3/session"
+        },
+        {
+          "id": "vest-1step-100000-t10-d6-s70",
+          "plan": "1-Step · $100,000 · 10% target · 6% max drawdown · 70% split",
+          "capital": 100000,
+          "fee": 1660,
+          "selectionEv": -1633.78,
+          "policyLabel": "G1 · 08:00–14:30 · 38.25/38.25 pt · 0.5%/0.5% risk · 3/session"
+        },
+        {
+          "id": "vest-1step-50000-t5-d8-s80",
+          "plan": "1-Step · $50,000 · 5% target · 8% max drawdown · 80% split",
+          "capital": 50000,
+          "fee": 1960,
+          "selectionEv": -1654.9,
+          "policyLabel": "Both · 08:00–11:00 · 38.25/57 pt · 1%/1% risk · 3/session"
+        },
+        {
+          "id": "vest-1step-100000-t20-d7-s80",
+          "plan": "1-Step · $100,000 · 20% target · 7% max drawdown · 80% split",
+          "capital": 100000,
+          "fee": 1660,
+          "selectionEv": -1660,
+          "policyLabel": "Both · 03:00–08:00 · 25/38.25 pt · 0.5%/0.5% risk · 1/session"
+        },
+        {
+          "id": "vest-1step-50000-t10-d8-s90",
+          "plan": "1-Step · $50,000 · 10% target · 8% max drawdown · 90% split",
+          "capital": 50000,
+          "fee": 1700,
+          "selectionEv": -1683.15,
+          "policyLabel": "G1 · 08:00–14:30 · 38.25/38.25 pt · 0.5%/0.5% risk · 3/session"
+        },
+        {
+          "id": "vest-1step-50000-t5-d7-s95",
+          "plan": "1-Step · $50,000 · 5% target · 7% max drawdown · 95% split",
+          "capital": 50000,
+          "fee": 2060,
+          "selectionEv": -1697.7,
+          "policyLabel": "Both · 08:00–11:00 · 38.25/57 pt · 1%/1% risk · 3/session"
+        },
+        {
+          "id": "vest-1step-100000-t10-d6-s80",
+          "plan": "1-Step · $100,000 · 10% target · 6% max drawdown · 80% split",
+          "capital": 100000,
+          "fee": 1790,
+          "selectionEv": -1760.04,
+          "policyLabel": "G1 · 08:00–14:30 · 38.25/38.25 pt · 0.5%/0.5% risk · 3/session"
+        },
+        {
+          "id": "vest-1step-50000-t10-d8-s95",
+          "plan": "1-Step · $50,000 · 10% target · 8% max drawdown · 95% split",
+          "capital": 50000,
+          "fee": 1790,
+          "selectionEv": -1772.21,
+          "policyLabel": "G1 · 08:00–14:30 · 38.25/38.25 pt · 0.5%/0.5% risk · 3/session"
+        },
+        {
+          "id": "vest-1step-100000-t15-d7-s70",
+          "plan": "1-Step · $100,000 · 15% target · 7% max drawdown · 70% split",
+          "capital": 100000,
+          "fee": 1780,
+          "selectionEv": -1780,
+          "policyLabel": "Both · 03:00–08:00 · 25/38.25 pt · 0.5%/0.5% risk · 1/session"
+        },
+        {
+          "id": "vest-1step-100000-t20-d8-s70",
+          "plan": "1-Step · $100,000 · 20% target · 8% max drawdown · 70% split",
+          "capital": 100000,
+          "fee": 1820,
+          "selectionEv": -1820,
+          "policyLabel": "Both · 03:00–08:00 · 25/38.25 pt · 0.5%/0.5% risk · 1/session"
+        },
+        {
+          "id": "vest-1step-100000-t5-d6-s70",
+          "plan": "1-Step · $100,000 · 5% target · 6% max drawdown · 70% split",
+          "capital": 100000,
+          "fee": 2400,
+          "selectionEv": -1866.08,
+          "policyLabel": "Both · 08:00–11:00 · 38.25/57 pt · 1%/1% risk · 3/session"
+        },
+        {
+          "id": "vest-1step-100000-t15-d6-s90",
+          "plan": "1-Step · $100,000 · 15% target · 6% max drawdown · 90% split",
+          "capital": 100000,
+          "fee": 1900,
+          "selectionEv": -1900,
+          "policyLabel": "Both · 03:00–08:00 · 25/38.25 pt · 0.5%/0.5% risk · 1/session"
+        },
+        {
+          "id": "vest-1step-100000-t20-d7-s90",
+          "plan": "1-Step · $100,000 · 20% target · 7% max drawdown · 90% split",
+          "capital": 100000,
+          "fee": 1970,
+          "selectionEv": -1970,
+          "policyLabel": "Both · 03:00–08:00 · 25/38.25 pt · 0.5%/0.5% risk · 1/session"
+        },
+        {
+          "id": "vest-1step-100000-t15-d6-s95",
+          "plan": "1-Step · $100,000 · 15% target · 6% max drawdown · 95% split",
+          "capital": 100000,
+          "fee": 1990,
+          "selectionEv": -1990,
+          "policyLabel": "Both · 03:00–08:00 · 25/38.25 pt · 0.5%/0.5% risk · 1/session"
+        },
+        {
+          "id": "vest-1step-50000-t5-d8-s90",
+          "plan": "1-Step · $50,000 · 5% target · 8% max drawdown · 90% split",
+          "capital": 50000,
+          "fee": 2350,
+          "selectionEv": -2006.77,
+          "policyLabel": "Both · 08:00–11:00 · 38.25/57 pt · 1%/1% risk · 3/session"
+        },
+        {
+          "id": "vest-1step-100000-t15-d7-s80",
+          "plan": "1-Step · $100,000 · 15% target · 7% max drawdown · 80% split",
+          "capital": 100000,
+          "fee": 2040,
+          "selectionEv": -2040,
+          "policyLabel": "Both · 03:00–08:00 · 25/38.25 pt · 0.5%/0.5% risk · 1/session"
+        },
+        {
+          "id": "vest-1step-100000-t20-d8-s80",
+          "plan": "1-Step · $100,000 · 20% target · 8% max drawdown · 80% split",
+          "capital": 100000,
+          "fee": 2060,
+          "selectionEv": -2060,
+          "policyLabel": "Both · 03:00–08:00 · 25/38.25 pt · 0.5%/0.5% risk · 1/session"
+        },
+        {
+          "id": "vest-1step-100000-t10-d7-s70",
+          "plan": "1-Step · $100,000 · 10% target · 7% max drawdown · 70% split",
+          "capital": 100000,
+          "fee": 2110,
+          "selectionEv": -2083.78,
+          "policyLabel": "G1 · 08:00–14:30 · 38.25/38.25 pt · 0.5%/0.5% risk · 3/session"
+        },
+        {
+          "id": "vest-1step-100000-t20-d7-s95",
+          "plan": "1-Step · $100,000 · 20% target · 7% max drawdown · 95% split",
+          "capital": 100000,
+          "fee": 2090,
+          "selectionEv": -2090,
+          "policyLabel": "Both · 03:00–08:00 · 25/38.25 pt · 0.5%/0.5% risk · 1/session"
+        },
+        {
+          "id": "vest-1step-100000-t10-d6-s90",
+          "plan": "1-Step · $100,000 · 10% target · 6% max drawdown · 90% split",
+          "capital": 100000,
+          "fee": 2140,
+          "selectionEv": -2106.29,
+          "policyLabel": "G1 · 08:00–14:30 · 38.25/38.25 pt · 0.5%/0.5% risk · 3/session"
+        },
+        {
+          "id": "vest-1step-50000-t5-d8-s95",
+          "plan": "1-Step · $50,000 · 5% target · 8% max drawdown · 95% split",
+          "capital": 50000,
+          "fee": 2480,
+          "selectionEv": -2117.7,
+          "policyLabel": "Both · 08:00–11:00 · 38.25/57 pt · 1%/1% risk · 3/session"
+        },
+        {
+          "id": "vest-1step-100000-t5-d6-s80",
+          "plan": "1-Step · $100,000 · 5% target · 6% max drawdown · 80% split",
+          "capital": 100000,
+          "fee": 2730,
+          "selectionEv": -2119.81,
+          "policyLabel": "Both · 08:00–11:00 · 38.25/57 pt · 1%/1% risk · 3/session"
+        },
+        {
+          "id": "vest-1step-100000-t15-d8-s70",
+          "plan": "1-Step · $100,000 · 15% target · 8% max drawdown · 70% split",
+          "capital": 100000,
+          "fee": 2210,
+          "selectionEv": -2210,
+          "policyLabel": "Both · 03:00–08:00 · 25/38.25 pt · 0.5%/0.5% risk · 1/session"
+        },
+        {
+          "id": "vest-1step-100000-t10-d6-s95",
+          "plan": "1-Step · $100,000 · 10% target · 6% max drawdown · 95% split",
+          "capital": 100000,
+          "fee": 2400,
+          "selectionEv": -2364.42,
+          "policyLabel": "G1 · 08:00–14:30 · 38.25/38.25 pt · 0.5%/0.5% risk · 3/session"
+        },
+        {
+          "id": "vest-1step-100000-t10-d7-s80",
+          "plan": "1-Step · $100,000 · 10% target · 7% max drawdown · 80% split",
+          "capital": 100000,
+          "fee": 2420,
+          "selectionEv": -2390.04,
+          "policyLabel": "G1 · 08:00–14:30 · 38.25/38.25 pt · 0.5%/0.5% risk · 3/session"
+        },
+        {
+          "id": "vest-1step-100000-t15-d7-s90",
+          "plan": "1-Step · $100,000 · 15% target · 7% max drawdown · 90% split",
+          "capital": 100000,
+          "fee": 2450,
+          "selectionEv": -2450,
+          "policyLabel": "Both · 03:00–08:00 · 25/38.25 pt · 0.5%/0.5% risk · 1/session"
+        },
+        {
+          "id": "vest-1step-100000-t5-d7-s70",
+          "plan": "1-Step · $100,000 · 5% target · 7% max drawdown · 70% split",
+          "capital": 100000,
+          "fee": 3000,
+          "selectionEv": -2466.08,
+          "policyLabel": "Both · 08:00–11:00 · 38.25/57 pt · 1%/1% risk · 3/session"
+        },
+        {
+          "id": "vest-1step-100000-t20-d8-s90",
+          "plan": "1-Step · $100,000 · 20% target · 8% max drawdown · 90% split",
+          "capital": 100000,
+          "fee": 2470,
+          "selectionEv": -2470,
+          "policyLabel": "Both · 03:00–08:00 · 25/38.25 pt · 0.5%/0.5% risk · 1/session"
+        },
+        {
+          "id": "vest-1step-100000-t15-d8-s80",
+          "plan": "1-Step · $100,000 · 15% target · 8% max drawdown · 80% split",
+          "capital": 100000,
+          "fee": 2520,
+          "selectionEv": -2520,
+          "policyLabel": "Both · 03:00–08:00 · 25/38.25 pt · 0.5%/0.5% risk · 1/session"
+        },
+        {
+          "id": "vest-1step-100000-t15-d7-s95",
+          "plan": "1-Step · $100,000 · 15% target · 7% max drawdown · 95% split",
+          "capital": 100000,
+          "fee": 2570,
+          "selectionEv": -2570,
+          "policyLabel": "Both · 03:00–08:00 · 25/38.25 pt · 0.5%/0.5% risk · 1/session"
+        },
+        {
+          "id": "vest-1step-100000-t10-d8-s70",
+          "plan": "1-Step · $100,000 · 10% target · 8% max drawdown · 70% split",
+          "capital": 100000,
+          "fee": 2610,
+          "selectionEv": -2583.78,
+          "policyLabel": "G1 · 08:00–14:30 · 38.25/38.25 pt · 0.5%/0.5% risk · 3/session"
+        },
+        {
+          "id": "vest-1step-100000-t5-d6-s90",
+          "plan": "1-Step · $100,000 · 5% target · 6% max drawdown · 90% split",
+          "capital": 100000,
+          "fee": 3280,
+          "selectionEv": -2593.53,
+          "policyLabel": "Both · 08:00–11:00 · 38.25/57 pt · 1%/1% risk · 3/session"
+        },
+        {
+          "id": "vest-1step-100000-t20-d8-s95",
+          "plan": "1-Step · $100,000 · 20% target · 8% max drawdown · 95% split",
+          "capital": 100000,
+          "fee": 2610,
+          "selectionEv": -2610,
+          "policyLabel": "Both · 03:00–08:00 · 25/38.25 pt · 0.5%/0.5% risk · 1/session"
+        },
+        {
+          "id": "vest-1step-100000-t5-d6-s95",
+          "plan": "1-Step · $100,000 · 5% target · 6% max drawdown · 95% split",
+          "capital": 100000,
+          "fee": 3470,
+          "selectionEv": -2745.4,
+          "policyLabel": "Both · 08:00–11:00 · 38.25/57 pt · 1%/1% risk · 3/session"
+        },
+        {
+          "id": "vest-1step-100000-t5-d7-s80",
+          "plan": "1-Step · $100,000 · 5% target · 7% max drawdown · 80% split",
+          "capital": 100000,
+          "fee": 3400,
+          "selectionEv": -2789.81,
+          "policyLabel": "Both · 08:00–11:00 · 38.25/57 pt · 1%/1% risk · 3/session"
+        },
+        {
+          "id": "vest-1step-100000-t10-d7-s90",
+          "plan": "1-Step · $100,000 · 10% target · 7% max drawdown · 90% split",
+          "capital": 100000,
+          "fee": 2900,
+          "selectionEv": -2866.29,
+          "policyLabel": "G1 · 08:00–14:30 · 38.25/38.25 pt · 0.5%/0.5% risk · 3/session"
+        },
+        {
+          "id": "vest-1step-100000-t10-d8-s80",
+          "plan": "1-Step · $100,000 · 10% target · 8% max drawdown · 80% split",
+          "capital": 100000,
+          "fee": 2970,
+          "selectionEv": -2940.04,
+          "policyLabel": "G1 · 08:00–14:30 · 38.25/38.25 pt · 0.5%/0.5% risk · 3/session"
+        },
+        {
+          "id": "vest-1step-100000-t10-d7-s95",
+          "plan": "1-Step · $100,000 · 10% target · 7% max drawdown · 95% split",
+          "capital": 100000,
+          "fee": 3040,
+          "selectionEv": -3004.42,
+          "policyLabel": "G1 · 08:00–14:30 · 38.25/38.25 pt · 0.5%/0.5% risk · 3/session"
+        },
+        {
+          "id": "vest-1step-100000-t15-d8-s90",
+          "plan": "1-Step · $100,000 · 15% target · 8% max drawdown · 90% split",
+          "capital": 100000,
+          "fee": 3020,
+          "selectionEv": -3020,
+          "policyLabel": "Both · 03:00–08:00 · 25/38.25 pt · 0.5%/0.5% risk · 1/session"
+        },
+        {
+          "id": "vest-1step-100000-t5-d8-s70",
+          "plan": "1-Step · $100,000 · 5% target · 8% max drawdown · 70% split",
+          "capital": 100000,
+          "fee": 3590,
+          "selectionEv": -3056.08,
+          "policyLabel": "Both · 08:00–11:00 · 38.25/57 pt · 1%/1% risk · 3/session"
+        },
+        {
+          "id": "vest-1step-100000-t15-d8-s95",
+          "plan": "1-Step · $100,000 · 15% target · 8% max drawdown · 95% split",
+          "capital": 100000,
+          "fee": 3190,
+          "selectionEv": -3190,
+          "policyLabel": "Both · 03:00–08:00 · 25/38.25 pt · 0.5%/0.5% risk · 1/session"
+        },
+        {
+          "id": "vest-1step-100000-t5-d7-s90",
+          "plan": "1-Step · $100,000 · 5% target · 7% max drawdown · 90% split",
+          "capital": 100000,
+          "fee": 4100,
+          "selectionEv": -3413.53,
+          "policyLabel": "Both · 08:00–11:00 · 38.25/57 pt · 1%/1% risk · 3/session"
+        },
+        {
+          "id": "vest-1step-100000-t5-d8-s80",
+          "plan": "1-Step · $100,000 · 5% target · 8% max drawdown · 80% split",
+          "capital": 100000,
+          "fee": 4120,
+          "selectionEv": -3509.81,
+          "policyLabel": "Both · 08:00–11:00 · 38.25/57 pt · 1%/1% risk · 3/session"
+        },
+        {
+          "id": "vest-1step-100000-t10-d8-s90",
+          "plan": "1-Step · $100,000 · 10% target · 8% max drawdown · 90% split",
+          "capital": 100000,
+          "fee": 3570,
+          "selectionEv": -3536.29,
+          "policyLabel": "G1 · 08:00–14:30 · 38.25/38.25 pt · 0.5%/0.5% risk · 3/session"
+        },
+        {
+          "id": "vest-1step-100000-t5-d7-s95",
+          "plan": "1-Step · $100,000 · 5% target · 7% max drawdown · 95% split",
+          "capital": 100000,
+          "fee": 4310,
+          "selectionEv": -3585.4,
+          "policyLabel": "Both · 08:00–11:00 · 38.25/57 pt · 1%/1% risk · 3/session"
+        },
+        {
+          "id": "vest-1step-100000-t10-d8-s95",
+          "plan": "1-Step · $100,000 · 10% target · 8% max drawdown · 95% split",
+          "capital": 100000,
+          "fee": 3760,
+          "selectionEv": -3724.42,
+          "policyLabel": "G1 · 08:00–14:30 · 38.25/38.25 pt · 0.5%/0.5% risk · 3/session"
+        },
+        {
+          "id": "vest-1step-100000-t5-d8-s90",
+          "plan": "1-Step · $100,000 · 5% target · 8% max drawdown · 90% split",
+          "capital": 100000,
+          "fee": 4930,
+          "selectionEv": -4243.53,
+          "policyLabel": "Both · 08:00–11:00 · 38.25/57 pt · 1%/1% risk · 3/session"
+        },
+        {
+          "id": "vest-1step-100000-t5-d8-s95",
+          "plan": "1-Step · $100,000 · 5% target · 8% max drawdown · 95% split",
+          "capital": 100000,
+          "fee": 5200,
+          "selectionEv": -4475.4,
+          "policyLabel": "Both · 08:00–11:00 · 38.25/57 pt · 1%/1% risk · 3/session"
+        }
+      ]
+    }
+  ],
+  "vest": {
+    "start": "2026-11-11",
+    "end": "2026-11-20",
+    "days": 8,
+    "signals": 219,
+    "horizon": 8,
+    "base": {
+      "ev": -3860.34,
+      "cash": 139.66,
+      "pass": null,
+      "payout": 0.74417,
+      "breach": 0,
+      "active": 1,
+      "profit": 0,
+      "p10": -4000,
+      "p90": -3765.67
+    },
+    "proxy": {
+      "ev": -3221.64,
+      "cash": 778.36,
+      "pass": null,
+      "payout": 1,
+      "breach": 0.38167,
+      "active": 0.61833,
+      "profit": 0,
+      "p10": -3964.7,
+      "p90": -2476.18
+    }
+  },
+  "excluded": [
+    {
+      "firmId": "e8",
+      "plan": "Classic 90% payout upgrade",
+      "exclusion": "The provider lists the higher split. Its Perpetuals checkout premium could not be verified."
+    },
+    {
+      "firmId": "e8",
+      "plan": "One drawdown and payout upgrades",
+      "exclusion": "Verified standard configurations were tested. Exact Perpetuals prices for alternate drawdowns and 90% or 100% payout shares remain unverified."
+    },
+    {
+      "firmId": "e8",
+      "plan": "Pro 100% payout upgrade",
+      "exclusion": "The 100% split is documented. Its Perpetuals checkout premium could not be verified."
+    },
+    {
+      "firmId": "e8",
+      "plan": "Signature and Zero",
+      "exclusion": "The current market list places these programs outside Nasdaq Perpetuals."
+    },
+    {
+      "firmId": "mfp",
+      "plan": "$10K Prime · legacy only",
+      "exclusion": "MyFundedPerps retired this evaluation. Existing accounts retain their purchased terms."
+    },
+    {
+      "firmId": "mfp",
+      "plan": "$10K Signature · legacy only",
+      "exclusion": "MyFundedPerps retired this evaluation. Existing accounts retain their purchased terms."
+    },
+    {
+      "firmId": "vest",
+      "plan": "Experimental 1-Step · $2,500",
+      "exclusion": "Listed as coming soon. Vest has yet to publish the purchase price and complete account terms."
+    },
+    {
+      "firmId": "vest",
+      "plan": "Experimental 1-Step · $5,000",
+      "exclusion": "Listed as coming soon. Vest has yet to publish the purchase price and complete account terms."
+    },
+    {
+      "firmId": "vest",
+      "plan": "Experimental 1-Step · $10,000",
+      "exclusion": "Listed as coming soon. Vest has yet to publish the purchase price and complete account terms."
+    },
+    {
+      "firmId": "vest",
+      "plan": "Experimental 2-Step · $2,500",
+      "exclusion": "Listed as coming soon. Vest has yet to publish the purchase price and complete account terms."
+    },
+    {
+      "firmId": "vest",
+      "plan": "Experimental 2-Step · $5,000",
+      "exclusion": "Listed as coming soon. Vest has yet to publish the purchase price and complete account terms."
+    },
+    {
+      "firmId": "vest",
+      "plan": "Experimental 2-Step · $10,000",
+      "exclusion": "Listed as coming soon. Vest has yet to publish the purchase price and complete account terms."
+    }
+  ]
+}

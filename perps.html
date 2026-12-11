@@ -59,11 +59,13 @@ dd { margin: 0; font-variant-numeric: tabular-nums; }
 .bar { position: relative; height: 6px; background: var(--line); border-radius: 4px; }
 .bar::before { position: absolute; left: 50%; top: -3px; bottom: -3px; width: 1px; background: var(--muted); content: ""; }
 .bar span { position: absolute; left: var(--start); width: var(--width); inset-block: 0; border-radius: 4px; background: currentColor; }
-.deck { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-.panel { padding: clamp(12px, 2.4vw, 20px); }
+.deck { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.panel { min-width: 0; padding: clamp(12px, 2.4vw, 20px); }
 .detail { margin-top: 20px; scroll-margin: 14px; }
 .detail h3 { margin-bottom: 8px; font-size: 1rem; }
 .detail-head { align-items: baseline; }
+.system { margin-bottom: 12px; }
+.system .facts { grid-template-columns: repeat(4, minmax(0, 1fr)); margin: 0; }
 .facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px 15px; margin: 0 0 12px; }
 .facts dd { font-weight: 620; font-size: .9rem; overflow-wrap: anywhere; }
 .table-scroll { overflow: auto; }
@@ -74,12 +76,16 @@ th[scope=row] { text-align: left; font-weight: 500; }
 td, th[scope=row] { font-size: .85rem; }
 tr:last-child > * { border-bottom: 0; }
 td { white-space: nowrap; }
+.variants thead th:first-child, .variants td:last-child, .variants thead th:last-child { text-align: left; }
+.variants td:last-child { min-width: 11em; white-space: normal; }
+.variants th[scope=row] { min-width: 12em; }
+.variants .winner > * { background: var(--raised); }
 .note { margin-top: 9px; color: var(--muted); }
 .notes { margin: 9px 0 0; padding-left: 18px; color: var(--muted); font-size: .86rem; }
 .notes li + li { margin-top: 5px; }
 .sources { display: flex; flex-wrap: wrap; gap: 4px 14px; margin: 10px 0 0; padding: 0; list-style: none; font-size: .82rem; }
 .holdout { margin: 12px 0 0; }
-.holdout .facts { grid-template-columns: repeat(4, minmax(0, 1fr)); margin: 0; }
+.holdout .facts { grid-template-columns: repeat(5, minmax(0, 1fr)); margin: 0; }
 .extra { margin-top: 20px; }
 .extra > summary { cursor: pointer; font-weight: 650; }
 .extra > summary + * { margin-top: 10px; }
@@ -94,16 +100,16 @@ td { white-space: nowrap; }
   .intro, .section-head, .detail-head { flex-wrap: wrap; }
   .intro { margin-top: 20px; }
   .snapshot { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 8px; }
+  .system .facts, .holdout .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 410px) {
   .nav { gap: 0; }
   .nav a { padding-inline: 7px; }
   .card { padding: 11px; }
   .card .metric dd { font-size: 1.45rem; }
-  .holdout .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 </style>
-<script src="perps.js" defer></script>
+<script src="perps.js?v=2" defer></script>
 </head>
 <body>
 <a class="skip" href="#content">Skip to comparison</a>
@@ -119,7 +125,7 @@ td { white-space: nowrap; }
   <header class="intro" id="content" tabindex="-1">
     <div>
       <h1>Perps</h1>
-      <p>Five firms, one Nasdaq strategy. Compare what one evaluation is worth after costs.</p>
+      <p>Five firms ranked by forward net cash EV using their best calibrated Nasdaq builds.</p>
     </div>
     <nav class="intro-links" aria-label="Account planners">
       <a href="mfp.html?view=plan">MFP planner</a>
@@ -134,15 +140,16 @@ td { white-space: nowrap; }
 
     <section aria-labelledby="comparison-title">
       <div class="section-head">
-        <h2 id="comparison-title">EV by firm</h2>
-        <p>USD per evaluation bought · Select a firm for rules and replay results.</p>
+        <h2 id="comparison-title">Forward EV ranking</h2>
+        <p>Simulated CME NQ fills · USD per account purchase</p>
       </div>
       <div id="firms" class="cards"></div>
+      <p id="ranking-summary" class="note"></p>
     </section>
 
     <section id="firm-details" class="detail" aria-labelledby="firm-title"></section>
 
-    <details class="extra panel" id="tape">
+    <details class="extra panel" id="tape" hidden>
       <summary>Vest tape check</summary>
       <div id="vest"></div>
     </details>
@@ -152,7 +159,12 @@ td { white-space: nowrap; }
       <p id="strategy" class="note"></p>
       <p id="calibration" class="note"></p>
       <p id="stress" class="note"></p>
-      <p class="note">The historical tape combines reconstructed signals and logged alert intents. The five-firm comparison models fills from CME NQ prices. The Vest check also models fills from Vest’s own minute candles on the same signals. Equity targets are approximated at trade close. Venue spreads, variable funding, intrabar order, dynamic liquidity caps, news and inactivity restrictions, and payout review can change outcomes.</p>
+      <p class="note">The historical tape includes reconstructed candidates. Forward testing uses recorded alert intents and CME NQ as an execution proxy. When an equity target and a risk limit are reachable in the same minute, the replay gives priority to the risk limit. Venue spreads, variable funding, exact intraminute ordering, news and inactivity restrictions, dynamic liquidity caps, and payout review can change outcomes. Fills and payouts are simulated.</p>
+    </details>
+
+    <details class="extra panel" id="exclusions" hidden>
+      <summary>Excluded plans and configurations</summary>
+      <ul id="excluded-plans" class="notes"></ul>
     </details>
   </div>
 </main>
