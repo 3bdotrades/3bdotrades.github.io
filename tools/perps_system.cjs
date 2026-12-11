@@ -107,6 +107,10 @@ function tradeView(days, policy, plan, scenario, cache) {
   return view;
 }
 
+function sessionCalendar(days) {
+  return days.map(({ date }) => Date.parse(date) / 86_400_000);
+}
+
 function rules(plan) {
   return {
     phases: plan.phases ?? [plan.target],
@@ -126,12 +130,17 @@ function rules(plan) {
     payoutWaitDays: Math.max(1, plan.payoutWaitDays || 0),
     payoutEligibilityPct: plan.payoutEligibilityPct ?? 0,
     payoutFraction: plan.payoutFraction ?? 1,
+    firstPayoutGross: plan.firstPayoutCash === undefined ? undefined : plan.firstPayoutCash / (plan.capital * plan.split),
+    postPayoutBaseline: plan.postPayoutBaseline === true,
     raiseFloorAfterPayout: plan.raiseFloorAfterPayout || plan.postPayoutFloor !== undefined,
     postPayoutFloor: 1 + (plan.postPayoutFloor ?? 0),
     postPayoutFloorStrict: plan.postPayoutFloorStrict === true,
     maxGross: plan.firmId === 'tradeify' ? 80000 / plan.capital : Infinity,
     dailyProfitCap: plan.dailyProfitCap ?? Infinity,
     dailyProfitCapStage: plan.dailyProfitCapStage,
+    profitCapAtClose: plan.profitCapAtClose === true,
+    evalInactivity: plan.evalInactivity ?? Infinity,
+    fundedInactivity: plan.fundedInactivity ?? Infinity,
     consistency: plan.consistency ?? 0,
     fundedConsistency: plan.fundedConsistency ?? 0,
     trailing: plan.trailing,
@@ -175,7 +184,7 @@ function liveTrade(trade, account) {
     const equity = balance - (adverse + trade.drag) * units;
     if (soft && dailyFloor > hardFloor && breached(equity, dailyFloor, false)) {
       const openingEquity = balance - (openingLoss + trade.drag) * units;
-      return { failed: breached(openingEquity, hardFloor, strict), peak, balance: dailyFloor, paused: true };
+      return { failed: breached(openingEquity, hardFloor, strict), peak, balance: Math.min(dailyFloor, openingEquity), paused: true };
     }
     if (breached(equity, hardFloor, strict) || (dailyMode === 'hard' && breached(equity, dailyFloor, false))) {
       return { failed: true, peak };
@@ -185,7 +194,7 @@ function liveTrade(trade, account) {
   return { failed: false, peak, balance: balance + units * trade.net };
 }
 
-function replay(view, indices, plan, policy) {
+function replay(view, indices, plan, policy, calendar) {
   const initialRisk = policy.risk;
   const reserve = plan.payoutMode === 'all' ? 0 : policy.reserve;
   let phase = 0;
@@ -200,7 +209,12 @@ function replay(view, indices, plan, policy) {
   let tradingDays = 0;
   let evaluationPassed = !plan.phases.length;
   let paid = false;
-  let trades = 0;
+  let evalTrades = 0;
+  let fundedTrades = 0;
+  let firstCash = 0;
+  let softPauses = 0;
+  let fundedStarted = evaluationPassed;
+  let lastActivity = calendar?.[0];
   let status = evaluationPassed ? 'funded open' : 'evaluation open';
   let tradeBreach = false;
   let extraCost = 0;
@@ -218,24 +232,35 @@ function replay(view, indices, plan, policy) {
       tradingDays = 0;
       cycleStart = balance;
       bestDay = 0;
+      lastActivity = calendar?.[day];
     }
     const funded = phase === plan.phases.length;
+    fundedStarted ||= funded;
     status = funded ? 'funded open' : 'evaluation open';
     if (day === claimDay) {
       balance -= pending;
       grossCash += pending;
+      if (!paid) firstCash = pending;
       pending = 0;
       paid = true;
       if (plan.resetTrailingOnPayout) peak = 1;
       cycleStart = balance;
       bestDay = 0;
       tradingDays = 0;
+      if (plan.firstPayoutGross !== undefined) {
+        status = 'first payout settled';
+        break;
+      }
       if (grossCash >= plan.maxGross) {
         status = 'live transition';
         break;
       }
     }
     if (pending) continue;
+    if (calendar && calendar[day] - lastActivity >= (funded ? plan.fundedInactivity : plan.evalInactivity)) {
+      status = funded ? 'funded inactivity breach' : 'evaluation inactivity breach';
+      break;
+    }
 
     const startBalance = balance;
     const loss = funded ? plan.fundedStaticLoss : plan.staticLoss;
@@ -250,7 +275,8 @@ function replay(view, indices, plan, policy) {
       status = funded ? 'funded breach' : 'evaluation breach';
       break;
     }
-    const profitCap = plan.dailyProfitCapStage === 'funded' && !funded ? Infinity : plan.dailyProfitCap;
+    const capApplies = plan.dailyProfitCapStage === 'funded' ? funded : plan.dailyProfitCapStage !== 'evaluation' || !funded;
+    const profitCap = capApplies ? plan.dailyProfitCap : Infinity;
     const target = funded ? Infinity : 1 + plan.phases[phase];
     const risk = initialRisk[funded ? 1 : 0];
     const leverage = funded ? plan.fundedLeverage : plan.leverage;
@@ -281,7 +307,9 @@ function replay(view, indices, plan, policy) {
       const notional = Math.min(Math.min(balance, 1) * leverage, plan.maxOrder);
       const units = Math.min(risk / trade.loss, availableRisk / trade.loss, notional / trade.price);
       if (units <= EPSILON) break;
-      trades++;
+      if (funded) fundedTrades++;
+      else evalTrades++;
+      lastActivity = calendar?.[day];
       entries++;
       free = trade.exit + MINUTE;
       const equityGoal = plan.equityTarget && tradingDays + 1 >= plan.minEvalDays && !plan.consistency ? target : Infinity;
@@ -292,11 +320,14 @@ function replay(view, indices, plan, policy) {
       tradeBreach = execution.failed;
       if (tradeBreach) break;
       peak = execution.peak;
-      balance = Math.min(startBalance + profitCap, execution.balance);
-      if (execution.paused) break;
+      balance = plan.profitCapAtClose ? execution.balance : Math.min(startBalance + profitCap, execution.balance);
+      if (execution.paused) {
+        softPauses++;
+        break;
+      }
       if (trailing === 'closed') peak = Math.max(peak, balance);
       const dayProfit = balance - startBalance;
-      if (dayProfit >= profitCap - EPSILON) break;
+      if (!plan.profitCapAtClose && dayProfit >= profitCap - EPSILON) break;
       if (policy.dailyPause && dayProfit <= -risk + EPSILON) break;
       if (balance >= target && tradingDays + 1 >= plan.minEvalDays
         && withinConsistency(Math.max(bestDay, dayProfit), balance - cycleStart, plan.consistency)) break;
@@ -306,6 +337,7 @@ function replay(view, indices, plan, policy) {
       status = funded ? 'funded breach' : 'evaluation breach';
       break;
     }
+    if (plan.profitCapAtClose) balance = Math.min(startBalance + profitCap, balance);
     if (entries) tradingDays++;
     if (trailing === 'eod') peak = Math.max(peak, balance);
     bestDay = Math.max(bestDay, balance - startBalance);
@@ -322,15 +354,17 @@ function replay(view, indices, plan, policy) {
     if (!funded || tradingDays < plan.minFundedDays) continue;
     const cycleProfit = balance - cycleStart;
     const available = balance - 1;
-    const request = Math.min(available * plan.payoutFraction, available - reserve);
-    if (request > 0 && request + EPSILON >= plan.payoutMin
+    const withdrawable = plan.postPayoutBaseline ? Math.min(available, cycleProfit) : available;
+    const minimum = Math.max(plan.payoutMin, plan.firstPayoutGross ?? 0);
+    const request = Math.min(withdrawable * plan.payoutFraction, available - reserve);
+    if (request > 0 && request + EPSILON >= minimum
       && cycleProfit + EPSILON >= plan.payoutEligibilityPct
       && withinConsistency(bestDay, cycleProfit, plan.fundedConsistency)) {
       pending = request;
       claimDay = day + plan.payoutWaitDays;
     }
   }
-  return { grossCash, extraCost, evaluationPassed, trades, status };
+  return { grossCash, firstCash, pending, extraCost, evaluationPassed, fundedStarted, trades: evalTrades + fundedTrades, evalTrades, fundedTrades, softPauses, status };
 }
 
-module.exports = { STOP, SLIP, BASE, STRESS, markets, tradeView, rules, replay, walk, withinConsistency, liveTrade };
+module.exports = { STOP, SLIP, BASE, STRESS, markets, tradeView, sessionCalendar, rules, replay, walk, withinConsistency, liveTrade };

@@ -597,6 +597,96 @@ function renderProgramDetail({ name, programs, leader }, goal) {
   detail.append(wrapper);
 }
 
+function renderMathPickBacktest({ model, rows }) {
+  const body = byId('math-pick-backtest-body');
+  const title = ({ name, engine }) => `${name} · ${engine}`;
+  const stage = ({ status }) => status.charAt(0).toUpperCase() + status.slice(1);
+  const settings = ({ policy }) => {
+    const geometry = policy.engine === 'G1' ? 'Posted bracket' : '4R / 5R recovery';
+    const guard = policy.guard ? ` · ${percent(policy.guard)} guard` : '';
+    const pause = policy.dailyPause ? ' · 1R pause' : '';
+    return `${policy.windowLabel} ET · ${geometry} · ${policy.risk.map(percent).join(' / ')} risk · ${policy.entries} max${guard}${pause}`;
+  };
+  const pairs = [...rows].sort((a, b) => a.firmId.localeCompare(b.firmId) || a.engine.localeCompare(b.engine));
+  const ruleLinks = [
+    ['Tradeify Limitless', 'https://help.tradeifyperps.co/en/articles/18320034-the-limitless-plan-guide'],
+    ['MyFundedPerps Select', 'https://myfundedperpetuals.com/faq'],
+    ['E8 Pro Perpetual v2', 'https://e8markets.com/e8-pro?market=perpetual'],
+    ['Propr Classic', 'https://www.propr.xyz/rules'],
+    ['Vest Instant', 'https://docs.vestmarkets.com/vest-capital/claiming-profit'],
+  ];
+  body.replaceChildren(
+    element('p', `Frozen picks at the ${cash(model.firstCash)} cash goal. The ${quantity(model.days)} forward sessions from ${dateText(model.forwardStart)} to ${dateText(model.forwardEnd)} use ${model.recordedAlerts.G1} logged G1 and ${model.recordedAlerts.V2} matched V2 funded alerts. Each account uses one engine in both phases.`, 'note'),
+    comparison('Full account backtest', ['Fixed program', 'Checkout', 'Chronological outcome', 'Paid cash', 'Chronological net', 'Sampled pass rate', 'Sampled payout rate', 'Sampled net EV', `First ${cash(model.firstCash)} EV`], pairs.map(row => [
+      title(row), row.program, `${cash(row.fee)} · ${row.code}`, stage(row.lifecycle.actual), cash(row.lifecycle.actual.cash), signedCash(row.lifecycle.actual.net),
+      row.constraints.evalTarget === null ? 'Instant' : percent(row.lifecycle.sampled.pass), percent(row.lifecycle.sampled.payout),
+      signedCash(row.lifecycle.sampled.ev), signedCash(row.firstTarget.sampled.ev),
+    ])),
+    element('p', `Sampled EV uses ${quantity(model.trials)} five-session block resamples, each ${model.days} sessions long. Net deducts the checkout fee. The first-payout column waits for one settled claim of at least ${cash(model.firstCash)} and stops there. Other results apply each program’s eligible payout policy.`, 'note'),
+    element('h3', 'Starting already funded', 'holdout'),
+    element('p', 'These runs start on a fresh funded account with the same frozen settings. Cash here measures the funded phase on its own.', 'note'),
+    comparison('Funded-phase check', ['Chronological trades', 'Chronological cash', 'Mean cash', 'Payout rate'], pairs.map(row => [
+      title(row), quantity(row.fundedOnly.actual.fundedTrades), cash(row.fundedOnly.actual.cash), cash(row.fundedOnly.sampled.cash), percent(row.fundedOnly.sampled.payout),
+    ])),
+    element('h3', 'Frozen trading settings', 'holdout'),
+    element('p', `Training ended ${dateText(model.trainEnd)}. Sizing and windows were selected through ${dateText(model.selectionEnd)} and held fixed. Paired risk values apply to evaluation / funded. Partial payouts can retain a voluntary buffer.`, 'note'),
+    comparison('Signal geometry and sizing', ['Policy', 'Eval trades', 'Funded trades', 'Cost-stress EV'], pairs.map(row => [
+      title(row), settings(row), quantity(row.lifecycle.actual.evalTrades), quantity(row.lifecycle.actual.fundedTrades), signedCash(row.lifecycle.stress.ev),
+    ])),
+    element('h3', 'Loss limits and first-claim rules', 'holdout'),
+    comparison('Provider rules used in the backtest', ['Static loss room', 'Daily loss room', 'Reset', 'First-claim rules'], pairs.filter(({ engine }) => engine === 'G1').map(({ name, constraints }) => {
+      const { capital, static: overall, daily, dailyMode, reset, minGross, payoutFraction, split, dailyProfitCap, payoutEligibility } = constraints;
+      const terms = [`${percent(split)} cash split`];
+      if (minGross) terms.push(`${cash(minGross)} minimum gross`);
+      if (payoutFraction !== 1) terms.push(`${percent(payoutFraction)} of eligible profit requestable`);
+      if (payoutEligibility) terms.push(`${cash(payoutEligibility * capital)} new profit gate`);
+      if (dailyProfitCap) terms.push(`${cash(dailyProfitCap * capital)} funded daily profit cap`);
+      return [
+        name, cash(overall * capital), daily ? `${cash(daily * capital)} · ${dailyMode === 'soft' ? 'pause' : 'breach'}` : 'None',
+        daily ? reset : '—', terms.join(' · '),
+      ];
+    })),
+    element('p', 'Fills use one-minute CME Nasdaq futures as the venue price proxy. Funding activation and approved payouts are booked at the next observed trading session. Discretionary news review and exact venue fills are outside this replay.', 'note'),
+  );
+  const sources = element('ul', undefined, 'sources');
+  for (const [name, url] of ruleLinks) {
+    const item = element('li');
+    const link = element('a', name);
+    link.href = url;
+    item.append(link);
+    sources.append(item);
+  }
+  body.append(sources);
+  const matched = pairs.filter(({ matched }) => matched);
+  if (matched.length) {
+    const tape = matched[0].matched;
+    body.append(
+      element('h3', 'Vest matched-price check', 'holdout'),
+      element('p', `${tape.days} forward sessions from ${dateText(tape.start)} to ${dateText(tape.end)} have both feeds. The exact $500 checkout uses its posted 5× leverage.`, 'note'),
+      comparison('Vest chronological cash on matched feeds', ['Cash at Vest', 'Cash on CME proxy'], matched.map(row => [
+        row.engine, cash(row.matched.venue.actual.cash), cash(row.matched.cme.actual.cash),
+      ])),
+    );
+  }
+}
+
+const backtestPanel = byId('math-pick-backtest');
+let pickReport;
+async function showMathPickBacktest() {
+  if (!backtestPanel.open || pickReport) return;
+  const body = byId('math-pick-backtest-body');
+  body.textContent = 'Loading the frozen backtest…';
+  pickReport = readJson('data/perps-math-pick-backtest.json');
+  try {
+    renderMathPickBacktest(await pickReport);
+  } catch (error) {
+    pickReport = null;
+    body.textContent = 'The backtest failed to load. Reopen this section to try again.';
+    console.error(error);
+  }
+}
+backtestPanel.addEventListener('toggle', showMathPickBacktest);
+
 const modeTabs = { math: 'math-mode', funded: 'funded-mode', go: 'go-mode' };
 const dataFiles = { math: 'data/perps-programs.json', funded: 'data/perps-funded-geometry.json', go: 'data/perps-optimized.json' };
 const pageCache = new Map();
@@ -612,6 +702,10 @@ let navigation = 0;
 function selectFirm(scroll) {
   if (!view) return;
   const math = visibleMode === 'math';
+  if (math && location.hash === '#math-pick-backtest') {
+    backtestPanel.open = true;
+    if (scroll) backtestPanel.scrollIntoView();
+  }
   const selected = view.rows.find(row => `#firm-${row.id}` === location.hash);
   const row = selected || view.rows[0];
   if (row.id !== visibleFirm) {

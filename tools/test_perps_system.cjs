@@ -29,9 +29,11 @@ test('Tradeify pauses at the earlier daily floor unless the open gaps through bo
   const account = { balance: 1, units: .001, floor: .95, dailyFloor: .97, dailyMode: 'soft', peak: 1, target: Infinity };
   const regular = { adverse: 80, peakGain: 0, net: -80, drag: 0, marks: [[0, 35, 0], [0, 80, 35]] };
   const gap = { ...regular, marks: [[0, 80, 80]] };
+  const gapThroughPause = { ...regular, marks: [[0, 45, 40]] };
   assert.equal(liveTrade(regular, account).balance, .97);
   assert.equal(liveTrade(regular, account).failed, false);
   assert.equal(liveTrade(gap, account).failed, true);
+  assert.equal(liveTrade(gapThroughPause, account).balance, .96);
 });
 
 test('an equity target can pass before the trade reverses, subject to same-bar loss precedence', () => {
@@ -59,6 +61,42 @@ test('one account pays only settled cash with the payout fraction and post-claim
   assert.equal(run(days.slice(0, 1), plan).grossCash, 0);
   assert.ok(Math.abs(run(days, plan).grossCash - .02) < 1e-9);
   assert.equal(run(days, plan).status, 'funded breach');
+});
+
+test('E8 can keep trading above its funded day cap before excess profit is removed at rollover', () => {
+  const plan = offer({ phases: [], dailyProfitCap: .02, dailyProfitCapStage: 'funded', profitCapAtClose: true });
+  const days = [session([100], [-75]), session()];
+  const result = run(days, plan);
+  assert.equal(result.fundedTrades, 2);
+  assert.ok(Math.abs(result.grossCash - .01) < 1e-9);
+});
+
+test('a retained payout-cycle buffer stays outside the next withdrawal base', () => {
+  const plan = offer({ phases: [], payoutMode: 'partial', postPayoutFloor: 0, postPayoutFloorStrict: true,
+    postPayoutBaseline: true, payoutGross: 50, payoutFraction: .5 });
+  const view = [session([200]), session(), session()];
+  const result = run(view, plan);
+  assert.ok(Math.abs(result.grossCash - .04) < 1e-9);
+  assert.equal(result.pending, 0);
+});
+
+test('a first-payout cash target requires settlement and stops the attempt once paid', () => {
+  const plan = offer({ phases: [], split: .8, firstPayoutCash: 250 });
+  const view = [session([50]), session([50]), session([-100])];
+  const before = run(view.slice(0, 2), plan);
+  assert.equal(before.grossCash, 0);
+  assert.ok(Math.abs(before.pending - .04) < 1e-9);
+  const result = run(view, plan);
+  assert.equal(result.status, 'first payout settled');
+  assert.equal(result.fundedTrades, 2);
+  assert.ok(Math.abs(result.firstCash - .04) < 1e-9);
+});
+
+test('inactivity is measured in elapsed calendar days between observed sessions', () => {
+  const view = [session([-25]), session([75])];
+  const plan = rules(offer({ phases: [], fundedInactivity: 7 }));
+  assert.equal(replay(view, [0, 1], plan, policy, [0, 7]).status, 'funded inactivity breach');
+  assert.equal(replay(view, [0, 1], plan, policy, [0, 6]).fundedTrades, 2);
 });
 
 test('best-day rules use total cycle profit including losing days', () => {

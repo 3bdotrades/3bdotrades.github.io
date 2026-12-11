@@ -1,7 +1,7 @@
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
-const { STOP, BASE, STRESS, markets, tradeView, rules, replay } = require('./perps_system.cjs');
+const { STOP, BASE, STRESS, markets, tradeView, sessionCalendar, rules, replay } = require('./perps_system.cjs');
 
 const SELECTION_FROM = '2026-10-01';
 const FORWARD_FROM = '2026-11-11';
@@ -282,23 +282,25 @@ function forwardOne(view, plan, ruleset, policy) {
   };
 }
 
-function score(days, trialPaths, viewCache, plan, ruleset, policy, scenario = BASE) {
+function score(days, trialPaths, viewCache, plan, ruleset, policy, scenario = BASE, calendar) {
   const view = tradeView(days, policy, plan, scenario, viewCache);
-  return trialPaths.map((indices) => replay(view, indices, ruleset, policy));
+  return trialPaths.map((indices) => replay(view, indices, ruleset, policy, calendar));
 }
 
-function meanCash(days, trials, views, plan, ruleset, policy) {
+function meanCash(days, trials, views, plan, ruleset, policy, calendar) {
   const view = tradeView(days, policy, plan, BASE, views);
   let net = 0;
   for (const indices of trials) {
-    const outcome = replay(view, indices, ruleset, policy);
+    const outcome = replay(view, indices, ruleset, policy, calendar);
     net += outcome.grossCash - outcome.extraCost / plan.split;
   }
   return net / trials.length;
 }
 
-function fit(plans, strategies, train, selection, horizon = HORIZON) {
+function fit(plans, strategies, train, selection, horizon = HORIZON, useCalendar = false) {
   const views = { train: new Map(), selection: new Map() };
+  const trainCalendar = useCalendar ? sessionCalendar(train.slice(0, horizon)) : undefined;
+  const selectionCalendar = useCalendar ? sessionCalendar(selection.slice(0, horizon)) : undefined;
   const trials = {
     train: paths(train.length, horizon, TRAIN_TRIALS, 20261201),
     selection: paths(selection.length, horizon, SELECTION_TRIALS, 20261202),
@@ -310,17 +312,17 @@ function fit(plans, strategies, train, selection, horizon = HORIZON) {
     const signature = JSON.stringify([plan.feeBps, plan.hourlyBps, plan.firmId === 'tradeify', ruleset, plan.extension ? plan.split : null]);
     if (!shared.has(signature)) {
       const training = strategies.map((policy) => ({
-        policy, ev: meanCash(train, trials.train, views.train, plan, ruleset, policy),
+        policy, ev: meanCash(train, trials.train, views.train, plan, ruleset, policy, trainCalendar),
       }));
       const finalists = training.sort(choose).slice(0, SHORTLIST);
       if (strategies.includes(ORIGINAL) && !finalists.some(({ policy }) => policy.id === ORIGINAL.id)) finalists.push({ policy: ORIGINAL });
       const picks = finalists.map(({ policy }) => ({
-        policy, ev: meanCash(selection, trials.selection, views.selection, plan, ruleset, policy),
+        policy, ev: meanCash(selection, trials.selection, views.selection, plan, ruleset, policy, selectionCalendar),
       })).sort(choose);
       shared.set(signature, picks[0].policy);
     }
     const policy = shared.get(signature);
-    const outcomes = score(selection, trials.selection, views.selection, plan, ruleset, policy);
+    const outcomes = score(selection, trials.selection, views.selection, plan, ruleset, policy, BASE, selectionCalendar);
     return { plan, policy, selection: fullMetrics(outcomes, plan) };
   });
 }
