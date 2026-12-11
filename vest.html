@@ -98,7 +98,7 @@ html.embed,.embed body{overflow:hidden}
 <body>
 <main>
   <h1 class="sr">Funded Slots Roadmap: Vest</h1>
-  <nav class="tabs" aria-label="Fleet"><a class="tab" href="./?fleet=g1">G1</a><a class="tab" href="./?fleet=v2">V2 fleet</a><a class="tab" href="./?fleet=5ers">5ers</a><a class="tab" href="mfp.html" aria-current="page">Perps</a></nav>
+  <nav class="tabs" aria-label="Fleet"><a class="tab" href="./?fleet=g1">G1</a><a class="tab" href="./?fleet=v2">V2 fleet</a><a class="tab" href="./?fleet=5ers">5ers</a><a class="tab" href="perps.html" aria-current="page">Perps</a></nav>
   <nav class="tabs sub" id="views" aria-label="View" hidden></nav>
   <div class="profiles" id="two" hidden><iframe id="pf1" title="Profile 1"></iframe><iframe id="pf2" title="Profile 2"></iframe></div>
   <div id="best-box" hidden>
@@ -219,8 +219,7 @@ var PAIR_OPP = 0.4;                         // two legs of a pair finish on oppo
 var SHOW_PROGS = false;                     // the table of other programs (the owner, 23 Nov 2026: not on the Vest tab)
 var MARKET = 'NQ', CLAIM = 'Claim', FIRM_NAME = 'Vest';
 var PAYS = '';                              // a firm that pays on a schedule: the words for it (else a claim on every win)         // the firm's words for the market traded and for taking profit out
-var HOME = 'mfp.html';                      // the Perps tab is the MFP page alone (the owner: "remove vest and keep mfp only");
-                                            // this file is what mfp.html is made from: opened as a page it goes there ('' = stay)
+var HOME = 'perps.html#firm-vest';           // Direct old Vest bookmarks to the current firm comparison.
 var LEAN = true;                            // only what the 5ers tab has (the owner: "like 5ers using this system only"): no trade table,
                                             // no comparison, no other programs, 10 seats at the pick's price
 var PAIRS = false;                          // the plan trades in hedge pairs (false: one account at a time)

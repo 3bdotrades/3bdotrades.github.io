@@ -1,0 +1,168 @@
+[
+  {
+    "id": "tradeify",
+    "firm": "Tradeify Perps",
+    "plan": "$5K Limitless · 3% daily limit",
+    "instrument": "XYZ100",
+    "fee": 66,
+    "target": 0.10,
+    "staticLoss": 0.05,
+    "dailyLoss": 0.03,
+    "dailyMode": "soft",
+    "resetLabel": "4:45 p.m. New York",
+    "split": 0.80,
+    "payoutGross": 50,
+    "feeBps": 1,
+    "hourlyBps": 0.0625,
+    "leverage": 30,
+    "payoutMode": "partial",
+    "payoutWaitDays": 0,
+    "notes": [
+      "The 10% evaluation target uses closed profit. The 5% static floor uses equity and touching it fails the account.",
+      "The daily floor is the session’s starting equity minus $150. Hitting it closes positions and pauses trading until the next reset.",
+      "XYZ100 is normally 30× on this plan and drops to 5× during protected news, weekends, and NYSE holidays.",
+      "The $50 gross minimum pays $40 in cash. A further 10% goes to the Live Fund and is excluded from cash EV.",
+      "Payouts are on demand with no stated cap, usually reviewed within 24 hours. Seven calendar days of inactivity can fail the account."
+    ],
+    "sources": [
+      { "label": "Pricing", "url": "https://help.tradeifyperps.co/en/articles/18319974-account-sizes-and-pricing" },
+      { "label": "Limitless plan", "url": "https://help.tradeifyperps.co/en/articles/18320034-the-limitless-plan-guide" },
+      { "label": "Loss limits", "url": "https://help.tradeifyperps.co/en/articles/18320039-loss-limits-and-the-trading-day" },
+      { "label": "Markets and leverage", "url": "https://help.tradeifyperps.co/en/articles/18320161-markets-and-leverage" },
+      { "label": "Commission and swap", "url": "https://help.tradeifyperps.co/en/articles/18320341-commissions-and-swap" },
+      { "label": "Payouts", "url": "https://help.tradeifyperps.co/en/articles/18320690-payouts-and-rewards" }
+    ]
+  },
+  {
+    "id": "mfp",
+    "firm": "MyFundedPerps",
+    "plan": "$5K Elite · 3% daily limit",
+    "instrument": "NAS100 Composite",
+    "fee": 54,
+    "target": 0.10,
+    "staticLoss": 0.05,
+    "dailyLoss": 0.03,
+    "dailyMode": "hard",
+    "resetLabel": "Midnight New York",
+    "split": 0.80,
+    "payoutGross": 50,
+    "feeBps": 0.25,
+    "hourlyBps": 0.0625,
+    "leverage": 40,
+    "payoutMode": "partial",
+    "payoutWaitDays": 0,
+    "notes": [
+      "The $54 list price uses standard trading fees and an 80% split. Checkout promotions can change the purchase price.",
+      "Live equity is used for the $500 evaluation target and both loss limits. The daily floor uses midnight New York equity minus $150.",
+      "NAS100 Composite combines multiple order books. NAS100 and SP500 share a $200,000 notional cap on this account.",
+      "On-demand payouts require a flat account and no working orders. Trading pauses during review and the 5% static floor stays fixed.",
+      "Funded news fills may be reviewed and profits removed. Inactivity limits are 30 calendar days in evaluation and 7 when funded."
+    ],
+    "sources": [
+      { "label": "Elite plan and pricing", "url": "https://docs.myfundedperpetuals.com/guides/elite-accounts" },
+      { "label": "Risk and news rules", "url": "https://docs.myfundedperpetuals.com/guides/challenges-and-rules" },
+      { "label": "Commission and swap", "url": "https://docs.myfundedperpetuals.com/guides/commissions-and-fees" },
+      { "label": "Composite and execution", "url": "https://docs.myfundedperpetuals.com/guides/trading-guide" },
+      { "label": "Payouts and inactivity", "url": "https://myfundedperpetuals.com/faq" }
+    ]
+  },
+  {
+    "id": "e8",
+    "firm": "E8 Markets Perpetuals",
+    "plan": "$5K Classic · 2% daily limit",
+    "instrument": "XYZ100",
+    "fee": 59,
+    "target": 0.08,
+    "staticLoss": 0.04,
+    "publishedStaticLoss": 0.05,
+    "dailyLoss": 0.02,
+    "dailyMode": "hard",
+    "resetLabel": "Midnight server time (UTC+2 winter, UTC+3 summer)",
+    "split": 0.80,
+    "payoutGross": 125,
+    "feeBps": 0.5,
+    "hourlyBps": 0,
+    "leverage": 30,
+    "payoutMode": "partial",
+    "payoutWaitDays": 0,
+    "notes": [
+      "E8’s sales page says 5% static maximum loss, while its Classic help page says 4%. This preset uses the tighter 4% until the account terms confirm the limit.",
+      "The 8% target uses closed profit. The daily floor is the higher of day-start balance and equity minus $100.",
+      "The $100 net payout minimum requires $125 gross at the modeled 80% split.",
+      "Funded trades around high-impact news receive 40% of eligible profit. There is a 60-day inactivity rule.",
+      "The nominal index limit is 30×. The venue may impose a lower exposure cap, and variable funding is excluded from default EV."
+    ],
+    "sources": [
+      { "label": "Perpetuals sales page", "url": "https://e8markets.com/perpetual-futures" },
+      { "label": "Classic plan and payouts", "url": "https://help.e8markets.com/en/articles/18310577-e8-classic-v-2" },
+      { "label": "Daily drawdown", "url": "https://help.e8markets.com/en/articles/11769446-daily-drawdown" },
+      { "label": "Perpetuals execution and fees", "url": "https://help.e8markets.com/en/articles/16769844-what-are-perpetual-futures" },
+      { "label": "Index leverage", "url": "https://help.e8markets.com/en/articles/5514982-how-much-leverage-do-you-offer" },
+      { "label": "Funded news rules", "url": "https://help.e8markets.com/en/articles/9185497-can-i-trade-news" }
+    ]
+  },
+  {
+    "id": "propr",
+    "firm": "Propr",
+    "plan": "$5K 1-Step Max · 3% daily limit",
+    "instrument": "XYZ100",
+    "fee": 49,
+    "target": 0.10,
+    "staticLoss": 0.05,
+    "dailyLoss": 0.03,
+    "dailyMode": "hard",
+    "resetLabel": "Midnight UTC",
+    "split": 0.80,
+    "payoutGross": 25,
+    "feeBps": 0.10,
+    "hourlyBps": 0,
+    "leverage": 40,
+    "payoutMode": "all",
+    "payoutWaitDays": 0,
+    "notes": [
+      "The $500 target uses equity. The daily floor is 97% of start-of-day balance, monitored against equity.",
+      "Payout sweeps all available profit, with a $20 net minimum. Positions must be flat, open orders must be canceled, and trading pauses while payment is pending.",
+      "Funded Max restricts opens and closes within two minutes either side of high-impact news.",
+      "XYZ100 uses Hyperliquid prices. Variable funding may be a cost or credit and is excluded from default EV."
+    ],
+    "sources": [
+      { "label": "Official rulebook", "url": "https://www.propr.xyz/rules" },
+      { "label": "1-Step Max plan", "url": "https://www.propr.xyz/max" }
+    ]
+  },
+  {
+    "id": "vest",
+    "firm": "Vest",
+    "plan": "$5K 1-Step · 10% target / 6% drawdown",
+    "instrument": "NAS100-PERP",
+    "fee": 90,
+    "target": 0.10,
+    "staticLoss": 0.06,
+    "dailyLoss": 0,
+    "dailyMode": "none",
+    "resetLabel": "No required daily limit",
+    "split": 0.80,
+    "payoutGross": 0,
+    "feeBps": 0.25,
+    "hourlyBps": 0,
+    "leverage": 50,
+    "payoutMode": "all",
+    "payoutWaitDays": 0,
+    "notes": [
+      "This $90 list-price configuration uses a $500 target and a static $4,700 floor. Falling below the floor breaches the account.",
+      "The standard 50× NAS100-PERP maximum changes under weekend leverage restrictions.",
+      "Vest advertises no funded claim threshold. Claims go to the Primary Account in 24 hours, and a separate wallet withdrawal has a 1 USDC minimum.",
+      "The replay sweeps eligible profit and uses the 0.25 bps index taker fee per fill. Variable hourly funding is excluded from default EV."
+    ],
+    "sources": [
+      { "label": "Evaluation tiers and pricing", "url": "https://docs.vestmarkets.com/vest-capital/account-tiers" },
+      { "label": "Loss limits", "url": "https://docs.vestmarkets.com/vest-capital/loss-limits" },
+      { "label": "Program and claim threshold", "url": "https://next.vestmarkets.com/vest-capital" },
+      { "label": "Claiming profit", "url": "https://docs.vestmarkets.com/vest-capital/claiming-profit" },
+      { "label": "Withdrawals", "url": "https://docs.vestmarkets.com/platform/withdrawals" },
+      { "label": "NAS100 leverage", "url": "https://docs.vestmarkets.com/trading/cross-margin-and-leverage" },
+      { "label": "Trading fees", "url": "https://docs.vestmarkets.com/trading/markets#fees" },
+      { "label": "Contract and funding", "url": "https://docs.vestmarkets.com/platform/perpetual-contract-specifications" }
+    ]
+  }
+]

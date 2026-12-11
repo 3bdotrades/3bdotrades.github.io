@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Perps · Funded Slots Roadmap</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%226%22 fill=%22%23171b21%22/%3E%3Cpath d=%22M7 22l6-6 4 4 8-9%22 stroke=%22%236c9cf0%22 stroke-width=%223%22 fill=%22none%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3C/svg%3E">
+<style>
+:root {
+  color-scheme: dark;
+  --bg: #0f1216; --panel: #171b21; --raised: #1c2128; --line: #303841;
+  --ink: #edf0f4; --muted: #abb4bf; --blue: #8ab5ff; --green: #80d8a5; --red: #ff9b91;
+  font: 15px/1.5 system-ui, "Segoe UI", sans-serif;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); }
+main { width: min(100%, 1260px); margin: 0 auto; padding: 16px clamp(14px, 4vw, 40px) 56px; }
+a { color: var(--blue); text-underline-offset: .2em; }
+a:hover { color: var(--ink); }
+:focus-visible { outline: 2px solid var(--blue); outline-offset: 4px; }
+[hidden] { display: none !important; }
+.skip { position: absolute; top: 8px; left: 8px; z-index: 1; padding: 8px 12px; background: var(--panel); }
+.skip:not(:focus) { clip-path: inset(50%); }
+.nav { display: flex; flex-wrap: wrap; gap: 4px; border-bottom: 1px solid var(--line); }
+.nav a { padding: 8px 12px; border-bottom: 2px solid transparent; color: var(--muted); text-decoration: none; }
+.nav a:hover, .nav a[aria-current] { color: var(--ink); }
+.nav a[aria-current] { border-color: var(--blue); font-weight: 650; }
+.intro { display: flex; justify-content: space-between; align-items: end; gap: 18px; margin: 28px 0 24px; }
+.intro h1 { margin: 0 0 4px; font-size: clamp(2rem, 6vw, 3rem); letter-spacing: -.055em; line-height: 1.12; }
+h2 { margin: 0; font-size: 1.3rem; letter-spacing: -.025em; }
+h3, p { margin: 0; }
+.muted, .intro p, .section-head p, .detail-head p, .card p { color: var(--muted); }
+.intro-links { display: flex; flex-wrap: wrap; gap: 8px; flex: 0 0 auto; }
+.intro-links a { padding: 7px 12px; border: 1px solid var(--line); border-radius: 8px; text-decoration: none; }
+.snapshot { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin: 0 0 24px; }
+.snapshot > div { padding: 10px 14px; border-inline-start: 2px solid var(--line); }
+.snapshot dt, .metric dt, .card dl dt, .facts dt { color: var(--muted); font-size: .8rem; }
+dd { margin: 0; font-variant-numeric: tabular-nums; }
+.snapshot dd { font-weight: 650; }
+.section-head, .detail-head { display: flex; justify-content: space-between; align-items: start; gap: 5px 20px; margin: 0 0 12px; }
+.section-head p, .detail-head p, .note { font-size: .86rem; }
+.positive { color: var(--green); }
+.negative { color: var(--red); }
+.cards { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; }
+.card, .panel { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; }
+.card { position: relative; display: flex; flex-direction: column; gap: 11px; min-width: 0; padding: 14px; }
+.card:has(a[aria-current]) { border-color: var(--blue); }
+.card h3 { font-size: .98rem; line-height: 1.2; }
+.card p { margin-top: 5px; font-size: .76rem; line-height: 1.3; }
+.card h3 a { color: var(--ink); text-decoration: none; }
+.card h3 a:hover { color: var(--blue); text-decoration: underline; }
+.card h3 a::after { position: absolute; inset: 0; border-radius: 11px; content: ""; }
+.card h3 a:focus-visible::after { outline: 2px solid var(--blue); outline-offset: 3px; }
+.card .metric { margin: auto 0 0; }
+.card .metric dd { font-size: clamp(1.55rem, 2.5vw, 1.9rem); letter-spacing: -.04em; font-weight: 700; line-height: 1.15; overflow-wrap: anywhere; }
+.card dl:not(.metric) { display: grid; grid-template-columns: 1fr auto; gap: 2px 7px; margin: 0; }
+.card dl:not(.metric) dd { text-align: end; font-size: .82rem; font-weight: 650; }
+.bar { position: relative; height: 6px; background: var(--line); border-radius: 4px; }
+.bar::before { position: absolute; left: 50%; top: -3px; bottom: -3px; width: 1px; background: var(--muted); content: ""; }
+.bar span { position: absolute; left: var(--start); width: var(--width); inset-block: 0; border-radius: 4px; background: currentColor; }
+.deck { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.panel { padding: clamp(12px, 2.4vw, 20px); }
+.detail { margin-top: 20px; scroll-margin: 14px; }
+.detail h3 { margin-bottom: 8px; font-size: 1rem; }
+.detail-head { align-items: baseline; }
+.facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px 15px; margin: 0 0 12px; }
+.facts dd { font-weight: 620; font-size: .9rem; overflow-wrap: anywhere; }
+.table-scroll { overflow: auto; }
+table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+th, td { padding: 6px; border-bottom: 1px solid var(--line); text-align: right; }
+thead th { color: var(--muted); font-size: .78rem; font-weight: 600; }
+th[scope=row] { text-align: left; font-weight: 500; }
+td, th[scope=row] { font-size: .85rem; }
+tr:last-child > * { border-bottom: 0; }
+td { white-space: nowrap; }
+.note { margin-top: 9px; color: var(--muted); }
+.notes { margin: 9px 0 0; padding-left: 18px; color: var(--muted); font-size: .86rem; }
+.notes li + li { margin-top: 5px; }
+.sources { display: flex; flex-wrap: wrap; gap: 4px 14px; margin: 10px 0 0; padding: 0; list-style: none; font-size: .82rem; }
+.holdout { margin: 12px 0 0; }
+.holdout .facts { grid-template-columns: repeat(4, minmax(0, 1fr)); margin: 0; }
+.extra { margin-top: 20px; }
+.extra > summary { cursor: pointer; font-weight: 650; }
+.extra > summary + * { margin-top: 10px; }
+.guide p + p { margin-top: 8px; }
+.status { color: var(--muted); }
+.status:not(:empty) { margin: 16px 0; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+@media (max-width: 1020px) { .cards { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 730px) {
+  .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .deck { grid-template-columns: 1fr; }
+  .intro, .section-head, .detail-head { flex-wrap: wrap; }
+  .intro { margin-top: 20px; }
+  .snapshot { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 8px; }
+}
+@media (max-width: 410px) {
+  .nav { gap: 0; }
+  .nav a { padding-inline: 7px; }
+  .card { padding: 11px; }
+  .card .metric dd { font-size: 1.45rem; }
+  .holdout .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+</style>
+<script src="perps.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to comparison</a>
+<main>
+  <nav class="nav" aria-label="Fleet">
+    <a href="./?fleet=g1">G1</a>
+    <a href="./?fleet=v2">V2 fleet</a>
+    <a href="./?fleet=e3">3rd engine</a>
+    <a href="./?fleet=5ers">5ers</a>
+    <a href="perps.html" aria-current="page">Perps</a>
+  </nav>
+
+  <header class="intro" id="content" tabindex="-1">
+    <div>
+      <h1>Perps</h1>
+      <p>Five firms, one Nasdaq strategy. Compare what one evaluation is worth after costs.</p>
+    </div>
+    <nav class="intro-links" aria-label="Account planners">
+      <a href="mfp.html?view=plan">MFP planner</a>
+      <a href="mfp.html?firm=propr">Propr planner</a>
+    </nav>
+  </header>
+
+  <p id="status" class="status" role="status">Loading provider rules and replays…</p>
+  <noscript><p class="status">Enable JavaScript to view the five-firm comparison.</p></noscript>
+  <div id="dashboard" hidden>
+    <dl id="snapshot" class="snapshot" aria-label="Replay settings"></dl>
+
+    <section aria-labelledby="comparison-title">
+      <div class="section-head">
+        <h2 id="comparison-title">EV by firm</h2>
+        <p>USD per evaluation bought · Select a firm for rules and replay results.</p>
+      </div>
+      <div id="firms" class="cards"></div>
+    </section>
+
+    <section id="firm-details" class="detail" aria-labelledby="firm-title"></section>
+
+    <details class="extra panel" id="tape">
+      <summary>Vest tape check</summary>
+      <div id="vest"></div>
+    </details>
+
+    <details class="extra panel guide" id="method">
+      <summary>Strategy, assumptions and data</summary>
+      <p id="strategy" class="note"></p>
+      <p id="calibration" class="note"></p>
+      <p id="stress" class="note"></p>
+      <p class="note">The historical tape combines reconstructed signals and logged alert intents. The five-firm comparison models fills from CME NQ prices. The Vest check also models fills from Vest’s own minute candles on the same signals. Equity targets are approximated at trade close. Venue spreads, variable funding, intrabar order, dynamic liquidity caps, news and inactivity restrictions, and payout review can change outcomes.</p>
+    </details>
+  </div>
+</main>
+</body>
+</html>
