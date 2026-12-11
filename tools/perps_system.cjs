@@ -5,10 +5,13 @@ const EPSILON = 1e-9;
 const BASE = { slip: 0, hourlyBps: 0 };
 const STRESS = { slip: 2, hourlyBps: .05 };
 
-function walk(bars, start, side, target, flat) {
+function walk(bars, start, side, target, flat, geometry, anchorLevels = false) {
   const entry = side * bars[start][2] + SLIP;
-  const stop = entry - STOP;
-  const finish = entry + target;
+  const reference = anchorLevels ? side * geometry.ref : entry;
+  const stop = reference - (geometry?.stop ?? STOP);
+  const finish = reference + (geometry?.target ?? target);
+  // A late market fill cannot enter past either side of the original bracket.
+  if (entry <= stop || entry >= finish || (anchorLevels && side * bars[start][2] <= stop)) return null;
   const fill = bars[start][0];
   let adverse = 0;
   let peakGain = 0;
@@ -30,7 +33,7 @@ function walk(bars, start, side, target, flat) {
     adverse = Math.max(adverse, worst);
     marks.push([best, worst, entry - opening]);
     if (exit !== null) {
-      return { fill, exit: stamp, price: Math.abs(entry), gross: exit - entry, adverse, peakGain, marks };
+      return { fill, exit: stamp, price: Math.abs(entry), stopDistance: entry - stop, gross: exit - entry, adverse, peakGain, marks };
     }
   }
   return null;
@@ -39,12 +42,22 @@ function walk(bars, start, side, target, flat) {
 function markets(sessions, targets) {
   return sessions.map(({ date, signals, bars, flat }) => {
     const byTime = new Map(bars.map(([stamp], index) => [stamp, index]));
-    return { date, signals: signals.flatMap(([engine, side, stamp, source]) => {
+    return { date, signals: signals.flatMap(([engine, side, stamp, source, geometry]) => {
       if (!byTime.has(stamp)) return [];
       const start = byTime.get(stamp);
       const minute = bars[start][1];
       const outcomes = Object.fromEntries(targets.map((target) => [target, walk(bars, start, side, target, flat)]));
       if (Object.values(outcomes).some((outcome) => outcome === null)) return [];
+      if (geometry) {
+        outcomes.levels = walk(bars, start, side, null, flat, geometry, true);
+        outcomes.distances = walk(bars, start, side, null, flat, geometry);
+        if (engine === 'V2') {
+          outcomes.normal = walk(bars, start, side, null, flat, { ...geometry, target: 4 * geometry.stop });
+          outcomes.recovery = walk(bars, start, side, null, flat, { ...geometry, target: 5 * geometry.stop });
+        } else {
+          outcomes.normal = outcomes.recovery = outcomes.distances;
+        }
+      }
       return [{ engine, side, minute, source, outcomes }];
     }) };
   });
@@ -58,18 +71,29 @@ function execution(trade, plan, scenario) {
   const drag = fees + carry + scenario.slip;
   return {
     fill: trade.fill, exit: trade.exit, price: trade.price, drag,
-    loss: STOP + SLIP + fees + scenario.slip,
+    loss: trade.stopDistance + SLIP + fees + scenario.slip,
     net: trade.gross - drag, adverse: trade.adverse + drag, peakGain: trade.peakGain, marks: trade.marks,
   };
 }
 
 function tradeView(days, policy, plan, scenario, cache) {
-  const key = JSON.stringify([policy.engine, policy.window, policy.targets, plan.feeBps, plan.hourlyBps, plan.firmId === 'tradeify', scenario]);
+  const key = JSON.stringify([policy.engine, policy.window, policy.targets, policy.geometry, plan.feeBps, plan.hourlyBps, plan.firmId === 'tradeify', scenario]);
   if (cache?.has(key)) return cache.get(key);
   const [from, to] = policy.window;
   const view = days.map(({ signals }) => signals.filter(({ engine, minute }) => (
     (policy.engine === 'Both' || engine === policy.engine) && minute >= from && minute < to
-  )).map(({ outcomes }) => policy.targets.map((target) => execution(outcomes[target], plan, scenario))));
+  )).flatMap(({ outcomes }) => {
+    if (!policy.geometry) return [policy.targets.map((target) => execution(outcomes[target], plan, scenario))];
+    if (policy.geometry === 'adaptive') {
+      if (!outcomes.normal || !outcomes.recovery) return [];
+      const normal = execution(outcomes.normal, plan, scenario);
+      return [[normal, normal, execution(outcomes.recovery, plan, scenario)]];
+    }
+    const native = outcomes[policy.geometry];
+    if (!native) return [];
+    const trade = execution(native, plan, scenario);
+    return [[trade, trade]];
+  }));
   cache?.set(key, view);
   return view;
 }
@@ -218,7 +242,7 @@ function replay(view, indices, plan, policy) {
     let entries = 0;
     for (const pair of view[indices[day]]) {
       if (entries >= policy.entries) break;
-      const trade = pair[funded ? 1 : 0];
+      const trade = pair[policy.geometry === 'adaptive' && balance < 1 - EPSILON ? 2 : funded ? 1 : 0];
       if (trade.fill < free) continue;
       const currentFloor = floor();
       const availableRisk = policy.guard ? (balance - Math.max(currentFloor, dailyFloor)) * policy.guard : risk;

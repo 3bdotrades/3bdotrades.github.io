@@ -18,6 +18,12 @@ const WINDOWS = [
   [[570, 690], '09:30–11:30'], [[480, 870], '08:00–14:30'],
 ];
 const TARGETS = [...new Set(BRACKETS.flat())];
+const GEOMETRY = ['levels', 'distances', 'adaptive'];
+const GEOMETRY_NAMES = {
+  levels: 'Signal stop and target prices',
+  distances: 'Signal distances from fill',
+  adaptive: 'G1 native, V2 4R / 5R',
+};
 const ORIGINAL = {
   id: 'original', engine: 'Both', window: [480, 660], windowLabel: '08:00–11:00',
   targets: [38.25, 57], risk: [.01, .01], entries: 3, guard: 0, reserve: .02,
@@ -29,16 +35,18 @@ const read = (file) => JSON.parse(fs.readFileSync(file, 'utf8'));
 const cents = (number) => Number(number.toFixed(2));
 const probability = (number) => Number(number.toFixed(5));
 
-function policies() {
+function policies(fundedGeometry = false) {
   const choices = [];
-  for (const engine of ['Both', 'G1', 'V2']) {
+  const modes = fundedGeometry ? GEOMETRY.map((geometry) => ({ geometry })) : BRACKETS.map((targets) => ({ targets }));
+  const engines = fundedGeometry ? ['Both'] : ['Both', 'G1', 'V2'];
+  for (const engine of engines) {
     for (const [window, windowLabel] of WINDOWS) {
-      for (const targets of BRACKETS) {
+      for (const mode of modes) {
         for (const risk of RISKS) {
           for (const entries of [1, 3]) {
             for (const guard of [.65, 0]) {
               const reserve = guard ? .02 : 0;
-              choices.push({ id: choices.length, engine, window, windowLabel, targets, risk, entries, guard, reserve });
+              choices.push({ id: choices.length, engine, window, windowLabel, ...mode, risk, entries, guard, reserve });
             }
           }
         }
@@ -86,6 +94,50 @@ function catalog(base, variants) {
   return { included, disabled };
 }
 
+function priceOffers(included) {
+  const byId = new Map(included.map((offer) => [offer.id, offer]));
+  return included.map((plan) => {
+    const { id, fee: listFee } = plan;
+    let fee = listFee;
+    let promotion = null;
+    const apply = (code, rate, source, terms, priced = listFee * (1 - rate)) => {
+      fee = cents(priced);
+      promotion = { code, rate, source, terms };
+    };
+    if (plan.firmId === 'tradeify') {
+      const standard = byId.get(id.replace(/reduced$/, 'standard'))?.fee ?? listFee;
+      apply('LAUNCH', .35, 'https://www.tradeifyperps.co/',
+        'Provider advertises 35%. LAB advertises the same rate. The estimate discounts the evaluation and budgets the reduced-fee add-on at full price.',
+        standard * .65 + listFee - standard);
+    } else if (/^mfp-(elite|select)-/.test(id)) {
+      const standardId = id.replace(/reduced$/, 'standard');
+      const standard = byId.get(standardId).fee;
+      const plain = byId.get(standardId.replace(/-90-standard$/, '-80-standard')).fee;
+      const price = (rate) => standard * (1 - rate) + (id.endsWith('reduced') ? Math.max(10, plain * (1 - rate) * .1) : 0);
+      apply('SMART', .20, 'https://smartpropfirm.com/firms/myfundedperps',
+        'Conservative repeat-purchase rate. Eligible orders can receive 25%. The fee add-on has a $10 minimum.', price(.20));
+      promotion.firstTwoFee = cents(price(.25));
+    } else if (id.startsWith('mfp-direct-')) {
+      apply('SMART', .05, 'https://smartpropfirm.com/firms/myfundedperps',
+        'The partner advertises a separate 5% Direct discount.');
+    } else if (id.startsWith('e8-classic-')) {
+      apply('E8BF', .15, 'https://e8markets.com/perpetual-futures',
+        'Provider advertises 15% for Classic.');
+    } else if (/^e8-(one|pro)-/.test(id)) {
+      const family = id.startsWith('e8-one-') ? 'one' : 'pro';
+      apply('E8BF', .30, `https://e8markets.com/e8-${family}`,
+        'Provider configurator advertises 30% on the modeled default settings. Confirm the Perpetual market at checkout.');
+    } else if (/^propr-max-\d+-dll3$/.test(id)) {
+      apply('LAB', .25, 'https://propfirm.compare/discount-codes/propr',
+        'Affiliate offer for the four listed Max accounts with the 3% daily limit, scheduled through Dec 14.');
+    } else if (plan.firmId === 'vest') {
+      apply('LAB', plan.phases?.length === 0 ? .05 : .10, 'https://propfirm.compare/discount-codes/vest-markets',
+        'Affiliate quote for this account type. Eligibility and the exact price depend on checkout.');
+    }
+    return { ...plan, listFee, fee, promotion };
+  });
+}
+
 function fullMetrics(outcomes, plan) {
   const cashScale = plan.capital * plan.split;
   const mean = (get) => outcomes.reduce((sum, outcome) => sum + Number(get(outcome)), 0) / outcomes.length;
@@ -124,11 +176,11 @@ function meanGross(days, trials, views, plan, ruleset, policy) {
   return gross / trials.length;
 }
 
-function fit(plans, strategies, train, selection) {
+function fit(plans, strategies, train, selection, horizon = HORIZON) {
   const views = { train: new Map(), selection: new Map() };
   const trials = {
-    train: paths(train.length, HORIZON, TRAIN_TRIALS, 20261201),
-    selection: paths(selection.length, HORIZON, SELECTION_TRIALS, 20261202),
+    train: paths(train.length, horizon, TRAIN_TRIALS, 20261201),
+    selection: paths(selection.length, horizon, SELECTION_TRIALS, 20261202),
   };
   const shared = new Map();
   const choose = (a, b) => b.ev - a.ev || a.policy.risk[0] - b.policy.risk[0] || b.policy.guard - a.policy.guard;
@@ -140,7 +192,7 @@ function fit(plans, strategies, train, selection) {
         policy, ev: meanGross(train, trials.train, views.train, plan, ruleset, policy),
       }));
       const finalists = training.sort(choose).slice(0, SHORTLIST);
-      if (!finalists.some(({ policy }) => policy.id === ORIGINAL.id)) finalists.push({ policy: ORIGINAL });
+      if (strategies.includes(ORIGINAL) && !finalists.some(({ policy }) => policy.id === ORIGINAL.id)) finalists.push({ policy: ORIGINAL });
       const picks = finalists.map(({ policy }) => ({
         policy, ev: meanGross(selection, trials.selection, views.selection, plan, ruleset, policy),
       })).sort(choose);
@@ -189,18 +241,21 @@ function pairedVest(matched, plan, policy) {
 }
 
 function generate(asOf, base, variants, input) {
-  const { included, disabled } = catalog(base, variants);
+  const { included: atList, disabled } = catalog(base, variants);
+  const fundedGeometry = input.fundedGeometry === true;
+  const included = fundedGeometry ? priceOffers(atList) : atList;
+  const horizon = fundedGeometry ? 15 : HORIZON;
   const dates = markets(input.sessions, TARGETS);
   const train = dates.filter(({ date }) => date < SELECTION_FROM);
   const selection = dates.filter(({ date }) => date >= SELECTION_FROM && date < FORWARD_FROM);
   const forward = dates.filter(({ date }) => date >= FORWARD_FROM);
   assert.ok(forward.every((day) => day.signals.every(({ source }) => source === 'live')), 'Reconstructed signal in forward fold');
   assert.ok(train.length > HORIZON && selection.length > BLOCK && forward.length >= 15, 'Incomplete replay input');
-  const strategies = [...policies(), ORIGINAL];
-  const ranked = fit(included, strategies, train, selection).sort((a, b) => (
+  const strategies = fundedGeometry ? policies(true) : [...policies(), ORIGINAL];
+  const ranked = fit(included, strategies, train, selection, horizon).sort((a, b) => (
     b.selection.ev - a.selection.ev || b.selection.profit - a.selection.profit || a.plan.fee - b.plan.fee
   ));
-  const holdoutPaths = paths(forward.length, HORIZON, FORWARD_TRIALS, 20261203);
+  const holdoutPaths = paths(forward.length, horizon, FORWARD_TRIALS, 20261203);
   const views = new Map();
   const rows = base.map((original) => {
     const options = ranked.filter(({ plan }) => plan.firmId === original.id);
@@ -227,14 +282,28 @@ function generate(asOf, base, variants, input) {
       const alternate = { ...plan, staticLoss: plan.publishedStaticLoss };
       alternatives.push({ plan: `Published ${100 * plan.publishedStaticLoss}% drawdown`, fee: plan.fee, ev: full(alternate, policy, BASE).ev, stressEv: full(alternate, policy, STRESS).ev });
     }
+    const measured = full(plan, policy, BASE);
+    const fixed = fundedGeometry
+      ? full(plan, { ...policy, geometry: undefined, targets: ORIGINAL.targets }, BASE)
+      : full(originalPlan, ORIGINAL, BASE);
+    const comparisons = fundedGeometry ? [
+      ...GEOMETRY.filter((geometry) => geometry !== policy.geometry).map((geometry) => ({
+        label: GEOMETRY_NAMES[geometry], ev: full(plan, { ...policy, geometry }, BASE).ev,
+      })),
+      ...['G1', 'V2'].map((engine) => ({
+        label: `${engine} funded signals alone`, ev: full(plan, { ...policy, engine }, BASE).ev,
+      })),
+    ] : undefined;
     return {
-      id: original.id, plan, policy, selection, alternatives,
-      base: full(plan, policy, BASE), stress: full(plan, policy, STRESS),
-      baseline: full(originalPlan, ORIGINAL, BASE),
+      id: original.id, plan, policy, selection, alternatives, comparisons,
+      base: measured, stress: full(plan, policy, STRESS),
+      baseline: fixed,
+      listEv: fundedGeometry ? cents(measured.ev - (plan.listFee - plan.fee)) : undefined,
       holdout: forwardOne(tradeView(forward, policy, plan, BASE, views), plan, ruleset, policy),
       variants: options.map(({ plan, policy, selection }) => ({
         id: plan.id, plan: plan.plan, capital: plan.capital, fee: plan.fee, selectionEv: selection.ev,
-        policyLabel: `${policy.engine} · ${policy.windowLabel} · ${policy.targets.join('/')} pt · ${policy.risk.map((risk) => `${risk * 100}%`).join('/')} risk · ${policy.entries}/session`,
+        listFee: plan.listFee, code: plan.promotion?.code,
+        policyLabel: `${policy.engine} · ${policy.windowLabel} · ${GEOMETRY_NAMES[policy.geometry] ?? (policy.targets?.join('/') + ' pt')} · ${policy.risk.map((risk) => `${risk * 100}%`).join('/')} risk · ${policy.entries}/session`,
       })),
     };
   }).sort((a, b) => b.base.ev - a.base.ev || b.stress.ev - a.stress.ev);
@@ -245,13 +314,16 @@ function generate(asOf, base, variants, input) {
   return {
     asOf,
     model: {
-      horizon: HORIZON, stop: STOP, policies: strategies.length, variants: included.length,
+      fundedGeometry, horizon, stop: STOP, policies: strategies.length, variants: included.length,
       trials: FORWARD_TRIALS, trainTrials: TRAIN_TRIALS, selectionTrials: SELECTION_TRIALS,
       shortlist: SHORTLIST, blockSize: BLOCK, stressSlip: STRESS.slip, stressFundingBps: STRESS.hourlyBps,
       trainingStart: a.start, trainingEnd: a.end, trainingDays: a.days, trainingSignals: a.signals,
       selectionStart: b.start, selectionEnd: b.end, selectionDays: b.days, selectionSignals: b.signals,
       holdoutStart: c.start, holdoutEnd: c.end, holdoutDays: c.days, holdoutSignals: c.signals,
       holdoutV2Only: forward.filter(({ signals }) => signals.length && signals.every(({ engine }) => engine === 'V2')).length,
+      forwardG1: forward.reduce((n, { signals }) => n + signals.filter(({ engine }) => engine === 'G1').length, 0),
+      forwardV2: forward.reduce((n, { signals }) => n + signals.filter(({ engine }) => engine === 'V2').length, 0),
+      audit: fundedGeometry ? input.audit : undefined,
     },
     rows, vest: pairedVest(input.matched, vest.plan, vest.policy),
     excluded: disabled.map(({ firmId, plan, exclusion }) => ({ firmId, plan, exclusion })),
@@ -266,7 +338,8 @@ if (require.main === module) {
   const base = read(path.join(data, 'perps-plans.json'));
   const variants = CATALOG_FILES.flatMap((file) => read(path.join(data, file)));
   const result = generate(asOf, base, variants, read(inputPath));
-  fs.writeFileSync(path.join(data, 'perps-optimized.json'), `${JSON.stringify(result, null, 2)}\n`);
+  const file = result.model.fundedGeometry ? 'perps-funded-geometry.json' : 'perps-optimized.json';
+  fs.writeFileSync(path.join(data, file), `${JSON.stringify(result, null, 2)}\n`);
 }
 
-module.exports = { catalog, fit, fullMetrics, generate, paths, policies };
+module.exports = { catalog, priceOffers, fit, fullMetrics, generate, paths, policies };

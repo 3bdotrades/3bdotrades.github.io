@@ -109,7 +109,7 @@ td { white-space: nowrap; }
   .card .metric dd { font-size: 1.45rem; }
 }
 </style>
-<script src="perps.js?v=2" defer></script>
+<script src="perps.js?v=3" defer></script>
 </head>
 <body>
 <a class="skip" href="#content">Skip to comparison</a>
@@ -125,7 +125,7 @@ td { white-space: nowrap; }
   <header class="intro" id="content" tabindex="-1">
     <div>
       <h1>Perps</h1>
-      <p>Five firms ranked by forward net cash EV using their best calibrated Nasdaq builds.</p>
+      <p id="page-description">Five firms ranked by forward net cash EV from G1 and V2 funded signals.</p>
     </div>
     <nav class="intro-links" aria-label="Account planners">
       <a href="mfp.html?view=plan">MFP planner</a>
@@ -136,6 +136,10 @@ td { white-space: nowrap; }
   <p id="status" class="status" role="status">Loading provider rules and replays…</p>
   <noscript><p class="status">Enable JavaScript to view the five-firm comparison.</p></noscript>
   <div id="dashboard" hidden>
+    <nav class="intro-links" aria-label="Signal replay">
+      <a id="funded-mode" href="perps.html" aria-current="page">Funded signal geometry</a>
+      <a id="go-mode" href="perps.html?signals=go">General GO replay</a>
+    </nav>
     <dl id="snapshot" class="snapshot" aria-label="Replay settings"></dl>
 
     <section aria-labelledby="comparison-title">

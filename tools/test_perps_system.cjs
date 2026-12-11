@@ -1,7 +1,7 @@
 const assert = require('node:assert/strict');
 const test = require('node:test');
 const { liveTrade, replay, rules, walk, withinConsistency } = require('./perps_system.cjs');
-const { catalog, paths, policies } = require('./perps_optimize.cjs');
+const { catalog, paths, policies, priceOffers } = require('./perps_optimize.cjs');
 
 const policy = { risk: [.01, .01], entries: 3, guard: 0, reserve: 0 };
 const session = (...trades) => trades.map(([net, worst = Math.max(0, -net), best = Math.max(0, net)], i) => {
@@ -71,6 +71,56 @@ test('strategy grid and seeded five-session sampling are reproducible', () => {
   const samples = paths(20, 30, 8, 19);
   assert.deepEqual(samples, paths(20, 30, 8, 19));
   assert.ok(samples.every(outcome => outcome.length === 30 && outcome.every(day => day >= 0 && day < 20)));
+});
+
+test('native prices preserve the signal bracket and reject an entry past its stop', () => {
+  const geometry = { ref: 100, stop: 10, target: 30 };
+  const bars = [[0, 600, 105, 131, 100, 123]];
+  const anchored = walk(bars, 0, 1, null, 600, geometry, true);
+  assert.equal(anchored.stopDistance, 15.25);
+  assert.equal(anchored.gross, 24.75);
+  const distances = walk(bars, 0, 1, null, 600, geometry);
+  assert.equal(distances.stopDistance, 10);
+  assert.equal(distances.gross, 17.5);
+  assert.equal(walk([[0, 600, 89, 92, 88, 90]], 0, 1, null, 600, geometry, true), null);
+});
+
+test('adaptive bracket uses the recovery target after a realized loss in either phase', () => {
+  const opening = session([-25])[0];
+  const [regular, recovery] = [session([25])[0][0], session([160])[0][0]];
+  const tape = [[opening], [[regular, regular, recovery]]];
+  const result = replay(tape, [0, 1], rules(offer({ phases: [.05] })), { ...policy, geometry: 'adaptive' });
+  assert.equal(result.evaluationPassed, true);
+});
+
+test('discount computation keeps add-ons and eligibility plan-specific', () => {
+  const priced = priceOffers([
+    { id: 'tradeify-50k-3-none-standard', firmId: 'tradeify', fee: 644 },
+    { id: 'tradeify-50k-3-none-reduced', firmId: 'tradeify', fee: 708.4 },
+    { id: 'mfp-elite-50000-dll3-80-standard', firmId: 'mfp', fee: 545 },
+    { id: 'mfp-elite-50000-dll3-90-standard', firmId: 'mfp', fee: 654 },
+    { id: 'mfp-elite-50000-dll3-90-reduced', firmId: 'mfp', fee: 708.5 },
+    { id: 'propr-classic-2step-100000', firmId: 'propr', fee: 749 },
+  ]);
+  assert.equal(priced[1].fee, 483);
+  assert.equal(priced[4].fee, 566.8);
+  assert.equal(priced[4].promotion.firstTwoFee, 531.38);
+  assert.equal(priced[5].fee, 749);
+});
+
+test('published geometry uses both funded streams and deducts the quoted fee from EV', () => {
+  const { model, rows } = require('../data/perps-funded-geometry.json');
+  assert.equal(model.fundedGeometry, true);
+  assert.ok(model.forwardG1 > 0 && model.forwardV2 > 0);
+  assert.equal(rows.length, 5);
+  for (const { policy, plan, base, listEv, comparisons } of rows) {
+    assert.equal(policy.engine, 'Both');
+    assert.ok(['levels', 'distances', 'adaptive'].includes(policy.geometry));
+    assert.ok(plan.fee <= plan.listFee);
+    assert.ok(Math.abs(listEv - (base.cash - plan.listFee)) < .011);
+    assert.ok(comparisons.some(({ label }) => label === 'G1 funded signals alone'));
+    assert.ok(comparisons.some(({ label }) => label === 'V2 funded signals alone'));
+  }
 });
 
 test('published optimization ranks every firm and excludes unavailable prices', () => {

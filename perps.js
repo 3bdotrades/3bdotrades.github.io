@@ -15,6 +15,11 @@ const dateText = value => {
   return Number.isFinite(timestamp) ? date.format(timestamp) : '—';
 };
 const byId = id => document.getElementById(id);
+const geometryNames = {
+  levels: 'Original stop and target prices',
+  distances: 'Native stop and target distances from actual fill',
+  adaptive: 'G1 native distances. V2 uses 4R at or above starting balance and 5R below it',
+};
 
 function element(tag, content, className) {
   const node = document.createElement(tag);
@@ -76,7 +81,7 @@ function scenarioRows(scenarios) {
   return metrics.map(([label, read]) => [label, ...scenarios.map(read)]);
 }
 
-function renderCards(rows) {
+function renderCards(rows, fundedGeometry) {
   const maxEv = Math.max(1, ...rows.map(row => Math.abs(row.base.ev)));
   byId('firms').replaceChildren(...rows.map(({ id, plan, base, stress, baseline }) => {
     const ev = base.ev;
@@ -102,7 +107,8 @@ function renderCards(rows) {
 
     const metrics = element('dl');
     field(metrics, 'Stress EV', signedCash(stress.ev), trend(stress.ev));
-    field(metrics, 'Original $5K', signedCash(baseline.ev), trend(baseline.ev));
+    field(metrics, fundedGeometry ? 'Fixed bracket EV' : 'Original $5K', signedCash(baseline.ev), trend(baseline.ev));
+    if (fundedGeometry) field(metrics, plan.promotion ? `Est. fee · ${plan.promotion.code}` : 'List fee', cash(plan.fee));
     field(metrics, 'Payout rate', percent(base.payout));
     field(metrics, 'Breach rate', percent(base.breach));
     card.append(header, headline, bar, metrics);
@@ -115,7 +121,11 @@ function renderRules(plan, policy) {
   rules.append(element('h3', 'Plan rules'));
   const facts = element('dl', undefined, 'facts');
   fact(facts, 'Account size', cash(plan.capital));
-  fact(facts, 'Purchase fee', cash(plan.fee));
+  fact(facts, plan.promotion ? `Estimated fee · ${plan.promotion.code}` : 'Purchase fee', cash(plan.fee));
+  if (plan.promotion) {
+    fact(facts, 'List price', cash(plan.listFee));
+    if (Number.isFinite(plan.promotion.firstTwoFee)) fact(facts, 'Eligible 25% order estimate', cash(plan.promotion.firstTwoFee));
+  }
   const phases = plan.phases ?? [plan.target];
   fact(facts, phases.length > 1 ? 'Targets by phase' : 'Evaluation target', phases.length ? phases.map(percent).join(' → ') : 'Instant funding');
   const lossLabel = { closed: 'Closed-balance trailing loss limit', eod: 'End-of-day trailing loss limit', intraday: 'Intraday trailing loss limit' }[plan.trailing] || 'Static loss limit';
@@ -149,11 +159,14 @@ function renderRules(plan, policy) {
 
   const notes = Array.isArray(plan.notes) ? plan.notes : [plan.notes];
   const noteList = element('ul', undefined, 'notes');
+  if (plan.promotion) noteList.append(element('li', plan.promotion.terms));
   for (const note of notes.filter(Boolean)) noteList.append(element('li', note));
   if (noteList.childElementCount) rules.append(noteList);
   const sources = element('ul', undefined, 'sources');
   sources.setAttribute('aria-label', 'Provider rule sources');
-  for (const source of plan.sources || []) {
+  const links = [...(plan.sources || [])];
+  if (plan.promotion) links.push({ label: `${plan.promotion.code} offer`, url: plan.promotion.source });
+  for (const source of links) {
     if (!/^https:\/\//i.test(source.url)) continue;
     const item = element('li');
     const link = element('a', source.label);
@@ -172,11 +185,15 @@ function renderSystem(policy, plan, model) {
   fact(facts, 'Alert engine', policy.engine === 'Both' ? 'Both alert engines' : policy.engine);
   fact(facts, 'Entry window (New York)', policy.windowLabel);
   fact(facts, 'Entries per session', quantity(policy.entries));
-  fact(facts, 'Stop', `${quantity(model.stop)} points`);
   const instant = plan.phases?.length === 0;
-  const targets = instant ? policy.targets.slice(1) : policy.targets;
   const risk = instant ? policy.risk.slice(1) : policy.risk;
-  fact(facts, instant ? 'Funded profit target per trade' : 'Eval / funded profit targets per trade', targets.map(target => `${quantity(target)} pts`).join(' / '));
+  if (policy.geometry) {
+    fact(facts, 'Stop and target in both phases', geometryNames[policy.geometry]);
+  } else {
+    fact(facts, 'Stop', `${quantity(model.stop)} points`);
+    const targets = instant ? policy.targets.slice(1) : policy.targets;
+    fact(facts, instant ? 'Funded profit target per trade' : 'Eval / funded profit targets per trade', targets.map(target => `${quantity(target)} pts`).join(' / '));
+  }
   fact(facts, instant ? 'Funded risk per entry' : 'Eval / funded risk per entry', risk.map(percent).join(' / '));
   fact(facts, 'Risk cap vs room to breach', policy.guard ? percent(policy.guard) : 'No guard');
   if (plan.payoutMode !== 'all') fact(facts, 'Payout cushion target', percent(policy.reserve));
@@ -200,7 +217,7 @@ function renderVariants(row) {
       heading.append(element('span', ' (selected)', 'visually-hidden'));
     }
     line.insertCell().textContent = cash(variant.capital);
-    line.insertCell().textContent = cash(variant.fee);
+    line.insertCell().textContent = variant.code ? `${cash(variant.fee)} with ${variant.code} · ${cash(variant.listFee)} list` : cash(variant.fee);
     const ev = line.insertCell();
     ev.textContent = signedCash(variant.selectionEv);
     ev.className = trend(variant.selectionEv);
@@ -221,11 +238,19 @@ function renderDetail(row, model) {
   deck.append(renderRules(plan, policy));
   const replay = element('div', undefined, 'panel');
   replay.append(element('h3', 'Forward replay comparison'));
-  replay.append(comparison('Forward simulated account results', ['Selected build', 'Cost stress', 'Original $5K'], scenarioRows([row.base, row.stress, row.baseline])));
+  replay.append(comparison('Forward simulated account results', ['Selected build', 'Cost stress', model.fundedGeometry ? 'Fixed funded-signal bracket' : 'Original $5K'], scenarioRows([row.base, row.stress, row.baseline])));
+  if (model.fundedGeometry) replay.append(element('p', `Same build at list price ${signedCash(row.listEv)} EV per purchase.`, 'note'));
   replay.append(element('p', `Selected build’s calibration EV ${signedCash(row.selection.ev)} per purchase.`, 'note'));
   deck.append(replay);
   const details = byId('firm-details');
   details.replaceChildren(header, renderSystem(policy, plan, model), deck);
+
+  if (row.comparisons?.length) {
+    const panel = element('div', undefined, 'panel holdout');
+    panel.append(element('h3', 'Geometry and signal comparisons'));
+    panel.append(comparison('Same plan and risk settings', ['Forward EV'], row.comparisons.map(entry => [entry.label, signedCash(entry.ev)])));
+    details.append(panel);
+  }
 
   if (row.alternatives?.length) {
     const options = element('div', undefined, 'panel holdout');
@@ -270,9 +295,15 @@ function renderMethods(asOf, model) {
   fact(snapshot, 'Forward alert sample', `${quantity(model.holdoutDays)} sessions · ${quantity(model.holdoutSignals)} signals`);
   fact(snapshot, 'Configurations screened', quantity(model.variants));
   fact(snapshot, 'Sessions per forward trial', quantity(model.horizon));
-  byId('strategy').textContent = `The system screens ${quantity(model.policies)} combinations of alert engines, entry windows, targets, risk, session entry limits, drawdown guards and payout cushions. Each trade uses a ${quantity(model.stop)}-point stop. Position size is limited by modeled leverage and the build’s risk settings.`;
+  byId('strategy').textContent = model.fundedGeometry
+    ? `Both evaluation and funded phases take G1 funded NF and ONF rows and V2 funded-book signals inside the tested daytime entry windows. The optimizer screens ${quantity(model.policies)} combinations across native stop and target prices, native distances from the fill, and V2's adaptive 4R/5R geometry. G1 keeps its native distances in the adaptive model. The fixed control uses a 25-point stop and 38.25/57-point targets on the same funded alerts, entry window, risk and plan. Entries are priced at the first complete minute available after the signal.`
+    : `The system screens ${quantity(model.policies)} combinations of alert engines, entry windows, targets, risk, session entry limits, drawdown guards and payout cushions. Each trade uses a ${quantity(model.stop)}-point stop. Position size is limited by modeled leverage and the build’s risk settings.`;
   byId('calibration').textContent = `The historical screen uses ${dateText(model.trainingStart)} to ${dateText(model.trainingEnd)} (${quantity(model.trainingDays)} sessions). Each firm’s build is selected by net cash EV on the later calibration window, ${dateText(model.selectionStart)} to ${dateText(model.selectionEnd)} (${quantity(model.selectionDays)} sessions). Those builds stay fixed for the forward test on ${dateText(model.holdoutStart)} to ${dateText(model.holdoutEnd)} (${quantity(model.holdoutDays)} sessions, including ${quantity(model.holdoutV2Only)} with V2 alerts only). The forward ranking resamples ${quantity(model.blockSize)}-session blocks from these same observed days into ${quantity(model.trials)} hypothetical paths. The chronological replay runs the tape once in its original order.`;
-  byId('stress').textContent = `Net EV is the average modeled trader cash settled within the trial, minus the purchase fee. Each selected build and original $5K benchmark use the same forward paths and horizon. Cost stress adds ${quantity(model.stressSlip)} points per completed trade and ${quantity(model.stressFundingBps)} bps/hour of funding cost.`;
+  byId('stress').textContent = `Net EV is average simulated trader cash settled within the trial minus the purchase fee. Each comparison uses the same forward paths and horizon. Cost stress adds ${quantity(model.stressSlip)} points per completed trade and ${quantity(model.stressFundingBps)} bps/hour of funding cost.`;
+  if (model.fundedGeometry) {
+    byId('calibration').append(` The usable forward tape contains ${model.forwardG1} G1 producer records and ${model.forwardV2} V2 logged alerts whose funded book and bracket were recovered from bars available at the alert. The shared period ends Dec 1 with the archived G1 records.`);
+    byId('stress').append(` Discount estimates use publicly advertised or affiliate-quoted rates checked ${dateText(asOf)}. Sign-in, plan eligibility and the final checkout total can change the amount.`);
+  }
 }
 
 function renderExclusions(excluded, rows) {
@@ -294,9 +325,15 @@ async function readJson(path) {
 }
 
 async function start() {
-  const results = await readJson('data/perps-optimized.json');
+  const old = new URLSearchParams(location.search).get('signals') === 'go';
+  if (old) {
+    byId('funded-mode').removeAttribute('aria-current');
+    byId('go-mode').setAttribute('aria-current', 'page');
+    byId('page-description').textContent = 'Previous comparison using the general G1 and V2 GO stream.';
+  }
+  const results = await readJson(old ? 'data/perps-optimized.json' : 'data/perps-funded-geometry.json');
   const rows = [...results.rows].sort((left, right) => right.base.ev - left.base.ev || left.plan.firm.localeCompare(right.plan.firm));
-  renderCards(rows);
+  renderCards(rows, results.model.fundedGeometry);
   if (rows.every(row => row.stress.ev <= 0)) {
     byId('ranking-summary').textContent = 'Every selected build had negative EV under the modeled cost stress.';
   }
