@@ -1128,6 +1128,7 @@ function drawSig(){
 // live: trade-alerts-wip out\day_plan_replay and out\vault_read19 (RESULT.md) on the PC.
 // 'Plan, same test' = fiveChain itself on that footing (trade-alerts-wip out/day_plan_replay/planrun.js): re-run it when
 // FIVE_WKAP, FIVE_LAG or FIVE_NEW change.
+var FIVE_RESERVE = 4927;   // the Reserve cell below, in dollars: Cash needed is never less (keep the two the same number)
 var FIVE_WHOLE = { period: '6 Oct 2025 – 8 Dec 2026 · 291 days · 10 seats',
   says: 'The day plan on 10 accounts (5 × 50K + 5 × 25K) with every real G1 and V2 signal, one trade at a time, from a fresh start. Two runs added: 6 Oct 2025 – 10 Jul 2026 and 13 Jul – 8 Dec 2026.',
   cells: [
@@ -1137,7 +1138,7 @@ var FIVE_WHOLE = { period: '6 Oct 2025 – 8 Dec 2026 · 291 days · 10 seats',
     ['Eval fees', '$30,502', '564 evals (283 of 50K, 281 of 25K) at your prices: $97 and $57 less the hub credits of each buy and each pass ($10 / $5), then 20% off. At list prices $43,468'],
     ['Evals passed', '25.9%', '146 of 564'],
     ['Plan, same test', '+$41,590', 'this page\'s plan run the same way: two fresh starts of 10 evals, 187 and 104 trading days, the average of 20,000 runs: 562.6 evals ($30,212 at your prices), 84.7 payouts = $71,802; $3,001 a month'],
-    ['Reserve', '$4,927', 'the cash that carries 99 of 100 starts through their deepest hole: 20,000 starts of this page\'s plan (10 seats, every lost account replaced) at the backtest\'s rates and your prices. Half of starts stay within −$2,554, 9 in 10 within −$3,500, 999 in 1,000 within −$6,327. The 25 real starts of 13 Jul – 14 Aug 2026 went to −$3,319.20 at the deepest'],
+    ['Reserve', '$' + FIVE_RESERVE.toLocaleString('en-US'), 'the cash that carries 99 of 100 starts through their deepest hole: 20,000 starts of this page\'s plan (10 seats, every lost account replaced) at the backtest\'s rates and your prices. Half of starts stay within −$2,554, 9 in 10 within −$3,500, 999 in 1,000 within −$6,327. The 25 real starts of 13 Jul – 14 Aug 2026 went to −$3,319.20 at the deepest'],
     ['In profit after 80 days', '25 of 25', 'every start day of 13 Jul – 8 Dec 2026, 10 fresh evals each, at your prices: in profit after 40 trading days 40 of 65 starts (worst −$4,546), after 60 days 38 of 45 (worst −$2,963), after 80 days 25 of 25 (worst +$1,743)']
   ] };
 // a summary is taken when it reaches the same day as the one shown or a later one; one without a backtest that adds up
@@ -2969,9 +2970,11 @@ function updateFive(){
   document.getElementById('t-buy').innerHTML = buy + ' evals' + (buy > 0 ? ' <small>' + money(cost) + '</small>' : '');
   // Cash needed: first the wallet to keep ready (fiveWallet: FIVE_SAFE of the random runs stay within it), under it the plan's
   // own deepest point, as before
-  var wal = fiveWalletAt(rr), tn1 = document.getElementById('t-need'), tn2 = document.getElementById('t-need2');
-  tn1.innerHTML = money(wal) + '<small>wallet ' + Math.round(100 * FIVE_SAFE) + '%</small>';
-  tn1.title = 'The plan played ' + FIVE_RUNS.toLocaleString('en-US') + ' times with every trade won or lost at random at its rates (' + (Math.round(10000 * rr.pass) / 100) + '% and ' + (Math.round(10000 * rr.win) / 100) + '%), from this profile as it is, ' + FIVE_RUIN_WEEKS + ' weeks from today: ' + Math.round(100 * FIVE_SAFE) + ' runs in 100 never go deeper than ' + money(wal) + '. Kept ready, a bad run does not stop the evals.';
+  // never less than the backtest box's Reserve (the owner, 14 Dec 2026: "make the cash needed on the tab use the reserve",
+  // in the dialog "Larger of the two"): a profile's own wallet from where it stands today, or FIVE_RESERVE when that is more
+  var wal0 = fiveWalletAt(rr), wal = Math.max(wal0, FIVE_RESERVE), tn1 = document.getElementById('t-need'), tn2 = document.getElementById('t-need2');
+  tn1.innerHTML = money(wal) + '<small>' + (wal0 >= FIVE_RESERVE ? 'wallet ' : 'reserve ') + Math.round(100 * FIVE_SAFE) + '%</small>';
+  tn1.title = (wal0 >= FIVE_RESERVE ? '' : 'The reserve: the cash that carries 99 of 100 fresh starts of the plan through their deepest hole (the backtest box). This profile as it stands today needs ' + money(wal0) + ': ') + 'The plan played ' + FIVE_RUNS.toLocaleString('en-US') + ' times with every trade won or lost at random at its rates (' + (Math.round(10000 * rr.pass) / 100) + '% and ' + (Math.round(10000 * rr.win) / 100) + '%), from this profile as it is, ' + FIVE_RUIN_WEEKS + ' weeks from today: ' + Math.round(100 * FIVE_SAFE) + ' runs in 100 never go deeper than ' + money(wal) + '. Kept ready, a bad run does not stop the evals.';
   tn2.hidden = false; tn2.innerHTML = money(res.need) + '<small>expected</small>';
   tn2.title = "The plan's own running total (payouts in less evals bought) at its lowest";
   var tn = document.getElementById('t-net'); tn.textContent = signed(res.net); tn.className = 'v ' + (res.net >= 0 ? 'pos' : 'neg');
