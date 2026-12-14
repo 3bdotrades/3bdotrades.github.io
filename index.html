@@ -153,6 +153,8 @@ span.pick{cursor:default}
   <div id="split" hidden>
     <h2 id="sigw-h"></h2>
     <div class="wrap cells" id="sigw"></div>
+    <h2 id="wholew-h"></h2>
+    <div class="wrap cells" id="wholew"></div>
     <div class="profiles"><iframe id="pf1" title="Profile 1"></iframe><iframe id="pf2" title="Profile 2"></iframe></div>
   </div>
   <div id="one">
@@ -180,6 +182,8 @@ span.pick{cursor:default}
       </div>
       <h2 id="sig-h" hidden></h2>
       <div class="wrap cells" id="sig" hidden></div>
+      <h2 id="whole-h" hidden></h2>
+      <div class="wrap cells" id="whole" hidden></div>
       <h2 id="sys5-h" hidden>System</h2>
       <div class="wrap" id="sys5-w" hidden><table class="sys"><tbody id="sys5"></tbody></table></div>
     </div>
@@ -1110,7 +1114,27 @@ function drawSig(){
   var h = document.getElementById(TWO_UP ? 'sigw-h' : 'sig-h'), b = document.getElementById(TWO_UP ? 'sigw' : 'sig');
   if (!h || !b) return;
   h.textContent = 'Signals a day · ' + SIG.period; h.title = SIG.says; h.hidden = false; b.hidden = false; b.innerHTML = sigCells();
+  var wh = document.getElementById(TWO_UP ? 'wholew-h' : 'whole-h'), wb = document.getElementById(TWO_UP ? 'wholew' : 'whole');
+  if (!wh || !wb) return;
+  wh.textContent = 'Backtest · whole accounts · ' + FIVE_WHOLE.period; wh.title = FIVE_WHOLE.says; wh.hidden = false; wb.hidden = false;
+  wb.innerHTML = FIVE_WHOLE.cells.map(function(x){ return '<div class="cell" title="' + x[2] + '"><span class="k">' + x[0] + '</span><span class="v">' + x[1] + '</span></div>'; }).join('');
 }
+// The day plan played on whole accounts with the real GOs (the owner, 14 Dec 2026: "update the 5ers tab with these backtest
+// numbers"): 10 seats (5 x 50K + 5 x 25K) from a cold start, one trade at a time, one trade a day an account at the bot's
+// own stops and targets, a lost account replaced the next day (97 / 57 USD), a payout = its cap x 80% less 3.5%. Two runs,
+// added: 6 Oct 2025 - 10 Jul 2026 (187 days: +25,486.50, 58 payouts, 328 evals, 88 passed; random sides +23,123.84) and
+// 13 Jul - 8 Dec 2026 (104 days: -1,018.50, 22 payouts, 236 evals, 58 passed; random sides +10,244). Fixed numbers, not
+// live: trade-alerts-wip out\day_plan_replay and out\vault_read19 (RESULT.md) on the PC.
+var FIVE_WHOLE = { period: '6 Oct 2025 – 8 Dec 2026 · 291 days · 10 seats',
+  says: 'The day plan on 10 accounts (5 × 50K + 5 × 25K) with every real G1 and V2 signal, one trade at a time, from a fresh start. Two runs added: 6 Oct 2025 – 10 Jul 2026 (+$25,486.50) and 13 Jul – 8 Dec 2026 (−$1,018.50).',
+  cells: [
+    ['Cash', '+$24,468', 'payouts received less eval fees over the 291 trading days; money standing in accounts at the end is not counted'],
+    ['A month', '+$1,766', '$24,468 over 291 trading days, at 21 trading days a month'],
+    ['Payouts', '80 · $67,936', '80 payouts after the 80% share and the 3.5% fee'],
+    ['Eval fees', '$43,468', '564 evals at $97 (50K) and $57 (25K); no refund counted'],
+    ['Evals passed', '25.9%', '146 of 564'],
+    ['At chance', '+$33,368', 'the same accounts and signals with a coin-flip side, the average of 300 runs: $2,408 a month']
+  ] };
 // a summary is taken when it reaches the same day as the one shown or a later one; one without a backtest that adds up
 // keeps the backtest the page has
 function takeSig(o, keep){
