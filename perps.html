@@ -20,104 +20,35 @@ a { color: var(--blue); text-underline-offset: .2em; }
 a:hover { color: var(--ink); }
 :focus-visible { outline: 2px solid var(--blue); outline-offset: 4px; }
 [hidden] { display: none !important; }
-.skip { position: absolute; top: 8px; left: 8px; z-index: 1; padding: 8px 12px; background: var(--panel); }
-.skip:not(:focus) { clip-path: inset(50%); }
 .nav { display: flex; flex-wrap: wrap; gap: 4px; border-bottom: 1px solid var(--line); }
 .nav a { padding: 8px 12px; border-bottom: 2px solid transparent; color: var(--muted); text-decoration: none; }
 .nav a:hover, .nav a[aria-current] { color: var(--ink); }
 .nav a[aria-current] { border-color: var(--blue); font-weight: 650; }
-.intro { display: flex; justify-content: space-between; align-items: end; gap: 18px; margin: 28px 0 24px; }
-.intro h1 { margin: 0 0 4px; font-size: clamp(2rem, 6vw, 3rem); letter-spacing: -.055em; line-height: 1.12; }
-h2 { margin: 0; font-size: 1.3rem; letter-spacing: -.025em; }
+.top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 12px 18px; margin: 20px 0 14px; }
 h3, p { margin: 0; }
-.muted, .intro p, .section-head p, .detail-head p, .card p { color: var(--muted); }
-.intro-links { display: flex; flex-wrap: wrap; gap: 8px; flex: 0 0 auto; }
-.intro-links a { padding: 7px 12px; border: 1px solid var(--line); border-radius: 8px; text-decoration: none; }
-.intro-links a[aria-current] { border-color: var(--blue); color: var(--ink); }
-.view-tabs { margin-bottom: 18px; }
-.snapshot { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin: 0 0 24px; }
-.snapshot > div { padding: 10px 14px; border-inline-start: 2px solid var(--line); }
-.snapshot dt, .metric dt, .card dl dt, .facts dt { color: var(--muted); font-size: .8rem; }
+.links { display: flex; flex-wrap: wrap; gap: 8px; }
+.links a { padding: 7px 12px; border: 1px solid var(--line); border-radius: 8px; text-decoration: none; }
 dd { margin: 0; font-variant-numeric: tabular-nums; }
-.snapshot dd { font-weight: 650; }
-.section-head, .detail-head { display: flex; justify-content: space-between; align-items: start; gap: 5px 20px; margin: 0 0 12px; }
-.section-head p, .detail-head p, .note { font-size: .86rem; }
+.metric dt, .card dl dt { color: var(--muted); font-size: .8rem; }
 .positive { color: var(--green); }
 .negative { color: var(--red); }
 .cards { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; }
-.card, .panel { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; }
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; }
 .card { position: relative; display: flex; flex-direction: column; gap: 11px; min-width: 0; padding: 14px; }
-.card:has(a[aria-current]) { border-color: var(--blue); }
 .card h3 { font-size: .98rem; line-height: 1.2; }
-.card p { margin-top: 5px; font-size: .76rem; line-height: 1.3; }
-.card h3 a { color: var(--ink); text-decoration: none; }
-.card h3 a:hover { color: var(--blue); text-decoration: underline; }
-.card h3 a::after { position: absolute; inset: 0; border-radius: 11px; content: ""; }
-.card h3 a:focus-visible::after { outline: 2px solid var(--blue); outline-offset: 3px; }
+.card p { margin-top: 5px; color: var(--muted); font-size: .76rem; line-height: 1.3; }
 .card .metric { margin: auto 0 0; }
 .card .metric dd { font-size: clamp(1.55rem, 2.5vw, 1.9rem); letter-spacing: -.04em; font-weight: 700; line-height: 1.15; overflow-wrap: anywhere; }
 .card dl:not(.metric) { display: grid; grid-template-columns: 1fr auto; gap: 2px 7px; margin: 0; }
 .card dl:not(.metric) dd { text-align: end; font-size: .82rem; font-weight: 650; }
-.bar { position: relative; height: 6px; background: var(--line); border-radius: 4px; }
-.bar::before { position: absolute; left: 50%; top: -3px; bottom: -3px; width: 1px; background: var(--muted); content: ""; }
-.bar span { position: absolute; left: var(--start); width: var(--width); inset-block: 0; border-radius: 4px; background: currentColor; }
-.deck { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
-.panel { min-width: 0; padding: clamp(12px, 2.4vw, 20px); }
-.detail { margin-top: 20px; scroll-margin: 14px; }
-.detail h3 { margin-bottom: 8px; font-size: 1rem; }
-.detail-head { align-items: baseline; }
-.system { margin-bottom: 12px; }
-.system .facts { grid-template-columns: repeat(4, minmax(0, 1fr)); margin: 0; }
-.facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px 15px; margin: 0 0 12px; }
-.facts dd { font-weight: 620; font-size: .9rem; overflow-wrap: anywhere; }
-.table-scroll { overflow: auto; }
-table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
-th, td { padding: 6px; border-bottom: 1px solid var(--line); text-align: right; }
-thead th { color: var(--muted); font-size: .78rem; font-weight: 600; }
-th[scope=row] { text-align: left; font-weight: 500; }
-td, th[scope=row] { font-size: .85rem; }
-tr:last-child > * { border-bottom: 0; }
-td { white-space: nowrap; }
-.variants thead th:first-child, .variants td:last-child, .variants thead th:last-child { text-align: left; }
-.variants td:last-child { min-width: 11em; white-space: normal; }
-.variants th[scope=row] { min-width: 12em; }
-.variants .winner > * { background: var(--raised); }
-.variant-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 10px 0; }
-.variant-controls :is(input, select) { font: inherit; }
-#signal-audit td:nth-child(2) { min-width: 13em; white-space: normal; text-align: left; }
-.program-controls { display: flex; flex-wrap: wrap; align-items: end; gap: 10px; margin-top: 14px; }
-.program-controls label { display: grid; gap: 3px; color: var(--muted); font-size: .9rem; }
-.program-controls :is(input, select, button) { background: var(--raised); color: var(--ink); border: 1px solid var(--line); border-radius: 6px; padding: 7px 10px; font: inherit; }
-.program-controls input { width: 11em; }
-.program-controls button { cursor: pointer; }
-#program-leaders { margin-top: 12px; }
-#program-details td:nth-child(2) { white-space: normal; }
-#program-details .winner > * { background: var(--raised); }
-#phase-optimization, #math-pick-backtest { scroll-margin: 14px; }
-.phase-settings td:nth-child(2), .phase-settings td:nth-child(3),
-.phase-matchups td:nth-child(3), .phase-matchups td:nth-child(4) { min-width: 11em; white-space: normal; text-align: left; }
-.note { margin-top: 9px; color: var(--muted); }
-.notes { margin: 9px 0 0; padding-left: 18px; color: var(--muted); font-size: .86rem; }
-.notes li + li { margin-top: 5px; }
-.sources { display: flex; flex-wrap: wrap; gap: 4px 14px; margin: 10px 0 0; padding: 0; list-style: none; font-size: .82rem; }
-.holdout { margin: 12px 0 0; }
-.holdout .facts { grid-template-columns: repeat(5, minmax(0, 1fr)); margin: 0; }
-.extra { margin-top: 20px; }
-.extra > summary { cursor: pointer; font-weight: 650; }
-.extra > summary + * { margin-top: 10px; }
-.guide p + p { margin-top: 8px; }
+.controls { display: flex; flex-wrap: wrap; align-items: end; gap: 10px; }
+.controls label { display: grid; gap: 3px; color: var(--muted); font-size: .9rem; }
+.controls :is(input, select) { background: var(--raised); color: var(--ink); border: 1px solid var(--line); border-radius: 6px; padding: 7px 10px; font: inherit; }
+.controls input { width: 9em; }
 .status { color: var(--muted); }
 .status:not(:empty) { margin: 16px 0; }
-.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 @media (max-width: 1020px) { .cards { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-@media (max-width: 730px) {
-  .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .deck { grid-template-columns: 1fr; }
-  .intro, .section-head, .detail-head { flex-wrap: wrap; }
-  .intro { margin-top: 20px; }
-  .snapshot { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 8px; }
-  .system .facts, .holdout .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-}
+@media (max-width: 730px) { .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 410px) {
   .nav { gap: 0; }
   .nav a { padding-inline: 7px; }
@@ -126,10 +57,8 @@ td { white-space: nowrap; }
 }
 </style>
 <script src="perps-program-math.js?v=1" defer></script>
-<script src="perps.js?v=8" defer></script>
 </head>
 <body>
-<a class="skip" href="#content">Skip to comparison</a>
 <main>
   <nav class="nav" aria-label="Fleet">
     <a href="./?fleet=g1">G1</a>
@@ -139,106 +68,78 @@ td { white-space: nowrap; }
     <a href="perps.html" aria-current="page">Perps</a>
   </nav>
 
-  <header class="intro" id="content" tabindex="-1">
-    <div>
-      <h1>Perps</h1>
-      <p id="page-description">Choose a program at each firm using fees, drawdown, and payout rules.</p>
-    </div>
-    <nav class="intro-links" aria-label="Account planners">
+  <div class="top">
+    <form id="controls" class="controls">
+      <label>Trader cash goal (USD)
+        <input id="cash-goal" type="number" min="0.01" step="0.01" value="250" required>
+      </label>
+      <label>Checkout price
+        <select id="pricing">
+          <option value="eligible">Best single-account quote</option>
+          <option value="repeat">Repeat purchase</option>
+          <option value="list">List price</option>
+        </select>
+      </label>
+    </form>
+    <nav class="links" aria-label="Account planners">
       <a href="mfp.html?view=plan">MFP planner</a>
       <a href="mfp.html?firm=propr">Propr planner</a>
     </nav>
-  </header>
-
-  <p id="status" class="status" role="status">Loading provider programs…</p>
-  <noscript><p class="status">Enable JavaScript to view the five-firm comparison.</p></noscript>
-  <div id="dashboard" hidden>
-    <nav class="intro-links view-tabs" aria-label="Program comparison">
-      <a id="math-mode" href="perps.html" aria-current="page">Program math</a>
-      <a id="funded-mode" href="perps.html?signals=funded">Funded signal geometry</a>
-      <a id="go-mode" href="perps.html?signals=go">General GO replay</a>
-    </nav>
-    <section id="program-math" aria-labelledby="program-title" hidden>
-      <div class="panel">
-        <h2 id="program-title">Program EV</h2>
-        <p class="note">First-payout EV = payout probability × trader cash − checkout fee. Probabilities use a zero-edge benchmark.</p>
-        <form id="program-controls" class="program-controls">
-          <label>Trader cash goal (USD)
-            <input id="cash-goal" type="number" min="0.01" step="0.01" value="250" required>
-          </label>
-          <label>Checkout price
-            <select id="program-pricing">
-              <option value="eligible">Best eligible single-account quote</option>
-              <option value="repeat">Repeat-purchase estimate</option>
-              <option value="list">List price</option>
-            </select>
-          </label>
-          <button type="submit">Compare</button>
-        </form>
-        <details class="extra" id="program-assumptions">
-          <summary>How the odds are calculated</summary>
-          <p class="note">The benchmark assumes equal odds of upward and downward movements. With a fixed loss floor, the chance of hitting a profit target first is drawdown room ÷ (drawdown room + target). Multiply the stage probabilities to get the chance of a first payout. Trailing plans use a continuous trailing-floor approximation.</p>
-          <p class="note">The daily-floor column treats a hard daily limit as fixed for a stricter comparison. Consistency, daily profit caps and payout waits can add required days. Their timing, trading costs and future payouts are outside the benchmark. The break-even probability is checkout fee ÷ trader cash.</p>
-          <p id="program-coverage" class="note"></p>
-        </details>
-      </div>
-      <div class="cards" id="program-leaders"></div>
-      <p class="note" id="program-summary" aria-live="polite"></p>
-      <details class="extra panel" id="phase-optimization">
-        <summary>Optimized evaluation and funded combinations</summary>
-        <div id="phase-optimization-body" aria-live="polite"></div>
-      </details>
-      <details class="extra panel" id="math-pick-backtest">
-        <summary>G1 and V2 backtest of the five default picks</summary>
-        <div id="math-pick-backtest-body" aria-live="polite"></div>
-      </details>
-      <section id="program-details" class="detail panel" aria-labelledby="program-firm-title"></section>
-    </section>
-    <div id="replay-dashboard" hidden>
-    <dl id="snapshot" class="snapshot" aria-label="Replay settings"></dl>
-
-    <section id="ev-math" class="panel holdout" aria-labelledby="ev-math-title" hidden></section>
-
-    <section aria-labelledby="comparison-title">
-      <div class="section-head">
-        <h2 id="comparison-title">Forward EV ranking</h2>
-        <p>Simulated CME NQ fills · USD per account purchase</p>
-      </div>
-      <div id="firms" class="cards"></div>
-      <p id="ranking-summary" class="note"></p>
-    </section>
-
-    <details class="extra panel" id="signal-audit" hidden>
-      <summary>G1-only and V2-only tests</summary>
-      <div id="signal-audit-body"></div>
-    </details>
-
-    <section id="firm-details" class="detail" aria-labelledby="firm-title"></section>
-
-    <details class="extra panel" id="code-audit" hidden>
-      <summary>Discount coverage by firm</summary>
-      <div id="code-audit-body"></div>
-    </details>
-
-    <details class="extra panel" id="tape" hidden>
-      <summary>Vest tape check</summary>
-      <div id="vest"></div>
-    </details>
-
-    <details class="extra panel guide" id="method">
-      <summary>Strategy, assumptions and data</summary>
-      <p id="strategy" class="note"></p>
-      <p id="calibration" class="note"></p>
-      <p id="stress" class="note"></p>
-      <p class="note">The historical tape includes reconstructed candidates. Forward testing uses recorded alert intents and CME NQ as an execution proxy. When an equity target and a risk limit are reachable in the same minute, the replay gives priority to the risk limit. Venue spreads, variable funding, exact intraminute ordering, news and inactivity restrictions, dynamic liquidity caps, and payout review can change outcomes. Fills and payouts are simulated.</p>
-    </details>
-
-    <details class="extra panel" id="exclusions" hidden>
-      <summary>Excluded plans and configurations</summary>
-      <ul id="excluded-plans" class="notes"></ul>
-    </details>
-    </div>
   </div>
+  <p id="status" class="status" role="status"></p>
+  <div class="cards" id="picks"></div>
 </main>
+<script>
+'use strict';
+// One card a firm: its program with the highest first-payout EV at the typed cash goal and price
+// (PerpsProgramMath.accountEV over data/perps-programs.json; ties: the daily-floor EV, then the lower fee).
+window.addEventListener('DOMContentLoaded', async () => {
+  const byId = id => document.getElementById(id);
+  const usd = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 2, minimumFractionDigits: 0 });
+  const pct = new Intl.NumberFormat('en-US', { style: 'percent', maximumFractionDigits: 2 });
+  const cash = v => Number.isFinite(v) ? usd.format(v) : '—';
+  const signed = v => Number.isFinite(v) ? (v >= .005 ? '+' : '') + usd.format(Math.abs(v) < .005 ? 0 : v) : '—';
+  const percent = v => Number.isFinite(v) ? pct.format(v) : '—';
+  const el = (tag, text, cls) => { const e = document.createElement(tag); if (text !== undefined) e.textContent = text; if (cls) e.className = cls; return e; };
+  const row = (list, label, value, cls) => { const d = el('dd', value, cls); list.append(el('dt', label), d); };
+  let data;
+  function best(firm, goal, pricing) {
+    const { accountEV } = globalThis.PerpsProgramMath;
+    const scored = firm.programs.map(plan => ({ plan, score: accountEV(plan, goal, pricing), daily: accountEV(plan, goal, pricing, 'daily') }))
+      .filter(x => x.score.ev !== null)
+      .sort((a, b) => b.score.ev - a.score.ev || (b.daily.ev ?? -Infinity) - (a.daily.ev ?? -Infinity)
+        || a.score.fee - b.score.fee || a.plan.plan.localeCompare(b.plan.plan));
+    return scored[0];
+  }
+  function draw() {
+    const goal = byId('cash-goal').valueAsNumber, pricing = byId('pricing').value;
+    if (!data || !(goal > 0)) return;
+    const picks = data.firms.map(firm => ({ firm, pick: best(firm, goal, pricing) }))
+      .sort((a, b) => (b.pick ? b.pick.score.ev : -Infinity) - (a.pick ? a.pick.score.ev : -Infinity));
+    byId('picks').replaceChildren(...picks.map(({ firm, pick }) => {
+      const card = el('article', undefined, 'card');
+      card.append(el('h3', firm.name), el('p', pick ? pick.plan.plan : 'No program at this cash goal'));
+      if (pick) {
+        const s = pick.score, head = el('dl', undefined, 'metric'), facts = el('dl');
+        row(head, 'First-payout EV', signed(s.ev), s.ev >= .005 ? 'positive' : s.ev <= -.005 ? 'negative' : '');
+        row(facts, 'Checkout', cash(s.fee));
+        row(facts, 'Payout odds', percent(s.paidProbability));
+        row(facts, 'Break-even odds', percent(s.breakEven));
+        card.append(head, facts);
+      }
+      return card;
+    }));
+  }
+  byId('controls').addEventListener('submit', e => e.preventDefault());
+  byId('cash-goal').addEventListener('input', draw);
+  byId('pricing').addEventListener('change', draw);
+  try {
+    const r = await fetch('data/perps-programs.json');
+    if (!r.ok) throw new Error(r.status);
+    data = await r.json();
+    draw();
+  } catch (e) { byId('status').textContent = 'The program data failed to load.'; console.error(e); }
+});
+</script>
 </body>
 </html>
