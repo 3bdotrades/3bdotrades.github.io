@@ -1126,6 +1126,8 @@ function drawSig(){
 // 13 Jul - 8 Dec 2026 (104 days: -1,018.50, 22 payouts, 236 evals, 58 passed; random sides +10,244). Those are at list prices;
 // the cells take his prices as the plan does (fivePrice: 0.8 x (38,128 = 43,468 list - 5,340 credits) = 30,502.40). Fixed numbers, not
 // live: trade-alerts-wip out\day_plan_replay and out\vault_read19 (RESULT.md) on the PC.
+// 'Plan, same test' = fiveChain itself on that footing (trade-alerts-wip out/day_plan_replay/planrun.js): re-run it when
+// FIVE_WKAP, FIVE_LAG or FIVE_NEW change.
 var FIVE_WHOLE = { period: '6 Oct 2025 – 8 Dec 2026 · 291 days · 10 seats',
   says: 'The day plan on 10 accounts (5 × 50K + 5 × 25K) with every real G1 and V2 signal, one trade at a time, from a fresh start. Two runs added: 6 Oct 2025 – 10 Jul 2026 and 13 Jul – 8 Dec 2026.',
   cells: [
@@ -1133,7 +1135,8 @@ var FIVE_WHOLE = { period: '6 Oct 2025 – 8 Dec 2026 · 291 days · 10 seats',
     ['A month', '+$2,701', '$37,433.60 over 291 trading days, at 21 trading days a month'],
     ['Payouts', '80 · $67,936', '80 payouts after the 80% share and the 3.5% fee'],
     ['Eval fees', '$30,502', '564 evals (283 of 50K, 281 of 25K) at your prices: $97 and $57 less the hub credits of each buy and each pass ($10 / $5), then 20% off. At list prices $43,468'],
-    ['Evals passed', '25.9%', '146 of 564']
+    ['Evals passed', '25.9%', '146 of 564'],
+    ['Plan, same test', '+$41,590', 'this page\'s plan run the same way: two fresh starts of 10 evals, 187 and 104 trading days, the average of 20,000 runs: 562.6 evals ($30,212 at your prices), 84.7 payouts = $71,802; $3,001 a month']
   ] };
 // a summary is taken when it reaches the same day as the one shown or a later one; one without a backtest that adds up
 // keeps the backtest the page has
@@ -1327,6 +1330,8 @@ var FIVE_NEW = { '50': { start: 50000, goal: 3000, pgoal: 2000, small: 160, big:
 var FIVE_PTS_USD = 1200;
 var FIVE_CUT = 0.8 * 0.965, FIVE_NDAYS = 5, FIVE_NPAYS = 5, FIVE_COST = 10, FIVE_NRUNS = 2000;
 var FIVE_MAX = 5, FIVE_WAIT = 14, FIVE_PAYS = 3;
+// a passed eval trades as a funded account this many trading days later (2, as the whole-account backtest takes it; 1 until 14 Dec 2026)
+var FIVE_LAG = 2;
 // The backtest, the plan's rates and chance (the owner, 20 Nov 2026: "My record show my real record and under it the rate of
 // the backtest and also wider like that 91 days and keep update going forward live like the Signals a day", in the dialog
 // "Bot's targets", then "under this show my own rate ok"): every G1 and V2 GO of the days Signals a day covers, walked at
@@ -2460,7 +2465,7 @@ function fiveChain(s, d, z, H, T, rnd, kap, keep, put){
     p = L > c ? kk * (L - c) / ((L - c) + (G + c)) : 0;
     if (rnd() < p){
       s.usd += G; s.cum += G; s.days++; if (G > s.best) s.best = G; if (s.usd > s.peak) s.peak = s.usd;
-      if (s.k === 'E' && s.usd >= R.goal && s.days >= FIVE_NDAYS){ d = T(d + 1); s = fiveFresh('F', d); continue; }
+      if (s.k === 'E' && s.usd >= R.goal && s.days >= FIVE_NDAYS){ for (kk = 0; kk < FIVE_LAG; kk++) d = T(d + 1); s = fiveFresh('F', d); continue; }
       d = T(d + 1);
     } else {
       s.usd -= L; s.cum -= L;
