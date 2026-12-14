@@ -149,7 +149,7 @@ span.pick{cursor:default}
 <body>
 <main>
   <h1 class="sr">Funded Slots Roadmap</h1>
-  <nav class="tabs" aria-label="Fleet"><a class="tab" id="fleet-g1" href="?fleet=g1">G1</a><a class="tab" id="fleet-v2" href="?fleet=v2">V2 fleet</a><a class="tab" id="fleet-e3" href="?fleet=e3">3rd engine</a><a class="tab" id="fleet-5ers" href="?fleet=5ers">5ers</a><a class="tab" id="fleet-perps" href="perps.html">Perps</a></nav>
+  <nav class="tabs" aria-label="Fleet"><a class="tab" id="fleet-5ers" href="?fleet=5ers">5ers</a><a class="tab" id="fleet-perps" href="perps.html">Perps</a></nav>
   <div id="split" hidden>
     <h2 id="sigw-h"></h2>
     <div class="wrap cells" id="sigw"></div>
@@ -1031,6 +1031,14 @@ var FLEETS = { g1: { key: 'g1', label: 'G1', store: 'funded-slots-roadmap-v1' },
                // chance, as many evals at a time as typed (FRESH_N to start). To be wired to the dashboard when it lists the engine.
                e3: { key: 'e3', label: '3rd engine', store: 'funded-slots-roadmap-e3' } };
 var FLEET = FLEETS[((/[?&]fleet=(v2|5ers|e3)(&|$)/i.exec((window.location && window.location.search) || '') || [])[1] || 'g1').toLowerCase()];
+// The owner, 14 Dec 2026: the G1, V2 fleet and 3rd engine tabs are deleted (dialog: "Remove the three tabs"). Their code
+// stays; every address of this page, the bare one and the old links, opens the 5ers tab. TABS_OFF = false brings them back
+// (with their three links in the nav).
+var TABS_OFF = true;
+if (TABS_OFF && FLEET.key !== '5ers'){
+  FLEET = FLEETS['5ers'];
+  try { window.history.replaceState(null, '', '?fleet=5ers'); } catch (e) {}
+}
 var FIVE = FLEET.key === '5ers', FRESH = FLEET.key === 'e3', FRESH_N = 20, FRESH_MAX = 200;
 // The 5ers tab holds two profiles at the same time (the owner, 19 Nov 2026: "split the page into 2 profiles at same time";
 // asked, "Profile 1 / Profile 2" and the second one "Empty"): Profile 1 is his, everything the tab held until then, and the

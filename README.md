@@ -2,7 +2,7 @@
 
 One static page: how many prop-firm evals to buy per firm today, what they cost, and the cash plan for the next 12 weeks.
 
-Live page: https://3bdotrades.github.io/ (G1), https://3bdotrades.github.io/?fleet=v2 (V2 fleet) and https://3bdotrades.github.io/?fleet=5ers (5ers). (The Simulation tab was taken off on 17 Nov 2026: an old ?fleet=sim link opens G1.)
+Live page: https://3bdotrades.github.io/ = https://3bdotrades.github.io/?fleet=5ers (5ers). The G1, V2 fleet and 3rd engine tabs were taken off on 14 Dec 2026 (the owner's word; `TABS_OFF` in index.html, their code is kept). (The Simulation tab was taken off on 17 Nov 2026: an old ?fleet=sim link opens G1.)
 
 A fleet's accounts and eval signals are read from the fleet dashboard each time the page opens, and again every 5 minutes while its tab is shown (and when it is shown again after that): how many evals, funded and flip accounts each firm has, and where each one stands (an eval's profit so far, a funded account's aim, total and room, a flip account's winning days, room and cycle total). The plan never holds more evals than the fleet's highest number of eval signals in a day. Prices, payouts and each size's flip room are set in `index.html`. A firm or size the dashboard lists that has none set there (V2's "LUCID_DAILY", shown as Lucid Daily 50K, since 20 Nov 2026, and a Lucid 100K eval) has its accounts counted and shown, and the plan buys no evals there: its row says "no rules yet" until its rules are set.
 
