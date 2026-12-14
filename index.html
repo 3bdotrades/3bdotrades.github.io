@@ -1123,17 +1123,17 @@ function drawSig(){
 // numbers"): 10 seats (5 x 50K + 5 x 25K) from a cold start, one trade at a time, one trade a day an account at the bot's
 // own stops and targets, a lost account replaced the next day (97 / 57 USD), a payout = its cap x 80% less 3.5%. Two runs,
 // added: 6 Oct 2025 - 10 Jul 2026 (187 days: +25,486.50, 58 payouts, 328 evals, 88 passed; random sides +23,123.84) and
-// 13 Jul - 8 Dec 2026 (104 days: -1,018.50, 22 payouts, 236 evals, 58 passed; random sides +10,244). Fixed numbers, not
+// 13 Jul - 8 Dec 2026 (104 days: -1,018.50, 22 payouts, 236 evals, 58 passed; random sides +10,244). Those are at list prices;
+// the cells take his prices as the plan does (fivePrice: 0.8 x (38,128 = 43,468 list - 5,340 credits) = 30,502.40). Fixed numbers, not
 // live: trade-alerts-wip out\day_plan_replay and out\vault_read19 (RESULT.md) on the PC.
 var FIVE_WHOLE = { period: '6 Oct 2025 – 8 Dec 2026 · 291 days · 10 seats',
-  says: 'The day plan on 10 accounts (5 × 50K + 5 × 25K) with every real G1 and V2 signal, one trade at a time, from a fresh start. Two runs added: 6 Oct 2025 – 10 Jul 2026 (+$25,486.50) and 13 Jul – 8 Dec 2026 (−$1,018.50).',
+  says: 'The day plan on 10 accounts (5 × 50K + 5 × 25K) with every real G1 and V2 signal, one trade at a time, from a fresh start. Two runs added: 6 Oct 2025 – 10 Jul 2026 and 13 Jul – 8 Dec 2026.',
   cells: [
-    ['Cash', '+$24,468', 'payouts received less eval fees over the 291 trading days; money standing in accounts at the end is not counted'],
-    ['A month', '+$1,766', '$24,468 over 291 trading days, at 21 trading days a month'],
+    ['Cash', '+$37,434', 'payouts received less what the evals cost over the 291 trading days; money standing in accounts at the end is not counted'],
+    ['A month', '+$2,701', '$37,433.60 over 291 trading days, at 21 trading days a month'],
     ['Payouts', '80 · $67,936', '80 payouts after the 80% share and the 3.5% fee'],
-    ['Eval fees', '$43,468', '564 evals at $97 (50K) and $57 (25K); no refund counted'],
-    ['Evals passed', '25.9%', '146 of 564'],
-    ['At chance', '+$33,368', 'the same accounts and signals with a coin-flip side, the average of 300 runs: $2,408 a month']
+    ['Eval fees', '$30,502', '564 evals (283 of 50K, 281 of 25K) at your prices: $97 and $57 less the hub credits of each buy and each pass ($10 / $5), then 20% off. At list prices $43,468'],
+    ['Evals passed', '25.9%', '146 of 564']
   ] };
 // a summary is taken when it reaches the same day as the one shown or a later one; one without a backtest that adds up
 // keeps the backtest the page has
@@ -2406,7 +2406,20 @@ function fiveSystem(){
   document.getElementById('sys5-h').hidden = document.getElementById('sys5-w').hidden = false;
 }
 // the backtest's share of chance, for an eval's trades and a funded account's (1 when the rates are chance)
-function fiveKap(p, q){ function k(a, b){ return Math.min(1.05, Math.max(0.85, b > 0 ? a / b : 1)); } return { e: k(p, FIVE_CHANCE), f: k(q, FIVE_FCHANCE) }; }
+// The whole-account backtest's share of this page's chance by the kind of day (the owner, 14 Dec 2026: "Yes, use
+// backtest"): an eval's big day, its small days, a funded big day, its small days. Each = (the signal's own side over
+// coin-flip sides on the day plan's trades, both windows of FIVE_WHOLE: 233 of 564 vs 70,333 of 149,887; 706 of 789 vs
+// 217,042 of 239,380; 442 of 790 vs 139,082 of 246,938; 206 of 232 vs 62,756 of 74,223) x (coin-flip sides' real wins
+// over this page's chance formula on the same trades, 13 Jul - 8 Dec 2026, 300 runs: 0.9988, 0.9955, 0.9927, 0.9802).
+// Fixed numbers: trade-alerts-wip out\\day_plan_replay\\calib.py on the PC.
+var FIVE_WKAP_ON = true, FIVE_WKAP = { eb: 0.8793, es: 0.9824, fb: 0.9861, fs: 1.0294 };
+function fiveKap(p, q){
+  function k(a, b){ return Math.min(1.05, Math.max(0.85, b > 0 ? a / b : 1)); }
+  var o = { e: k(p, FIVE_CHANCE), f: k(q, FIVE_FCHANCE) };
+  // the plan at the backtest's rates (not a profile's own record, which takes over from FIVE_MIN results as before)
+  if (FIVE_WKAP_ON && p === FIVE_REAL.pass && q === FIVE_REAL.win) Object.keys(FIVE_WKAP).forEach(function(n){ o[n] = FIVE_WKAP[n]; });
+  return o;
+}
 // an account's state: k 'E' / 'F', usd its profit standing, peak the best day's end (the max loss trails it), days its
 // profitable days of this cycle, cum all its profit, best its best day, paid its payouts, since the day of its start or last payout
 function fiveFresh(k, day){ return { k: k, usd: 0, base: 0, peak: 0, days: 0, cum: 0, best: 0, paid: 0, since: day }; }
@@ -2421,7 +2434,7 @@ function fiveHeld(a, z){
 // every eval bought (-, bought 1). T: the first trading day from a day on; rnd: the run's random numbers; keep: when the
 // account ends a new eval takes its place on the next trading day and trades that day.
 function fiveChain(s, d, z, H, T, rnd, kap, keep, put){
-  var R = FIVE_NEW[z.k], guard = 0, owed, need, G, L, dead, n, c, p, w, day;
+  var R = FIVE_NEW[z.k], guard = 0, owed, need, G, L, dead, n, c, p, w, day, kk;
   function end(at){ var nx = T(at + 1); if (!keep || nx > H) return false; put(nx, -z.price, 1); s = fiveFresh('E', nx); d = nx; return true; }
   while (d <= H && guard++ < 5000){
     owed = Math.max(FIVE_NDAYS - s.days, 0);
@@ -2443,7 +2456,8 @@ function fiveChain(s, d, z, H, T, rnd, kap, keep, put){
     L = s.usd - (s.peak - 0.04 * (R.start + s.peak)); dead = true;
     if (s.k === 'F' && L > R.stop){ L = R.stop; dead = false; }
     n = Math.max(1, Math.min(R.nmax, Math.ceil(G / FIVE_PTS_USD))); c = FIVE_COST * n;
-    p = L > c ? (s.k === 'F' ? kap.f : kap.e) * (L - c) / ((L - c) + (G + c)) : 0;
+    kk = s.k === 'F' ? (G === R.small ? kap.fs : kap.fb) : (G === R.small ? kap.es : kap.eb); if (kk == null) kk = s.k === 'F' ? kap.f : kap.e;
+    p = L > c ? kk * (L - c) / ((L - c) + (G + c)) : 0;
     if (rnd() < p){
       s.usd += G; s.cum += G; s.days++; if (G > s.best) s.best = G; if (s.usd > s.peak) s.peak = s.usd;
       if (s.k === 'E' && s.usd >= R.goal && s.days >= FIVE_NDAYS){ d = T(d + 1); s = fiveFresh('F', d); continue; }
