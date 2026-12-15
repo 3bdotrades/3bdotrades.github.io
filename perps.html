@@ -70,7 +70,7 @@ dd { margin: 0; font-variant-numeric: tabular-nums; }
 
   <div class="cards total" id="total"></div>
   <div class="cards" id="picks"></div>
-  <div class="cards total" id="real"></div>
+  <div class="cards total" id="real" style="grid-template-columns: repeat(auto-fit, minmax(150px, 1fr))"></div>
   <nav class="links" aria-label="Account planners">
     <a href="mfp.html?view=plan">MFP planner</a>
     <a href="mfp.html?firm=propr">Propr planner</a>
@@ -90,7 +90,8 @@ const TOTAL = [['Seats', '108', 'eval seats + funded places of the four firms in
 const REAL = [['Backtest \u00b7 coin sides', '+$115,246', 'mean of 100 runs of random sides on the real signals, four firms; every run in profit; deepest hole $23,613 at worst (Tradeify alone: in profit 94 of 100)'],
   ['Signal\u2019s own side', '+$69,190', 'four firms; inside the coin runs: no better or worse than a coin; deepest hole $5,506'],
   ['Locked days \u00b7 coin sides', '+$188,218', 'three firms, without Tradeify (not read with it); 6 Oct 2025 \u2013 10 Jul 2026, 187 trading days, read once on 15 Dec 2026: every one of 100 runs in profit, deepest hole $9,391 at worst; the signal\u2019s own side +$212,830 (beats 81 of 100); the opposite side +$157,490 (beats 19: its lead on the other window did not repeat)'],
-  ['Harsher fills', '+$87,973', 'four firms, coin sides with stops filled 2 points worse (the MFP bot\u2019s 35 real stops filled 1.5 points worse on average, 5.2 at most); every run in profit; deepest hole $26,651 at worst']];
+  ['Harsher fills', '+$87,973', 'four firms, coin sides with stops filled 2 points worse (the MFP bot\u2019s 35 real stops filled 1.5 points worse on average, 5.2 at most); every run in profit; deepest hole $26,651 at worst'],
+  ['Engine 4 signals', '+$253,333', 'the same four-firm plan on Engine 4\u2019s signals alone, their own side (1,062 signals): above 56 of 60 coin runs (coin mean +$156,241). G1 + V2: +$69,190. All three together: +$155,844. Every one of these days up to 4 Dec was in sight when Engine 4\u2019s cells were picked, and its 8 days after lost: not proven, not in the plan']];
 const FIRMS = [
   { name: 'E8 Markets', plan: 'Pro \u00b7 $50K \u00b7 8% drawdown \u00b7 100% split', run: 8762, rows: [['Seats', '8 eval + 10 funded'], ['Eval price', '$137'], ['Back per $1', '$2.94'], ['Evals a month', '35'], ['Trades', 'eval one trade \u00b7 funded 1:3']] },
   { name: 'Propr', plan: '1-Step Max \u00b7 $10K \u00b7 3% daily limit', run: 5881, rows: [['Seats', '20 eval + 30 funded'], ['Eval price', '$71.25'], ['Back per $1', '$1.63'], ['Evals a month', '132'], ['Trades', 'eval 1:4 \u00b7 funded 1:4']] },
