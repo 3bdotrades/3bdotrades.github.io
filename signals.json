@@ -1,10 +1,10 @@
 {
  "v": 1,
  "first": "2025-10-06",
- "last": "2026-12-14",
- "days": 292,
- "signals": 8727,
- "counted": 5212,
+ "last": "2026-12-15",
+ "days": 293,
+ "signals": 8765,
+ "counted": 5231,
  "none": {
   "mean": 17.85,
   "median": 17,
@@ -14,25 +14,25 @@
   "max_day": "2026-11-25"
  },
  "all": {
-  "mean": 29.89
+  "mean": 29.91
  },
  "bt": {
   "eval": {
    "stop": 25,
    "target": 38.25,
-   "won": 3397,
-   "lost": 5305,
+   "won": 3416,
+   "lost": 5324,
    "flat": 25,
-   "rate": 39.04,
+   "rate": 39.08,
    "chance": 39.53
   },
   "funded": {
    "stop": 25,
    "target": 57,
-   "won": 2639,
-   "lost": 6041,
+   "won": 2655,
+   "lost": 6063,
    "flat": 47,
-   "rate": 30.4,
+   "rate": 30.45,
    "chance": 30.49
   }
  },
@@ -40,19 +40,19 @@
   "eval": {
    "stop": 25,
    "target": 38.25,
-   "won": 3433,
-   "lost": 5265,
+   "won": 3439,
+   "lost": 5297,
    "flat": 29,
-   "rate": 39.47,
+   "rate": 39.37,
    "chance": 39.53
   },
   "funded": {
    "stop": 25,
    "target": 57,
-   "won": 2658,
-   "lost": 6014,
+   "won": 2660,
+   "lost": 6050,
    "flat": 55,
-   "rate": 30.65,
+   "rate": 30.54,
    "chance": 30.49
   }
  }
