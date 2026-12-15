@@ -1136,6 +1136,7 @@ function drawSig(){
 // live: trade-alerts-wip out\day_plan_replay and out\vault_read19 (RESULT.md) on the PC.
 // 'Plan, same test' = fiveChain itself on that footing (trade-alerts-wip out/day_plan_replay/planrun.js): re-run it when
 // FIVE_WKAP, FIVE_LAG or FIVE_NEW change.
+var FIVE_ORDER = 1521;     // 25K first against 50K first, coin sides: +923 (13 Jul - 8 Dec 2026) + 598 (6 Oct 2025 - 10 Jul 2026)
 var FIVE_RESERVE = 4927;   // the Reserve cell below, in dollars: Cash needed is never less (keep the two the same number)
 var FIVE_WHOLE = { period: '6 Oct 2025 – 8 Dec 2026 · 291 days · 10 seats',
   says: 'The day plan on 10 accounts (5 × 50K + 5 × 25K) with every real G1 and V2 signal, one trade at a time, from a fresh start. Two runs added: 6 Oct 2025 – 10 Jul 2026 and 13 Jul – 8 Dec 2026.',
@@ -1148,7 +1149,7 @@ var FIVE_WHOLE = { period: '6 Oct 2025 – 8 Dec 2026 · 291 days · 10 seats',
     ['Plan, same test', '+$41,590', 'this page\'s plan run the same way: two fresh starts of 10 evals, 187 and 104 trading days, the average of 20,000 runs: 562.6 evals ($30,212 at your prices), 84.7 payouts = $71,802; $3,001 a month'],
     ['Reserve', '$' + FIVE_RESERVE.toLocaleString('en-US'), 'the cash that carries 99 of 100 starts through their deepest hole: 20,000 starts of this page\'s plan (10 seats, every lost account replaced) at the backtest\'s rates and your prices. Half of starts stay within −$2,554, 9 in 10 within −$3,500, 999 in 1,000 within −$6,327. The 25 real starts of 13 Jul – 14 Aug 2026 went to −$3,319.20 at the deepest'],
     ['In profit after 80 days', '25 of 25', 'every start day of 13 Jul – 8 Dec 2026, 10 fresh evals each, at your prices: in profit after 40 trading days 40 of 65 starts (worst −$4,546), after 60 days 38 of 45 (worst −$2,963), after 80 days 25 of 25 (worst +$1,743)'],
-    ['25K first', '+$1,521', 'in the bot since 15 Dec 2026: the 25K accounts take the day\'s signals before the 50K accounts. Coin sides on the same signals, against 50K first: +$923 (±158) over 13 Jul – 8 Dec 2026 and +$598 (±318) over 6 Oct 2025 – 10 Jul 2026; about $110 a month over the 291 days; not proven. Not in the other cells']
+    ['25K first', '+$1,521', 'in the bot since 15 Dec 2026: the 25K accounts take the day\'s signals before the 50K accounts. Coin sides on the same signals, against 50K first: +$923 (±158) over 13 Jul – 8 Dec 2026 and +$598 (±318) over 6 Oct 2025 – 10 Jul 2026; about $110 a month over the 291 days; not proven. It is in the Once running and Net tiles, not in this box\'s other cells']
   ] };
 // a summary is taken when it reaches the same day as the one shown or a later one; one without a backtest that adds up
 // keeps the backtest the page has
@@ -2975,6 +2976,9 @@ function tellParent(){
 function updateFive(){
   var f = state.five, rr = fiveRates(), res = fivePlan(rr, FIVE_WEEKS), runs = fiveMonthly(rr), buy = 0, cost = 0, run = 0;
   res.per.forEach(function(p, i){ buy += p.buy; cost += p.cost; run += runs[i]; });
+  // 25K accounts first (the bot since 15 Dec 2026; the backtest box's cell): the plan has no signal order, so its measured
+  // gain is added to the two totals as it was measured, FIVE_ORDER USD over 291 trading days, for a profile holding both sizes
+  var ord = res.per.length > 1 ? FIVE_ORDER / 291 : 0; run += ord * 21; res.net += ord * FIVE_WEEKS * 5;
   document.getElementById('t-buy-k').textContent = BUY_K;
   document.getElementById('t-buy').innerHTML = buy + ' evals' + (buy > 0 ? ' <small>' + money(cost) + '</small>' : '');
   // Cash needed: first the wallet to keep ready (fiveWallet: FIVE_SAFE of the random runs stay within it), under it the plan's
@@ -2988,6 +2992,7 @@ function updateFive(){
   tn2.title = "The plan's own running total (payouts in less evals bought) at its lowest";
   var tn = document.getElementById('t-net'); tn.textContent = signed(res.net); tn.className = 'v ' + (res.net >= 0 ? 'pos' : 'neg');
   var tr = document.getElementById('t-run'); tr.innerHTML = signed(run) + '<small>/mo</small>'; tr.className = 'v ' + (run >= 0 ? 'pos' : 'neg');
+  if (ord){ tr.title = 'Includes +' + money(ord * 21) + ' a month for the 25K accounts taking the signals first (measured, not proven); the per-size rows do not'; tn.title = 'Includes +' + money(ord * FIVE_WEEKS * 5) + ' for the 25K accounts taking the signals first'; }
   var rf5 = runningFrom5(runs.weeks, run, WD0, runs.open), trd5 = document.getElementById('t-run-d'), rd5 = rf5 >= 0 ? weekStart(rf5) : null;
   trd5.hidden = !rd5; trd5.textContent = rd5 ? 'From ' + WEEKDAY[rd5.getDay()] + ' ' + dShort(rd5) : '';
   // the money so far: counted from the journal, not typed
