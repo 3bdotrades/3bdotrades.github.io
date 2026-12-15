@@ -33,6 +33,8 @@ dd { margin: 0; font-variant-numeric: tabular-nums; }
 .positive { color: var(--green); }
 .negative { color: var(--red); }
 .cards { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; }
+.cards.total { grid-template-columns: repeat(4, minmax(0, 1fr)); margin: 20px 0 10px; }
+.links { margin-top: 14px; }
 .card { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; }
 .card { position: relative; display: flex; flex-direction: column; gap: 11px; min-width: 0; padding: 14px; }
 .card h3 { font-size: .98rem; line-height: 1.2; }
@@ -48,7 +50,7 @@ dd { margin: 0; font-variant-numeric: tabular-nums; }
 .status { color: var(--muted); }
 .status:not(:empty) { margin: 16px 0; }
 @media (max-width: 1020px) { .cards { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-@media (max-width: 730px) { .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 730px) { .cards, .cards.total { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 410px) {
   .nav { gap: 0; }
   .nav a { padding-inline: 7px; }
@@ -56,7 +58,6 @@ dd { margin: 0; font-variant-numeric: tabular-nums; }
   .card .metric dd { font-size: 1.45rem; }
 }
 </style>
-<script src="perps-program-math.js?v=1" defer></script>
 </head>
 <body>
 <main>
@@ -65,77 +66,44 @@ dd { margin: 0; font-variant-numeric: tabular-nums; }
     <a href="perps.html" aria-current="page">Perps</a>
   </nav>
 
-  <div class="top">
-    <form id="controls" class="controls">
-      <label>Trader cash goal (USD)
-        <input id="cash-goal" type="number" min="0.01" step="0.01" value="250" required>
-      </label>
-      <label>Checkout price
-        <select id="pricing">
-          <option value="eligible">Best single-account quote</option>
-          <option value="repeat">Repeat purchase</option>
-          <option value="list">List price</option>
-        </select>
-      </label>
-    </form>
-    <nav class="links" aria-label="Account planners">
-      <a href="mfp.html?view=plan">MFP planner</a>
-      <a href="mfp.html?firm=propr">Propr planner</a>
-    </nav>
-  </div>
-  <p id="status" class="status" role="status"></p>
+  <div class="cards total" id="total"></div>
   <div class="cards" id="picks"></div>
+  <nav class="links" aria-label="Account planners">
+    <a href="mfp.html?view=plan">MFP planner</a>
+    <a href="mfp.html?firm=propr">Propr planner</a>
+  </nav>
 </main>
 <script>
 'use strict';
-// One card a firm: its program with the highest first-payout EV at the typed cash goal and price
-// (PerpsProgramMath.accountEV over data/perps-programs.json; ties: the daily-floor EV, then the lower fee).
-window.addEventListener('DOMContentLoaded', async () => {
-  const byId = id => document.getElementById(id);
-  const usd = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 2, minimumFractionDigits: 0 });
-  const pct = new Intl.NumberFormat('en-US', { style: 'percent', maximumFractionDigits: 2 });
-  const cash = v => Number.isFinite(v) ? usd.format(v) : '—';
-  const signed = v => Number.isFinite(v) ? (v >= .005 ? '+' : '') + usd.format(Math.abs(v) < .005 ? 0 : v) : '—';
-  const percent = v => Number.isFinite(v) ? pct.format(v) : '—';
+// The tested plan (the owner, 15 Dec 2026: "mix the all firms together so we have so much seats"): whole accounts at the
+// 25-point stop, coin sides, each firm's own fee a fill, leverage, loss limits, payout rules and seat caps; one trade a day
+// an account; 240 trading days, 2,000 runs. Prices: data/perps-programs.json (11 Dec 2026). Fixed numbers from the PC:
+// trade-alerts-wip out/perps_seats (sim.js, seats.js, combo.js; combo_a.txt). Not a real-bar run.
+const SAYS = '25-point stop, coin-flip sides, each firm\u2019s own fees, limits and seat caps; one trade a day an account; 240 trading days, 2,000 runs; model of 15 Dec 2026, not a real-bar run';
+const TOTAL = [['Seats', '88', 'eval seats + funded places of the three firms in the plan'], ['Buy first day', '$3,361', '8 + 20 + 10 evals'],
+  ['Cash needed', '$9,757', 'reserve: 99 of 100 runs never go deeper; every account\u2019s result drawn apart, so the same signal on every account goes deeper'],
+  ['Once running', '+$16,507/mo', '243 evals a month ($20,541) against the payouts']];
+const FIRMS = [
+  { name: 'E8 Markets', plan: 'Pro \u00b7 $50K \u00b7 8% drawdown \u00b7 100% split', run: 8762, rows: [['Seats', '8 eval + 10 funded'], ['Eval price', '$137'], ['Back per $1', '$2.94'], ['Evals a month', '35'], ['Trades', 'eval one trade \u00b7 funded 1:3']] },
+  { name: 'Propr', plan: '1-Step Max \u00b7 $10K \u00b7 3% daily limit', run: 5881, rows: [['Seats', '20 eval + 30 funded'], ['Eval price', '$71.25'], ['Back per $1', '$1.63'], ['Evals a month', '132'], ['Trades', 'eval one trade \u00b7 funded 1:4']] },
+  { name: 'MyFundedPerps', plan: 'Elite \u00b7 $10K \u00b7 3% daily limit \u00b7 80% split', run: 1864, rows: [['Seats', '10 eval + 10 funded'], ['Eval price', '$84'], ['Back per $1', '$1.27'], ['Evals a month', '76'], ['Trades', 'eval one trade \u00b7 funded 1:4']] },
+  { name: 'Tradeify Perps', plan: 'Not in the plan', run: null, rows: [['Back per $1', '$1.17'], ['Bots', 'banned']] },
+  { name: 'Vest', plan: 'Not in the plan', run: null, rows: [['Back per $1', '$0.68']] }
+];
+window.addEventListener('DOMContentLoaded', () => {
   const el = (tag, text, cls) => { const e = document.createElement(tag); if (text !== undefined) e.textContent = text; if (cls) e.className = cls; return e; };
-  const row = (list, label, value, cls) => { const d = el('dd', value, cls); list.append(el('dt', label), d); };
-  let data;
-  function best(firm, goal, pricing) {
-    const { accountEV } = globalThis.PerpsProgramMath;
-    const scored = firm.programs.map(plan => ({ plan, score: accountEV(plan, goal, pricing), daily: accountEV(plan, goal, pricing, 'daily') }))
-      .filter(x => x.score.ev !== null)
-      .sort((a, b) => b.score.ev - a.score.ev || (b.daily.ev ?? -Infinity) - (a.daily.ev ?? -Infinity)
-        || a.score.fee - b.score.fee || a.plan.plan.localeCompare(b.plan.plan));
-    return scored[0];
-  }
-  function draw() {
-    const goal = byId('cash-goal').valueAsNumber, pricing = byId('pricing').value;
-    if (!data || !(goal > 0)) return;
-    const picks = data.firms.map(firm => ({ firm, pick: best(firm, goal, pricing) }))
-      .sort((a, b) => (b.pick ? b.pick.score.ev : -Infinity) - (a.pick ? a.pick.score.ev : -Infinity));
-    byId('picks').replaceChildren(...picks.map(({ firm, pick }) => {
-      const card = el('article', undefined, 'card');
-      card.append(el('h3', firm.name), el('p', pick ? pick.plan.plan : 'No program at this cash goal'));
-      if (pick) {
-        const s = pick.score, head = el('dl', undefined, 'metric'), facts = el('dl');
-        row(head, 'First-payout EV', signed(s.ev), s.ev >= .005 ? 'positive' : s.ev <= -.005 ? 'negative' : '');
-        row(facts, 'Checkout', cash(s.fee));
-        row(facts, 'Payout odds', percent(s.paidProbability));
-        row(facts, 'Break-even odds', percent(s.breakEven));
-        card.append(head, facts);
-      }
-      return card;
-    }));
-  }
-  byId('controls').addEventListener('submit', e => e.preventDefault());
-  byId('cash-goal').addEventListener('input', draw);
-  byId('pricing').addEventListener('change', draw);
-  try {
-    const r = await fetch('data/perps-programs.json');
-    if (!r.ok) throw new Error(r.status);
-    data = await r.json();
-    draw();
-  } catch (e) { byId('status').textContent = 'The program data failed to load.'; console.error(e); }
+  const usd = v => '+$' + v.toLocaleString('en-US') + '/mo';
+  document.getElementById('total').replaceChildren(...TOTAL.map(([k, v, t]) => {
+    const card = el('article', undefined, 'card'), dl = el('dl', undefined, 'metric');
+    card.title = t + '. ' + SAYS; dl.append(el('dt', k), el('dd', v, /^\+/.test(v) ? 'positive' : '')); card.append(dl); return card;
+  }));
+  document.getElementById('picks').replaceChildren(...FIRMS.map(f => {
+    const card = el('article', undefined, 'card'), facts = el('dl');
+    card.title = SAYS; card.append(el('h3', f.name), el('p', f.plan));
+    if (f.run !== null){ const head = el('dl', undefined, 'metric'); head.append(el('dt', 'Once running'), el('dd', usd(f.run), 'positive')); card.append(head); }
+    f.rows.forEach(([k, v]) => facts.append(el('dt', k), el('dd', v)));
+    card.append(facts); return card;
+  }));
 });
 </script>
 </body>
