@@ -2418,7 +2418,7 @@ function fiveSystem(){
     rows.push(['Funded ' + k + 'K', b.q + ' NQ, target ' + b.pts.toFixed(2) + ' points (+' + usd0(R.big) + '), stop ' + st.toFixed(2) + ' (−' + usd0(R.stop) + '). Last days ' + sm.q + ' NQ, target ' + sm.pts.toFixed(2) + ' (+' + usd0(R.small) + ')']);
   });
   rows.push(['Payout', 'A new 4% and ' + FIVE_NDAYS + ' profitable days, 14 days apart, ' + FIVE_NPAYS + ' a funded account. Net 50K ' + FIVE_NEW['50'].caps.map(function(c){ return usd0(c * FIVE_CUT); }).join(', ') + '; 25K ' + FIVE_NEW['25'].caps.map(function(c){ return usd0(c * FIVE_CUT); }).join(', ')]);
-  rows.push(['Trading', 'One trade a day an account, one account at a time, on ' + (SIG.bt && SIG.bt.fade ? 'the OPPOSITE side of each G1 and V2 signal (the bot with --fade)' : 'the G1 and V2 signals')]);
+  rows.push(['Trading', 'One trade a day an account, one account at a time, 25K accounts first, at all hours, on ' + (SIG.bt && SIG.bt.fade ? 'the OPPOSITE side of each G1 and V2 signal (the bot with --fade)' : 'the G1 and V2 signals')]);
   document.getElementById('sys5').innerHTML = rows.map(function(r){ return '<tr><td>' + r[0] + '</td><td>' + r[1] + '</td></tr>'; }).join('');
   document.getElementById('sys5-h').hidden = document.getElementById('sys5-w').hidden = false;
 }
