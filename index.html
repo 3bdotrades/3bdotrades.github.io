@@ -1056,9 +1056,13 @@ var TWO_ON = true;
 // browser saw, else the one below (through 19 Nov 2026: 1,783 of 2,859 signals on 91 trading days, 19.59 a day, median 19,
 // the fewest 5 on 7 Sep, a US holiday, the most 43 on 6 Nov). Each says its own period. The summary carries the system's
 // backtest over the same days (bt; see FIVE_REAL): the 19 Nov one, 38.69% and 29.51%.
-var FIVE_SIG0 = { v: 1, first: '2026-07-13', last: '2026-11-19', days: 91, signals: 2859, counted: 1783,
-  none: { mean: 19.59, median: 19, min: 5, min_day: '2026-09-07', max: 43, max_day: '2026-11-06' }, all: { mean: 31.42 },
-  bt: { eval: { stop: 25, target: 38.25, won: 1105, lost: 1751, flat: 3, rate: 38.69, chance: 39.53 }, funded: { stop: 25, target: 57, won: 841, lost: 2009, flat: 9, rate: 29.51, chance: 30.49 } } };
+// ENGINE 4 (the owner, 15 Dec 2026: "change all to engine 4", "i said update everything"): the record below is Engine 4's
+// replayed signals, 13 Jul - 14 Dec 2026, counted the same way (trade-alerts-wip out\\engine4_test\\e4_sig.py), and the
+// PC's G1 + V2 summary is no longer taken (SIG_FEED false; true brings it back with the old FIVE_SIG0 from git).
+var SIG_FEED = false;
+var FIVE_SIG0 = { v: 1, first: '2026-07-13', last: '2026-12-14', days: 105, signals: 1062, counted: 897,
+  none: { mean: 8.54, median: 9, min: 0, min_day: '2026-10-13', max: 20, max_day: '2026-11-06' }, all: { mean: 10.11 },
+  bt: { eval: { stop: 25, target: 38.25, won: 456, lost: 606, flat: 0, rate: 42.94, chance: 39.53 }, funded: { stop: 25, target: 57, won: 357, lost: 701, flat: 4, rate: 33.74, chance: 30.49 } } };
 // THE FADE SYSTEM (the owner, 24 Nov 2026: "update the tab to show the fade system"): the bot started with --fade takes every
 // GO on the OPPOSITE side. With FIVE_FADE on, the plan, its rates and My record's backtest are the opposite side's (the
 // summary's btf, counted by the same script on the same GOs), whenever the summary carries one that adds up; else the
@@ -1097,7 +1101,7 @@ function sigOf(o){
     if (!nm(x.rate, 100) || Math.abs(x.rate - 100 * x.won / (x.won + x.lost)) > 0.006 || !nm(x.chance, 100) || Math.abs(x.chance - 100 * x.stop / (x.stop + x.target)) > 0.006) return null;
     var rate = Math.round(x.rate * 100) / 100, chance = Math.round(x.chance * 100) / 100;
     return { rate: Math.round(rate * 100) / 10000, chance: Math.round(chance * 100) / 10000,
-      says: 'every G1 and V2 GO from ' + from + ', walked at the bot\'s targets: ' + what + ' (' + x.stop + '-point stop, ' + x.target + '-point target) won ' + x.won.toLocaleString('en-US') + ' and lost ' + x.lost.toLocaleString('en-US') + ' = ' + rate + '%' + (x.flat ? ', ' + x.flat + ' flat left out' : ''),
+      says: 'every Engine 4 signal from ' + from + ', walked at the bot\'s targets: ' + what + ' (' + x.stop + '-point stop, ' + x.target + '-point target) won ' + x.won.toLocaleString('en-US') + ' and lost ' + x.lost.toLocaleString('en-US') + ' = ' + rate + '%' + (x.flat ? ', ' + x.flat + ' flat left out' : ''),
       chanceSays: what + ' with a ' + x.stop + '-point stop and a ' + x.target + '-point target wins ' + chance + '% of the time' };
   }
   var e = o.bt && typeof o.bt === 'object' ? side(o.bt.eval, "an eval's trade") : null, w = e ? side(o.bt.funded, 'a funded trade') : null, fade = false;
@@ -1107,7 +1111,7 @@ function sigOf(o){
   }
   return { period: period, last: o.last, avg: n.mean, med: n.median, min: n.min, max: n.max,
     minDay: sigDay(n.min_day, true), maxDay: sigDay(n.max_day, true),
-    says: 'One trade at a time: of the ' + o.signals.toLocaleString('en-US') + ' G1 and V2 signals from ' + from + ', the ' + o.counted.toLocaleString('en-US') +
+    says: 'One trade at a time: of the ' + o.signals.toLocaleString('en-US') + ' Engine 4 signals from ' + from + ', the ' + o.counted.toLocaleString('en-US') +
       ' that fill 60 seconds or more after the trade before them has ended. All signals: ' + a.mean + ' a day.',
     bt: e && w ? { fade: fade, period: period, pass: e.rate, win: w.rate, chance: e.chance, fchance: w.chance, says: { pass: e.says, win: w.says }, chanceSays: { pass: e.chanceSays, win: w.chanceSays } } : null };
 }
@@ -1169,6 +1173,7 @@ function btMoved(){ setBt(SIG.bt); coinTitle(); if (FIVE && !TWO_UP && FIVE_READ
 // the dashed line's legend: the same plan with every trade at chance
 function coinTitle(){ var lg = document.getElementById('lg-coin'); if (lg) lg.title = 'The same plan with every trade at chance (' + FIVE_CHANCE_SAYS.pass + ', ' + FIVE_CHANCE_SAYS.win + ') instead of the plan\'s rates'; }
 function loadSig(){
+  if (!SIG_FEED){ drawSig(); return; }
   try { takeSig(JSON.parse(localStorage.getItem(SIG_KEY) || 'null'), false); } catch (e) {}
   drawSig();
   try { fetch(SIG_URL + '?t=' + Date.now(), { cache: 'no-store' }).then(function(r){ if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); }).then(function(o){ takeSig(o, true); }).catch(function(){}); } catch (e) {}
