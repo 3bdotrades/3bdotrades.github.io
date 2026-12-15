@@ -87,7 +87,7 @@ const TOTAL = [['Seats', '88', 'eval seats + funded places of the three firms in
 // The same books on the real G1 + V2 signals and NQ bars, 13 Jul - 14 Dec 2026, 105 trading days (real.py, real_slip1.txt)
 const REAL = [['Backtest \u00b7 coin sides', '+$91,583', 'mean of 100 runs of random sides on the real signals; every run in profit; deepest hole $8,734 at worst'],
   ['Signal\u2019s own side', '+$69,671', 'beats 18 of the 100 coin runs: no better or worse than a coin; deepest hole $3,361'],
-  ['Opposite side', '+$123,923', 'beats 92 of the 100 coin runs: not past 95, so not proven'],
+  ['Locked days \u00b7 coin sides', '+$188,218', '6 Oct 2025 \u2013 10 Jul 2026, 187 trading days, read once on 15 Dec 2026: every one of 100 runs in profit, deepest hole $9,391 at worst; the signal\u2019s own side +$212,830 (beats 81 of 100); the opposite side +$157,490 (beats 19: its lead on the other window did not repeat)'],
   ['Harsher fills', '+$73,768', 'coin sides with stops filled 2 points worse; every run in profit; deepest hole $13,209 at worst']];
 const FIRMS = [
   { name: 'E8 Markets', plan: 'Pro \u00b7 $50K \u00b7 8% drawdown \u00b7 100% split', run: 8762, rows: [['Seats', '8 eval + 10 funded'], ['Eval price', '$137'], ['Back per $1', '$2.94'], ['Evals a month', '35'], ['Trades', 'eval one trade \u00b7 funded 1:3']] },
@@ -105,7 +105,7 @@ window.addEventListener('DOMContentLoaded', () => {
   }));
   document.getElementById('real').replaceChildren(...REAL.map(([k, v, t]) => {
     const card = el('article', undefined, 'card'), dl = el('dl', undefined, 'metric');
-    card.title = t + '. Real signals and bars, 13 Jul \u2013 14 Dec 2026, 105 trading days, all three firms'; dl.append(el('dt', k), el('dd', v, 'positive')); card.append(dl); return card;
+    card.title = t + (/Locked/.test(k) ? '' : '. 13 Jul \u2013 14 Dec 2026, 105 trading days') + '. Real signals and bars, all three firms'; dl.append(el('dt', k), el('dd', v, 'positive')); card.append(dl); return card;
   }));
   document.getElementById('picks').replaceChildren(...FIRMS.map(f => {
     const card = el('article', undefined, 'card'), facts = el('dl');
