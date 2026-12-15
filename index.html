@@ -46,6 +46,7 @@ h2{display:flex;flex-wrap:wrap;gap:4px 14px;justify-content:space-between;align-
 .cell .v{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:6px;font-size:20px;font-weight:600;line-height:1.3;font-variant-numeric:tabular-nums}
 .cell .kd{font-size:12px;font-weight:600;color:var(--ink)}
 .cell .v small{font-size:13px;font-weight:400;color:var(--mute)}
+.cell .co{font-size:12px;color:var(--mute);font-variant-numeric:tabular-nums}
 .rates .v{column-gap:3px}
 .box{width:3.6em;font:600 20px/1.3 system-ui,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:0 6px;text-align:right;-moz-appearance:textfield;appearance:textfield}
 .box::-webkit-outer-spin-button,.box::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
@@ -167,9 +168,9 @@ span.pick{cursor:default}
       <h2 id="sum-h">All firms</h2>
       <div class="wrap cells tiles" id="tiles">
         <div class="cell"><span class="k" id="t-buy-k">Buy today</span><span class="v" id="t-buy">–</span></div>
-        <div class="cell"><span class="k" id="t-need-k" title="The most cash you are out before payouts cover it">Cash needed</span><span class="v" id="t-need">–</span><span class="v" id="t-need2" hidden></span></div>
-        <div class="cell"><span class="k" id="t-net-k">Net after 12 weeks</span><span class="v" id="t-net">–</span></div>
-        <div class="cell"><span class="kd" id="t-run-d" title="The first week the plan nets its Once running month as a week, and keeps it up" hidden></span><span class="k">Once running</span><span class="v" id="t-run">–</span></div>
+        <div class="cell"><span class="k" id="t-need-k" title="The most cash you are out before payouts cover it">Cash needed</span><span class="v" id="t-need">–</span><span class="v" id="t-need2" hidden></span><span class="co" id="t-need-co" hidden></span></div>
+        <div class="cell"><span class="k" id="t-net-k">Net after 12 weeks</span><span class="v" id="t-net">–</span><span class="co" id="t-net-co" hidden></span></div>
+        <div class="cell"><span class="kd" id="t-run-d" title="The first week the plan nets its Once running month as a week, and keeps it up" hidden></span><span class="k">Once running</span><span class="v" id="t-run">–</span><span class="co" id="t-run-co" hidden></span></div>
       </div>
     </div>
     <div>
@@ -1129,7 +1130,7 @@ function drawSig(){
   var wh = document.getElementById(TWO_UP ? 'wholew-h' : 'whole-h'), wb = document.getElementById(TWO_UP ? 'wholew' : 'whole');
   if (!wh || !wb) return;
   wh.textContent = 'Backtest · whole accounts · ' + FIVE_WHOLE.period; wh.title = FIVE_WHOLE.says; wh.hidden = false; wb.hidden = false;
-  wb.innerHTML = FIVE_WHOLE.cells.map(function(x){ return '<div class="cell" title="' + x[2] + '"><span class="k">' + x[0] + '</span><span class="v">' + x[1] + '</span></div>'; }).join('');
+  wb.innerHTML = FIVE_WHOLE.cells.map(function(x){ return '<div class="cell" title="' + x[2] + '. Under it: coin = the same thing with random sides (the replay: mean of 100 runs on the same signals; the plan and the reserve: 20,000 runs at chance rates); worst = the worst of those 100 runs (the plan: the worst 1 in 100; the reserve: the deepest of 20,000 coin runs)"><span class="k">' + x[0] + '</span><span class="v">' + x[1] + '</span>' + (x[3] ? '<span class="co">' + x[3] + '</span>' : '') + '</div>'; }).join('');
 }
 // The day plan played on whole accounts with the real GOs (the owner, 14 Dec 2026: "update the 5ers tab with these backtest
 // numbers"): 10 seats (5 x 50K + 5 x 25K) from a cold start, one trade at a time, one trade a day an account at the bot's
@@ -1140,21 +1141,28 @@ function drawSig(){
 // live: trade-alerts-wip out\day_plan_replay and out\vault_read19 (RESULT.md) on the PC.
 // 'Plan, same test' = fiveChain itself on that footing (trade-alerts-wip out/day_plan_replay/planrun.js): re-run it when
 // FIVE_WKAP, FIVE_LAG or FIVE_NEW change.
+// Under the three tiles (the owner, 15 Dec 2026: "under the stats do the random coin flip number worest case"): the same plan
+// (5 + 5, every lost account replaced) at chance rates, 20,000 runs of 240 trading days: the reserve 99 of 100 runs stay inside
+// and the deepest hole of all; the mean cash and a month of the second half, and the worst 1 in 100 of each.
+// trade-alerts-wip out\\day_plan_replay\\reserve_mix.js 240 20000 chance 5 5.
+var FIVE_COIN = { need: ['coin $3,959 \u00b7 worst $6,029', 'At coin sides the reserve (99 of 100 runs) is $3,959; the deepest of 20,000 coin runs went $6,029 down'],
+  net: ['coin +$42,569 \u00b7 worst +$24,091', 'At coin sides the mean of 20,000 runs over 48 weeks; worst: the worst 1 in 100 (the worst of all +$8,896)'],
+  run: ['coin +$4,135 \u00b7 worst +$1,816', 'At coin sides a month of the plan\u2019s second half, mean of 20,000 runs; worst: the worst 1 in 100'] };
 var FIVE_ORDER = 0;     // 25K first against 50K first, coin sides: +923 (13 Jul - 8 Dec 2026) + 598 (6 Oct 2025 - 10 Jul 2026)
 var FIVE_RESERVE = 2865;   // the Reserve cell below, in dollars: Cash needed is never less (keep the two the same number)
 var FIVE_WHOLE = { period: '13 Jul – 14 Dec 2026 · 105 days · 10 seats · Engine 4',
   says: 'The day plan on 10 accounts (5 × 50K + 5 × 25K) with Engine 4\'s replayed signals, their own side, one trade at a time, from a fresh start. Every one of these days up to 4 Dec was in sight when Engine 4\'s cells were picked, and its history is partial: not proven.',
   cells: [
-    ['Cash', '+$26,954', 'payouts received less what the evals cost over the 105 trading days; money standing in accounts at the end is not counted'],
-    ['A month', '+$5,391', '$26,954.30 over 105 trading days, at 21 trading days a month'],
-    ['Payouts', '38 · $33,486', '38 payouts after the 80% share and the 3.5% fee'],
-    ['Eval fees', '$6,531', '122 evals (61 of 50K, 61 of 25K) at your prices: $97 and $57 less the hub credits of each buy and each pass ($10 / $5), then 20% off. At list prices $9,394'],
-    ['Evals passed', '36.9%', '45 of 122'],
-    ['Plan, same test', '+$28,608', 'this page\'s plan run the same way: a fresh start of 10 evals, 105 trading days, the average of 20,000 runs. The plan lets every account trade every day; on Engine 4\'s signals 148 account-days had no signal (6.9 trades a day)'],
-    ['Reserve', '$' + FIVE_RESERVE.toLocaleString('en-US'), 'the cash that carries 99 of 100 starts through their deepest hole: 20,000 starts of this page\'s plan (10 seats, every lost account replaced) at Engine 4\'s rates, 240 trading days; median $1,797, 1 in 1,000 $3,542. The replay itself went $1,742 deep. On G1 + V2 it was $4,927'],
-    ['Coin sides, same signals', '+$12,546', 'the same plan on the same Engine 4 signals with random sides, mean of 100 runs (5th +$3,306, 95th +$21,001): Engine 4\'s own side is above all 100'],
-    ['G1 + V2, same days', '+$4,992', 'the plan on the G1 and V2 signals over the same 105 days, their own side (coin mean +$16,262); all three engines together +$17,382'],
-    ['After 4 Dec', '13.8%', 'the only days Engine 4\'s picks had not seen: 87 signals on 8 days won 13.8% against a coin\'s 23.4%, −1,019 points']
+    ['Cash', '+$26,954', 'payouts received less what the evals cost over the 105 trading days; money standing in accounts at the end is not counted', 'coin +$12,546 · worst +$1,779'],
+    ['A month', '+$5,391', '$26,954.30 over 105 trading days, at 21 trading days a month', 'coin +$2,509 · worst +$356'],
+    ['Payouts', '38 · $33,486', '38 payouts after the 80% share and the 3.5% fee', 'coin 25 · $20,636 · worst 15 · $11,484'],
+    ['Eval fees', '$6,531', '122 evals (61 of 50K, 61 of 25K) at your prices: $97 and $57 less the hub credits of each buy and each pass ($10 / $5), then 20% off. At list prices $9,394', 'coin $8,089 · worst $10,294'],
+    ['Evals passed', '36.9%', '45 of 122', 'coin 31.9% · worst 22.6%'],
+    ['Plan, same test', '+$28,608', 'this page\'s plan run the same way: a fresh start of 10 evals, 105 trading days, the average of 20,000 runs. The plan lets every account trade every day; on Engine 4\'s signals 148 account-days had no signal (6.9 trades a day)', 'coin +$16,039 · worst +$4,405'],
+    ['Reserve', '$' + FIVE_RESERVE.toLocaleString('en-US'), 'the cash that carries 99 of 100 starts through their deepest hole: 20,000 starts of this page\'s plan (10 seats, every lost account replaced) at Engine 4\'s rates, 240 trading days; median $1,797, 1 in 1,000 $3,542. The replay itself went $1,742 deep. On G1 + V2 it was $4,927', 'coin $3,959 · worst $6,029'],
+    ['Coin sides, same signals', '+$12,546', 'the same plan on the same Engine 4 signals with random sides, mean of 100 runs (5th +$3,306, 95th +$21,001): Engine 4\'s own side is above all 100', 'worst +$1,779 · best +$24,902'],
+    ['G1 + V2, same days', '+$4,992', 'the plan on the G1 and V2 signals over the same 105 days, their own side (coin mean +$16,262); all three engines together +$17,382', 'coin +$16,262 · worst +$3,361'],
+    ['After 4 Dec', '13.8%', 'the only days Engine 4\'s picks had not seen: 87 signals on 8 days won 13.8% against a coin\'s 23.4%, −1,019 points', 'coin 23.4%']
   ] };
 // a summary is taken when it reaches the same day as the one shown or a later one; one without a backtest that adds up
 // keeps the backtest the page has
@@ -3004,6 +3012,7 @@ function updateFive(){
   tn2.title = "The plan's own running total (payouts in less evals bought) at its lowest";
   var tn = document.getElementById('t-net'); tn.textContent = signed(res.net); tn.className = 'v ' + (res.net >= 0 ? 'pos' : 'neg');
   var tr = document.getElementById('t-run'); tr.innerHTML = signed(run) + '<small>/mo</small>'; tr.className = 'v ' + (run >= 0 ? 'pos' : 'neg');
+  ['need', 'net', 'run'].forEach(function(k){ var c = document.getElementById('t-' + k + '-co'), on = res.per.length > 1 && FIVE_WEEKS === 48; c.hidden = !on; c.textContent = FIVE_COIN[k][0]; c.title = FIVE_COIN[k][1]; });
   if (ord){ tr.title = 'Includes +' + money(ord * 21) + ' a month for the 25K accounts taking the signals first (measured, not proven); the per-size rows do not'; tn.title = 'Includes +' + money(ord * FIVE_WEEKS * 5) + ' for the 25K accounts taking the signals first'; }
   var rf5 = runningFrom5(runs.weeks, run, WD0, runs.open), trd5 = document.getElementById('t-run-d'), rd5 = rf5 >= 0 ? weekStart(rf5) : null;
   trd5.hidden = !rd5; trd5.textContent = rd5 ? 'From ' + WEEKDAY[rd5.getDay()] + ' ' + dShort(rd5) : '';
@@ -3026,7 +3035,7 @@ function updateFive(){
     document.getElementById('f-' + k + '-c').textContent = 'backtest';
     document.getElementById('c5-' + k).title = 'Backtest: ' + FIVE_REAL_SAYS[k] + '. Chance: ' + FIVE_CHANCE_SAYS[k] + '. The plan runs at the backtest until this profile has ' + FIVE_MIN + ' results of its own.';
     m.textContent = done > 0 ? (Math.round(1000 * x[1] / done) / 10) + '%' : '';
-    mc.textContent = done > 0 ? 'mine' : 'mine: none yet';
+    mc.textContent = 'coin ' + (Math.round(10000 * (k === 'pass' ? FIVE_CHANCE : FIVE_FCHANCE)) / 100) + '% \u00b7 ' + (done > 0 ? 'mine' : 'mine: none yet');
     document.getElementById('m5-' + k).title = done > 0 ? 'From this profile\'s journal: ' + x[1] + ' ' + x[3] + ', ' + x[2] + ' ' + x[4] + ' = ' + (100 * x[1] / done).toFixed(2) + '%' + (done >= FIVE_MIN ? '. The plan runs at this rate.' : '')
       : 'No result in this profile\'s journal yet';
   });
