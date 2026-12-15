@@ -1219,7 +1219,8 @@ if (TWO_UP){
       if (i < 0 || e.origin !== window.location.origin || !frames[i] || e.source !== frames[i].contentWindow) return;
       if (typeof d.h === 'number' && d.h > 100 && d.h < 30000) frames[i].style.height = Math.ceil(d.h) + 'px';
     });
-    frames[0].src = '?fleet=5ers&p=1'; frames[1].src = '?fleet=5ers&p=2';
+    // a fresh copy of each profile every minute, so a page update is not hidden behind the browser's kept copy
+    var fresh = '&t=' + Math.floor(Date.now() / 6e4); frames[0].src = '?fleet=5ers&p=1' + fresh; frames[1].src = '?fleet=5ers&p=2' + fresh;
   })();
   return;
 }
