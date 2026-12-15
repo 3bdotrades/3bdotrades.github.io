@@ -1136,22 +1136,21 @@ function drawSig(){
 // live: trade-alerts-wip out\day_plan_replay and out\vault_read19 (RESULT.md) on the PC.
 // 'Plan, same test' = fiveChain itself on that footing (trade-alerts-wip out/day_plan_replay/planrun.js): re-run it when
 // FIVE_WKAP, FIVE_LAG or FIVE_NEW change.
-var FIVE_ORDER = 1521;     // 25K first against 50K first, coin sides: +923 (13 Jul - 8 Dec 2026) + 598 (6 Oct 2025 - 10 Jul 2026)
-var FIVE_RESERVE = 4927;   // the Reserve cell below, in dollars: Cash needed is never less (keep the two the same number)
-var FIVE_WHOLE = { period: '6 Oct 2025 – 8 Dec 2026 · 291 days · 10 seats',
-  says: 'The day plan on 10 accounts (5 × 50K + 5 × 25K) with every real G1 and V2 signal, one trade at a time, from a fresh start. Two runs added: 6 Oct 2025 – 10 Jul 2026 and 13 Jul – 8 Dec 2026.',
+var FIVE_ORDER = 0;     // 25K first against 50K first, coin sides: +923 (13 Jul - 8 Dec 2026) + 598 (6 Oct 2025 - 10 Jul 2026)
+var FIVE_RESERVE = 2865;   // the Reserve cell below, in dollars: Cash needed is never less (keep the two the same number)
+var FIVE_WHOLE = { period: '13 Jul – 14 Dec 2026 · 105 days · 10 seats · Engine 4',
+  says: 'The day plan on 10 accounts (5 × 50K + 5 × 25K) with Engine 4\'s replayed signals, their own side, one trade at a time, from a fresh start. Every one of these days up to 4 Dec was in sight when Engine 4\'s cells were picked, and its history is partial: not proven.',
   cells: [
-    ['Cash', '+$37,434', 'payouts received less what the evals cost over the 291 trading days; money standing in accounts at the end is not counted'],
-    ['A month', '+$2,701', '$37,433.60 over 291 trading days, at 21 trading days a month'],
-    ['Payouts', '80 · $67,936', '80 payouts after the 80% share and the 3.5% fee'],
-    ['Eval fees', '$30,502', '564 evals (283 of 50K, 281 of 25K) at your prices: $97 and $57 less the hub credits of each buy and each pass ($10 / $5), then 20% off. At list prices $43,468'],
-    ['Evals passed', '25.9%', '146 of 564'],
-    ['Plan, same test', '+$41,590', 'this page\'s plan run the same way: two fresh starts of 10 evals, 187 and 104 trading days, the average of 20,000 runs: 562.6 evals ($30,212 at your prices), 84.7 payouts = $71,802; $3,001 a month'],
-    ['Reserve', '$' + FIVE_RESERVE.toLocaleString('en-US'), 'the cash that carries 99 of 100 starts through their deepest hole: 20,000 starts of this page\'s plan (10 seats, every lost account replaced) at the backtest\'s rates and your prices. Half of starts stay within −$2,554, 9 in 10 within −$3,500, 999 in 1,000 within −$6,327. The 25 real starts of 13 Jul – 14 Aug 2026 went to −$3,319.20 at the deepest'],
-    ['In profit after 80 days', '25 of 25', 'every start day of 13 Jul – 8 Dec 2026, 10 fresh evals each, at your prices: in profit after 40 trading days 40 of 65 starts (worst −$4,546), after 60 days 38 of 45 (worst −$2,963), after 80 days 25 of 25 (worst +$1,743)'],
-    ['25K first', '+$1,521', 'in the bot since 15 Dec 2026: the 25K accounts take the day\'s signals before the 50K accounts. Coin sides on the same signals, against 50K first: +$923 (±158) over 13 Jul – 8 Dec 2026 and +$598 (±318) over 6 Oct 2025 – 10 Jul 2026; about $110 a month over the 291 days; not proven. It is in the Once running and Net tiles, not in this box\'s other cells'],
-    ['All 50K seats', '+$16,127', 'ten 50K seats against 5 \u00d7 50K + 5 \u00d7 25K, coin sides on the same signals: +$11,190 (\u00b1336) over 6 Oct 2025 \u2013 10 Jul 2026 (read once on 15 Dec 2026, confirmed) and +$4,937 (\u00b1331) over 13 Jul \u2013 8 Dec 2026; about $1,160 a month over the 291 days; the reserve rises to $5,807. One profile may hold 5 \u00d7 50K + 5 \u00d7 25K, so it is not in the plan or the other cells'],
-    ['Engine 4 signals', '+$26,954', 'the same day plan on Engine 4\u2019s signals alone, their own side, 13 Jul \u2013 14 Dec 2026 (105 trading days, 1,062 signals): above all 100 coin runs (coin mean +$12,546). G1 + V2 on the same days: +$4,992 (coin mean +$16,262). All three together: +$17,382. Every one of these days up to 4 Dec was in sight when Engine 4\u2019s cells were picked, and its 8 days after lost: not proven, not in the plan or the other cells']
+    ['Cash', '+$26,954', 'payouts received less what the evals cost over the 105 trading days; money standing in accounts at the end is not counted'],
+    ['A month', '+$5,391', '$26,954.30 over 105 trading days, at 21 trading days a month'],
+    ['Payouts', '38 · $33,486', '38 payouts after the 80% share and the 3.5% fee'],
+    ['Eval fees', '$6,531', '122 evals (61 of 50K, 61 of 25K) at your prices: $97 and $57 less the hub credits of each buy and each pass ($10 / $5), then 20% off. At list prices $9,394'],
+    ['Evals passed', '36.9%', '45 of 122'],
+    ['Plan, same test', '+$28,608', 'this page\'s plan run the same way: a fresh start of 10 evals, 105 trading days, the average of 20,000 runs. The plan lets every account trade every day; on Engine 4\'s signals 148 account-days had no signal (6.9 trades a day)'],
+    ['Reserve', '$' + FIVE_RESERVE.toLocaleString('en-US'), 'the cash that carries 99 of 100 starts through their deepest hole: 20,000 starts of this page\'s plan (10 seats, every lost account replaced) at Engine 4\'s rates, 240 trading days; median $1,797, 1 in 1,000 $3,542. The replay itself went $1,742 deep. On G1 + V2 it was $4,927'],
+    ['Coin sides, same signals', '+$12,546', 'the same plan on the same Engine 4 signals with random sides, mean of 100 runs (5th +$3,306, 95th +$21,001): Engine 4\'s own side is above all 100'],
+    ['G1 + V2, same days', '+$4,992', 'the plan on the G1 and V2 signals over the same 105 days, their own side (coin mean +$16,262); all three engines together +$17,382'],
+    ['After 4 Dec', '13.8%', 'the only days Engine 4\'s picks had not seen: 87 signals on 8 days won 13.8% against a coin\'s 23.4%, −1,019 points']
   ] };
 // a summary is taken when it reaches the same day as the one shown or a later one; one without a backtest that adds up
 // keeps the backtest the page has
@@ -2421,7 +2420,7 @@ function fiveSystem(){
     rows.push(['Funded ' + k + 'K', b.q + ' NQ, target ' + b.pts.toFixed(2) + ' points (+' + usd0(R.big) + '), stop ' + st.toFixed(2) + ' (−' + usd0(R.stop) + '). Last days ' + sm.q + ' NQ, target ' + sm.pts.toFixed(2) + ' (+' + usd0(R.small) + ')']);
   });
   rows.push(['Payout', 'A new 4% and ' + FIVE_NDAYS + ' profitable days, 14 days apart, ' + FIVE_NPAYS + ' a funded account. Net 50K ' + FIVE_NEW['50'].caps.map(function(c){ return usd0(c * FIVE_CUT); }).join(', ') + '; 25K ' + FIVE_NEW['25'].caps.map(function(c){ return usd0(c * FIVE_CUT); }).join(', ')]);
-  rows.push(['Trading', 'One trade a day an account, one account at a time, 25K accounts first, at all hours, on ' + (SIG.bt && SIG.bt.fade ? 'the OPPOSITE side of each G1 and V2 signal (the bot with --fade)' : 'the G1 and V2 signals')]);
+  rows.push(['Trading', 'One trade a day an account, one account at a time, 25K accounts first, at all hours, on ' + (SIG.bt && SIG.bt.fade ? 'the OPPOSITE side of each G1 and V2 signal (the bot with --fade)' : 'Engine 4\u2019s signals')]);
   document.getElementById('sys5').innerHTML = rows.map(function(r){ return '<tr><td>' + r[0] + '</td><td>' + r[1] + '</td></tr>'; }).join('');
   document.getElementById('sys5-h').hidden = document.getElementById('sys5-w').hidden = false;
 }
@@ -2432,7 +2431,12 @@ function fiveSystem(){
 // 217,042 of 239,380; 442 of 790 vs 139,082 of 246,938; 206 of 232 vs 62,756 of 74,223) x (coin-flip sides' real wins
 // over this page's chance formula on the same trades, 13 Jul - 8 Dec 2026, 300 runs: 0.9988, 0.9955, 0.9927, 0.9802).
 // Fixed numbers: trade-alerts-wip out\\day_plan_replay\\calib.py on the PC.
-var FIVE_WKAP_ON = true, FIVE_WKAP = { eb: 0.8793, es: 0.9824, fb: 0.9861, fs: 1.0294 };
+// ENGINE 4 (the owner, 15 Dec 2026: "change all to engine 4 no need g1 + v2 plan anymore"): the shares are Engine 4's own
+// side over coin sides on the day plan's trades, 13 Jul - 14 Dec 2026 (68 of 123 vs 46.95%; 210 of 228 vs 91.73%; 174 of
+// 279 vs 55.80%; 82 of 92 vs 85.59%) x the same formula factors. Every one of those days to 4 Dec was in sight when
+// Engine 4's cells were picked: not proven. G1 + V2's were { eb: 0.8793, es: 0.9824, fb: 0.9861, fs: 1.0294 }.
+// Fixed numbers: trade-alerts-wip out\\engine4_test\\e4_kap.py on the PC.
+var FIVE_WKAP_ON = true, FIVE_WKAP = { eb: 1.1760, es: 0.9996, fb: 1.1095, fs: 1.0208 };
 function fiveKap(p, q){
   function k(a, b){ return Math.min(1.05, Math.max(0.85, b > 0 ? a / b : 1)); }
   var o = { e: k(p, FIVE_CHANCE), f: k(q, FIVE_FCHANCE) };
