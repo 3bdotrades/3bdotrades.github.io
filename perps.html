@@ -32,7 +32,7 @@ dd { margin: 0; font-variant-numeric: tabular-nums; }
 .metric dt, .card dl dt { color: var(--muted); font-size: .8rem; }
 .positive { color: var(--green); }
 .negative { color: var(--red); }
-.cards { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; }
+.cards { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px; }
 .cards.total { grid-template-columns: repeat(4, minmax(0, 1fr)); margin: 20px 0 10px; }
 .links { margin-top: 14px; }
 .card { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; }
@@ -80,10 +80,13 @@ dd { margin: 0; font-variant-numeric: tabular-nums; }
 // an account; 240 trading days, 2,000 runs. Prices: data/perps-programs.json (11 Dec 2026). Fixed numbers from the PC:
 // trade-alerts-wip out/perps_seats (sim.js, seats.js, combo.js; combo_a.txt). Not a real-bar run.
 const SAYS = '25-point stop, coin-flip sides, each firm\u2019s own fees, limits and seat caps; one trade a day an account; 240 trading days, 2,000 runs; model of 15 Dec 2026, not a real-bar run';
-const TOTAL = [['Seats', '88', 'eval seats + funded places of the three firms in the plan'], ['Buy first day', '$3,361', '8 + 20 + 10 evals'],
-  ['Cash needed', '$9,757', 'reserve: 99 of 100 runs never go deeper; every account\u2019s result drawn apart, so the same signal on every account goes deeper'],
-  ['Once running', '+$16,507/mo', '243 evals a month ($20,541) against the payouts']];
+// One system (the owner, 15 Dec 2026: "all seats in one system with one once running and reserve"): the5ers profile
+// (its tab's own engine and numbers) and the three perps books in the same 4,000 runs, one cash line (all.js, all_a.txt).
+const TOTAL = [['Seats', '98', 'the5ers 10 + perps 88 (eval seats + funded places)'], ['Buy first day', '$3,901', 'the5ers 10 evals $540 + perps 38 evals $3,361'],
+  ['Cash needed', '$12,204', 'one reserve for all of it: 99 of 100 runs never go deeper (the5ers alone $4,927, perps alone $9,757); every account\u2019s result drawn apart, so the same signal on every account goes deeper'],
+  ['Once running', '+$20,410/mo', 'the5ers +$3,903 + perps +$16,507']];
 const FIRMS = [
+  { name: 'the5ers', plan: 'Futures \u00b7 5 \u00d7 $50K + 5 \u00d7 $25K', run: 3903, rows: [['Seats', '10'], ['Eval price', '$68 \u00b7 $41'], ['Reserve alone', '$4,927'], ['Trades', '25K first \u00b7 one at a time']] },
   { name: 'E8 Markets', plan: 'Pro \u00b7 $50K \u00b7 8% drawdown \u00b7 100% split', run: 8762, rows: [['Seats', '8 eval + 10 funded'], ['Eval price', '$137'], ['Back per $1', '$2.94'], ['Evals a month', '35'], ['Trades', 'eval one trade \u00b7 funded 1:3']] },
   { name: 'Propr', plan: '1-Step Max \u00b7 $10K \u00b7 3% daily limit', run: 5881, rows: [['Seats', '20 eval + 30 funded'], ['Eval price', '$71.25'], ['Back per $1', '$1.63'], ['Evals a month', '132'], ['Trades', 'eval one trade \u00b7 funded 1:4']] },
   { name: 'MyFundedPerps', plan: 'Elite \u00b7 $10K \u00b7 3% daily limit \u00b7 80% split', run: 1864, rows: [['Seats', '10 eval + 10 funded'], ['Eval price', '$84'], ['Back per $1', '$1.27'], ['Evals a month', '76'], ['Trades', 'eval one trade \u00b7 funded 1:4']] },
