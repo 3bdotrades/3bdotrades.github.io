@@ -73,26 +73,69 @@ for(const id of ['five','perps' ]){
   });
 }
 
-test('Tradeify accounts expire by stage, with no double count of forfeited claims',()=>{
-  const d=get('perps');
-  for (const select of modes) {
-    const h=select(d).historical;
-    const t=h.byFirm.tradeify;
-    assert.equal(t.expiredTotal,t.expired+t.expiredEval+t.expiredFunded);
-    assert.equal(t.expiredTotal,h.expiredTotal);
-    assert.ok(t.forfeited>=0 && t.forfeitedCount>=0);
-    assert.equal(t.liveTransition,t.paid>=64000);
-    assert.equal(t.liveTransition,!!t.liveDate);
-    assert.equal(t.liveExcluded,h.liveExcluded);
-    if(t.liveTransition) assert.equal(t.pendingCount,0);
-    else assert.equal(t.liveExcludedCount,0);
-    close(Object.values(h.byFirm).reduce((sum,b)=>sum+b.net,0),h.net);
-    assert.ok(Object.values(h.byFirm).reduce((sum,b)=>sum+b.cashPeak,0)>=h.cashPeak-.01);
-    for(const r of [select(d).bootstrap,select(d).coin]){
-      assert.ok(r.liveTransitionRate>=0 && r.liveTransitionRate<=1);
-      close(r.meanNet,Object.values(r.byFirm).reduce((sum,b)=>sum+b.meanNet,0),.025);
-    }
-    close(t.net,t.paid-t.evals*d.firms.tradeify.fee);
+test('Perps uses exactly the three approved firms in both scenarios',()=>{
+  const d=get('perps'), keys=['e8','mfp','propr'];
+  const firms=Object.values(d.firms);
+  assert.deepEqual(Object.keys(d.firms).sort(),keys);
+  assert.equal(firms.reduce((n,f)=>n+f.evalSeats,0),38);
+  const opening=firms.reduce((n,f)=>n+f.evalSeats*f.fee,0);
+  close(opening,4128.20);
+  close(d.assumptions.buyFirstDay,opening);
+  close(tail.perps.cap.dailyFees,opening);
+  close(tail.perps.cap.fees,opening*d.window.days);
+  for(const row of [d,get('sensitivity'),tail]){
+    assert.doesNotMatch(JSON.stringify(row),/tradeify|four.firm|liveTransition|expiredFunded|forfeitedCount/i);
   }
-  assert.ok(d.stress.historical.byFirm.tradeify.expiredFunded>0);
+  for(const select of modes){
+    const m=select(d), h=m.historical;
+    for(const row of [h,m.bootstrap,m.coin]){
+      assert.deepEqual(Object.keys(row.byFirm).sort(),keys);
+      for(const field of row===h?['paid','net','evals','pending','trades','fullPace','pace']:['meanNet','meanFullPace','meanPace']){
+        close(row[field],Object.values(row.byFirm).reduce((sum,b)=>sum+b[field],0),.025);
+      }
+    }
+    for(const f of firms){
+      const item=h.byFirm[f.key];
+      close(item.paid-item.net,f.fee*item.evals);
+    }
+    assert.ok(Object.values(h.byFirm).reduce((sum,b)=>sum+b.cashPeak,0)>=h.cashPeak-.01);
+  }
+});
+
+test('Perps downloads reconcile to the daily cash series and the scenario tables',()=>{
+  const d=get('perps');
+  const read = key => require('node:fs').readFileSync(require('node:path').join(__dirname,'../data/perps-'+key+'.csv'),'utf8')
+    .trim().split(/\r?\n/).slice(1).map(line=>line.split(','));
+  const summary=read('results'), ledger=read('daily-cash');
+  const n=d.window.days, half=n-d.window.paceDays;
+  assert.equal(summary.length,6);
+  assert.equal(ledger.length,2*n);
+  for(const [j,m] of [d,d.stress].entries()){
+    const scenario=j?'Stress':'Baseline';
+    for(const [i,r] of [m.historical,m.bootstrap,m.coin].entries()){
+      const row=summary[3*j+i];
+      assert.equal(row[1],scenario);
+      assert.equal(row[2],['Engine 4 history','Engine 4 resampled','Coin flip'][i]);
+      assert.equal(+row[3],r.runs??1);
+      const values=[d.assumptions.buyFirstDay,r.p99CashPeak,r.maxCashPeak??r.cashPeak,
+        r.meanNet??r.net,r.meanFullPace??r.fullPace,r.meanPace??r.pace,r.dailyNet[half-1],
+        r.dailyNet.at(-1)-r.dailyNet[half-1],r.minNet,r.minFullPace,r.minPace,r.worst21All,r.worst21,
+        i?100*r.profitRate:undefined,i?100*r.secondProfitRate:undefined];
+      assert.equal(row.length,4+values.length);
+      values.forEach((v,k)=>v===undefined?assert.equal(row[k+4],''):close(+row[k+4],v));
+    }
+    let peak=0;
+    const h=m.historical;
+    h.dailyNet.forEach((cash,i)=>{
+      const row=ledger[j*n+i];
+      assert.equal(row[1],scenario);
+      assert.equal(row[3],d.window.dates[i]);
+      const start=i?h.dailyNet[i-1]:0;
+      const pre=h.dailyBeforeReceipts[i];
+      const gap=h.dailyBetweenReceipts[i];
+      peak=Math.max(peak,-pre);
+      [start,gap,start+gap-pre,pre,cash-pre,cash,peak].forEach((v,k)=>close(+row[k+4],v));
+    });
+    close(peak,h.cashPeak);
+  }
 });

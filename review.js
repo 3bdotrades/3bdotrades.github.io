@@ -4,7 +4,6 @@
   if (!root || document.documentElement.classList.contains('embed')) return;
   const kind = root.dataset.system;
   const title = {five:'The5ers Futures', perps:'Perps'}[kind];
-  const limits = {five:'One profile · 5 × 25K and 5 × 50K', perps:'Four firms · 48 opening evaluations'}[kind];
   const dollars = x => (x < 0 ? '−' : '') + '$' + Math.abs(x).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
   const change = x => `<span class="${x < 0 ? 'down' : x > 0 ? 'up' : ''}">${x > 0 ? '+' : ''}${dollars(x)}</span>`;
   const pct = x => (100*x).toFixed(1)+'%';
@@ -60,30 +59,21 @@
         ['Accounts missing a turn',num(h.missed)],['Unused hub credits',dollars(h.credits)]])}
       <p class="note-r">Each missed turn is an account that could trade that day but ran out of available entries. The two profiles below are separate journals. This replay models one fresh profile.</p>`;
     const entries = Object.values(d.firms).map(f=>[escape(f.name),h.byFirm[f.key]]);
-    const tradeify = h.byFirm.tradeify;
     const reserved = (s,k)=>dollars(Object.values(s.byFirm).reduce((total,firm)=>total+firm[k],0));
     let html = '<h3>Perps · historical replay by firm</h3>'+panel('Cash sources',
       ['Firm','Fees','Received','Net','Peak cash','Full / 21','Later / 21','Passed / bought'],
       entries.map(([name,v])=>[name,dollars(v.paid-v.net),dollars(v.paid),change(v.net),dollars(v.cashPeak),change(v.fullPace),change(v.pace),v.passes+' / '+v.evals]));
-    html += `<h3>Tradeify · manual trading</h3>
-    ${ledger([['Expired evaluations',tradeify.expiredEval],['Expired in queue',tradeify.expired],['Expired funded',tradeify.expiredFunded],['Unpaid cash lost',dollars(tradeify.forfeited)]])}
-    <p class="note-r">In this replay, ${tradeify.payouts} claims settled, ${tradeify.pendingCount} were pending at the end and ${tradeify.forfeitedCount} were lost to inactivity. The clock runs over weekends and gaps in the price file. No trades are assumed on missing dates.</p>
-    <p class="note-r">After seven full calendar days without a trade, the account closes. The model cancels unpaid claims and keeps settled receipts. The ${r.assumptions.settlementDays}-session pause while awaiting payment is a model choice. Actual timing varies. <a href="https://help.tradeifyperps.co/en/articles/18320071-trading-rules">Trading rules</a> · <a href="https://help.tradeifyperps.co/en/articles/18320690-payouts-and-rewards">Payout terms</a></p>
-    <p class="note-r">${tradeify.liveTransition
-      ? `The historical replay reached the Live Fund threshold on ${date(tradeify.liveDate)}. It counted the crossing payment and excluded ${dollars(tradeify.liveExcluded)} in remaining claims.`
-      : 'The historical replay did not reach the Live Fund threshold.'}
-      At $8,000 of <a href="https://help.tradeifyperps.co/en/articles/18320042-the-live-fund">Live Fund collateral</a>, this model ends Tradeify activity. Same-day payments settle in request order. Live earnings are excluded.</p>`;
     html += '<details><summary>Account sizes, prices and trade targets</summary>'+panel('Firm assumptions',
       ['Firm','Capital','Fee','Eval seats','Funded seats','Copies','Eval target','Funded target','Profit split'],
       Object.values(d.firms).map(f=>[escape(f.name),dollars(f.capital),dollars(f.fee),f.evalSeats,f.fundedSeats,f.copies,
         f.evalRR ? '1∶'+f.evalRR : 'Pass target','1∶'+f.fundedRR,pct(f.split)]))+
-      '<p>Each account gets at most one trade a day, funded first. No opposing positions overlap within a firm. MFP takes one at a time with an eight-point sizing allowance except on the last trade. Tradeify uses ten evaluation slots and four funded seats. The replay caps daily evaluation targets at half the goal as a proxy for consistency. E8 funded profit is capped at 2% per trade. The fee assumptions use repeat pricing throughout, including $232.90 per E8 evaluation. No unverified first-order discount is included.</p></details>';
+      '<p>Each account gets at most one trade a day, funded first. No opposing positions overlap within a firm. MFP takes one at a time with an eight-point sizing allowance except on the last trade. E8 funded profit is capped at 2% per trade. The fee assumptions use repeat pricing throughout, including $232.90 per E8 evaluation. No unverified first-order discount is included.</p></details>';
     html += '<details><summary>Perps cash by firm and returns per 21 sessions</summary>'+
       panel('Separate Perps reserves',['Direction','One balance','Separate reserves'],[
         ['Replay peak',dollars(h.cashPeak),reserved(h,'cashPeak')],
         ['E4 P99',dollars(r.bootstrap.p99CashPeak),reserved(r.bootstrap,'p99CashPeak')],
         ['Coin P99',dollars(r.coin.p99CashPeak),reserved(r.coin,'p99CashPeak')]])+
-      '<p>One balance uses the cash shortfall across the four Perps firms on each day. Separate reserves add each firm’s own peak or P99. Separate P99 reserves do not guarantee 99% coverage across all four firms.</p>'+
+      '<p>One balance covers the daily shortfall across all three firms. Separate reserves add each firm’s own peak or P99. Reserving each firm’s P99 does not guarantee 99% coverage for the full plan.</p>'+
       panel('Firm simulations',['Firm','E4 cash P99','E4 full / 21','E4 later / 21','Coin cash P99','Coin full / 21','Coin later / 21','Coin profitable'],
         Object.values(d.firms).map(f=>{
           const b = r.bootstrap.byFirm[f.key], c = r.coin.byFirm[f.key];
@@ -99,7 +89,7 @@
       ${panel('Reconciliation',['Change','Net for window','Difference'],
           bridge.bridge.map((a,i)=>[escape(a.label),change(a.net),i?change(a.change):'—']),'bridge')}
       <p>${kind === 'five' ? 'The original replay allowed trading again on payout day. Holding those accounts reduced receipts from 38 to 29. The revised signals recovered part of the difference.' :
-      'Propr previously used 1∶4 at both stages. MFP used the full pass target and 1∶4 funded. The revised run uses the displayed targets. Lower receipts more than offset the savings on evaluations.'}</p>
+      'All rows cover E8, Propr and MyFundedPerps only. The last row is the historical baseline. The stress test changes stop slippage and settlement time.'}</p>
       <p>All monthly rates use the same ledger as net cash. The later rate carries forward earlier accounts, costs already paid and outstanding claims.</p></details>`;
   }
   function render(d,bridge,tail,stress){
@@ -107,6 +97,9 @@
     const a = {...d.assumptions,...r.assumptions};
     const h = r.historical, b = r.bootstrap, c = r.coin, counts = d.inputs.counts;
     const hold = a.settlementDays;
+    const limits = kind==='five' ? 'One profile · 5 × 25K and 5 × 50K' :
+      Object.values(d.firms).map(f=>escape(f.name)).join(' · ')+' · '+
+      Object.values(d.firms).reduce((n,f)=>n+f.evalSeats,0)+' opening evaluations';
     const start = h.firstBuy ?? a.buyFirstDay;
     const moneyRow = (label,s) => [label,dollars(s.p99CashPeak),dollars(s.maxCashPeak),change(s.meanNet),change(s.meanFullPace),change(s.meanPace),pct(s.profitRate)];
     const riskRow = (label,s) => [label,change(s.minNet),change(s.minFullPace),change(s.minPace),change(s.worst21All),change(s.worst21)];
@@ -126,12 +119,13 @@
         ${card('Full period · Engine 4 mean',change(b.meanFullPace),'Per 21 sessions, including startup · '+num(w.days)+' sessions')}
         ${card('Once running · Engine 4 mean',change(b.meanPace),'Per 21 sessions · last '+num(w.paceDays)+' sessions only')}
       </div>
-      <p class="note-r">Cash needed includes the first purchase. P99 covers 99% of ${num(b.runs)} modeled shortfalls. Actual cash needs can be higher. ${kind==='five'?'This budget is for one fresh profile.':'This budget pools the four Perps firms only.'}</p>
+      <p class="note-r">Cash needed includes the first purchase. P99 covers 99% of ${num(b.runs)} modeled shortfalls. Actual cash needs can be higher. ${kind==='five'?'This budget is for one fresh profile.':'This budget uses one cash balance for all three firms. See the per-firm reserves below.'}</p>
       <h3>Cash needed and net returns</h3>
       ${compare('Cash and net returns',['Direction','Cash P99','Most cash','Net · '+w.days+' days','Full / 21','Later / 21','Profitable'],
         [['Historical E4','—',dollars(h.cashPeak),change(h.net),change(h.fullPace),change(h.pace),'—'],
         moneyRow('Resampled E4',b),moneyRow('Coin flip',c)])}
       <p class="note-r"><strong>Full / 21</strong> averages the entire run over 21 trading sessions. <strong>Later / 21</strong> uses only the last ${w.paceDays} sessions. Existing funded accounts and unpaid claims carry forward. A positive later rate can coexist with a loss overall.</p>
+      ${kind==='perps'?'<p class="note-r"><a href="data/perps-results.csv" download>Download both scenarios (CSV)</a> · <a href="data/perps-daily-cash.csv" download>Daily cash ledger (CSV)</a></p>':''}
       <h3>First half versus once running</h3>
       ${compare('Net by half',['Direction','First '+split,'Last '+w.paceDays,'Total net','Profitable late'],
           [halves('Historical E4',h),halves('Resampled E4',b),halves('Coin flip',c)])}
@@ -161,7 +155,7 @@
         <p>${num(counts.raw)} inputs yielded ${num(counts.accepted)} usable entries after removing ${counts.cutoff} outside trading hours, ${counts.offCalendar} outside the usable calendar, ${counts.contractMismatch} contract mismatches, ${counts.duplicates} repeats and ${counts.conflicting} entries with contradictory directions.</p>
         <p>${num(b.runs)} Engine 4 paths resample consecutive blocks of ${a.blockDays||5} sessions. ${num(c.runs)} coin paths keep the original times and draw one fair direction per entry, shared across copies. Coin flip changes direction only. It does not assume a 50% account pass rate.</p>
         ${kind!=='perps'?'<p>The5ers uses five 25K and five 50K seats. Funded accounts go first, then the smaller size within each stage. Each account gets at most one trade a day and trades run one at a time. The model uses a 20% discount, opening credits only, two sessions for promotion and a 14-calendar-day wait for payouts. Cash share after deductions is 77.2%.</p>':''}
-        ${kind!=='five'?'<p>Perps uses NQ minute bars as a proxy for venue fills. The model omits funding, venue outages, news blackouts, inactivity outside Tradeify and other reasons for denied payouts. Target slippage is 0.25 points. MFP targets and copy counts describe the simulated plan.</p>':''}
+        ${kind!=='five'?'<p>Perps uses NQ minute bars as a proxy for venue fills. The model omits funding, venue outages, news blackouts, inactivity and other reasons for denied payouts. The pause through settlement is a model assumption. Target slippage is 0.25 points. MFP targets and copy counts describe the simulated plan.</p>':''}
         <p>The timetable was selected on 13 December. Only the 14 December session followed selection. Resampling the same history cannot establish future returns. The scenarios do not establish firm eligibility or permission to automate.</p>
         <p><a href="data/review-${kind}.json">Inspect daily results and parameters</a> · <a href="data/review-downside.json">Downside assumptions</a></p>
       </details>`;
@@ -180,8 +174,11 @@
     const hash = d.inputs.inputHash;
     if (!hash || t.inputs.inputHash!==hash || (bridge && (bridge.inputs.inputHash!==hash || bridge.bridge.at(-1).net!==d.historical.net)) ||
         !t.reconciled || t[kind].historical.net!==d.historical.net) throw new Error('Reports out of sync');
+    const validFirms = obj => Object.keys(obj).sort().join(',')==='e8,mfp,propr';
+    if (kind==='perps' && !validFirms(d.firms)) throw new Error('Unexpected firm list');
     for (const r of [d,d.stress]){
       for (const path of [r.historical,r.bootstrap,r.coin]){
+        if (kind==='perps' && !validFirms(path.byFirm)) throw new Error('Unexpected firm ledger');
         const full=path.fullPace??path.meanFullPace, late=path.pace??path.meanPace;
         if (!Number.isFinite(full) || !Number.isFinite(late) ||
             Math.abs(full-path.dailyNet.at(-1)*21/d.window.days)>.015 ||

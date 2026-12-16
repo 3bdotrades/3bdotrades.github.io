@@ -8,7 +8,8 @@
 <title>Funded Slots Roadmap · MFP</title>
 <script>
   const perpsRoute = new URLSearchParams(location.search);
-  if (perpsRoute.get('view') === 'best' || (!perpsRoute.has('view') && !perpsRoute.has('firm') && !perpsRoute.has('p'))) {
+  if (perpsRoute.get('view') === 'best' || ['firm','f'].some(k=>perpsRoute.has(k) && !['','propr','mfp'].includes(perpsRoute.get(k))) ||
+      (!perpsRoute.has('view') && !perpsRoute.has('firm') && !perpsRoute.has('p'))) {
     location.replace('perps.html' + location.hash);
   }
 </script>
@@ -541,19 +542,14 @@ function vestReal(b, real){
 // smaller trades, more of them in its drawdown. MFP's Elite are the page's own builds at the bot's blended pass rate (vestReal).
 // Shown: BEST_MIN and up per $1 paid, the BEST_TOP best of each firm, the best first. +50% at first; at list prices and a
 // 25-point stop nothing reached it (Propr Max 5K the nearest, +26%), and the owner, 29 Nov 2026, chose "Yes, +20%".
-// The owner, 1 Dec 2026: "lets make our one firm be Vest Markets, MyFundedPerps, Tradeify Perps, BreakoutProp - so catch best
-// style of each and ignore -ve ev ... i need at least 50%" (asked which 50%: "EV on fees +50%", every $1 of evals returns
-// $1.50 or more at a coin flip, fees in). So: those four firms only; every program at the best of BEST_STOPS (a wider stop
-// is a smaller position and a smaller fee, but the position is open longer and pays for it: BEST_SWAP of its size a day,
-// a trade of stop s and target t points lasting s x t / BEST_SIGMA^2 days); a coin flip for every firm, MFP too.
-// Holding cost: MFP 0.000625% an hour (the bot's journal), Tradeify the same (its page), Breakout 0.033% at each 00:00 UTC
-// (its page), Vest not published (taken as MFP's). Nasdaq moves about 1.2% a day: 300 points.
+// Legacy ranking uses a coin flip and estimates holding cost from stop and target distances.
+// Use the current Perps dashboard for the historical replay and cash requirements.
 var BEST_MIN = 1.5, BEST_TOP = 5, BEST_PX = 26000;
-var BEST_FIRMS = ['MFP', 'Propr', 'Breakout', 'Tradeify', 'Vest'], BEST_STOPS = [25],      /* the owner, 2 Dec 2026: "i need the 25 sl like i said" (was 25 to 400) */ BEST_SIGMA = 300;
+var BEST_FIRMS = ['MFP', 'Propr', 'Breakout', 'Vest'], BEST_STOPS = [25],      /* the owner, 2 Dec 2026: "i need the 25 sl like i said" (was 25 to 400) */ BEST_SIGMA = 300;
 // The owner, 2 Dec 2026: "https://www.propr.xyz/#pricing this firm too". Propr's holding cost is Hyperliquid's funding, no figure
 // published: taken as MFP's. Its rules allow bots and copy trading between one's own accounts.
-var BEST_SWAP = { MFP: 0.00015, Propr: 0.00015, Tradeify: 0.00015, Breakout: 0.00033, Vest: 0.00015 };
-var BEST_READ = 'Coin flip, fees and holding cost in · list prices, no limited-use code: Vest 23 Nov · Breakout 25 Nov · Tradeify Perps 1 Dec · Propr 2 Dec · MFP 29 Nov, the Elite with your unlimited 20% code (5K $39)';
+var BEST_SWAP = { MFP: 0.00015, Propr: 0.00015, Breakout: 0.00033, Vest: 0.00015 };
+var BEST_READ = 'Coin flip, fees and holding cost in · list prices, no limited-use code: Vest 23 Nov · Breakout 25 Nov · Propr 2 Dec · MFP 29 Nov, the Elite with your unlimited 20% code (5K $39)';
 // Vest's price feed (api-gateway.hz.vestmarkets.com/v3/payments/catalog, 23 Nov 2026): the 1-Step by drawdown 6/7/8%, target
 // 5/10/15/20%, split 70/80/90/95% (in that order), no daily loss limit; the Instant by size
 var BEST_VEST = {"5000":[110,120,150,160,70,75,90,100,60,70,80,85,45,50,60,70,130,150,180,190,90,110,130,140,75,85,110,120,65,70,85,90,160,180,210,220,110,130,150,160,95,110,130,140,80,90,110,120],"10000":[210,230,280,300,140,150,180,200,120,130,160,170,90,95,114,130,260,290,350,370,180,210,250,260,150,170,200,220,120,140,160,170,310,350,420,440,220,250,300,320,190,210,250,270,150,170,200,210],"25000":[510,580,690,730,350,375,450,500,290,330,400,420,230,250,300,340,630,720,860,910,450,510,610,640,380,430,510,540,310,350,420,440,760,870,1040,1100,550,630,750,790,470,530,640,670,380,440,520,550],"50000":[1000,1140,1370,1450,690,745,894,1000,570,660,790,830,460,495,594,660,1250,1420,1710,1800,880,1010,1210,1270,740,850,1020,1070,600,690,820,870,1500,1720,2060,2170,1090,1240,1490,1570,920,1050,1260,1330,760,860,1030,1090],"instant":{"500":10,"5000":200,"10000":400,"25000":1000,"50000":2000}};
@@ -581,11 +577,6 @@ function bestProgs(){
   var BO = { Classic: [0.10, 0.06, [[45, 54], [85, 102], [215, 258], [400, 480], [800, 960]]], Pro: [0.12, 0.05, [[33, 39], [65, 78], [150, 180], [280, 336], [545, 654]]], Turbo: [0.09, 0.03, [[20, 24], [40, 48], [95, 114], [180, 216], [330, 396]]] };
   for (k in BO) [5000, 10000, 25000, 50000, 100000].forEach(function(size, j){ var r = BO[k];
     [0.8, 0.9].forEach(function(sp, m){ out.push({ firm: 'Breakout', name: 'Breakout ' + k + ' ' + K(size) + ' ' + sp * 100 + '%', lev: 10, feeSide: 0.0002, b: { size: size, dd: r[1], dl: 0.03, tg: [r[0]], split: sp, price: r[2][j][m], minClaim: 50 / sp } }); }); });
-  // Tradeify Perps (help.tradeifyperps.co, 1 Dec 2026): Limitless, target 10%, max loss 5% static, 80% of a payout is the
-  // trader's, smallest payout $200, 0.015% a fill on indices, Nasdaq 30x with the 3% daily limit and 15x without; with the
-  // 50% consistency option an eval needs two winning days (two targets of 5%). Its rules do not allow bots.
-  var TF = [['no daily limit', 0, 15, [113, 217, 540, 1096]], ['no daily limit, 50% consistency', 0, 15, [101, 196, 486, 986]], ['3% daily', 0.03, 30, [66, 129, 318, 644]], ['3% daily, 50% consistency', 0.03, 30, [60, 117, 286, 581]]];
-  TF.forEach(function(t){ [5000, 10000, 25000, 50000].forEach(function(size, j){ out.push({ firm: 'Tradeify', name: 'Tradeify Perps ' + K(size) + ' ' + t[0], lev: t[2], feeSide: 0.00015, b: { size: size, dd: 0.05, dl: t[1], tg: /consistency/.test(t[0]) ? [0.05, 0.05] : [0.10], split: 0.8, price: t[3][j], minClaim: 200 } }); }); });
   // MFP: the page's own Elite builds at their list prices
   BUILDS.forEach(function(b){ if (/^Elite/.test(b.name)) out.push({ firm: 'MFP', name: 'MFP ' + b.name.split(' · ')[0] + ' 3% DLL 80%', page: true, b: Object.assign({}, b, { next: null }) }); });
   return out.filter(function(p){ return BEST_FIRMS.indexOf(p.firm) >= 0; });
@@ -639,19 +630,10 @@ function bestPace(x){
 // alone from nothing, at the bot's pace (one position at a time: the first build's pace), the plan's way (vestPlan, runs plays),
 // weeks 24 to 47 as a month.
 function bestRun(p, seats, runs){ return vestPlan(Object.assign({}, p.x.b, { pace: bestPace(p.x), next: null }), vestClean({ seats: seats, price: p.b.price }), 0, runs, WEEKS).monthly; }
-// The other firms in the plan (the owner, 1 Dec 2026: "add breakout and tradeify to the plan too find the best program ev",
-// then, of the first pick (Breakout Classic 100K, Tradeify 50K: about $30,000 of cash a profile): "cash needed too huge").
-// So: of each firm's programs and stops, the one that makes the most a month for the cash a profile needs, among those
-// needing about what an MFP profile does (the runs of that day), a coin flip, fees and holding cost in, one position at a
-// time for each profile, 4 accounts a profile.
-// Breakout: Classic 10K at a 100-point stop ($85, about $1.29 per $1; at 200 points $1.50 but half the trades).
-// Tradeify Perps: 10K with the 3% daily limit at a 200-point stop, 2 stops in the drawdown, at its 40% launch offer of
-// 1 Dec 2026 ($77.40; list $129, where every Tradeify program loses).
+// Legacy calculator presets.
 var FIRM_PLANS = {
   breakout: { firm: 'Breakout', title: 'Breakout · Classic 10K', stop: 100, seats: 4,
     build: { name: 'Classic 10K · 10% · 6% · 3% · 80%', size: 10000, dd: 0.06, dl: 0.03, tg: [0.10], split: 0.80, price: 85, tries: 1, feeSide: 0.0002, minClaim: 62.5, fundedMax: 4, evalMax: 4, pick: true } },
-  tradeify: { firm: 'Tradeify', title: 'Tradeify Perps · 10K, 3% daily · 40% launch offer', stop: 200, seats: 4,
-    build: { name: '10K · 10% · 5% · 3% · 80%', size: 10000, dd: 0.05, dl: 0.03, tg: [0.10], split: 0.80, price: 77.4, tries: 2, feeSide: 0.00015, minClaim: 200, fundedMax: 4, evalMax: 4, pick: true } },
   // Propr (the owner, 2 Dec 2026: "this firm too"; its rulebook v1.0.5): at the bot's 25-point stop (his "i need the 25 sl like i said") its Max 5K is the best per $1 ($1.27);
   // Classic 1-Step 50K ($495, 10% target, 6% static, 3% daily, 10x on Nasdaq, 0.009% a fill) at a 200-point stop: $1.55
   // per $1. Its $200,000 caps (evals; funded by its rules article) = 4 accounts each.
@@ -708,7 +690,7 @@ if (typeof document !== 'undefined') (function(){
   if (VIEW) {
     $('one').hidden = true; $('best-box').hidden = false; $('best-h').textContent = BEST.title;
     var td0 = new Date(), MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-    $('best-h').textContent = 'Best perps programs · Vest, MFP, Propr, Tradeify Perps, Breakout · 25-point stop · +' + Math.round((BEST_MIN - 1) * 100) + '% per eval and up · worked out ' + td0.getDate() + ' ' + MON[td0.getMonth()] + ' ' + td0.getFullYear();
+    $('best-h').textContent = 'Best perps programs · Vest, MFP, Propr, Breakout · 25-point stop · +' + Math.round((BEST_MIN - 1) * 100) + '% per eval and up · worked out ' + td0.getDate() + ' ' + MON[td0.getMonth()] + ' ' + td0.getFullYear();
     $('best-read').textContent = BEST_READ;
     var progs = bestProgs(), at = 0;
     $('best').innerHTML = '<tr><td colspan="7">Working out ' + progs.length + ' programs…</td></tr>';

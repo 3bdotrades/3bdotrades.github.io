@@ -48,6 +48,17 @@ const example = {
           assert.ok((await root.locator('.readout').innerText()).includes(fmt(r.historical.dailyNet[0])));
           for(const s of await root.locator('summary').all())await s.click();
           assert.ok(!(await root.innerText()).match(/NaN|undefined|Infinity/));
+          if(key==='perps'){
+            const expanded=await root.innerText();
+            assert.doesNotMatch(expanded,/tradeify|four firms|48 opening evaluations/i);
+            assert.match(expanded,/38 opening evaluations/);
+            for(const f of Object.values(data.firms)) assert.ok(expanded.includes(f.name));
+            for(const obj of [r.bootstrap,r.coin]){
+              for(const v of [obj.p99CashPeak,obj.maxCashPeak,obj.meanNet,obj.minNet,obj.minPace,obj.worst21All])
+                assert.ok(visible.includes(fmt(v)),String(v));
+            }
+            assert.equal(await root.locator('a[download]').count(),2);
+          }
           assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'overflow '+url+' '+width);
         }
         await root.getByRole('button',{name:'Baseline'}).click();

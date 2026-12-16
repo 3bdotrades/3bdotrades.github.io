@@ -1,0 +1,7 @@
+﻿System,Scenario,Directions,Paths,Opening purchase USD,Cash P99 USD,Largest shortfall USD,Net USD 102 sessions,Full per 21 USD,Last 51 per 21 USD,First 51 net USD,Last 51 net USD,Lowest net USD,Lowest full per 21 USD,Lowest later per 21 USD,Worst 21 USD,Worst 21 in later half USD,Profitable %,Profitable later %
+Perps (E8 + Propr + MyFundedPerps),Baseline,Engine 4 history,1,4128.20,,14758.39,43690.88,8995.18,17951.32,94.81,43596.07,,,,-13467.00,3880.96,,
+Perps (E8 + Propr + MyFundedPerps),Baseline,Engine 4 resampled,1000,4128.20,21966.39,29991.98,51420.50,10586.57,14614.04,15929.26,35491.24,-9610.99,-1978.73,-5721.80,-18311.56,-14685.95,98.90,98.40
+Perps (E8 + Propr + MyFundedPerps),Baseline,Coin flip,1000,4128.20,39367.40,54832.36,9116.95,1877.02,5128.48,-3337.92,12454.87,-50646.49,-10427.22,-10483.01,-23774.63,-17897.38,64.30,77.10
+Perps (E8 + Propr + MyFundedPerps),Stress,Engine 4 history,1,4128.20,,18638.76,27796.49,5722.81,15681.38,-10286.85,38083.34,,,,-16848.23,5541.15,,
+Perps (E8 + Propr + MyFundedPerps),Stress,Engine 4 resampled,1000,4128.20,27352.52,33605.55,34805.01,7165.74,12383.39,4731.06,30073.95,-23593.63,-4857.51,-5516.38,-20146.65,-13310.03,94.80,98.10
+Perps (E8 + Propr + MyFundedPerps),Stress,Coin flip,1000,4128.20,43336.57,56112.15,839.07,172.75,4294.80,-9591.15,10430.22,-53888.83,-11094.76,-10826.15,-24274.85,-20146.09,49.90,74.90
