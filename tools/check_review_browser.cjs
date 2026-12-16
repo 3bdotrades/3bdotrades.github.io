@@ -20,7 +20,7 @@ const example = {
         if(route.request().method()!=='GET'){errors.push('Unexpected write');return route.abort();}
         if(u.hostname==='3bdotrades.github.io'){
           const file=u.pathname==='/'?'index.html':u.pathname.slice(1);
-          if(!/^(?:index\.html|perps\.html|combined\.html|review\.(?:css|js)|data\/review-[a-z-]+\.json)$/.test(file))return route.abort();
+          if(!/^(?:index\.html|perps\.html|review\.(?:css|js)|data\/review-[a-z-]+\.json)$/.test(file))return route.abort();
           if(noData && file==='data/review-five.json')return route.fulfill({status:503});
           return route.fulfill({path:path.join(site,file)});
         }
@@ -28,7 +28,7 @@ const example = {
         return route.fulfill({body:'',headers:{'Access-Control-Allow-Origin':'*'}});
       });
       page.setDefaultTimeout(4500);
-      for(const [url,key] of [['/?fleet=5ers','five'],['/perps.html','perps'],['/combined.html','combined'],['/?fleet=5ers&p=1','five']]){
+      for(const [url,key] of [['/?fleet=5ers','five'],['/perps.html','perps'],['/?fleet=5ers&p=1','five']]){
         await page.goto('https://3bdotrades.github.io'+url);
         const data=require(path.join(site,'data/review-'+key+'.json'));
         const fmt=v=>Math.abs(v).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
@@ -39,8 +39,10 @@ const example = {
         for (const r of [data,data.stress]){
           if (r===data.stress) await root.getByRole('button',{name:'Stress test'}).click();
           const text=await card.innerText();
-          for(const v of [r.historical.net,r.bootstrap.p99CashPeak,r.bootstrap.meanPace]) assert.ok(text.includes(fmt(v)),text);
-          assert.ok((await root.innerText()).includes(fmt(r.coin.minNet)));
+          for(const v of [r.bootstrap.meanFullPace,r.bootstrap.p99CashPeak,r.bootstrap.meanPace]) assert.ok(text.includes(fmt(v)),text);
+          const visible=await root.innerText();
+          for(const v of [r.historical.net,r.coin.meanFullPace,r.coin.meanPace,r.coin.minNet,r.coin.maxCashPeak,r.bootstrap.minFullPace]) assert.ok(visible.includes(fmt(v)),String(v));
+          assert.equal(await page.locator('a[href*="combined"]').count(),0);
           assert.ok(!(await root.innerText()).match(/NaN|undefined|Infinity/));
           await root.locator('input').press('Home');
           assert.ok((await root.locator('.readout').innerText()).includes(fmt(r.historical.dailyNet[0])));
