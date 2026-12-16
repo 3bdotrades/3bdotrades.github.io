@@ -24,19 +24,16 @@ const PARTS = ['g1', 'v2', '5ers', '5ers2'], KEY_RX = /^[a-z]{1,40}\|\d{1,4}$/, 
 // evals, s50 / s25 evals passed, x50 / x25 evals lost, w / l funded trades won / lost, p / h payouts in cash / in hub
 // credits), at most J_MAX dated lines, the oldest beyond that folded into the '-' line of their kind. The tab started from
 // scratch on 17 Nov 2026 (v 3) and again that evening with the owner's accounts and the 8 evals he holds (v 4, the owner's
-// word): a part of v 3 or older is never read or kept again, and the tab opens with his state (J_SEED and ACC_SEED, as on
-// the page). cr: the hub credits held (left out when none); fed: the time of the last result of his bot that is in the part
+// word). Old or absent profiles start empty. cr: hub credits held (left out when none). fed: the time of the last result in the part
 // (tools/five.js puts them in), left out when none.
 // pre: the evals recorded as bought that the bot has not seen yet, 'DATE:SIZE' each, the newest 20 (left out when none).
 const PRE_RX = /^\d{4}-\d\d-\d\d:(?:50|25)$/, PRE_MAX = 20;
 const CR_MAX = 9999.99, FED_RX = /^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d\.\d{3}[+-]\d\d:\d\d$/;
 const cent2 = v => Math.round(v * 100) / 100;
 const FIVE_V = 4, FIVE_SIZES = [{ k: '50', pay: 1158 }, { k: '25', pay: 579 }], FIVE_MAX = 5;
-const ACC_RX = /^(?:e|f|p[123]:(\d{4}-\d\d-\d\d)(?::(\d{1,6}(?:\.\d\d?)?))?|E(?::(-?\d{1,5})(?::([0-5]))?)?|F(?::(-?\d{1,5})(?::([0-5])(?::([0-4]))?)?)?)$/;
-const J_MAX = 100, J_RX = /^(\d{4}-\d\d-\d\d|-) (b50|b25|s50|s25|x50|x25|w|l|m|p|h) (\d{1,4}) (\d{1,7}(?:\.\d\d?)?)$/;
-const J_ORDER = ['b25', 'b50', 'm', 's25', 's50', 'x25', 'x50', 'w', 'l', 'p', 'h'], J_COUNTED = ['b50', 'b25', 's50', 's25', 'x50', 'x25', 'w', 'l'];
-const J_SEED = ['2026-11-17 b50 5 400', '2026-11-17 b25 3 141.6'];
-const ACC_SEED = { '50': ['e', 'e', 'e', 'e', 'e'], '25': ['p1:2026-11-26:965', 'p3:2026-12-01:578', 'e', 'e', 'e'] };
+const ACC_RX = /^(?:e|f|p[123]:(\d{4}-\d\d-\d\d)(?::(\d{1,6}(?:\.\d\d?)?))?|E(?::(-?\d{1,5}(?:\.\d\d?)?)(?::([0-5]))?)?|F(?::(-?\d{1,5}(?:\.\d\d?)?)(?::([0-5])(?::([0-4]))?)?)?)$/;
+const J_MAX = 100, J_RX = /^(\d{4}-\d\d-\d\d|-) (b50|b25|s50|s25|x50|x25|w|l|m|p|h|u) (\d{1,4}) (\d{1,7}(?:\.\d\d?)?)$/;
+const J_ORDER = ['b25', 'b50', 'm', 's25', 's50', 'x25', 'x50', 'w', 'l', 'p', 'h', 'u'], J_COUNTED = ['b50', 'b25', 's50', 's25', 'x50', 'x25', 'w', 'l'];
 function dateOf(s){
   const m = /^(\d{4})-(\d\d)-(\d\d)$/.exec(String(s)); if (!m) return null;
   const d = new Date(+m[1], +m[2] - 1, +m[3]);
@@ -47,7 +44,7 @@ function jLine(x){
   const d = m[1], k = m[2], n = Number(m[3]), a = Math.round(Number(m[4]) * 100) / 100, buy = k.charAt(0) === 'b';
   if (d !== '-' && !dateOf(d)) return null;
   if (J_COUNTED.indexOf(k) >= 0 ? !(n >= 1) : n !== 0) return null;
-  if (k === 'm' || k === 'p' || k === 'h' ? !(a > 0) : !buy && a !== 0) return null;
+  if (k === 'm' || k === 'p' || k === 'h' || k === 'u' ? !(a > 0) : !buy && a !== 0) return null;
   return { d: d, k: k, n: n, a: a, s: d + ' ' + k + ' ' + n + ' ' + a };
 }
 function accClean(x, z){
@@ -60,7 +57,7 @@ function accClean(x, z){
 }
 function cleanFive(o, second){
   o = o && typeof o === 'object' && !Array.isArray(o) ? o : {};
-  if (o.v !== FIVE_V) o = second ? { v: FIVE_V, acc: {}, j: [] } : { v: FIVE_V, acc: ACC_SEED, j: J_SEED };     // (from before v 4: nothing kept, the owner's state)
+  if (o.v !== FIVE_V) o = { v: FIVE_V, acc: {}, j: [] };
   const pre = {}, lines = [], p = { v: FIVE_V, cap: [], acc: {}, j: [] };
   const fold = l => { const q = pre[l.k] || (pre[l.k] = { n: 0, a: 0 }); q.n += l.n; q.a = Math.round((q.a + l.a) * 100) / 100; };
   (Array.isArray(o.j) ? o.j.slice(0, 2000) : []).forEach(x => { const l = jLine(x); if (l){ if (l.d === '-') fold(l); else lines.push(l); } });
@@ -76,6 +73,12 @@ function cleanFive(o, second){
   });
   if (typeof o.cr === 'number' && o.cr > 0 && o.cr <= CR_MAX && cent2(o.cr) > 0) p.cr = cent2(o.cr);
   if (typeof o.fed === 'string' && FED_RX.test(o.fed) && isFinite(Date.parse(o.fed))) p.fed = o.fed;
+  // Day-plan flags contain only anonymous slot references and counts. No broker tags or journal text.
+  const ready = (Array.isArray(o.ready) ? o.ready : []).filter(x =>
+    typeof x === 'string' && /^(25|50)\|[0-4]$/.test(x) && p.acc[x.slice(0, 2)][+x[3]].startsWith('F'));
+  if (ready.length) p.ready = [...new Set(ready)].sort();
+  if (o.review === true) p.review = true;
+  if (Number.isInteger(o.missingCash) && o.missingCash > 0 && o.missingCash <= 9999) p.missingCash = o.missingCash;
   const wait = (Array.isArray(o.pre) ? o.pre : []).filter(x => typeof x === 'string' && PRE_RX.test(x) && !!dateOf(x.slice(0, 10))).sort().slice(-PRE_MAX);
   if (wait.length) p.pre = wait;
   return p;

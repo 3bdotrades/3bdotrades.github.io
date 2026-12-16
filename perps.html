@@ -2,127 +2,21 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
-<title>Perps · Funded Slots Roadmap</title>
+<meta name="description" content="Compare Engine 4 and random directions using the same account and payment rules.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%226%22 fill=%22%23171b21%22/%3E%3Cpath d=%22M7 22l6-6 4 4 8-9%22 stroke=%22%236c9cf0%22 stroke-width=%223%22 fill=%22none%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3C/svg%3E">
-<style>
-:root {
-  color-scheme: dark;
-  --bg: #0f1216; --panel: #171b21; --raised: #1c2128; --line: #303841;
-  --ink: #edf0f4; --muted: #abb4bf; --blue: #8ab5ff; --green: #80d8a5; --red: #ff9b91;
-  font: 15px/1.5 system-ui, "Segoe UI", sans-serif;
-}
-* { box-sizing: border-box; }
-body { margin: 0; background: var(--bg); color: var(--ink); }
-main { width: min(100%, 1260px); margin: 0 auto; padding: 16px clamp(14px, 4vw, 40px) 56px; }
-a { color: var(--blue); text-underline-offset: .2em; }
-a:hover { color: var(--ink); }
-:focus-visible { outline: 2px solid var(--blue); outline-offset: 4px; }
-[hidden] { display: none !important; }
-.nav { display: flex; flex-wrap: wrap; gap: 4px; border-bottom: 1px solid var(--line); }
-.nav a { padding: 8px 12px; border-bottom: 2px solid transparent; color: var(--muted); text-decoration: none; }
-.nav a:hover, .nav a[aria-current] { color: var(--ink); }
-.nav a[aria-current] { border-color: var(--blue); font-weight: 650; }
-.top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 12px 18px; margin: 20px 0 14px; }
-h3, p { margin: 0; }
-.links { display: flex; flex-wrap: wrap; gap: 8px; }
-.links a { padding: 7px 12px; border: 1px solid var(--line); border-radius: 8px; text-decoration: none; }
-dd { margin: 0; font-variant-numeric: tabular-nums; }
-.metric dt, .card dl dt { color: var(--muted); font-size: .8rem; }
-.positive { color: var(--green); }
-.negative { color: var(--red); }
-.cards { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; }
-.cards.total { grid-template-columns: repeat(4, minmax(0, 1fr)); margin: 20px 0 10px; }
-.links { margin-top: 14px; }
-.cards.total small { font-size: 12px; font-weight: 400; opacity: .7; }
-.co { margin: 2px 0 0; font-size: 12px; opacity: .7; font-variant-numeric: tabular-nums; }
-.cards.total .card > p { margin: 4px 0 0; font-size: 13px; opacity: .85; }
-.card { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; }
-.card { position: relative; display: flex; flex-direction: column; gap: 11px; min-width: 0; padding: 14px; }
-.card h3 { font-size: .98rem; line-height: 1.2; }
-.card p { margin-top: 5px; color: var(--muted); font-size: .76rem; line-height: 1.3; }
-.card .metric { margin: auto 0 0; }
-.card .metric dd { font-size: clamp(1.55rem, 2.5vw, 1.9rem); letter-spacing: -.04em; font-weight: 700; line-height: 1.15; overflow-wrap: anywhere; }
-.card dl:not(.metric) { display: grid; grid-template-columns: 1fr auto; gap: 2px 7px; margin: 0; }
-.card dl:not(.metric) dd { text-align: end; font-size: .82rem; font-weight: 650; }
-.controls { display: flex; flex-wrap: wrap; align-items: end; gap: 10px; }
-.controls label { display: grid; gap: 3px; color: var(--muted); font-size: .9rem; }
-.controls :is(input, select) { background: var(--raised); color: var(--ink); border: 1px solid var(--line); border-radius: 6px; padding: 7px 10px; font: inherit; }
-.controls input { width: 9em; }
-.status { color: var(--muted); }
-.status:not(:empty) { margin: 16px 0; }
-@media (max-width: 1020px) { .cards { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-@media (max-width: 730px) { .cards, .cards.total { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (max-width: 410px) {
-  .nav { gap: 0; }
-  .nav a { padding-inline: 7px; }
-  .card { padding: 11px; }
-  .card .metric dd { font-size: 1.45rem; }
-}
-</style>
+<title>Perps &middot; Funded Slots Roadmap</title>
+<link rel="stylesheet" href="review.css">
+<script defer src="review.js"></script>
 </head>
-<body>
+<body class="replay">
 <main>
-  <nav class="nav" aria-label="Fleet">
-    <a href="./?fleet=5ers">5ers</a>
-    <a href="perps.html" aria-current="page">Perps</a>
-  </nav>
-
-  <div class="cards total" id="total"></div>
-  <div class="cards" id="picks"></div>
-  <div class="cards total" id="real" style="grid-template-columns: repeat(auto-fit, minmax(150px, 1fr))"></div>
-  <nav class="links" aria-label="Account planners">
-    <a href="mfp.html?view=plan">MFP planner</a>
-    <a href="mfp.html?firm=propr">Propr planner</a>
-  </nav>
+  <nav class="tabs" aria-label="Fleet"><a class="tab" id="fleet-5ers" href="./?fleet=5ers">5ers</a><a class="tab" id="fleet-perps" aria-current="page" href="perps.html">Perps</a><a class="tab" href="combined.html">Combined</a></nav>
+  <h1 style="position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden">Perps simulation</h1>
+  <section id="review" data-system="perps" aria-label="Simulated results"></section>
+  <noscript>Enable JavaScript to view the replay.</noscript>
+  <footer>Archived calculators use different assumptions. <a href="mfp.html?view=plan">MFP calculator</a> &middot; <a href="mfp.html?firm=propr">Propr calculator</a></footer>
 </main>
-<script>
-'use strict';
-// The tested plan (the owner, 15 Dec 2026: "mix the all firms together so we have so much seats"): whole accounts at the
-// 25-point stop, coin sides, each firm's own fee a fill, leverage, loss limits, payout rules and seat caps; one trade a day
-// an account; 240 trading days, 2,000 runs. Prices: data/perps-programs.json (11 Dec 2026). Fixed numbers from the PC:
-// trade-alerts-wip out/perps_seats (sim.js, seats.js, combo.js; combo_a.txt). Not a real-bar run.
-const SAYS = '25-point stop, coin-flip sides, each firm\u2019s own fees, limits and seat caps; one trade a day an account; 240 trading days, 2,000 runs; model of 15 Dec 2026, not a real-bar run';
-const TOTAL = [['Seats', '108', 'eval seats + funded places of the four firms in the plan'], ['Buy first day', '$5,401', '8 + 20 + 10 + 10 evals'],
-  ['Cash needed', '$46,311|worst coin run|$19,301|backtest', 'each signal copied to about a tenth of a firm\u2019s accounts, funded first, so the accounts of a signal win and lose together. Backtest: the deepest hole on Engine 4\u2019s own side. Coin: the mean deepest hole of 30 coin runs on the same signals. Worst: the deepest of the 30', 'coin $18,805 \u00b7 worst $46,311'],
-  ['Once running', '+$28,775/mo', 'at Engine 4\u2019s measured win rates (evals x1.12, funded x1.10 of a coin, 13 Jul \u2013 14 Dec 2026; not proven); 202 evals a month ($26,422). Coin: the same seats at coin sides. Worst: the month-rate of the worst 1 in 20 coin runs', 'coin +$15,162 \u00b7 worst +$8,662']];
-// The same books on the real G1 + V2 signals and NQ bars, 13 Jul - 14 Dec 2026, 105 trading days (real.py, real_slip1.txt)
-const REAL = [['Backtest \u00b7 Engine 4', '+$263,762', 'the four-firm plan on Engine 4\u2019s replayed signals, their own side (1,062 signals, about 10 a day, 4 days without one), each signal copied to about a tenth of a firm\u2019s accounts, funded first; deepest hole $19,301. About $52,800 a month on this window; the tile uses the lower model figure. Coin: the same signals with random sides, mean of 30 runs. Worst: the lowest 1 in 20 of them', 'coin +$138,283 \u00b7 worst \u2212$16,065'],
-  ['Coin sides, same signals', '+$138,283', 'the same plan on the same Engine 4 signals with random sides, mean of 30 runs, 28 of them in profit; Engine 4\u2019s own side is above 28 of the 30. Worst: the lowest 1 in 20; the deepest hole of any run $46,311', 'worst \u2212$16,065 \u00b7 hole $46,311'],
-  ['G1 + V2, same days', '+$88,240', 'the plan on the G1 and V2 signals over the same 105 days, their own side, copied the same way. Coin: the G1 and V2 signals with random sides, mean of 30 runs; worst: the lowest 1 in 20', 'coin +$105,305 \u00b7 worst +$7,445'],
-  ['After 4 Dec', '13.8%', 'the only days Engine 4\u2019s picks had not seen: 87 signals on 8 days won 13.8% against a coin\u2019s 23.4%, \u22121,019 points. Every day before was in sight when its cells were picked, and its history is partial: not proven', 'coin 23.4%'],
-  ['Locked days \u00b7 coin sides', '+$188,218', 'three firms without Tradeify, G1 + V2 signal times, 6 Oct 2025 \u2013 10 Jul 2026, 187 trading days, read once on 15 Dec 2026: every one of 100 runs in profit. Engine 4\u2019s rows for these days are not read. Worst: the lowest 1 in 20; the deepest hole of any run $9,391', 'worst +$139,098 \u00b7 hole $9,391']];
-const FIRMS = [
-  { name: 'E8 Markets', plan: 'Pro \u00b7 $50K \u00b7 8% drawdown \u00b7 100% split', run: 10739, coin: 'coin +$5,483 \u00b7 worst +$1,922', rows: [['Seats', '8 eval + 10 funded'], ['Eval price', '$232.90 \u00b7 first order $137'], ['Back per $1 (coin)', '$1.73'], ['Evals a month', '36'], ['Trades', 'eval one trade \u00b7 funded 1:3']] },
-  { name: 'Propr', plan: '1-Step Max \u00b7 $10K \u00b7 3% daily limit', run: 8841, coin: 'coin +$5,824 \u00b7 worst +$2,849', rows: [['Seats', '20 eval + 30 funded'], ['Eval price', '$71.25'], ['Back per $1 (coin)', '$1.63'], ['Evals a month', '83'], ['Trades', 'eval 1:2 \u00b7 funded 1:1']] },
-  { name: 'MyFundedPerps', plan: 'Elite \u00b7 $10K \u00b7 3% daily limit \u00b7 80% split', run: 2423, coin: 'coin +$1,915 \u00b7 worst \u2212$217', rows: [['Seats', '10 eval + 10 funded'], ['Eval price', '$84'], ['Back per $1 (coin)', '$1.27'], ['Evals a month', '39'], ['Trades', 'eval 1:2 \u00b7 funded 1:3']] },
-  { name: 'Tradeify Perps', plan: 'Limitless \u00b7 $25K \u00b7 3% daily pause \u00b7 reduced fees', run: 6772, coin: 'coin +$1,940 \u00b7 worst \u2212$1,859', rows: [['Seats', '10 eval + 10 funded'], ['Eval price', '$204'], ['Back per $1 (coin)', '$1.23'], ['Evals a month', '43'], ['Trades', 'eval 1:4 \u00b7 funded 1:4'], ['Bots', 'banned']] }
-];
-window.addEventListener('DOMContentLoaded', () => {
-  const el = (tag, text, cls) => { const e = document.createElement(tag); if (text !== undefined) e.textContent = text; if (cls) e.className = cls; return e; };
-  const usd = v => '+$' + v.toLocaleString('en-US') + '/mo';
-  document.getElementById('total').replaceChildren(...TOTAL.map(([k, v, t, c]) => {
-    const card = el('article', undefined, 'card'), dl = el('dl', undefined, 'metric');
-    card.title = t + '. ' + SAYS; const q = v.split('|'), dd = el('dd', q[0], /^\+/.test(v) ? 'positive' : '');
-    if (q[1]) dd.append(el('small', ' ' + q[1]));
-    dl.append(el('dt', k), dd); card.append(dl);
-    if (q[2]){ const p2 = el('p', q[2] + ' '); p2.append(el('small', q[3])); card.append(p2); }
-    if (c) card.append(el('p', c, 'co'));
-    return card;
-  }));
-  document.getElementById('real').replaceChildren(...REAL.map(([k, v, t, c]) => {
-    const card = el('article', undefined, 'card'), dl = el('dl', undefined, 'metric');
-    card.title = t + (/Locked/.test(k) ? '' : '. 13 Jul \u2013 14 Dec 2026, 105 trading days') + '. Real signals and bars'; dl.append(el('dt', k), el('dd', v, /^\+/.test(v) ? 'positive' : '')); card.append(dl); if (c) card.append(el('p', c, 'co')); return card;
-  }));
-  document.getElementById('picks').replaceChildren(...FIRMS.map(f => {
-    const card = el('article', undefined, 'card'), facts = el('dl');
-    card.title = SAYS; card.append(el('h3', f.name), el('p', f.plan));
-    if (f.run !== null){ const head = el('dl', undefined, 'metric'); head.append(el('dt', 'Once running'), el('dd', usd(f.run), 'positive')); card.append(head); if (f.coin){ const cp = el('p', f.coin, 'co'); cp.title = 'Coin: this firm\u2019s seats alone at coin sides, a month once running. Worst: the month-rate of the worst 1 in 20 coin runs'; card.append(cp); } }
-    f.rows.forEach(([k, v]) => facts.append(el('dt', k), el('dd', v)));
-    card.append(facts); return card;
-  }));
-});
-</script>
 </body>
 </html>
