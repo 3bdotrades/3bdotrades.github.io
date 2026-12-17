@@ -56,7 +56,7 @@
     const h = r.historical;
     if (kind === 'five') return `<h3>Account activity</h3>${ledger([
         ['Evaluation targets / stops',h.evalWins+' / '+h.evalLosses],['Funded targets / stops',h.fundedWins+' / '+h.fundedLosses],
-        ['Accounts missing a turn',num(h.missed)],['Unused hub credits',dollars(h.credits)]])}
+        ['Accounts missing a turn',num(h.missed)]])}
       <p class="note-r">Each missed turn is an account that could trade that day but ran out of available entries. The two profiles below are separate journals. This replay models one fresh profile.</p>`;
     const entries = Object.values(d.firms).map(f=>[escape(f.name),h.byFirm[f.key]]);
     const reserved = (s,k)=>dollars(Object.values(s.byFirm).reduce((total,firm)=>total+firm[k],0));
@@ -88,7 +88,7 @@
       <p>Each row adds one change to the previous baseline replay. Effects depend on the order because a different trade changes which account gets the next signal.</p>
       ${panel('Reconciliation',['Change','Net for window','Difference'],
           bridge.bridge.map((a,i)=>[escape(a.label),change(a.net),i?change(a.change):'—']),'bridge')}
-      <p>${kind === 'five' ? 'The original replay allowed trading again on payout day. Holding those accounts reduced receipts from 38 to 29. The revised signals recovered part of the difference.' :
+      <p>${kind === 'five' ? 'The original replay allowed trading again on payout day. Holding those accounts reduced receipts from 38 to 29. The revised signals recovered part of the difference. The last three rows use the payout rule and sale prices of 17 December 2026.' :
       'All rows cover E8, Propr and MyFundedPerps only. The last row is the historical baseline. The stress test changes stop slippage and settlement time.'}</p>
       <p>All monthly rates use the same ledger as net cash. The later rate carries forward earlier accounts, costs already paid and outstanding claims.</p></details>`;
   }
@@ -112,7 +112,7 @@
       <div><div class="eyebrow">Historical simulation · USD</div><h2>${title}</h2>
         <p>${date(w.first)} – ${date(w.last)} · ${w.days} sessions · ${num(w.signals)} signals</p></div>${reset}
       </header>
-      <p class="scenario ${stress?'stress':''}">${limits} · ${hold} trading days to settlement${kind!=='five'?' · '+a.stopSlip+' pt stop slippage on Perps':''}</p>
+      <p class="scenario ${stress?'stress':''}">${limits} · ${kind==='five'&&!hold?'payouts received the same day':hold+' trading days to settlement'}${kind!=='five'?' · '+a.stopSlip+' pt stop slippage on Perps':''}</p>
       <div class="stats" aria-live="polite">
         ${card('Cash needed · Engine 4 P99','<span class="cash">'+dollars(b.p99CashPeak)+'</span>',
           'First buy '+dollars(start)+' · Historical peak '+dollars(h.cashPeak))}
@@ -147,14 +147,14 @@
       ${detail(d,r)}
       <details><summary>What if no payouts arrive?</summary>
         <p>With the same purchases as the ${stress?'stress':'baseline'} replay and no receipts, the loss would equal the fees of <strong>${dollars(h.paid-h.net)}</strong>. This freezes the purchase schedule even though a real payment failure could change it.</p>
-        <p>Replacing every available evaluation every session for ${w.days} sessions with zero credits and zero receipts would cost <strong>${dollars(tail.cap.fees)}</strong> in fees. This deliberately extreme spending limit assumes the modeled prices continue. It does not bound losses outside the model.</p>
+        <p>Replacing every available evaluation every session for ${w.days} sessions ${kind==='five'?'with zero receipts':'with zero credits and zero receipts'} would cost <strong>${dollars(tail.cap.fees)}</strong> in fees. This deliberately extreme spending limit assumes the modeled prices continue. It does not bound losses outside the model.</p>
       </details>
       ${explain(bridge)}
       <details><summary>How the replay works and what it leaves out</summary>
-        <p>All paths start empty. Cash from earlier settlement dates is available before new purchases. Same-day payouts arrive after purchases. Settlement counts nine open sessions missing from the price data. No new trades or purchases are modeled on those dates. Accounts resume on the next session at the earliest. Pending cash, open account equity and unused credits are excluded.</p>
+        <p>All paths start empty. Cash from earlier settlement dates is available before new purchases. Same-day payouts arrive after purchases. Settlement counts nine open sessions missing from the price data. No new trades or purchases are modeled on those dates. ${kind==='five'?'Accounts keep trading while a payout is on its way. Pending cash and open account equity are excluded.':'Accounts resume on the next session at the earliest. Pending cash, open account equity and unused credits are excluded.'}</p>
         <p>${num(counts.raw)} inputs yielded ${num(counts.accepted)} usable entries after removing ${counts.cutoff} outside trading hours, ${counts.offCalendar} outside the usable calendar, ${counts.contractMismatch} contract mismatches, ${counts.duplicates} repeats and ${counts.conflicting} entries with contradictory directions.</p>
         <p>${num(b.runs)} Engine 4 paths resample consecutive blocks of ${a.blockDays||5} sessions. ${num(c.runs)} coin paths keep the original times and draw one fair direction per entry, shared across copies. Coin flip changes direction only. It does not assume a 50% account pass rate.</p>
-        ${kind!=='perps'?'<p>The5ers uses five 25K and five 50K seats. Funded accounts go first, then the smaller size within each stage. Each account gets at most one trade a day and trades run one at a time. The model uses a 20% discount, opening credits only, two sessions for promotion and a 14-calendar-day wait for payouts. Cash share after deductions is 77.2%.</p>':''}
+        ${kind!=='perps'?`<p>The5ers uses five 25K and five 50K seats. Funded accounts go first, then the smaller size within each stage. Each account gets at most one trade a day and trades run one at a time. Evaluations cost $${a.evalPrices[25]} and $${a.evalPrices[50]}, the sale prices on 17 December 2026, with no hub credits. Promotion takes two sessions. A payout can be requested 14 calendar days after funding or the last request, and the account trades again the same day. The stress test delays only the cash. The 40% rule applies to funded accounts only. Inactivity closures are left out because accounts are kept active by hand. Cash share after deductions is 77.2%.</p>`:''}
         ${kind!=='five'?'<p>Perps uses NQ minute bars as a proxy for venue fills. The model omits funding, venue outages, news blackouts, inactivity and other reasons for denied payouts. The pause through settlement is a model assumption. Target slippage is 0.25 points. MFP targets and copy counts describe the simulated plan.</p>':''}
         <p>The timetable was selected on 13 December. Only the 14 December session followed selection. Resampling the same history cannot establish future returns. The scenarios do not establish firm eligibility or permission to automate.</p>
         <p><a href="data/review-${kind}.json">Inspect daily results and parameters</a> · <a href="data/review-downside.json">Downside assumptions</a></p>
