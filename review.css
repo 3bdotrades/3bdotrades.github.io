@@ -37,9 +37,26 @@ body.replay{background:var(--bg);color:#e6e9ed;margin:0;font:14px/1.45 system-ui
 .report .note-r{margin-top:9px;max-width:96ch}
 .report .curve{margin:0;padding:16px 18px 12px}
 .report .readout{justify-content:flex-start;gap:6px 22px;min-height:24px;font-size:13px}
-.report .plot{display:block;width:100%;height:204px;margin:14px 0 0;cursor:crosshair}
+.report{--c-hist:#199e70;--c-e4:#3987e5;--c-coin:#d95926}
+.report .plot{position:relative;margin:8px 0 0 46px;height:230px;cursor:crosshair}
+.report .flow-plot{height:104px}.report .trade-plot{height:76px}
+.report .plot svg{display:block;width:100%;height:100%;overflow:visible}
+.report .plot path{fill:none;vector-effect:non-scaling-stroke}
+.report .plot path[fill]{fill:var(--c-e4)}
+.report .plot .grid{stroke:#262d36}.report .plot .zero{stroke:#66717e}
+.report .plot .series{stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.report .plot .bar{stroke-width:clamp(2px,.42vw,6px)}
+.report .plot .cross{stroke:#ced9e5;stroke-opacity:.75}
+.report .ytick{position:absolute;right:100%;margin-right:8px;transform:translateY(-50%);font:12px/1 inherit;font-style:normal;font-size:12px;color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums}
+.report .curve h4{margin:18px 0 0;font-size:13px;font-weight:550}
+.report .curve h4 small{display:inline;margin-left:8px;font-weight:400;color:var(--muted)}
+.report .key{display:inline-block;width:10px;height:10px;border-radius:2px;margin:0 6px 0 0}
+.report .curve h4 small span{white-space:nowrap;margin-right:12px}
+.report .months{position:relative;height:20px;margin:6px 0 0 46px}
+.report .months i{position:absolute;white-space:nowrap;font-style:normal;font-size:12px;color:var(--muted)}
+.report .readout .day{flex-basis:100%;color:var(--muted)}
 .report .chartlabels{color:var(--muted);font-size:12px}
-.report input[type=range]{width:100%;accent-color:var(--blue);margin:8px 0 0;cursor:ew-resize}
+.report input[type=range]{width:calc(100% - 46px);margin-left:46px!important;accent-color:var(--blue);margin:8px 0 0;cursor:ew-resize}
 .report details{margin-top:14px;padding:12px 16px}
 .report summary{cursor:pointer;font-weight:550}
 .report details p,.report details .pan{margin:12px 0 4px}
@@ -61,7 +78,8 @@ body.replay{background:var(--bg);color:#e6e9ed;margin:0;font:14px/1.45 system-ui
   .report th,.report td{padding:10px;font-size:13px}
   .report th{font-size:12px}
   .report .curve{padding:12px}
-  .report .plot{height:158px}
+  .report .cash-plot{height:180px}
+  .report .readout .day,.report .readout>strong{grid-column:1/-1}
   .tabs .tab{padding:9px 12px}
   .report .readout{display:grid;grid-template-columns:1fr 1fr;gap:5px}
   .report .switch{width:100%}

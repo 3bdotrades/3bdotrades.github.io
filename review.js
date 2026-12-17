@@ -4,6 +4,7 @@
   if (!root || document.documentElement.classList.contains('embed')) return;
   const kind = root.dataset.system;
   const title = {five:'The5ers Futures', perps:'Perps'}[kind];
+  const engine = kind === 'five' ? 'Engine 4 + G1' : 'Engine 4', short4 = kind === 'five' ? 'E4 + G1' : 'E4';
   const dollars = x => (x < 0 ? '−' : '') + '$' + Math.abs(x).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
   const change = x => `<span class="${x < 0 ? 'down' : x > 0 ? 'up' : ''}">${x > 0 ? '+' : ''}${dollars(x)}</span>`;
   const pct = x => (100*x).toFixed(1)+'%';
@@ -16,7 +17,7 @@
   const compare = (name, labels, rows) => {
     const transposed = labels.slice(1).map((label,i)=>[label,...rows.map(r=>r[i+1])]);
     return panel(name,labels,rows,'wide-results') +
-      panel(name,['Measure','Replay','E4 sims','Coin flip'],transposed,'small-results');
+      panel(name,['Measure','Replay',short4+' sims','Coin flip'],transposed,'small-results');
   };
   const ledger = rows => `<div class="cashbox ledger">${rows.map(([k,v])=>`<div><small>${k}</small><b>${v}</b></div>`).join('')}</div>`;
   const card = (label,value,note) => `<div class="cashbox"><strong>${label}</strong><div class="number">${value}</div><p>${note}</p></div>`;
@@ -26,37 +27,69 @@
     return response.json();
   };
   function chart(w,r) {
-    const data = [r.historical,r.bootstrap,r.coin].map(x=>x.dailyNet);
-    const colors = ['var(--green)','var(--blue)','var(--orange)'];
-    const names = ['Replay','E4 mean','Coin mean'];
-    const lo = Math.min(0,...data.flat()), hi = Math.max(0,...data.flat());
-    const n = w.days-1, x = i => 1000*i/n, y = v => 193-182*(v-lo)/(hi-lo||1);
-    const plot = root.querySelector('.plot'), range = root.querySelector('input[type=range]');
-    plot.innerHTML = [0,.25,.5,.75,1].map(t=>`<path d="M0 ${y(lo+t*(hi-lo))}h1000" stroke="#2e3640"/>`).join('') +
-      `<path d="M0 ${y(0)}h1000" stroke="#718094" stroke-dasharray="5 5"/>` +
-      data.map((line,k)=>`<polyline points="${line.map((v,i)=>x(i)+','+y(v)).join(' ')}" stroke="${colors[k]}" stroke-width="2.3" fill="none" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>`).join('') +
-      '<line y1="0" y2="204" stroke="#ced9e5" stroke-opacity=".8" />';
-    const cursor = plot.querySelector('line');
+    const h = r.historical, act = h.activity, band = r.bootstrap.dailyLow && [r.bootstrap.dailyLow,r.bootstrap.dailyHigh];
+    const lines = [['Historical',h.dailyNet,'var(--c-hist)'],[engine+' average',r.bootstrap.dailyNet,'var(--c-e4)'],['Coin-flip average',r.coin.dailyNet,'var(--c-coin)']];
+    const box = root.querySelector('.curve'), range = box.querySelector('input[type=range]');
+    const n = w.days, X = i => 1000*(i+.5)/n;
+    const all = [0,...lines.flatMap(l=>l[1]),...(band?band.flat():[])];
+    const scale = (lo,hi,count) => {
+      const raw = (hi-lo||1)/count, p = 10**Math.floor(Math.log10(raw)), step = p*[1,2,5,10].find(k=>k*p>=raw);
+      const from = Math.floor(lo/step)*step, to = Math.ceil(hi/step)*step, ticks = [];
+      for (let v=from; v<=to+step/2; v+=step) ticks.push(Math.round(v*100)/100);
+      return {from,to,ticks};
+    };
+    const short = v => (v<0?'−':'')+'$'+(Math.abs(v)>=1000?(Math.abs(v)/1000).toLocaleString('en-US')+'K':Math.abs(v));
+    const months = w.dates.map((d,i)=>[i,d]).filter(([i,d])=>i===0||d.slice(0,7)!==w.dates[i-1].slice(0,7));
+    const panelSvg = (cls,label,s,fmt,body) => {
+      const Y = v => 200*(s.to-v)/(s.to-s.from);
+      box.querySelector('.'+cls).innerHTML = `<svg viewBox="0 0 1000 200" preserveAspectRatio="none" role="img" aria-label="${label}">` +
+        s.ticks.map(v=>`<path class="${v===0?'zero':'grid'}" d="M0 ${Y(v)}H1000"/>`).join('') +
+        months.slice(1).map(([i])=>`<path class="grid" d="M${1000*i/n} 0V200"/>`).join('') + body(Y) +
+        '<path class="cross" d="M0 0V200"/></svg>' +
+        s.ticks.map(v=>`<i class="ytick" style="top:${Y(v)/2}%">${fmt(v)}</i>`).join('');
+    };
+    const stepped = (v,Y) => 'M0 '+Y(v[0])+v.map((x,i)=>`${i?'V'+Y(x):''}H${1000*(i+1)/n}`).join('');
+    const line = (v,Y) => 'M'+v.map((x,i)=>X(i)+' '+Y(x)).join('L');
+    panelSvg('cash-plot','Cumulative cash by session, with averages of the simulated runs',scale(Math.min(...all),Math.max(...all),4),short,Y =>
+      (band?`<path d="${line(band[1],Y)}L${band[0].map((x,i)=>X(i)+' '+Y(x)).reverse().join('L')}Z" fill="var(--c-e4)" opacity=".13"/>`:'') +
+      lines.slice(1).reverse().map(l=>`<path class="series" d="${line(l[1],Y)}" stroke="${l[2]}"/>`).join('') +
+      `<path class="series" d="${stepped(h.dailyNet,Y)}" stroke="var(--c-hist)"/>`);
+    const fees = h.dailyNet.map((v,i)=>(i?h.dailyNet[i-1]:0)+((h.dailyGapReceipts??h.dailyBetweenReceipts)[i])-h.dailyBeforeReceipts[i]);
+    const got = h.dailyNet.map((v,i)=>v-h.dailyBeforeReceipts[i]+(h.dailyGapReceipts??h.dailyBetweenReceipts)[i]);
+    const bar = (i,y0,y1,color) => y0===y1?'':`<path d="M${X(i)} ${y0}V${y1}" stroke="${color}" class="bar"/>`;
+    panelSvg('flow-plot','Payouts received and evaluation fees paid each session',scale(-Math.max(...fees),Math.max(...got),3),short,Y =>
+      got.map((v,i)=>bar(i,Y(0),Y(v),'var(--c-hist)')).join('')+fees.map((v,i)=>bar(i,Y(0),Y(-v),'var(--c-coin)')).join(''));
+    if (act) panelSvg('trade-plot','Accounts that traded each session',{from:0,to:10,ticks:[0,5,10]},v=>v,Y =>
+      act.trades.map((v,i)=>bar(i,Y(0),Y(v),'var(--c-e4)')).join(''));
+    const monthName = d => new Date(d+'T12:00:00Z').toLocaleDateString('en-GB',{month:'short',timeZone:'UTC'});
+    box.querySelector('.months').innerHTML = months.filter(([i],k)=>k===months.length-1||months[k+1][0]-i>6).map(([i,d])=>`<i style="${i>.95*n?'right:0':`left:${100*i/n}%`}">${monthName(d)}</i>`).join('');
+    const crosses = box.querySelectorAll('.cross');
+    const count = (k,one,many) => k+' '+(k===1?one:many);
     function inspect(i){
       range.value = i;
-      cursor.setAttribute('x1',x(i)); cursor.setAttribute('x2',x(i));
-      const output = root.querySelector('.readout');
-      output.innerHTML = `<strong>${date(w.dates[i])}</strong>` +
-        data.map((line,k)=>`<span style="color:${colors[k]}">${names[k]} ${dollars(line[i])}</span>`).join('');
-      range.setAttribute('aria-valuetext',output.innerText.replace(/\s+/g,' '));
+      crosses.forEach(c=>c.setAttribute('d',`M${X(i)} 0V200`));
+      const out = box.querySelector('.readout');
+      const day = [got[i]>.004&&dollars(got[i])+' received',fees[i]>.004&&dollars(fees[i])+' in fees',
+        act&&count(act.trades[i],'account','accounts')+' traded',act&&act.waiting[i]&&act.waiting[i]+' waiting for payout',
+        act&&!act.signals[i]&&'no usable signals that day'].filter(Boolean);
+      out.innerHTML = `<strong>${date(w.dates[i])}</strong>`+lines.map(l=>`<span><b class="key" style="background:${l[2]}"></b>${l[0]} <strong>${dollars(l[1][i])}</strong></span>`).join('')+
+        `<span class="day">${day.join(' · ')||'No cash moved'}</span>`;
+      range.setAttribute('aria-valuetext',out.innerText.replace(/\s+/g,' '));
     }
     range.oninput = () => inspect(+range.value);
-    plot.onpointermove = plot.onclick = e => {
-      const bounds = plot.getBoundingClientRect();
-      inspect(Math.max(0,Math.min(n,Math.round(n*(e.clientX-bounds.left)/bounds.width))));
-    };
-    inspect(n);
+    box.querySelectorAll('.cash-plot,.flow-plot,.trade-plot').forEach(p=>{
+      p.onpointermove = p.onclick = e => {
+        const q = p.querySelector('svg').getBoundingClientRect();
+        inspect(Math.max(0,Math.min(n-1,Math.floor(n*(e.clientX-q.left)/q.width))));
+      };
+    });
+    inspect(n-1);
   }
   function detail(d,r) {
     const h = r.historical;
     if (kind === 'five') return `<h3>Account activity</h3>${ledger([
         ['Evaluation targets / stops',h.evalWins+' / '+h.evalLosses],['Funded targets / stops',h.fundedWins+' / '+h.fundedLosses],
-        ['Accounts missing a turn',num(h.missed)]])}
+        ['Trades on G1 backup signals',num(h.backupTrades)+' of '+num(h.trades)],['Accounts missing a turn',num(h.missed)]])}
       <p class="note-r">Each missed turn is an account that could trade that day but ran out of available entries. The two profiles below are separate journals. This replay models one fresh profile.</p>`;
     const entries = Object.values(d.firms).map(f=>[escape(f.name),h.byFirm[f.key]]);
     const reserved = (s,k)=>dollars(Object.values(s.byFirm).reduce((total,firm)=>total+firm[k],0));
@@ -88,7 +121,7 @@
       <p>Each row adds one change to the previous baseline replay. Effects depend on the order because a different trade changes which account gets the next signal.</p>
       ${panel('Reconciliation',['Change','Net for window','Difference'],
           bridge.bridge.map((a,i)=>[escape(a.label),change(a.net),i?change(a.change):'—']),'bridge')}
-      <p>${kind === 'five' ? 'The original replay allowed trading again on payout day. Holding those accounts reduced receipts from 38 to 29. The revised signals recovered part of the difference. The last three rows use the payout rule and sale prices of 17 December 2026.' :
+      <p>${kind === 'five' ? 'The original replay allowed trading again on payout day. Holding those accounts reduced receipts from 38 to 29. The revised signals recovered part of the difference. The last five rows use the rules of 17 December 2026: payouts, sale prices, account order and the G1 backup. The last two lower this one historical path but raise the average of the resampled runs.' :
       'All rows cover E8, Propr and MyFundedPerps only. The last row is the historical baseline. The stress test changes stop slippage and settlement time.'}</p>
       <p>All monthly rates use the same ledger as net cash. The later rate carries forward earlier accounts, costs already paid and outstanding claims.</p></details>`;
   }
@@ -110,36 +143,38 @@
     root.className = 'report';
     root.innerHTML = `<header class="topline">
       <div><div class="eyebrow">Historical simulation · USD</div><h2>${title}</h2>
-        <p>${date(w.first)} – ${date(w.last)} · ${w.days} sessions · ${num(w.signals)} signals</p></div>${reset}
+        <p>${date(w.first)} – ${date(w.last)} · ${w.days} sessions · ${num(w.signals)} ${d.backup?'Engine 4 signals · '+num(d.backup.signals)+' G1 backup signals':'signals'}</p></div>${reset}
       </header>
       <p class="scenario ${stress?'stress':''}">${limits} · ${kind==='five'&&!hold?'payouts received the same day':hold+' trading days to settlement'}${kind!=='five'?' · '+a.stopSlip+' pt stop slippage on Perps':''}</p>
       <div class="stats" aria-live="polite">
-        ${card('Cash needed · Engine 4 P99','<span class="cash">'+dollars(b.p99CashPeak)+'</span>',
+        ${card('Cash needed · '+engine+' P99','<span class="cash">'+dollars(b.p99CashPeak)+'</span>',
           'First buy '+dollars(start)+' · Historical peak '+dollars(h.cashPeak))}
-        ${card('Full period · Engine 4 mean',change(b.meanFullPace),'Per 21 sessions, including startup · '+num(w.days)+' sessions')}
-        ${card('Once running · Engine 4 mean',change(b.meanPace),'Per 21 sessions · last '+num(w.paceDays)+' sessions only')}
+        ${card('Full period · '+engine+' mean',change(b.meanFullPace),'Per 21 sessions, including startup · '+num(w.days)+' sessions')}
+        ${card('Once running · '+engine+' mean',change(b.meanPace),'Per 21 sessions · last '+num(w.paceDays)+' sessions only')}
       </div>
       <p class="note-r">Cash needed includes the first purchase. P99 covers 99% of ${num(b.runs)} modeled shortfalls. Actual cash needs can be higher. ${kind==='five'?'This budget is for one fresh profile.':'This budget uses one cash balance for all three firms. See the per-firm reserves below.'}</p>
       <h3>Cash needed and net returns</h3>
       ${compare('Cash and net returns',['Direction','Cash P99','Most cash','Net · '+w.days+' days','Full / 21','Later / 21','Profitable'],
-        [['Historical E4','—',dollars(h.cashPeak),change(h.net),change(h.fullPace),change(h.pace),'—'],
-        moneyRow('Resampled E4',b),moneyRow('Coin flip',c)])}
+        [['Historical '+short4,'—',dollars(h.cashPeak),change(h.net),change(h.fullPace),change(h.pace),'—'],
+        moneyRow('Resampled '+short4,b),moneyRow('Coin flip',c)])}
       <p class="note-r"><strong>Full / 21</strong> averages the entire run over 21 trading sessions. <strong>Later / 21</strong> uses only the last ${w.paceDays} sessions. Existing funded accounts and unpaid claims carry forward. A positive later rate can coexist with a loss overall.</p>
       ${kind==='perps'?'<p class="note-r"><a href="data/perps-results.csv" download>Download both scenarios (CSV)</a> · <a href="data/perps-daily-cash.csv" download>Daily cash ledger (CSV)</a></p>':''}
       <h3>First half versus once running</h3>
       ${compare('Net by half',['Direction','First '+split,'Last '+w.paceDays,'Total net','Profitable late'],
-          [halves('Historical E4',h),halves('Resampled E4',b),halves('Coin flip',c)])}
+          [halves('Historical '+short4,h),halves('Resampled '+short4,b),halves('Coin flip',c)])}
       <p class="note-r">Amounts cover each entire half and are rounded separately. The later period starts ${date(w.dates[split])}. Profitable late counts runs that gained cash during that half, even if the full run lost money.</p>
       <h3>Worst cases observed</h3>
       ${compare('Worst outcomes',['Direction','Lowest net','Lowest full / 21','Lowest later / 21','Worst 21 days','Worst 21 late'],
-        [['Historical E4','—','—','—',change(h.worst21All),change(h.worst21)],riskRow('Resampled E4',b),riskRow('Coin flip',c)])}
+        [['Historical '+short4,'—','—','—',change(h.worst21All),change(h.worst21)],riskRow('Resampled '+short4,b),riskRow('Coin flip',c)])}
       <p class="note-r">The simulation rows above show means for returns and net, and the share of profitable runs. The worst cases can come from different runs. Rolling 21-session losses cover all windows or just the later half. Actual losses can be larger.</p>
       <h3>Cash after purchases and receipts</h3>
       <figure class="cashbox curve"><div class="readout"></div>
-        <svg viewBox="0 0 1000 204" preserveAspectRatio="none" class="plot" role="img" aria-label="Cumulative historical cash, mean resampled cash and mean coin-flip cash. The dashed line marks zero."></svg>
-        <input type="range" min="0" max="${w.days-1}" aria-label="Read cumulative balances by session">
-        <div class="chartlabels"><span>${date(w.first)}</span><span>${date(w.last)}</span></div>
-        <small>End-of-day cash · The dashed line marks zero. Move the slider to read any session. Cash needed uses the earlier balance before receipts.</small>
+        <h4>Cash so far${b.dailyLow?' <small>Shaded: the middle 90% of '+engine+' runs</small>':''}</h4><div class="plot cash-plot"></div>
+        <h4>Money each day <small><span><b class="key" style="background:var(--c-hist)"></b>Payouts received</span><span><b class="key" style="background:var(--c-coin)"></b>Evaluation fees</span></small></h4><div class="plot flow-plot"></div>
+        ${h.activity?'<h4>Accounts that traded <small>out of 10</small></h4><div class="plot trade-plot"></div>':''}
+        <div class="months"></div>
+        <input type="range" min="0" max="${w.days-1}" aria-label="Read the figures by session">
+        <small>${kind==='five'?'Cash only moves when you buy an evaluation or receive a payout. A flat stretch doesn’t mean no trading: the accounts are still building profit. ':''}The two lower charts show the historical run. Move over the charts or use the slider to read any session. Cash needed uses the earlier balance before receipts.</small>
       </figure>
       <h3>Historical account ledger</h3>
       ${ledger([['Evaluations bought',num(h.evals)],['Evaluations passed',num(h.passes)],['Account trades',num(h.trades)],['Payments received',num(h.payouts)],
@@ -153,8 +188,8 @@
       <details><summary>How the replay works and what it leaves out</summary>
         <p>All paths start empty. Cash from earlier settlement dates is available before new purchases. Same-day payouts arrive after purchases. Settlement counts nine open sessions missing from the price data. No new trades or purchases are modeled on those dates. ${kind==='five'?'Accounts keep trading while a payout is on its way. Pending cash and open account equity are excluded.':'Accounts resume on the next session at the earliest. Pending cash, open account equity and unused credits are excluded.'}</p>
         <p>${num(counts.raw)} inputs yielded ${num(counts.accepted)} usable entries after removing ${counts.cutoff} outside trading hours, ${counts.offCalendar} outside the usable calendar, ${counts.contractMismatch} contract mismatches, ${counts.duplicates} repeats and ${counts.conflicting} entries with contradictory directions.</p>
-        <p>${num(b.runs)} Engine 4 paths resample consecutive blocks of ${a.blockDays||5} sessions. ${num(c.runs)} coin paths keep the original times and draw one fair direction per entry, shared across copies. Coin flip changes direction only. It does not assume a 50% account pass rate.</p>
-        ${kind!=='perps'?`<p>The5ers uses five 25K and five 50K seats. Funded accounts go first, then the smaller size within each stage. Each account gets at most one trade a day and trades run one at a time. Evaluations cost $${a.evalPrices[25]} and $${a.evalPrices[50]}, the sale prices on 17 December 2026, with no hub credits. Promotion takes two sessions. A payout can be requested 14 calendar days after funding or the last request, and the account trades again the same day. The stress test delays only the cash. The 40% rule applies to funded accounts only. Inactivity closures are left out because accounts are kept active by hand. Cash share after deductions is 77.2%.</p>`:''}
+        <p>${num(b.runs)} ${engine} paths resample consecutive blocks of ${a.blockDays||5} sessions. ${num(c.runs)} coin paths keep the original times and draw one fair direction per entry, shared across copies. Coin flip changes direction only. It does not assume a 50% account pass rate.</p>
+        ${kind!=='perps'?`<p>The5ers uses five 25K and five 50K seats. Funded accounts go first, 25K before 50K. Evaluations follow, 50K before 25K. G1 signals count only from 09:30 to 14:30 New York, for accounts that have not traded that day, and Engine 4 keeps any minute it signalled. Each account gets at most one trade a day and trades run one at a time. Evaluations cost $${a.evalPrices[25]} and $${a.evalPrices[50]}, the sale prices on 17 December 2026, with no hub credits. Promotion takes two sessions. A payout can be requested 14 calendar days after funding or the last request, and the account trades again the same day. The stress test delays only the cash. The 40% rule applies to funded accounts only. Inactivity closures are left out because accounts are kept active by hand. Cash share after deductions is 77.2%.</p>`:''}
         ${kind!=='five'?'<p>Perps uses NQ minute bars as a proxy for venue fills. The model omits funding, venue outages, news blackouts, inactivity and other reasons for denied payouts. The pause through settlement is a model assumption. Target slippage is 0.25 points. MFP targets and copy counts describe the simulated plan.</p>':''}
         <p>The timetable was selected on 13 December. Only the 14 December session followed selection. Resampling the same history cannot establish future returns. The scenarios do not establish firm eligibility or permission to automate.</p>
         <p><a href="data/review-${kind}.json">Inspect daily results and parameters</a> · <a href="data/review-downside.json">Downside assumptions</a></p>
