@@ -113,10 +113,10 @@ BEST = {
     "aqua": EXTRA[2],
 }
 NOTES = {
-    "all": "E8, Propr, MyFundedPerps and Tradeify run together as one system, on one cash balance. Each firm keeps "
+    "all": "E8, Propr, MyFundedPerps, Tradeify and AquaPerps run together as one system, on one cash balance. Each firm keeps "
            "its own plan from its own tab and takes the same signals, one account in a trade at a time at each firm. "
            "The same trade at two firms at once is allowed. MyFundedPerps and Tradeify trade 09:30 to 16:00 New "
-           "York; E8 and Propr take every signal. Entries are planned as limit orders at the signal price. "
+           "York; E8, Propr and AquaPerps take every signal. AquaPerps joined on 19 December 2026. Entries are planned as limit orders at the signal price. "
            "A firm is in this system only if its plan still wins with coin-flip direction under hard stress (4 points "
            "of stop slippage, 10 sessions to settlement), both with limit entries and with market entries costing "
            "1.5 points. Vest was removed on 18 December 2026: its best plan of 480 tried makes about $340 on $18,000 "
@@ -277,7 +277,7 @@ CFD_PLAN = {
 FLEET_BEST = {"5cfd": tuple(replace(f, **CFD_PLAN[k]) for k in CFD_PLAN for f in CFD_FIRMS if f.key == k),
               # The five perps firms as one system: each on its own best plan, all fed the same signals.
               # Only firms whose own plan wins on coin flips under hard stress (hard.py search, 18 Dec 2026).
-              "all": tuple(BEST[k] for k in ("e8", "propr", "mfp", "tradeify"))}
+              "all": tuple(BEST[k] for k in ("e8", "propr", "mfp", "tradeify", "aqua"))}
 FLEET_NAMES = {"5cfd": "The5ers CFD", "all": "Perps"}
 # Who takes a signal first, where it was tested against the plan's funded-first (rot.py, 18 Dec 2026, 500 runs at
 # stress with 1.5 points of entry cost). The5ers CFD: evaluations first made 7% more on coin flips and 13% more on
