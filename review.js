@@ -218,7 +218,7 @@
     const hash = d.inputs.inputHash;
     if (firm ? !hash || !d.firm || d.firm.key!==firm : !hash || t.inputs.inputHash!==hash || (bridge && (bridge.inputs.inputHash!==hash || bridge.bridge.at(-1).net!==d.historical.net)) ||
         !t.reconciled || t[kind].historical.net!==d.historical.net) throw new Error('Reports out of sync');
-    const validFirms = obj => Object.keys(obj).sort().join(',')===(firm||'e8,mfp,propr');
+    const validFirms = obj => Object.keys(obj).sort().join(',')===(firm ? d.firm.members||firm : 'e8,mfp,propr');
     if (kind==='perps' && !validFirms(d.firms)) throw new Error('Unexpected firm list');
     for (const r of [d,d.stress]){
       for (const path of [r.historical,r.bootstrap,r.coin]){

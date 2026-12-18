@@ -101,18 +101,16 @@ BEST = {
     "tradeify": EXTRA[1],
 }
 NOTES = {
-    "5sum": "The5ers Summer 2-Step 100K at $119.20, the $149 list price less 20%. Two accounts, the most the plan allows. "
-            "Steps of 10% and 5%, 10% maximum loss, 3% daily loss, 80% split, payouts every 14 days capped at $2,000, "
-            "and a funded account's best day must stay under half of the profit it withdraws. "
-            "Best plan: 100-point stop, 2.8% of the account risked a trade, evaluation trades aim at the step target "
-            "(never further than 300 points), funded trades take a third of the payout cap at a time. "
-            "Assumed, not confirmed by The5ers: index leverage of 1:25, profit above the cap stays in the account, "
-            "and the fee comes back with the third payout at 90%. NQ futures prices stand in for the NAS100 CFD, "
-            "whose spread is not published; the entry-cost rows cover it. Scaling is left out. "
-            "Others tested at 20% off with coin-flip direction and 1.5 points of entry cost, average over 102 sessions: "
-            "Winter 100K +$9,972, High Stakes Classic 100K +$9,247, Summer 200K +$8,386, Summer 1-Step 100K +$8,358, "
-            "High Stakes New 100K +$8,140, Pro Growth 50K +$6,783, High Stakes New 25K +$4,370 and 10K +$4,174, "
-            "Bootcamp 100K +$2,368, Hyper Growth 20K -$1,164.",
+    "5cfd": "23 The5ers CFD accounts at 20% off list. High Stakes, 14 accounts: New 100K, 25K, three 10K, three 5K and "
+            "three 2.5K, and Classic 25K, 5K and 2.5K. Summer 2-Step: two 100K, one 200K, two 50K. Winter Plan: two 100K, "
+            "two 50K. One setting for all: every signal, 50-point stop, evaluation trades aim at the step target "
+            "(in thirds where three profitable days are needed, never further than 300 points), funded trades aim at 1:2. "
+            "Each size wins on average with coin-flip direction. Left out because they lose in about half of coin-flip "
+            "runs or more: ProGrowth, Bootcamp and Hyper Growth. "
+            "Assumed, not confirmed by The5ers: the Summer and Winter plans may be held next to the 14 High Stakes "
+            "accounts; index leverage of 1:25 on Summer and Winter; profit above a payout cap stays in the account; "
+            "the Summer fee comes back with the third payout at 90%. NQ futures prices stand in for the NAS100 CFD, "
+            "whose spread is not published; the entry-cost rows cover it. Scaling is left out.",
     "e8": "E8 Pro 50K at $232.90, the $274 list price less 15%. Funded profit is capped at 2% a trade and pays 100%. "
           "Best plan: 50-point stop, evaluation trades aim straight at the pass target, funded trades aim at 1:3. Only one account holds a position at a time: the firm rejects two of its accounts in a trade together.",
     "propr": "Propr 1-Step Max 10K at $71.25, which needs code MAX4 and four evaluations per order. "
@@ -159,6 +157,19 @@ CFD = {
     "5pg": Prog((.10,), minDays=3),
     "5hg": Prog((.10,), accounts=2),
     "5bc": Prog((.06, .06, .06), balances=(25000, 50000, 75000), fundedLoss=.04, activation=164.),
+    # The other sizes. The owner's limits, 18 Dec 2026: High Stakes Classic and New 14 accounts together,
+    # Hyper Growth 4, Bootcamp 4, ProGrowth 3, 25 in all.
+    "5hs5": Prog((.10, .05), minDays=3, refund=.7, accounts=3),
+    "5hs2": Prog((.10, .05), minDays=3, refund=.7, accounts=3),
+    "5hc25": Prog((.08, .05), minDays=3, refund=.7),
+    "5hc5": Prog((.08, .05), minDays=3, refund=.7),
+    "5hc2": Prog((.08, .05), minDays=3, refund=.7),
+    "5pg20": Prog((.10,), minDays=3),
+    "5pg10": Prog((.10,), minDays=3),
+    "5bc250": Prog((.06, .06, .06), balances=(100000, 150000, 200000), fundedLoss=.04, activation=280.),
+    "5bc20": Prog((.06, .06, .06), balances=(5000, 10000, 15000), fundedLoss=.04, activation=40., accounts=2),
+    "5sum50": Prog((.10, .05), payCaps=(1000.,), minPay=250., consistency=True, refund=.9, refundAt=3, accounts=2),
+    "5win50": Prog((.10, .05), payCaps=(500., 1000., 1500.), minPay=250., consistency=True, accounts=2),
 }
 # key, name, capital, fee, seats, seats, copies, evalRR, fundedRR, bps, index leverage, minGross, target, loss, daily, split
 CFD_FIRMS = (
@@ -173,8 +184,29 @@ CFD_FIRMS = (
     Firm("5pg", "The5ers Pro Growth 50K", 50000, 263.20, 1, 1, 1, None, 2, 0., 7.5, 0, .10, .06, .03, .75),
     Firm("5hg", "The5ers Hyper Growth 20K", 20000, 680., 2, 2, 1, None, 2, 0., 7.5, 0, .10, .06, .03, .50),
     Firm("5bc", "The5ers Bootcamp 100K", 100000, 76., 1, 1, 1, None, 2, 0., 7.5, 0, .06, .05, 0., .50),
+    Firm("5hs5", "The5ers High Stakes New 5K", 5000, 28., 3, 3, 1, None, 2, 0., 25, 0, .10, .10, .05, .80),
+    Firm("5hs2", "The5ers High Stakes New 2.5K", 2500, 15.20, 3, 3, 1, None, 2, 0., 25, 0, .10, .10, .05, .80),
+    Firm("5hc25", "The5ers High Stakes Classic 25K", 25000, 156., 1, 1, 1, None, 2, 0., 25, 0, .08, .10, .05, .80),
+    Firm("5hc5", "The5ers High Stakes Classic 5K", 5000, 31.20, 1, 1, 1, None, 2, 0., 25, 0, .08, .10, .05, .80),
+    Firm("5hc2", "The5ers High Stakes Classic 2.5K", 2500, 17.60, 1, 1, 1, None, 2, 0., 25, 0, .08, .10, .05, .80),
+    Firm("5pg20", "The5ers Pro Growth 20K", 20000, 151.20, 1, 1, 1, None, 2, 0., 7.5, 0, .10, .06, .03, .75),
+    Firm("5pg10", "The5ers Pro Growth 10K", 10000, 78.40, 1, 1, 1, None, 2, 0., 7.5, 0, .10, .06, .03, .75),
+    Firm("5bc250", "The5ers Bootcamp 250K", 250000, 180., 1, 1, 1, None, 2, 0., 7.5, 0, .06, .05, 0., .50),
+    Firm("5bc20", "The5ers Bootcamp 20K", 20000, 17.60, 2, 2, 1, None, 2, 0., 7.5, 0, .06, .05, 0., .50),
+    Firm("5sum50", "The5ers Summer 2-Step 50K", 50000, 79.20, 2, 2, 1, None, 2, 0., 25, 0, .10, .10, .03, .80),
+    Firm("5win50", "The5ers Winter Plan 50K", 50000, 71.20, 2, 2, 1, None, 2, 0., 25, 0, .10, .10, .03, .80),
 )
-BEST["5sum"] = replace(next(f for f in CFD_FIRMS if f.key == "5sum"), fundedRR=2, stop=100)
+# Sets of accounts that may be held together.
+CFD_FLEETS = {
+    "hs": ("5hs", "5hs25", "5hs10", "5hs5", "5hs2", "5hc25", "5hc5", "5hc2"),   # 14 accounts
+    "pg": ("5pg", "5pg20", "5pg10"),                                            # 3
+    "bc": ("5bc250", "5bc", "5bc20"),                                           # 4
+    "sw": ("5sum", "5sum200", "5sum50", "5win", "5win50"),                      # the seasonal plans, 9 by their own pages
+}
+# The 5ers CFD tab: every account size that still wins with coin-flip direction, on one setting.
+# ProGrowth, Bootcamp and Hyper Growth are left out: they lose in about half of coin-flip runs or more.
+FLEET_BEST = {"5cfd": tuple(replace(f, fundedRR=2, stop=50) for k in CFD_FLEETS["hs"] + CFD_FLEETS["sw"]
+                            for f in CFD_FIRMS if f.key == k)}
 
 
 def mfp_units(firm, price, fee, profit):
@@ -588,14 +620,14 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--runs", type=int, default=1000)
     parser.add_argument("--write", action="store_true", help="Replace only data/review-perps.json")
-    parser.add_argument("--firm", choices=list(BEST),
+    parser.add_argument("--firm", choices=list(BEST) + list(FLEET_BEST),
                         help="Replay one firm alone and write data/review-perps-<firm>.json")
     args = parser.parse_args()
     if args.runs < 1:
         parser.error("--runs must be positive")
     target = OUT
     if args.firm:
-        FIRMS = (BEST[args.firm],)
+        FIRMS = FLEET_BEST.get(args.firm) or (BEST[args.firm],)
         STOP = FIRMS[0].stop
         target = OUT.with_name(f"review-perps-{args.firm}.json")
     from review_inputs import AUDIT, RP, block_indices, load
@@ -649,15 +681,17 @@ def main():
     out["assumptions"]["entryCostNote"] = (
         "Entry cost is the points lost between the signal price and the fill. Baseline and stress use zero. "
         "The table reruns the baseline with the cost known in advance: sizes allow for it and it comes off every trade.")
-    if args.firm in CFD:
+    if FIRMS[0].key in CFD:
         out["assumptions"].update(
             execution="One trade per account per day, funded first. No opposing overlap between the accounts.",
             limitations="NQ futures bars stand in for the NAS100 CFD. Spread, swaps, news restrictions, scaling, "
                         "discretionary denials and platform outages are excluded.")
     if args.firm:
         f = FIRMS[0]
-        out["firm"] = dict(key=f.key, name=f.name, note=NOTES[f.key],
-                           capFees=round(f.fee * f.evalSeats * len(days), 2))
+        fleet = args.firm in FLEET_BEST
+        out["firm"] = dict(key=args.firm, name="The5ers CFD" if fleet else f.name, note=NOTES[args.firm],
+                           members=",".join(sorted(x.key for x in FIRMS)),
+                           capFees=round(sum(x.fee * x.evalSeats for x in FIRMS) * len(days), 2))
         if f.key == "tradeify":
             # The same purchases at the price that returns when the code ends.
             out["firm"]["listFee"] = 349.80
