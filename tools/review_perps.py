@@ -72,6 +72,7 @@ class Firm:
     risk: float = 0.  # share of capital risked per trade; 0 uses 94% of the daily limit
     stop: int = 25    # stop distance in points
     hours: str = ""   # New York trading window, HH:MM-HH:MM; empty takes every signal
+    single: bool = False  # one open position in the whole firm at a time, on one account
 
 
 # Recurring evaluation prices. No first-purchase rebates.
@@ -83,36 +84,37 @@ FIRMS = (
 )
 # Each firm's own best plan, replayed alone with --firm. Settings were chosen on coin-flip direction at 1.5 points of
 # entry cost, so the plan has to pay from the account terms before any signal edge. Every plan aims an evaluation
-# trade straight at the pass target.
+# trade straight at the pass target. A firm rejects two of its accounts in a trade together (the owner, 18 Dec 2026), so
+# every plan sends a signal to one account and waits for that trade to close before the next (single).
 # Vest: 1-Step 50K, 10% target, 6% static loss, no daily limit, list $850 less 5%. Its funded accounts have no API.
 # Tradeify: Limitless 25K with reduced fees, list $349.80 less the 40% LAUNCH code (ends 31 Dec 2026).
 # Its 3% daily limit pauses the account; here it ends it, which is stricter.
 EXTRA = (
-    Firm("vest", "Vest", 50000, 807.50, 5, 5, 1, None, 4, .25, 50, 0, .10, .06, 0., .80, .02, 25, "09:30-16:00"),
-    Firm("tradeify", "Tradeify Perps", 25000, 209.88, 10, 4, 2, None, 4, .25, 30, 200, hours="09:30-16:00"),
+    Firm("vest", "Vest", 50000, 807.50, 2, 2, 1, None, 4, .25, 50, 0, .10, .06, 0., .80, .02, 25, "09:30-16:00", True),
+    Firm("tradeify", "Tradeify Perps", 25000, 209.88, 2, 2, 1, None, 4, .25, 30, 200, hours="09:30-16:00", single=True),
 )
 BEST = {
-    "e8": replace(FIRMS[0], fundedRR=3, stop=50),
-    "propr": replace(FIRMS[1], evalRR=None, fundedRR=2, stop=50),
+    "e8": replace(FIRMS[0], fundedRR=3, stop=50, copies=1, single=True),
+    "propr": replace(FIRMS[1], evalRR=None, fundedRR=2, stop=50, copies=1, single=True, evalSeats=8, fundedSeats=8),
     "mfp": replace(FIRMS[2], evalRR=None, fundedRR=2, stop=50),
     "vest": EXTRA[0],
     "tradeify": EXTRA[1],
 }
 NOTES = {
     "e8": "E8 Pro 50K at $232.90, the $274 list price less 15%. Funded profit is capped at 2% a trade and pays 100%. "
-          "Best plan: 50-point stop, evaluation trades aim straight at the pass target, funded trades aim at 1:3.",
+          "Best plan: 50-point stop, evaluation trades aim straight at the pass target, funded trades aim at 1:3. Only one account holds a position at a time: the firm rejects two of its accounts in a trade together.",
     "propr": "Propr 1-Step Max 10K at $71.25, which needs code MAX4 and four evaluations per order. "
-             "Best plan: 50-point stop, evaluation trades aim straight at the pass target, funded trades aim at 1:2.",
+             "Best plan: 50-point stop, evaluation trades aim straight at the pass target, funded trades aim at 1:2. Only one account holds a position at a time: the firm rejects two of its accounts in a trade together.",
     "mfp": "MyFundedPerps Elite 10K at $84. It takes one position at a time, sized with an eight-point allowance. "
-           "Best plan: 50-point stop, evaluation trades aim straight at the pass target, funded trades aim at 1:2.",
+           "Best plan: 50-point stop, evaluation trades aim straight at the pass target, funded trades aim at 1:2. Only one account holds a position at a time: the firm rejects two of its accounts in a trade together.",
     "vest": "Vest 1-Step 50K (10% target, 6% maximum loss, 80% split) at $807.50, the $850 list price less 5%. "
             "Best plan: signals from 09:30 to 16:00 New York only, 25-point stop, 2% of the account risked a trade, "
             "evaluation trades aim straight at the pass target, funded trades aim at 1:4. Vest fills on its own "
-            "exchange and gives funded accounts no API, so these trades would be placed by hand.",
+            "exchange and gives funded accounts no API, so these trades would be placed by hand. Only one account holds a position at a time: the firm rejects two of its accounts in a trade together.",
     "tradeify": "Tradeify Limitless 25K with reduced fees at $209.88: the $349.80 list price less the 40% LAUNCH code, "
                 "which ends on 31 December 2026. Best plan: signals from 09:30 to 16:00 New York only, 25-point stop, "
                 "evaluation trades aim straight at the pass target, funded trades aim at 1:4. The daily limit is "
-                "treated as the end of the account; Tradeify only pauses it. Tradeify's rules prohibit automated trading.",
+                "treated as the end of the account; Tradeify only pauses it. Tradeify's rules prohibit automated trading. Only one account holds a position at a time: the firm rejects two of its accounts in a trade together.",
 }
 
 
@@ -249,7 +251,7 @@ class Book:
         for entry, fill, side in signals:
             if not ready and not evals:
                 break
-            if fill <= last_exit and (f.key == "mfp" or side != last_side):
+            if fill <= last_exit and (f.key == "mfp" or f.single or side != last_side):
                 continue
             last_side = side
             copies = 0

@@ -810,7 +810,8 @@
       "split": 0.8,
       "risk": 0.0,
       "stop": 50,
-      "hours": ""
+      "hours": "",
+      "single": false
     }
   },
   "stress": {
@@ -1532,7 +1533,7 @@
   "firm": {
     "key": "mfp",
     "name": "MyFundedPerps",
-    "note": "MyFundedPerps Elite 10K at $84. It takes one position at a time, sized with an eight-point allowance. Best plan: 50-point stop, evaluation trades aim straight at the pass target, funded trades aim at 1:2.",
+    "note": "MyFundedPerps Elite 10K at $84. It takes one position at a time, sized with an eight-point allowance. Best plan: 50-point stop, evaluation trades aim straight at the pass target, funded trades aim at 1:2. Only one account holds a position at a time: the firm rejects two of its accounts in a trade together.",
     "capFees": 85680
   }
 }
