@@ -102,13 +102,15 @@ BEST = {
 }
 NOTES = {
     "5cfd": "22 The5ers CFD accounts at 20% off list, the most their account limits allow of the sizes that win. "
-            "High Stakes, 14 accounts: New 100K, 25K, three 10K, three 5K and three 2.5K, and Classic 25K, 5K and 2.5K. "
+            "High Stakes, 14 accounts: Classic 100K, 25K, 5K and 2.5K, and New 25K, three 10K, three 5K and three 2.5K. "
             "Summer 2-Step: two 100K, two 50K. Winter Plan: two 100K, two 50K. Summer and Winter together are capped at "
-            "$600,000 of account size, which these eight fill exactly; the Summer 200K is left out for that reason. "
-            "One setting for all: every signal, 50-point stop, evaluation trades aim at the step target "
-            "(in thirds where three profitable days are needed, never further than 300 points), funded trades aim at 1:2. "
-            "Each size wins on average with coin-flip direction. Left out because they lose in about half of coin-flip "
-            "runs or more: ProGrowth, Bootcamp and Hyper Growth. "
+            "$600,000 of account size, which these eight fill exactly. "
+            "Every signal is taken. The three small High Stakes New sizes use a 50-point stop and funded trades at 1:2; "
+            "every other account uses a 100-point stop, with funded trades at 1:4 on High Stakes and Winter and 1:1 on "
+            "Summer. Evaluation trades aim at the step target (in thirds where three profitable days are needed, never "
+            "further than 300 points). The plan was chosen on coin-flip direction, then checked on Engine 4. "
+            "Left out: ProGrowth and Bootcamp, which lose in about a third to a half of coin-flip runs, and Hyper "
+            "Growth, which loses on average. "
             "The5ers allows copying a trade across one's own accounts, but one of its pages ends that at $500,000 of "
             "managed capital and another allows it across the $600,000 of Summer and Winter; that is not settled. "
             "Assumed, not confirmed by The5ers: a funded account and a new evaluation of the same size count as one "
@@ -174,6 +176,10 @@ CFD = {
     "5bc20": Prog((.06, .06, .06), balances=(5000, 10000, 15000), fundedLoss=.04, activation=40., accounts=2),
     "5sum50": Prog((.10, .05), payCaps=(1000.,), minPay=250., consistency=True, refund=.9, refundAt=3, accounts=2),
     "5win50": Prog((.10, .05), payCaps=(500., 1000., 1500.), minPay=250., consistency=True, accounts=2),
+    "5sum8": Prog((.08, .05), payCaps=(2000.,), minPay=250., consistency=True, refund=.9, refundAt=3, accounts=2),
+    "5sum850": Prog((.08, .05), payCaps=(1000.,), minPay=250., consistency=True, refund=.9, refundAt=3, accounts=2),
+    "5sum150": Prog((.10,), minDays=3, payCaps=(1000.,), minPay=250., consistency=True, refund=.9, refundAt=3, accounts=2),
+    "5pg5": Prog((.10,), minDays=3),
 }
 # key, name, capital, fee, seats, seats, copies, evalRR, fundedRR, bps, index leverage, minGross, target, loss, daily, split
 CFD_FIRMS = (
@@ -199,6 +205,10 @@ CFD_FIRMS = (
     Firm("5bc20", "The5ers Bootcamp 20K", 20000, 17.60, 2, 2, 1, None, 2, 0., 7.5, 0, .06, .05, 0., .50),
     Firm("5sum50", "The5ers Summer 2-Step 50K", 50000, 79.20, 2, 2, 1, None, 2, 0., 25, 0, .10, .10, .03, .80),
     Firm("5win50", "The5ers Winter Plan 50K", 50000, 71.20, 2, 2, 1, None, 2, 0., 25, 0, .10, .10, .03, .80),
+    Firm("5sum8", "The5ers Summer 2-Step 8/5 100K", 100000, 159.20, 2, 2, 1, None, 2, 0., 25, 0, .08, .10, .03, .80),
+    Firm("5sum850", "The5ers Summer 2-Step 8/5 50K", 50000, 95.20, 2, 2, 1, None, 2, 0., 25, 0, .08, .10, .03, .80),
+    Firm("5sum150", "The5ers Summer 1-Step 50K", 50000, 143.20, 2, 2, 1, None, 2, 0., 25, 0, .10, .06, .03, .75),
+    Firm("5pg5", "The5ers Pro Growth 5K", 5000, 41.60, 1, 1, 1, None, 2, 0., 7.5, 0, .10, .06, .03, .75),
 )
 # Sets of accounts that may be held together.
 CFD_FLEETS = {
@@ -209,10 +219,15 @@ CFD_FLEETS = {
 }
 # The 5ers CFD tab: every account size that still wins with coin-flip direction, on one setting.
 # ProGrowth, Bootcamp and Hyper Growth are left out: they lose in about half of coin-flip runs or more.
-# Summer and Winter share a $600,000 cap on account sizes (the5ers.com/winter-plan, 18 Dec 2026), so the Summer 200K,
-# the size that earns least per dollar of that cap, stays out: 2 x 100K and 2 x 50K in each plan is exactly $600,000.
-FLEET_BEST = {"5cfd": tuple(replace(f, fundedRR=2, stop=50) for k in CFD_FLEETS["hs"] + CFD_FLEETS["sw"]
-                            for f in CFD_FIRMS if f.key == k and k != "5sum200")}
+# Summer and Winter share a $600,000 cap on account sizes (the5ers.com/winter-plan, 18 Dec 2026): 2 x 100K and
+# 2 x 50K in each plan fill it. Chosen on coin-flip direction at 1.5 points of entry cost, then checked on Engine 4:
+# Classic takes the one 100K slot, the three small High Stakes sizes keep a 50-point stop, the rest use 100 points.
+# size: (stop, funded target as a multiple of the stop)
+CFD_PLAN = {"5hsc": (100, 4), "5hs25": (100, 4), "5hs10": (50, 2), "5hs5": (50, 2), "5hs2": (50, 2),
+            "5hc25": (100, 4), "5hc5": (100, 4), "5hc2": (100, 4),
+            "5sum": (100, 1), "5sum50": (100, 1), "5win": (100, 4), "5win50": (100, 4)}
+FLEET_BEST = {"5cfd": tuple(replace(f, stop=CFD_PLAN[k][0], fundedRR=CFD_PLAN[k][1])
+                            for k in CFD_PLAN for f in CFD_FIRMS if f.key == k)}
 
 
 def mfp_units(firm, price, fee, profit):
@@ -453,14 +468,15 @@ class CfdBook(Book):
 
     def trade(self, funded, a, entry, side):
         f, p = self.firm, self.prog
+        stop = f.stop
         c = f.capital if funded or not p.balances else p.balances[a[1]]
         loss = (p.fundedLoss or f.loss) if funded else f.loss
         price = self.prices[entry]
         fee = 2 * f.bps * .0001 * price + self.drag
         budget = min(c * (f.risk or (f.daily or loss) * .94), a[0] + c * loss)
-        qty = min(budget / (STOP + self.slip + fee), f.leverage * c / price)
+        qty = min(budget / (stop + self.slip + fee), f.leverage * c / price)
         if funded:
-            gain = qty * (f.fundedRR * STOP - fee - TARGET_SLIP)
+            gain = qty * (f.fundedRR * stop - fee - TARGET_SLIP)
             goal = self.goal(a)
             if goal < math.inf:
                 gain = min(gain, goal / 3 if p.consistency else max(goal - a[0], .001 * c))
@@ -468,9 +484,9 @@ class CfdBook(Book):
             target = c * p.targets[a[1]]
             gain = max((target - a[0]) / max(1, p.minDays - a[2]), .005 * c)
             if f.evalRR:
-                gain = min(gain, qty * (f.evalRR * STOP - fee - TARGET_SLIP))
+                gain = min(gain, qty * (f.evalRR * stop - fee - TARGET_SLIP))
         tp = min(300, gain / qty + fee + TARGET_SLIP)
-        points, why, exit_time = self.walk(entry, side, tp)
+        points, why, exit_time = self.walk(entry, side, tp, stop)
         if why == "target":
             delta = min(gain, qty * (tp - fee - TARGET_SLIP))
         elif why == "stop":
@@ -654,8 +670,8 @@ def main():
         raise ValueError("Expected one resolved signal per entry bar")
 
     @lru_cache(maxsize=250_000)
-    def walk(entry, side, tp):
-        return RP.walk(tsl, arr, signals[entry], side, STOP, tp)
+    def walk(entry, side, tp, stop=None):
+        return RP.walk(tsl, arr, signals[entry], side, stop or STOP, tp)
 
     samples = list(block_indices(len(days), args.runs))
     out = scenario(days, stream, arr[0], walk, samples, 1.5, 2)
@@ -689,6 +705,7 @@ def main():
         "The table reruns the baseline with the cost known in advance: sizes allow for it and it comes off every trade.")
     if FIRMS[0].key in CFD:
         out["assumptions"].update(
+            stops={f.key: f.stop for f in FIRMS},
             execution="One trade per account per day, funded first. No opposing overlap between the accounts.",
             limitations="NQ futures bars stand in for the NAS100 CFD. Spread, swaps, news restrictions, scaling, "
                         "discretionary denials and platform outages are excluded.")
