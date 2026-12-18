@@ -79,6 +79,7 @@ class Firm:
     smallMult: float = 7.5  # a small day's stop, as a multiple of its target distance
     fundedBig: float = 0.   # funded, where the best day is limited: a big day's share of the payout; 0 means a third
     g1: bool = False        # also take G1's backup signals (09:30 to 14:30 New York), as the futures relay sends them
+    near: bool = False      # the account nearest its goal takes the next signal, instead of the one that waited longest
 
 
 # Recurring evaluation prices. No first-purchase rebates.
@@ -100,17 +101,26 @@ EXTRA = (
     Firm("tradeify", "Tradeify Perps", 25000, 209.88, 2, 2, 1, None, 4, .25, 30, 200, hours="09:30-16:00", single=True),
 )
 BEST = {
-    "e8": replace(FIRMS[0], fundedRR=3, stop=50, copies=1, single=True),
-    "propr": replace(FIRMS[1], evalRR=None, fundedRR=4, stop=50, copies=1, single=True, evalSeats=8, fundedSeats=8),
-    "mfp": replace(FIRMS[2], evalRR=None, fundedRR=4, stop=25, hours="09:30-16:00"),
+    # The peak plan of 19 Dec 2026 (peak.py, peak_g1.py, peakplan.py: each lever alone, then together, on coin flips
+    # with slippage that grows with the position): Propr and MyFundedPerps on 50K accounts, Tradeify on 50K, E8 and
+    # Propr also take G1's backup signals, and at E8, Propr and MyFundedPerps the account nearest its goal goes next.
+    "e8": replace(FIRMS[0], fundedRR=3, stop=50, copies=1, single=True, near=True, g1=True),
+    "propr": replace(FIRMS[1], capital=50000, fee=371.25, evalRR=None, fundedRR=4, stop=50, copies=1, single=True,
+                     evalSeats=8, fundedSeats=8, near=True, g1=True),
+    "mfp": replace(FIRMS[2], capital=50000, fee=436., evalSeats=4, fundedSeats=4, evalRR=None, fundedRR=4, stop=25,
+                   hours="09:30-16:00", near=True),
     "vest": EXTRA[0],
-    "tradeify": EXTRA[1],
+    "tradeify": replace(EXTRA[1], capital=50000, fee=425.04),
 }
 NOTES = {
     "all": "E8, Propr, MyFundedPerps and Tradeify run together as one system, on one cash balance. Each firm keeps "
            "its own plan from its own tab and takes the same signals, one account in a trade at a time at each firm. "
            "The same trade at two firms at once is allowed. MyFundedPerps and Tradeify trade 09:30 to 16:00 New "
-           "York; E8 and Propr take every signal. Entries are planned as limit orders at the signal price. "
+           "York; E8 and Propr take every Engine 4 signal and G1's backup signals. This is the peak plan of 19 December "
+           "2026: 50K accounts at Propr, MyFundedPerps and Tradeify, backup signals at E8 and Propr, and the account "
+           "nearest its goal goes next. Against the plan before it, coin flips make about 2.7 times as much and need "
+           "about 3 times the cash. Stop slippage here grows with the position, from one reading of the public order "
+           "book. Entries are planned as limit orders at the signal price. "
            "A firm is in this system only if its plan still wins with coin-flip direction under hard stress (4 points "
            "of stop slippage, 10 sessions to settlement), both with limit entries and with market entries costing "
            "1.5 points. Vest was removed on 18 December 2026: its best plan of 480 tried makes about $340 on $18,000 "
@@ -139,16 +149,16 @@ NOTES = {
             "the Summer fee comes back with the third payout at 90%. NQ futures prices stand in for the NAS100 CFD, "
             "whose spread is not published; the entry-cost rows cover it. Scaling is left out.",
     "e8": "E8 Pro 50K at $232.90, the $274 list price less 15%. Funded profit is capped at 2% a trade and pays 100%. "
-          "Best plan: 50-point stop, evaluation trades aim straight at the pass target, funded trades aim at 1:3. Only one account holds a position at a time: the firm rejects two of its accounts in a trade together.",
-    "propr": "Propr 1-Step Max 10K at $71.25, which needs code MAX4 and four evaluations per order. "
-             "Best plan: 50-point stop, evaluation trades aim straight at the pass target, funded trades aim at 1:4 (changed from 1:2 on 18 December 2026 so the plan still wins on coin flips under hard stress). Only one account holds a position at a time: the firm rejects two of its accounts in a trade together.",
-    "mfp": "MyFundedPerps Elite 10K at $84. It takes one position at a time, sized with an eight-point allowance. "
+          "Best plan: 50-point stop, evaluation trades aim straight at the pass target, funded trades aim at 1:3. Since 19 December 2026 it also takes G1's backup signals and the account nearest its goal goes next: coin flips make about 20% more at stress, a little less under hard stress. A 100K account was tested and rejected: it loses too often. Only one account holds a position at a time: the firm rejects two of its accounts in a trade together.",
+    "propr": "Propr 1-Step Max 50K at $371.25 (10K until 19 December 2026; five times the account made about five times as much on coin flips, on about six times the cash), which needs code MAX4 and four evaluations per order. "
+             "Best plan: 50-point stop, evaluation trades aim straight at the pass target, funded trades aim at 1:4 (changed from 1:2 on 18 December 2026 so the plan still wins on coin flips under hard stress). It also takes G1's backup signals, and the account nearest its goal goes next. Only one account holds a position at a time: the firm rejects two of its accounts in a trade together.",
+    "mfp": "MyFundedPerps Elite 50K at $436, four evaluations and four funded (10K and ten of each until 19 December 2026; it made about 4.6 times as much on coin flips). The account nearest its goal goes next. It takes one position at a time, sized with an eight-point allowance. "
            "Best plan: signals from 09:30 to 16:00 New York only, 25-point stop, evaluation trades aim straight at the pass target, funded trades aim at 1:4 (changed on 18 December 2026 so the plan still wins on coin flips under hard stress). Only one account holds a position at a time: the firm rejects two of its accounts in a trade together.",
     "vest": "Vest 1-Step 50K (10% target, 6% maximum loss, 80% split) at $807.50, the $850 list price less 5%. "
             "Best plan: signals from 09:30 to 16:00 New York only, 25-point stop, 2% of the account risked a trade, "
             "evaluation trades aim straight at the pass target, funded trades aim at 1:4. Vest fills on its own "
             "exchange and gives funded accounts no API, so these trades would be placed by hand. Only one account holds a position at a time: the firm rejects two of its accounts in a trade together. Not part of the combined Perps system: under hard stress with coin-flip direction its best plan makes about $340 on $18,000 of cash with limit entries and loses about $2,800 with market entries.",
-    "tradeify": "Tradeify Limitless 25K with reduced fees at $209.88: the $349.80 list price less the 40% LAUNCH code, "
+    "tradeify": "Tradeify Limitless 50K with reduced fees at $425.04 (25K until 19 December 2026): the $708.40 list price less the 40% LAUNCH code, "
                 "which ends on 31 December 2026. Best plan: signals from 09:30 to 16:00 New York only, 25-point stop, "
                 "evaluation trades aim straight at the pass target, funded trades aim at 1:4. The daily limit is "
                 "treated as the end of the account; Tradeify only pauses it. Tradeify's rules prohibit automated trading. Only one account holds a position at a time: the firm rejects two of its accounts in a trade together.",
@@ -450,16 +460,17 @@ class Book:
         """Funded first, then evaluations. Unused accounts get first turn next day."""
         i += self.skipped  # Eligibility and due dates use the complete settlement calendar.
         f = self.firm
-        if SIGNAL_TAGS and f.hours:
-            lo, hi = (int(t[:2]) * 60 + int(t[3:]) for t in f.hours.split("-"))
-            signals = [x for x in signals if lo <= SIGNAL_TAGS[x[0]][0] < hi]
+        if SIGNAL_TAGS:
+            lo, hi = (int(t[:2]) * 60 + int(t[3:]) for t in f.hours.split("-")) if f.hours else (0, 1440)
+            signals = [x for x in signals if (f.g1 if SIGNAL_TAGS[x[0]][1] else lo <= SIGNAL_TAGS[x[0]][0] < hi)]
         used_eval, used_funded = [], []
         ready = deque(a for a in self.funded if a[2] <= i)
         paused = [a for a in self.funded if a[2] > i]
         evals = deque(self.evals)
-        if SORT != "queue":
-            ready = deque(sorted(ready, key=lambda a: a[0], reverse=SORT == "near"))
-            evals = deque(sorted(evals, key=lambda a: a[0], reverse=SORT == "near"))
+        sort = "near" if f.near else SORT
+        if sort != "queue":
+            ready = deque(sorted(ready, key=lambda a: a[0], reverse=sort == "near"))
+            evals = deque(sorted(evals, key=lambda a: a[0], reverse=sort == "near"))
         last_exit, last_side = -1, 0
         for entry, fill, side in signals:
             if not ready and not evals:
@@ -745,13 +756,22 @@ def coin_stream(stream, seed):
 
 def scenario(days, stream, prices, walk, samples, slip, delay, drag=0.):
     dates = [date.fromisoformat(d).toordinal() for d in days]
-    steps = [transitions(f, slip, walk, prices, drag) for f in FIRMS]
+    steps = [transitions(f, slip + size_slip(f), walk, prices, drag) for f in FIRMS]
     historical = simulate(steps, dates, stream, delay)
     coin = distribution([simulate(steps, dates, coin_stream(stream, COIN_SEED + k), delay)
                          for k in range(len(samples))])
     bootstrap = distribution([simulate(steps, dates, [stream[i] for i in ix], delay) for ix in samples])
     return dict(assumptions=dict(stopSlip=slip, settlementDays=delay, entryCost=drag), historical=historical,
                 coin=coin, bootstrap=bootstrap)
+
+
+def size_slip(firm):
+    """Extra stop slippage in points for a firm's position size. The 1.5 points measured live were on 4.4 units; the
+    public XYZ100 book of 18 Dec 2026 costs about 0.43 * sqrt(units) points from mid, so a larger position slips more."""
+    if firm.key in CFD:
+        return 0.
+    units = firm.capital * (firm.risk or firm.daily * .94) / (firm.stop + 2)
+    return max(0., .43 * (math.sqrt(units) - math.sqrt(4.4)))
 
 
 ENTRY_COSTS = (1.5, 3.)
@@ -785,7 +805,12 @@ def main():
         ROTATION = FLEET_ROTATION.get(args.firm, "funded")
     from review_inputs import AUDIT, RP, block_indices, load
     days, gos, _, tsl, arr = load()
-    if args.firm in BEST and FIRMS[0].hours:
+    backup = any(f.g1 for f in FIRMS) and args.firm != "5cfd"
+    if backup:
+        # Engine 4 plus G1's backup entries; each firm then takes the part its plan names.
+        import review_five
+        gos, _ = review_five.with_backup(days, gos, tsl)
+    if args.firm in BEST and FIRMS[0].hours and not backup:
         from datetime import datetime
         from zoneinfo import ZoneInfo
         lo, hi = (int(t[:2]) * 60 + int(t[3:]) for t in FIRMS[0].hours.split("-"))
@@ -801,9 +826,13 @@ def main():
         from zoneinfo import ZoneInfo
         if args.firm == "5cfd":
             import review_five
-            gos, backup = review_five.with_backup(days, gos, tsl)
+            gos, _ = review_five.with_backup(days, gos, tsl)
         else:
             FLEET = True
+    if args.firm in FLEET_BEST or backup:
+        from datetime import datetime
+        from zoneinfo import ZoneInfo
+        FLEET = FLEET or backup
         zone = ZoneInfo("America/New_York")
         for d in days:
             for g in gos[d]:
@@ -882,8 +911,8 @@ def main():
                            capFees=round(sum(x.fee * x.evalSeats for x in FIRMS) * len(days), 2))
         if f.key == "tradeify":
             # The same purchases at the price that returns when the code ends.
-            out["firm"]["listFee"] = 349.80
-            out["firm"]["listNet"] = round(out["historical"]["net"] - out["historical"]["evals"] * (349.80 - f.fee), 2)
+            out["firm"]["listFee"] = 708.40
+            out["firm"]["listNet"] = round(out["historical"]["net"] - out["historical"]["evals"] * (708.40 - f.fee), 2)
     data = json.dumps(out, indent=2, allow_nan=False) + "\n"
     if args.write:
         target.write_text(data, encoding="utf-8", newline="\n")
