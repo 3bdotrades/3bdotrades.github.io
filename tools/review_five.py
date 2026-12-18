@@ -10,6 +10,7 @@ import hashlib
 import json
 import math
 import random
+from contextlib import contextmanager
 from dataclasses import dataclass
 from bisect import bisect_left
 from datetime import date, datetime
@@ -102,6 +103,21 @@ def transition(kind, size, record, qty, points, whole_stop, contract="NQ"):
     if whole_stop or DP.room(size, result) <= 0:
         return "lost", FRESH
     return DP.status(kind, size, result), freeze(result)
+
+
+@contextmanager
+def nq_small_days():
+    """The plan before 18 December 2026: every small day on 1 NQ, an evaluation's with no stop."""
+    kept = DP.MNQ_SMALL
+    DP.MNQ_SMALL = False
+    bracket.cache_clear()
+    transition.cache_clear()
+    try:
+        yield
+    finally:
+        DP.MNQ_SMALL = kept
+        bracket.cache_clear()
+        transition.cache_clear()
 
 
 @lru_cache(maxsize=4096)
@@ -416,7 +432,7 @@ def scenario(sim, lag, samples):
             "inactivity": "Accounts are kept active by hand. No inactivity closures are modeled.",
             "consistency": "The 40% rule applies to funded accounts only.",
             "priority": "Funded accounts first, 25K before 50K. Then evaluations, 50K before 25K.",
-            "execution": "One NQ trade per account per day. The next fill must be at least 60 seconds after the prior exit bar timestamp.",
+            "execution": "One trade per account per day. Big days are on NQ. Every small day is on MNQ with a resting stop: funded accounts 5 MNQ (50K) or 4 MNQ (25K), stop about $560 or $384; evaluations 6 MNQ or 4 MNQ, stop about $1,278 or $880. MNQ commission is assumed at $0.50 per contract per side. The next fill must be at least 60 seconds after the prior exit bar timestamp.",
             "payouts": "Request on the first qualifying morning at least 14 calendar days after funding or the previous request. The account trades again the same day. Its cash arrives after purchases on the settlement day.",
             "cashPeak": "Largest cash deficit after purchases and before receipts. Pending payouts, unused credits and open balances are excluded.",
             "pace": "Each rate scales settled cash change to 21 sessions. fullPace covers the entire window, firstPace the first half and pace the remaining sessions. secondProfitRate is the share of paths with a positive second-half change.",

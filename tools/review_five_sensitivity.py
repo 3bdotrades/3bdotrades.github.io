@@ -8,7 +8,7 @@ import sys
 from unittest.mock import patch
 
 sys.dont_write_bytecode = True
-from review_five import LAG, MODEL, OUTPUT, STRESS_LAG, Replay, with_backup
+from review_five import LAG, MODEL, OUTPUT, STRESS_LAG, Replay, nq_small_days, with_backup
 from review_inputs import AUDIT, RP, load
 from review_sensitivity import original_stream
 
@@ -74,30 +74,32 @@ def build():
     days, gos, _, ts, arr = load()
     if baseline["inputs"] != AUDIT:
         raise ValueError("Inputs changed. Rerun review_five.py first.")
-    original_days, original_gos = original_stream(ts)
-    old = Replay(original_days, original_gos, ts, arr, settlement_calendar=False)
-    observed = Replay(days, gos, ts, arr, settlement_calendar=False)
-    frozen = Replay(days, gos, ts, arr)
-    trading = Replay(days, gos, ts, arr, instant=True)
-    sale = Replay(days, gos, ts, arr, instant=True, sale=True)
-    ordered = Replay(days, gos, ts, arr, **MODEL)
-    signals, backup = with_backup(days, gos, ts)
-    if baseline["backup"] != backup:
-        raise ValueError("G1 signals changed. Rerun review_five.py first.")
-    new = Replay(days, signals, ts, arr, **MODEL)
-    bridge = [
-        legacy("original", "Original 105-day replay", original_days, original_gos, ts, arr, False),
-        legacy("hold", "Keep paid slots idle until tomorrow", original_days, original_gos, ts, arr, True),
-        reviewed("credits", "Apply credits to later purchases", old, 0),
-        reviewed("settlement", "Wait two trading days for payment", old, 2),
-        reviewed("baseline", "Reviewed dates and signals", observed, 2),
-        reviewed("calendar", "Count open days in funding and payment delays", frozen, 2),
-        reviewed("instant", "Trade again as soon as a payout is requested", trading, 2),
-        reviewed("sameDayCash", "Receive the payout the same day", trading, LAG),
-        reviewed("sale", "Pay $49 and $83 with no hub credits", sale, LAG),
-        reviewed("order", "Trade 50K evaluations before 25K", ordered, LAG),
-        reviewed("backup", "Add G1 signals from 09:30 New York as a backup", new, LAG),
-    ]
+    with nq_small_days():
+        original_days, original_gos = original_stream(ts)
+        old = Replay(original_days, original_gos, ts, arr, settlement_calendar=False)
+        observed = Replay(days, gos, ts, arr, settlement_calendar=False)
+        frozen = Replay(days, gos, ts, arr)
+        trading = Replay(days, gos, ts, arr, instant=True)
+        sale = Replay(days, gos, ts, arr, instant=True, sale=True)
+        ordered = Replay(days, gos, ts, arr, **MODEL)
+        signals, backup = with_backup(days, gos, ts)
+        if baseline["backup"] != backup:
+            raise ValueError("G1 signals changed. Rerun review_five.py first.")
+        new = Replay(days, signals, ts, arr, **MODEL)
+        bridge = [
+            legacy("original", "Original 105-day replay", original_days, original_gos, ts, arr, False),
+            legacy("hold", "Keep paid slots idle until tomorrow", original_days, original_gos, ts, arr, True),
+            reviewed("credits", "Apply credits to later purchases", old, 0),
+            reviewed("settlement", "Wait two trading days for payment", old, 2),
+            reviewed("baseline", "Reviewed dates and signals", observed, 2),
+            reviewed("calendar", "Count open days in funding and payment delays", frozen, 2),
+            reviewed("instant", "Trade again as soon as a payout is requested", trading, 2),
+            reviewed("sameDayCash", "Receive the payout the same day", trading, LAG),
+            reviewed("sale", "Pay $49 and $83 with no hub credits", sale, LAG),
+            reviewed("order", "Trade 50K evaluations before 25K", ordered, LAG),
+            reviewed("backup", "Add G1 signals from 09:30 New York as a backup", new, LAG),
+        ]
+    bridge.append(reviewed("mnq", "Trade every small day on MNQ with a stop", new, LAG))
     checks = [
         reviewed("oneDay", "One-day payment delay", new, 1),
         reviewed("threeDays", "Three-day payment delay", new, 3),
@@ -127,7 +129,7 @@ def build():
     return dict(inputs=AUDIT, dates=days, originalDates=original_days, bridge=bridge, checks=checks,
                 notes="Daily net is cumulative cash. The first two rows net earned credits against fees immediately. "
                       "Later rows spend credits only on future orders. The calendar row counts open sessions without observed signals toward funding and payment delays. "
-                      "The last five rows apply the owner's rules of 17 December 2026: payouts, sale prices, account order and the G1 backup. "
+                      "The five rows before the last apply the owner's rules of 17 December 2026: payouts, sale prices, account order and the G1 backup. The last row moves every small day to MNQ with a resting stop (18 December 2026). "
                       "Gap receipts arrive before purchases on the next observed date. The bridge is sequential and order-dependent. "
                       "Checks restart from the reviewed baseline. Waiting changes which slots receive later signals.")
 
