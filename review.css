@@ -115,3 +115,6 @@ body.replay{background:var(--bg);color:#e6e9ed;margin:0;font:14px/1.45 system-ui
   .cells .cell .v{font-size:17px}
   #firms td,#firms th{padding:7px 5px}
 }
+.report .steps{margin:10px 0 0;padding-left:22px;max-width:96ch}
+.report .steps li{margin:7px 0}
+.report code{font:13px ui-monospace,Consolas,monospace;background:var(--card);border:1px solid var(--edge);border-radius:4px;padding:1px 5px;overflow-wrap:anywhere}

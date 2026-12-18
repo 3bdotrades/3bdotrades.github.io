@@ -127,7 +127,24 @@
       'All rows cover E8, Propr and MyFundedPerps only. The last row is the historical baseline. The stress test changes stop slippage and settlement time.'}</p>
       <p>All monthly rates use the same ledger as net cash. The later rate carries forward earlier accounts, costs already paid and outstanding claims.</p></details>`;
   }
-  function render(d,bridge,tail){
+  const mark = t => escape(t).replace(/`([^`]+)`/g,'<code>$1</code>');
+  function startBox(st){
+    if (!st) return '';
+    const stat = v => [dollars(v.solo.firstBuy),dollars(v.solo.cash),change(v.solo.net),pct(v.solo.win),change(v.solo.pace),change(v.solo.hardNet),pct(v.solo.hardWin)];
+    const heads = ['First purchase','Cash to hold','Coin-flip net','Runs in profit','Once running / 21','Hard stress net','Hard stress in profit'];
+    const foot = '<p class="note-r">Each firm alone: coin-flip direction, limit entries, the stress test, '+num(1000)+' runs. Cash to hold covers 99% of those runs and includes the first purchase. A firm makes the same whether it starts alone or with the others; only the cash differs, because one balance covers several firms for less than their separate amounts added up.</p>';
+    if (firm!=='all' && !st.firms[firm]) return '';
+    if (firm==='all') return '<h3>Start each firm on its own</h3>'+
+      panel('Start each firm',['Firm',...heads,'Trades','Status'],st.order.map(k=>st.firms[k]).map(v=>
+        ['<a href="'+v.page+'">'+escape(v.name)+'</a>',...(v.inSystem?stat(v):[dollars(v.solo.firstBuy),dollars(v.solo.cash),change(v.solo.net),pct(v.solo.win),change(v.solo.pace),change(v.solo.hardNet),pct(v.solo.hardWin)]),escape(v.trades),escape(v.status)]))+
+      '<p class="note-r">Open a firm’s tab for its own steps. '+foot.slice(18);
+    const v = st.firms[firm];
+    return '<h3>Start '+escape(v.name)+' on its own</h3><p class="note-r"><strong>'+escape(v.status)+'</strong></p>'+
+      ledger(heads.map((h,i)=>[h,stat(v)[i]]).concat([['Trades',escape(v.trades)]]))+
+      '<ol class="steps">'+v.steps.map(x=>'<li>'+mark(x)+'</li>').join('')+'</ol>'+
+      (v.open.length?'<p class="note-r"><strong>Know before you start</strong></p><ul class="steps">'+v.open.map(x=>'<li>'+mark(x)+'</li>').join('')+'</ul>':'')+foot;
+  }
+  function render(d,bridge,tail,st){
     const w = d.window, r = d.stress;
     const a = {...d.assumptions,...r.assumptions};
     const h = r.historical, b = r.bootstrap, c = r.coin, counts = d.inputs.counts;
@@ -154,6 +171,7 @@
         ${card('Once running · '+engine+' mean',change(b.meanPace),under(change(c.meanPace))+'Per 21 sessions · last '+num(w.paceDays)+' sessions only')}
       </div>
       <p class="note-r">Cash needed includes the first purchase. P99 covers 99% of ${num(b.runs)} modeled shortfalls. Actual cash needs can be higher. ${kind==='five'?'This budget is for both profiles together, starting fresh.':(firm&&Object.keys(d.firms).length<2?'':'This budget uses one cash balance for every firm or account size. See the separate reserves below.')}</p>
+      ${startBox(st)}
       <h3>Cash needed and net returns</h3>
       ${compare('Cash and net returns',['Direction','Cash P99','Most cash','Net · '+w.days+' days','Full / 21','Later / 21','Profitable'],
         [['Historical '+short4,'—',dollars(h.cashPeak),change(h.net),change(h.fullPace),change(h.pace),'—'],
@@ -205,7 +223,7 @@
   }
   root.textContent='Loading verified replay…';
   const sensitivity = {perps:'sensitivity',five:'five-sensitivity'}[kind];
-  Promise.all(firm ? [get('perps-'+firm),null,null] : [get(kind),sensitivity ? get(sensitivity) : null,get('downside')]).then(([d,bridge,t])=>{
+  Promise.all(firm ? [get('perps-'+firm),null,null,fetch('data/perps-start.json',{cache:'no-store'}).then(x=>x.ok?x.json():null).catch(()=>null)] : [get(kind),sensitivity ? get(sensitivity) : null,get('downside')]).then(([d,bridge,t,st])=>{
     const hash = d.inputs.inputHash;
     if (firm ? !hash || !d.firm || d.firm.key!==firm : !hash || t.inputs.inputHash!==hash || (bridge && (bridge.inputs.inputHash!==hash || bridge.bridge.at(-1).net!==d.historical.net)) ||
         !t.reconciled || t[kind].historical.net!==d.historical.net) throw new Error('Reports out of sync');
@@ -223,7 +241,8 @@
             Math.abs(path.dailyNet.at(-1)-(path.net??path.meanNet))>.011) throw new Error('Ledger mismatch');
       }
     }
-    render(d,bridge,t ? t[kind] : {cap:{fees:d.firm.capFees}});
+    if (st && firm!=='all' && st.firms[firm] && st.firms[firm].inputHash!==hash) st = null;
+    render(d,bridge,t ? t[kind] : {cap:{fees:d.firm.capFees}},st);
   }).catch(error=>{
     console.error(error);
     root.setAttribute('role','alert');

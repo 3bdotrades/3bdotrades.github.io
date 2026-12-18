@@ -1,0 +1,159 @@
+{
+ "order": [
+  "e8",
+  "propr",
+  "mfp",
+  "tradeify",
+  "vest"
+ ],
+ "firms": {
+  "e8": {
+   "name": "E8 Markets",
+   "page": "perps-e8.html",
+   "trades": "Bot (e8_bot.py)",
+   "status": "Ready: bot on the peak plan, 180 offline checks pass.",
+   "inSystem": true,
+   "steps": [
+    "Buy 8 E8 Pro 50K evaluations (8% static, 100% split) at $232.90 each with your 15% code: $1,863.20.",
+    "In E8 Terminal, Settings, API Keys, make a key and save it in a file only you hold.",
+    "Start the signal relay: `python tools\\e4_relay.py --g1-backup`.",
+    "See what the bot sees: `python tools\\e8_bot.py status --key-file F`.",
+    "Dry run on your real accounts, nothing sent: `python tools\\e8_bot.py --key-file F`.",
+    "Live, started by you only: `python tools\\e8_bot.py --key-file F --send`."
+   ],
+   "open": [
+    "With less cash, use the staged start: a $4,000 limit, 4 evaluations first, 8 from $4,000 of profit. `python tools\\perps_scale.py status` says what to buy next. On coin flips 87% of those runs end in profit and none loses more than $4,000.",
+    "The first week on live accounts measures the real fill against the signal price; the plan assumes limit entries."
+   ],
+   "solo": {
+    "firstBuy": 1863.2,
+    "cash": 12190.6,
+    "net": 10592.45,
+    "win": 0.908,
+    "pace": 3085.45,
+    "worst": -9686.03,
+    "hardNet": 2755.13,
+    "hardWin": 0.643,
+    "hardCash": 14637.75
+   },
+   "inputHash": "535756d2303b6beae72f2ca5d0a532059656427c5dac7ebb1f970b509d61834c"
+  },
+  "propr": {
+   "name": "Propr",
+   "page": "perps-propr.html",
+   "trades": "Bot (propr_bot.py)",
+   "status": "Ready: bot on the peak plan, 180 offline checks pass.",
+   "inSystem": true,
+   "steps": [
+    "Buy 8 Propr 1-Step Max 50K evaluations (3% daily limit) at $371.25 each with code MAX4, four per order: $2,970.00.",
+    "Make an API key at Propr and save it in a file only you hold.",
+    "Every Sunday, refresh the news file: `python -B tools\\news_refresh.py`. Funded accounts wait when it has ended.",
+    "Start the signal relay: `python tools\\e4_relay.py --g1-backup`.",
+    "See what the bot sees: `python tools\\propr_bot.py status --key-file F`.",
+    "Dry run on your real accounts, nothing sent: `python tools\\propr_bot.py --key-file F`.",
+    "Test orders on Propr's Beta host first: `python tools\\propr_bot.py --beta --key-file F --send`.",
+    "Live, started by you only: `python tools\\propr_bot.py --key-file F --send`."
+   ],
+   "open": [
+    "This is the firm that needs the most cash. Starting it after E8 or MyFundedPerps has paid out lowers what you put in.",
+    "Each trade is about 27 units of the index: check the first fills against the signal price."
+   ],
+   "solo": {
+    "firstBuy": 2970.0,
+    "cash": 35248.54,
+    "net": 27901.12,
+    "win": 0.899,
+    "pace": 11149.13,
+    "worst": -34144.35,
+    "hardNet": 10644.22,
+    "hardWin": 0.715,
+    "hardCash": 39922.65
+   },
+   "inputHash": "535756d2303b6beae72f2ca5d0a532059656427c5dac7ebb1f970b509d61834c"
+  },
+  "mfp": {
+   "name": "MyFundedPerps",
+   "page": "perps-mfp.html",
+   "trades": "Bot (mfp_bot.py, Engine 4 plan)",
+   "status": "Not ready for live: the bot is on the peak plan and 196 offline checks pass, but its Engine 4 plan refuses live mode until you say to open it.",
+   "inSystem": true,
+   "steps": [
+    "Buy 4 MyFundedPerps Elite 50K evaluations (3% daily limit, 80% split) at $436.00 each: $1,744.00.",
+    "Every Sunday, refresh the news file: `python -B tools\\news_refresh.py`. Funded accounts wait when it has ended.",
+    "Start the signal relay: `python tools\\e4_relay.py`. This firm takes Engine 4 signals only, 09:30 to 16:00 New York.",
+    "Dry run on your real accounts, nothing sent: `python tools\\mfp_bot.py run --mode dry --engine4-plan`.",
+    "Sandbox run with a test key: `python tools\\mfp_bot.py run --mode sandbox --engine4-plan`.",
+    "Live: not open yet. It needs your word, then one change in the bot."
+   ],
+   "open": [
+    "Your live account list has no Elite 50K account yet; the plan trades only those.",
+    "The old G1 plan for this firm is unchanged and stopped since 29 November."
+   ],
+   "solo": {
+    "firstBuy": 1744.0,
+    "cash": 13080.0,
+    "net": 18541.74,
+    "win": 0.951,
+    "pace": 5828.93,
+    "worst": -13815.31,
+    "hardNet": 10659.55,
+    "hardWin": 0.858,
+    "hardCash": 16861.38
+   },
+   "inputHash": "535756d2303b6beae72f2ca5d0a532059656427c5dac7ebb1f970b509d61834c"
+  },
+  "tradeify": {
+   "name": "Tradeify Perps",
+   "page": "perps-tradeify.html",
+   "trades": "By hand",
+   "status": "No bot: Tradeify's rules prohibit automated trading, so you place these trades yourself.",
+   "inSystem": true,
+   "steps": [
+    "Buy 2 Tradeify Limitless 50K evaluations (3% daily limit, no consistency rule, reduced fees) at $425.04 each with code LAUNCH: $850.08. The code ends on 31 December 2026; after that the price is $708.40.",
+    "Start the signal relay so the alerts arrive: `python tools\\e4_relay.py`.",
+    "Take Engine 4 signals from 09:30 to 16:00 New York only, one account at a time, each account once a day, funded accounts first.",
+    "Every trade: limit entry at the signal price, 25-point stop, risk 2.8% of the account ($1,410). Evaluations aim at the pass target; funded accounts aim at 100 points (1:4)."
+   ],
+   "open": [
+    "Whether Tradeify allows more than two evaluations at once is not checked.",
+    "By hand you will miss signals the test took. Missed signals lower the result; they do not raise the risk."
+   ],
+   "solo": {
+    "firstBuy": 850.08,
+    "cash": 13841.53,
+    "net": 12437.21,
+    "win": 0.881,
+    "pace": 3802.63,
+    "worst": -13561.47,
+    "hardNet": 5652.11,
+    "hardWin": 0.738,
+    "hardCash": 15415.18
+   },
+   "inputHash": "535756d2303b6beae72f2ca5d0a532059656427c5dac7ebb1f970b509d61834c"
+  },
+  "vest": {
+   "name": "Vest",
+   "page": "perps-vest.html",
+   "trades": "By hand",
+   "status": "Left out: do not start it. With coin-flip direction it loses under hard stress.",
+   "inSystem": false,
+   "steps": [
+    "Nothing to buy. Vest stays out of the system because its best plan loses money on coin flips under hard stress, and under normal stress only 69.0% of runs end in profit.",
+    "It also gives funded accounts no API, so every trade would be placed by hand."
+   ],
+   "open": [],
+   "solo": {
+    "firstBuy": 1615.0,
+    "cash": 17389.79,
+    "net": 4654.49,
+    "win": 0.69,
+    "pace": 2102.93,
+    "worst": -19985.3,
+    "hardNet": -1930.06,
+    "hardWin": 0.377,
+    "hardCash": 20125.71
+   },
+   "inputHash": "535756d2303b6beae72f2ca5d0a532059656427c5dac7ebb1f970b509d61834c"
+  }
+ }
+}

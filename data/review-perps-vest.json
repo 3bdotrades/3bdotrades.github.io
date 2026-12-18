@@ -1687,7 +1687,7 @@
   "firm": {
     "key": "vest",
     "name": "Vest",
-    "note": "Vest 1-Step 50K (10% target, 6% maximum loss, 80% split) at $807.50, the $850 list price less 5%. Best plan: signals from 09:30 to 16:00 New York only, 25-point stop, 2% of the account risked a trade, evaluation trades aim straight at the pass target, funded trades aim at 1:4. Vest fills on its own exchange and gives funded accounts no API, so these trades would be placed by hand. Only one account holds a position at a time: the firm rejects two of its accounts in a trade together. Not part of the combined Perps system: under hard stress with coin-flip direction its best plan makes about $340 on $18,000 of cash with limit entries and loses about $2,800 with market entries.",
+    "note": "Vest 1-Step 50K (10% target, 6% maximum loss, 80% split) at $807.50, the $850 list price less 5%. Best plan: signals from 09:30 to 16:00 New York only, 25-point stop, 2% of the account risked a trade, evaluation trades aim straight at the pass target, funded trades aim at 1:4. Vest fills on its own exchange and gives funded accounts no API, so these trades would be placed by hand. Only one account holds a position at a time: the firm rejects two of its accounts in a trade together. Not part of the combined Perps system: under hard stress with coin-flip direction its best plan loses about $1,900 with limit entries and about $4,000 with market entries, on about $20,000 of cash.",
     "members": "vest",
     "capFees": 164730.0
   }
