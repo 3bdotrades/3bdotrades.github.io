@@ -101,16 +101,20 @@ EXTRA = (
 )
 BEST = {
     "e8": replace(FIRMS[0], fundedRR=3, stop=50, copies=1, single=True),
-    "propr": replace(FIRMS[1], evalRR=None, fundedRR=2, stop=50, copies=1, single=True, evalSeats=8, fundedSeats=8),
-    "mfp": replace(FIRMS[2], evalRR=None, fundedRR=2, stop=50),
+    "propr": replace(FIRMS[1], evalRR=None, fundedRR=4, stop=50, copies=1, single=True, evalSeats=8, fundedSeats=8),
+    "mfp": replace(FIRMS[2], evalRR=None, fundedRR=4, stop=25, hours="09:30-16:00"),
     "vest": EXTRA[0],
     "tradeify": EXTRA[1],
 }
 NOTES = {
-    "all": "E8, Propr, MyFundedPerps, Vest and Tradeify run together as one system, on one cash balance. Each firm "
-           "keeps its own best plan from its own tab and takes the same signals: one account in a trade at a time at "
-           "E8, Propr, Vest and Tradeify. The same trade at two firms at once is allowed. Vest and Tradeify trade "
-           "09:30 to 16:00 New York; the others take every signal.",
+    "all": "E8, Propr, MyFundedPerps and Tradeify run together as one system, on one cash balance. Each firm keeps "
+           "its own plan from its own tab and takes the same signals, one account in a trade at a time at each firm. "
+           "The same trade at two firms at once is allowed. MyFundedPerps and Tradeify trade 09:30 to 16:00 New "
+           "York; E8 and Propr take every signal. Entries are planned as limit orders at the signal price. "
+           "A firm is in this system only if its plan still wins with coin-flip direction under hard stress (4 points "
+           "of stop slippage, 10 sessions to settlement), both with limit entries and with market entries costing "
+           "1.5 points. Vest was removed on 18 December 2026: its best plan of 480 tried makes about $340 on $18,000 "
+           "of cash with limit entries and loses about $2,800 with market entries. Its own tab remains.",
     "5cfd": "22 The5ers CFD accounts at 5% off list, the most their account limits allow of the sizes that win. "
             "High Stakes, 14 accounts: Classic 100K, 25K, 5K and 2.5K, and New 25K, three 10K, three 5K and three 2.5K. "
             "Summer 2-Step: two 100K, two 50K. Winter Plan: two 100K, two 50K. Summer and Winter together are capped at "
@@ -135,13 +139,13 @@ NOTES = {
     "e8": "E8 Pro 50K at $232.90, the $274 list price less 15%. Funded profit is capped at 2% a trade and pays 100%. "
           "Best plan: 50-point stop, evaluation trades aim straight at the pass target, funded trades aim at 1:3. Only one account holds a position at a time: the firm rejects two of its accounts in a trade together.",
     "propr": "Propr 1-Step Max 10K at $71.25, which needs code MAX4 and four evaluations per order. "
-             "Best plan: 50-point stop, evaluation trades aim straight at the pass target, funded trades aim at 1:2. Only one account holds a position at a time: the firm rejects two of its accounts in a trade together.",
+             "Best plan: 50-point stop, evaluation trades aim straight at the pass target, funded trades aim at 1:4 (changed from 1:2 on 18 December 2026 so the plan still wins on coin flips under hard stress). Only one account holds a position at a time: the firm rejects two of its accounts in a trade together.",
     "mfp": "MyFundedPerps Elite 10K at $84. It takes one position at a time, sized with an eight-point allowance. "
-           "Best plan: 50-point stop, evaluation trades aim straight at the pass target, funded trades aim at 1:2. Only one account holds a position at a time: the firm rejects two of its accounts in a trade together.",
+           "Best plan: signals from 09:30 to 16:00 New York only, 25-point stop, evaluation trades aim straight at the pass target, funded trades aim at 1:4 (changed on 18 December 2026 so the plan still wins on coin flips under hard stress). Only one account holds a position at a time: the firm rejects two of its accounts in a trade together.",
     "vest": "Vest 1-Step 50K (10% target, 6% maximum loss, 80% split) at $807.50, the $850 list price less 5%. "
             "Best plan: signals from 09:30 to 16:00 New York only, 25-point stop, 2% of the account risked a trade, "
             "evaluation trades aim straight at the pass target, funded trades aim at 1:4. Vest fills on its own "
-            "exchange and gives funded accounts no API, so these trades would be placed by hand. Only one account holds a position at a time: the firm rejects two of its accounts in a trade together.",
+            "exchange and gives funded accounts no API, so these trades would be placed by hand. Only one account holds a position at a time: the firm rejects two of its accounts in a trade together. Not part of the combined Perps system: under hard stress with coin-flip direction its best plan makes about $340 on $18,000 of cash with limit entries and loses about $2,800 with market entries.",
     "tradeify": "Tradeify Limitless 25K with reduced fees at $209.88: the $349.80 list price less the 40% LAUNCH code, "
                 "which ends on 31 December 2026. Best plan: signals from 09:30 to 16:00 New York only, 25-point stop, "
                 "evaluation trades aim straight at the pass target, funded trades aim at 1:4. The daily limit is "
@@ -258,11 +262,50 @@ CFD_PLAN = {
 }
 FLEET_BEST = {"5cfd": tuple(replace(f, **CFD_PLAN[k]) for k in CFD_PLAN for f in CFD_FIRMS if f.key == k),
               # The five perps firms as one system: each on its own best plan, all fed the same signals.
-              "all": tuple(BEST.values())}
+              # Only firms whose own plan wins on coin flips under hard stress (hard.py search, 18 Dec 2026).
+              "all": tuple(BEST[k] for k in ("e8", "propr", "mfp", "tradeify"))}
 FLEET_NAMES = {"5cfd": "The5ers CFD", "all": "Perps"}
 # entry bar -> (minute of the New York day, is a G1 backup signal); filled when a CFD set is replayed
 SIGNAL_TAGS = {}
 FLEET = False  # several perps firms replayed together, each on its own stop and hours
+
+
+LIMIT_WAIT = 3  # minute bars a limit entry rests before it is cancelled
+
+
+def limit_walk(tsl, arr, g, s, stop_pts, target_pts, wait=LIMIT_WAIT):
+    """A limit entry at the signal price, then the shared walker's exit rules.
+
+    The order fills only when a bar trades a tick through the price inside the wait, so the fill has no entry cost
+    and the trades that run at once are missed. In the fill bar the stop can hit and the target cannot, since the
+    dip that filled the order may have come after the bar's best price.
+    """
+    o, h, l, c = arr
+    e, fl = g["e"], g["fl"]
+    price = o[e]
+    for k in range(e, min(e + wait, len(tsl))):
+        if tsl[k] >= fl:
+            return 0., "miss", tsl[e]
+        if (l[k] <= price - TICK) if s > 0 else (h[k] >= price + TICK):
+            break
+    else:
+        return 0., "miss", tsl[e]
+    ent = s * price
+    stp, tgt = ent - stop_pts, ent + target_pts
+    last_ns, last_close = tsl[k], price
+    for j in range(k, len(tsl)):
+        t = tsl[j]
+        if t > fl:
+            return s * last_close - TICK - ent, "flatten", last_ns
+        O, FAV, ADV, CL = (o[j], h[j], l[j], c[j]) if s > 0 else (-o[j], -l[j], -h[j], -c[j])
+        if ADV <= stp:
+            return min(stp, O if j > k else stp) - TICK - ent, "stop", t
+        if j > k and FAV >= tgt:
+            return target_pts, "target", t
+        if t == fl:
+            return CL - TICK - ent, "flatten", t
+        last_ns, last_close = t, c[j]
+    return None, "open", None
 
 
 def mfp_units(firm, price, fee, profit):
@@ -320,6 +363,8 @@ def transitions(firm, slip, walk, prices, drag=0.):
         # An unreachable target never earns more than a 300-point move.
         tp = min(300, gain / qty + fee + TARGET_SLIP)
         points, why, exit_time = walk(entry, side, tp) if own is None else walk(entry, side, tp, own)
+        if why == "miss":
+            return "miss", profit, base, 0, -1
         if why == "target":
             delta = min(gain, qty * (tp - fee - TARGET_SLIP))
         elif why == "stop":
@@ -413,10 +458,14 @@ class Book:
             copies = 0
             while copies < f.copies and (ready or evals):
                 funded = bool(ready)
-                profit, base, _ = (ready if funded else evals).popleft()
+                profit, base, held = (ready if funded else evals).popleft()
                 event, profit, base, paid, exit_time = self.step(funded, profit, base, entry, side)
                 if event == "retire":
                     continue
+                if event == "miss":
+                    # A limit entry that never filled: the account keeps its turn for the next signal.
+                    (ready if funded else evals).appendleft((profit, base, held))
+                    break
                 copies += 1
                 last_exit = max(last_exit, exit_time)
                 self.trades += 1
@@ -781,12 +830,23 @@ def main():
     hard = lambda points: dict(entry_cost_row(points, scenario(days, stream, arr[0], walk, samples, 4, 10, points)),
                                stopSlip=4, settlementDays=10)
     out["entryCost"] = [entry_cost_row(0., out["stress"])] + [
-        entry_cost_row(points, scenario(days, stream, arr[0], walk, samples, 2, 5, points)) for points in ENTRY_COSTS
-    ] + [hard(3.), hard(5.)]
+        entry_cost_row(points, scenario(days, stream, arr[0], walk, samples, 2, 5, points)) for points in ENTRY_COSTS]
+    if FIRMS[0].key in CFD:
+        out["entryCost"] += [hard(3.), hard(5.)]
+    else:
+        # Perps entries are planned as limit orders at the signal price: no entry cost, some trades missed.
+        @lru_cache(maxsize=250_000)
+        def resting(entry, side, tp, stop=None):
+            return limit_walk(tsl, arr, signals[entry], side, stop or STOP, tp)
+        limit = lambda slip, delay: dict(entry_cost_row(0., scenario(days, stream, arr[0], resting, samples, slip, delay)),
+                                         limit=True, **(dict(stopSlip=slip, settlementDays=delay) if slip > 2 else {}))
+        out["entryCost"] += [limit(2, 5), limit(4, 10), dict(entry_cost_row(1.5, scenario(
+            days, stream, arr[0], walk, samples, 4, 10, 1.5)), stopSlip=4, settlementDays=10)]
     out["assumptions"]["entryCostNote"] = (
         "Entry cost is the points lost between the signal price and the fill. The stress test uses zero. "
         "The table reruns the stress test with the cost known in advance: sizes allow for it and it comes off every "
-        "trade. The last two rows also double the stop slippage and the days to settlement.")
+        "trade. Hard stress doubles the stop slippage and the days to settlement. A limit entry rests at the signal "
+        "price for three minutes: it fills only if price trades a tick through it, at no entry cost, else it is missed.")
     if FIRMS[0].key in CFD:
         out["assumptions"].update(
             stops={f.key: f.stop for f in FIRMS},

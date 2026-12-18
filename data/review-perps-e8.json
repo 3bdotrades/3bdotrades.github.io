@@ -29,7 +29,7 @@
     "execution": "One trade per account per day, funded first. No opposing overlap per firm. MFP trades singly.",
     "mfp": "8-point sizing allowance except on the last trade. Evaluation 1:2 and funded 1:3 use the proposed plan.",
     "limitations": "NQ bars proxy perpetual fills. Funding, news restrictions, discretionary denials and venue outages are excluded.",
-    "entryCostNote": "Entry cost is the points lost between the signal price and the fill. The stress test uses zero. The table reruns the stress test with the cost known in advance: sizes allow for it and it comes off every trade. The last two rows also double the stop slippage and the days to settlement."
+    "entryCostNote": "Entry cost is the points lost between the signal price and the fill. The stress test uses zero. The table reruns the stress test with the cost known in advance: sizes allow for it and it comes off every trade. Hard stress doubles the stop slippage and the days to settlement. A limit entry rests at the signal price for three minutes: it fills only if price trades a tick through it, at no entry cost, else it is missed."
   },
   "historical": {
     "net": 28228.18,
@@ -1552,67 +1552,100 @@
       }
     },
     {
-      "points": 3.0,
+      "points": 0.0,
       "historical": {
-        "net": 7114.87,
-        "cashPeak": 4425.1,
-        "passes": 38,
-        "evals": 80,
-        "payouts": 26,
+        "net": 21581.1,
+        "cashPeak": 3726.4,
+        "passes": 41,
+        "evals": 91,
+        "payouts": 44,
         "byFirm": {
-          "e8": 7114.87
+          "e8": 21581.1
         }
       },
       "bootstrap": {
-        "meanNet": 10780.37,
-        "profitRate": 0.937,
-        "p99CashPeak": 8708.2,
-        "minNet": -9579.05,
-        "maxCashPeak": 11094.15,
-        "meanFullPace": 2219.49,
-        "meanPace": 4229.36
+        "meanNet": 20795.59,
+        "profitRate": 0.996,
+        "p99CashPeak": 6754.1,
+        "minNet": -2908.3,
+        "maxCashPeak": 7850.2,
+        "meanFullPace": 4281.45,
+        "meanPace": 5944.45
       },
       "coin": {
-        "meanNet": 2574.93,
-        "profitRate": 0.661,
-        "p99CashPeak": 12302.4,
-        "minNet": -15249.57,
-        "maxCashPeak": 16204.4,
-        "meanFullPace": 530.13,
-        "meanPace": 847.49
+        "meanNet": 10735.62,
+        "profitRate": 0.946,
+        "p99CashPeak": 8752.22,
+        "minNet": -11593.2,
+        "maxCashPeak": 11891.8,
+        "meanFullPace": 2210.27,
+        "meanPace": 3088.88
       },
+      "limit": true
+    },
+    {
+      "points": 0.0,
+      "historical": {
+        "net": 9612.33,
+        "cashPeak": 4425.1,
+        "passes": 38,
+        "evals": 87,
+        "payouts": 31,
+        "byFirm": {
+          "e8": 9612.33
+        }
+      },
+      "bootstrap": {
+        "meanNet": 12839.23,
+        "profitRate": 0.969,
+        "p99CashPeak": 8364.7,
+        "minNet": -5786.25,
+        "maxCashPeak": 9591.1,
+        "meanFullPace": 2643.37,
+        "meanPace": 4786.65
+      },
+      "coin": {
+        "meanNet": 4637.48,
+        "profitRate": 0.78,
+        "p99CashPeak": 11370.2,
+        "minNet": -12255.14,
+        "maxCashPeak": 15738.6,
+        "meanFullPace": 954.78,
+        "meanPace": 1477.89
+      },
+      "limit": true,
       "stopSlip": 4,
       "settlementDays": 10
     },
     {
-      "points": 5.0,
+      "points": 1.5,
       "historical": {
-        "net": 6202.2,
+        "net": 17058.06,
         "cashPeak": 4658.0,
-        "passes": 37,
-        "evals": 82,
-        "payouts": 26,
+        "passes": 41,
+        "evals": 90,
+        "payouts": 38,
         "byFirm": {
-          "e8": 6202.2
+          "e8": 17058.06
         }
       },
       "bootstrap": {
-        "meanNet": 8018.14,
-        "profitRate": 0.866,
-        "p99CashPeak": 9565.5,
-        "minNet": -8439.2,
-        "maxCashPeak": 10998.4,
-        "meanFullPace": 1650.79,
-        "meanPace": 3479.02
+        "meanNet": 12820.92,
+        "profitRate": 0.961,
+        "p99CashPeak": 8403.5,
+        "minNet": -5492.5,
+        "maxCashPeak": 11048.3,
+        "meanFullPace": 2639.6,
+        "meanPace": 4779.68
       },
       "coin": {
-        "meanNet": 109.95,
-        "profitRate": 0.488,
-        "p99CashPeak": 13468.97,
-        "minNet": -14502.4,
-        "maxCashPeak": 15778.39,
-        "meanFullPace": 22.64,
-        "meanPace": 381.9
+        "meanNet": 4507.09,
+        "profitRate": 0.763,
+        "p99CashPeak": 11533.2,
+        "minNet": -14489.3,
+        "maxCashPeak": 14489.3,
+        "meanFullPace": 927.93,
+        "meanPace": 1333.86
       },
       "stopSlip": 4,
       "settlementDays": 10
