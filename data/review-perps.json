@@ -2,6 +2,7 @@
   "assumptions": {
     "stopSlip": 1.5,
     "settlementDays": 2,
+    "entryCost": 0.0,
     "stop": 25,
     "targetSlip": 0.25,
     "coinSeed": 3300000,
@@ -27,7 +28,8 @@
     "eligibility": "E8 requires 3% total profit and 1% new profit. MFP purchases stop at $100,000 received.",
     "execution": "One trade per account per day, funded first. No opposing overlap per firm. MFP trades singly.",
     "mfp": "8-point sizing allowance except on the last trade. Evaluation 1:2 and funded 1:3 use the proposed plan.",
-    "limitations": "NQ bars proxy perpetual fills. Funding, news restrictions, discretionary denials and venue outages are excluded."
+    "limitations": "NQ bars proxy perpetual fills. Funding, news restrictions, discretionary denials and venue outages are excluded.",
+    "entryCostNote": "Entry cost is the points lost between the signal price and the fill. Baseline and stress use zero. The table reruns the baseline with the cost known in advance: sizes allow for it and it comes off every trade."
   },
   "historical": {
     "net": 43690.88,
@@ -947,7 +949,8 @@
   "stress": {
     "assumptions": {
       "stopSlip": 2,
-      "settlementDays": 5
+      "settlementDays": 5,
+      "entryCost": 0.0
     },
     "historical": {
       "net": 27796.49,
@@ -1681,5 +1684,88 @@
         }
       }
     }
-  }
+  },
+  "entryCost": [
+    {
+      "points": 0.0,
+      "historical": {
+        "net": 43690.88,
+        "cashPeak": 14758.39,
+        "passes": 266,
+        "evals": 735,
+        "payouts": 343,
+        "byFirm": {
+          "e8": 25928.72,
+          "propr": 14090.9,
+          "mfp": 3671.26
+        }
+      },
+      "bootstrap": {
+        "meanNet": 51420.5,
+        "profitRate": 0.989,
+        "p99CashPeak": 21966.39,
+        "minNet": -9610.99
+      },
+      "coin": {
+        "meanNet": 9116.95,
+        "profitRate": 0.643,
+        "p99CashPeak": 39367.4,
+        "minNet": -50646.49
+      }
+    },
+    {
+      "points": 1.5,
+      "historical": {
+        "net": 21357.19,
+        "cashPeak": 16644.98,
+        "passes": 211,
+        "evals": 678,
+        "payouts": 250,
+        "byFirm": {
+          "e8": 24843.7,
+          "propr": -3846.85,
+          "mfp": 360.34
+        }
+      },
+      "bootstrap": {
+        "meanNet": 25093.76,
+        "profitRate": 0.874,
+        "p99CashPeak": 29876.71,
+        "minNet": -32031.01
+      },
+      "coin": {
+        "meanNet": -11043.76,
+        "profitRate": 0.259,
+        "p99CashPeak": 48011.38,
+        "minNet": -64799.79
+      }
+    },
+    {
+      "points": 3.0,
+      "historical": {
+        "net": 662.58,
+        "cashPeak": 20250.42,
+        "passes": 187,
+        "evals": 673,
+        "payouts": 243,
+        "byFirm": {
+          "e8": 4216.14,
+          "propr": -2196.1,
+          "mfp": -1357.46
+        }
+      },
+      "bootstrap": {
+        "meanNet": 3037.17,
+        "profitRate": 0.534,
+        "p99CashPeak": 39582.19,
+        "minNet": -49241.45
+      },
+      "coin": {
+        "meanNet": -26887.81,
+        "profitRate": 0.048,
+        "p99CashPeak": 58934.78,
+        "minNet": -74778.24
+      }
+    }
+  ]
 }

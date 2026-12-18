@@ -180,6 +180,13 @@
       ${ledger([['Evaluations bought',num(h.evals)],['Evaluations passed',num(h.passes)],['Account trades',num(h.trades)],['Payments received',num(h.payouts)],
         ['Evaluation fees',dollars(h.paid-h.net)],['Settled cash',dollars(h.paid)],['Pending · excluded',dollars(h.pending)],['Net cash',change(h.net)]])}
       ${detail(d,r)}
+      ${kind==='perps'&&d.entryCost?`<details><summary>What if entries fill worse than the signal price?</summary>
+        ${panel('Entry cost',['Entry cost','Replay net','E8','Propr','MFP',short4+' sims net','Profitable','Cash P99','Coin flip net','Profitable','Cash P99'],
+          d.entryCost.map(x=>[x.points?x.points+' pt':'None (as above)',change(x.historical.net),change(x.historical.byFirm.e8),change(x.historical.byFirm.propr),change(x.historical.byFirm.mfp),
+            change(x.bootstrap.meanNet),pct(x.bootstrap.profitRate),dollars(x.bootstrap.p99CashPeak),change(x.coin.meanNet),pct(x.coin.profitRate),dollars(x.coin.p99CashPeak)]))}
+        <p>Entry cost is the points lost between the signal price and the fill. Baseline and stress assume none. Each row reruns the baseline, for all ${w.days} sessions, with that cost known in advance: sizes allow for it and it comes off every trade. A cost the bots do not allow for is worse: the Propr bot risks $282 of a $300 daily limit, so a stop that fills about 2.7 points worse in total ends the account.</p>
+        <p>The real cost is not measured yet. It depends on how each firm fills an order of this size and must be read from demo or first live fills.</p>
+      </details>`:''}
       <details><summary>What if no payouts arrive?</summary>
         <p>With the same purchases as the ${stress?'stress':'baseline'} replay and no receipts, the loss would equal the fees of <strong>${dollars(h.paid-h.net)}</strong>. This freezes the purchase schedule even though a real payment failure could change it.</p>
         <p>Replacing every available evaluation every session for ${w.days} sessions ${kind==='five'?'with zero receipts':'with zero credits and zero receipts'} would cost <strong>${dollars(tail.cap.fees)}</strong> in fees. This deliberately extreme spending limit assumes the modeled prices continue. It does not bound losses outside the model.</p>
