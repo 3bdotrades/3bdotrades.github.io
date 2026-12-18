@@ -128,6 +128,8 @@ NOTES = {
             "Summer: Engine 4 from 09:30 to 16:00 plus G1's backup signals, 25-point stop. "
             "Winter: every Engine 4 signal, 50-point stop, funded big days of 40% of a payout. "
             "Evaluation big days aim at the step target, never further than 300 points. "
+            "In each size an evaluation takes a signal before a funded account: tested against funded first, it made "
+            "7% more on coin flips and 13% more on the engines. "
             "Left out: ProGrowth and Bootcamp, which lose in about a third to a half of coin-flip runs, and Hyper "
             "Growth, which loses on average. "
             "The5ers allows copying a trade across one's own accounts, but one of its pages ends that at $500,000 of "
@@ -265,8 +267,15 @@ FLEET_BEST = {"5cfd": tuple(replace(f, **CFD_PLAN[k]) for k in CFD_PLAN for f in
               # Only firms whose own plan wins on coin flips under hard stress (hard.py search, 18 Dec 2026).
               "all": tuple(BEST[k] for k in ("e8", "propr", "mfp", "tradeify"))}
 FLEET_NAMES = {"5cfd": "The5ers CFD", "all": "Perps"}
+# Who takes a signal first, where it was tested against the plan's funded-first (rot.py, 18 Dec 2026, 500 runs at
+# stress with 1.5 points of entry cost). The5ers CFD: evaluations first made 7% more on coin flips and 13% more on
+# the engines. Every perps firm did best with funded accounts first.
+FLEET_ROTATION = {"5cfd": "evals"}
 # entry bar -> (minute of the New York day, is a G1 backup signal); filled when a CFD set is replayed
 SIGNAL_TAGS = {}
+# Which account takes a signal. ROTATION: funded accounts first (the plan) or evaluations first. SORT: the order
+# inside each group: the queue as it stands (the plan), or by profit, nearest its goal first or furthest first.
+ROTATION, SORT = "funded", "queue"
 FLEET = False  # several perps firms replayed together, each on its own stop and hours
 
 
@@ -448,6 +457,9 @@ class Book:
         ready = deque(a for a in self.funded if a[2] <= i)
         paused = [a for a in self.funded if a[2] > i]
         evals = deque(self.evals)
+        if SORT != "queue":
+            ready = deque(sorted(ready, key=lambda a: a[0], reverse=SORT == "near"))
+            evals = deque(sorted(evals, key=lambda a: a[0], reverse=SORT == "near"))
         last_exit, last_side = -1, 0
         for entry, fill, side in signals:
             if not ready and not evals:
@@ -457,7 +469,7 @@ class Book:
             last_side = side
             copies = 0
             while copies < f.copies and (ready or evals):
-                funded = bool(ready)
+                funded = bool(ready) if ROTATION == "funded" else not evals
                 profit, base, held = (ready if funded else evals).popleft()
                 event, profit, base, paid, exit_time = self.step(funded, profit, base, entry, side)
                 if event == "retire":
@@ -631,6 +643,9 @@ class CfdBook(Book):
         idle = [a for a in self.funded if a[0] >= self.goal(a) - EPS and self.consistent(a)]
         ready = deque(a for a in self.funded if not any(a is b for b in idle))
         evals, used_eval, used_funded = deque(self.evals), [], []
+        if SORT != "queue":
+            ready = deque(sorted(ready, key=lambda a: a[0], reverse=SORT == "near"))
+            evals = deque(sorted(evals, key=lambda a: a[0], reverse=SORT == "near"))
         last_exit, last_side = -1, 0
         for entry, fill, side in signals:
             if not ready and not evals:
@@ -638,7 +653,7 @@ class CfdBook(Book):
             if fill <= last_exit and (self.firm.single or side != last_side):
                 continue
             last_side = side
-            funded = bool(ready)
+            funded = bool(ready) if ROTATION == "funded" else not evals
             a = (ready if funded else evals).popleft()
             event, exit_time = self.trade(funded, a, entry, side)
             last_exit = max(last_exit, exit_time)
@@ -753,7 +768,7 @@ def entry_cost_row(points, result):
 
 
 def main():
-    global FIRMS, STOP, FLEET
+    global FIRMS, STOP, FLEET, ROTATION
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--runs", type=int, default=1000)
     parser.add_argument("--write", action="store_true", help="Replace only data/review-perps.json")
@@ -767,6 +782,7 @@ def main():
         FIRMS = FLEET_BEST.get(args.firm) or (BEST[args.firm],)
         STOP = FIRMS[0].stop
         target = OUT.with_name(f"review-perps-{args.firm}.json")
+        ROTATION = FLEET_ROTATION.get(args.firm, "funded")
     from review_inputs import AUDIT, RP, block_indices, load
     days, gos, _, tsl, arr = load()
     if args.firm in BEST and FIRMS[0].hours:
@@ -842,6 +858,9 @@ def main():
                                          limit=True, **(dict(stopSlip=slip, settlementDays=delay) if slip > 2 else {}))
         out["entryCost"] += [limit(2, 5), limit(4, 10), dict(entry_cost_row(1.5, scenario(
             days, stream, arr[0], walk, samples, 4, 10, 1.5)), stopSlip=4, settlementDays=10)]
+        # What the live MyFundedPerps bot met on 44 trades (24-27 Nov 2026): stops filled 1.5 points past their
+        # price on average (4.2 at worst), market entries cost nothing on average, payouts came the same day.
+        out["entryCost"].append(dict(entry_cost_row(0., scenario(days, stream, arr[0], walk, samples, 1.5, 1)), measured=True))
     out["assumptions"]["entryCostNote"] = (
         "Entry cost is the points lost between the signal price and the fill. The stress test uses zero. "
         "The table reruns the stress test with the cost known in advance: sizes allow for it and it comes off every "
@@ -850,7 +869,7 @@ def main():
     if FIRMS[0].key in CFD:
         out["assumptions"].update(
             stops={f.key: f.stop for f in FIRMS},
-            execution="One trade per account per day, funded first. No opposing overlap between the accounts.",
+            execution="One trade per account per day, evaluations first. No opposing overlap between the accounts.",
             plans={f.key: dict(stop=f.stop, hours=f.hours or "all", g1=f.g1, smallTp=f.smallTp, smallMult=f.smallMult,
                                fundedRR=f.fundedRR, fundedBig=f.fundedBig) for f in FIRMS},
             limitations="NQ futures bars stand in for the NAS100 CFD. Spread, swaps, news restrictions, scaling, "

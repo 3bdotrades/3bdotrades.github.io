@@ -1649,6 +1649,38 @@
       },
       "stopSlip": 4,
       "settlementDays": 10
+    },
+    {
+      "points": 0.0,
+      "historical": {
+        "net": 25993.57,
+        "cashPeak": 3230.0,
+        "passes": 11,
+        "evals": 22,
+        "payouts": 21,
+        "byFirm": {
+          "vest": 25993.57
+        }
+      },
+      "bootstrap": {
+        "meanNet": 24642.55,
+        "profitRate": 0.927,
+        "p99CashPeak": 13315.07,
+        "minNet": -14535.0,
+        "maxCashPeak": 15342.5,
+        "meanFullPace": 5073.47,
+        "meanPace": 6078.67
+      },
+      "coin": {
+        "meanNet": 12233.46,
+        "profitRate": 0.857,
+        "p99CashPeak": 14799.94,
+        "minNet": -18093.22,
+        "maxCashPeak": 19787.38,
+        "meanFullPace": 2518.65,
+        "meanPace": 3523.93
+      },
+      "measured": true
     }
   ],
   "firm": {
