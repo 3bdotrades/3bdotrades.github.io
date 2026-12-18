@@ -73,6 +73,12 @@ class Firm:
     stop: int = 25    # stop distance in points
     hours: str = ""   # New York trading window, HH:MM-HH:MM; empty takes every signal
     single: bool = False  # one open position in the whole firm at a time, on one account
+    # The5ers CFD day plan, as on the futures accounts: one big day, then small days that each just clear the
+    # profitable-day minimum, with a near target and a far stop.
+    smallTp: float = 0.     # target distance of a small day in points; 0 trades every day the same way
+    smallMult: float = 7.5  # a small day's stop, as a multiple of its target distance
+    fundedBig: float = 0.   # funded, where the best day is limited: a big day's share of the payout; 0 means a third
+    g1: bool = False        # also take G1's backup signals (09:30 to 14:30 New York), as the futures relay sends them
 
 
 # Recurring evaluation prices. No first-purchase rebates.
@@ -105,10 +111,15 @@ NOTES = {
             "High Stakes, 14 accounts: Classic 100K, 25K, 5K and 2.5K, and New 25K, three 10K, three 5K and three 2.5K. "
             "Summer 2-Step: two 100K, two 50K. Winter Plan: two 100K, two 50K. Summer and Winter together are capped at "
             "$600,000 of account size, which these eight fill exactly. "
-            "Every signal is taken. The three small High Stakes New sizes use a 50-point stop and funded trades at 1:2; "
-            "every other account uses a 100-point stop, with funded trades at 1:4 on High Stakes and Winter and 1:1 on "
-            "Summer. Evaluation trades aim at the step target (in thirds where three profitable days are needed, never "
-            "further than 300 points). The plan was chosen on coin-flip direction, then checked on Engine 4. "
+            "Built the way the futures plan was: each size's day plan was searched on the engines' real signals, with "
+            "coin flips as the floor. Where three profitable days are needed, an evaluation takes one big day and then "
+            "small days with a near target and a far stop. "
+            "High Stakes Classic 100K: Engine 4 from 09:30 to 16:00 New York, 25-point stop, funded 1:4. "
+            "The 25K sizes and Classic 5K and 2.5K: the same hours, 50-point stop, funded 1:4. "
+            "High Stakes New 10K, 5K and 2.5K: every Engine 4 signal, 50-point stop, funded 1:2. "
+            "Summer: Engine 4 from 09:30 to 16:00 plus G1's backup signals, 25-point stop. "
+            "Winter: every Engine 4 signal, 50-point stop, funded big days of 40% of a payout. "
+            "Evaluation big days aim at the step target, never further than 300 points. "
             "Left out: ProGrowth and Bootcamp, which lose in about a third to a half of coin-flip runs, and Hyper "
             "Growth, which loses on average. "
             "The5ers allows copying a trade across one's own accounts, but one of its pages ends that at $500,000 of "
@@ -220,14 +231,27 @@ CFD_FLEETS = {
 # The 5ers CFD tab: every account size that still wins with coin-flip direction, on one setting.
 # ProGrowth, Bootcamp and Hyper Growth are left out: they lose in about half of coin-flip runs or more.
 # Summer and Winter share a $600,000 cap on account sizes (the5ers.com/winter-plan, 18 Dec 2026): 2 x 100K and
-# 2 x 50K in each plan fill it. Chosen on coin-flip direction at 1.5 points of entry cost, then checked on Engine 4:
-# Classic takes the one 100K slot, the three small High Stakes sizes keep a 50-point stop, the rest use 100 points.
-# size: (stop, funded target as a multiple of the stop)
-CFD_PLAN = {"5hsc": (100, 4), "5hs25": (100, 4), "5hs10": (50, 2), "5hs5": (50, 2), "5hs2": (50, 2),
-            "5hc25": (100, 4), "5hc5": (100, 4), "5hc2": (100, 4),
-            "5sum": (100, 1), "5sum50": (100, 1), "5win": (100, 4), "5win50": (100, 4)}
-FLEET_BEST = {"5cfd": tuple(replace(f, stop=CFD_PLAN[k][0], fundedRR=CFD_PLAN[k][1])
-                            for k in CFD_PLAN for f in CFD_FIRMS if f.key == k)}
+# 2 x 50K in each plan fill it. Classic takes the one 100K High Stakes slot.
+# The day plan of each size was searched the way the futures plan was (18 Dec 2026): on the engines' real signals,
+# resampled, with coin flips as the floor. 96 to 168 shapes a size: signals, stop, risk, small days, funded target.
+RTH = "09:30-16:00"
+CFD_PLAN = {
+    "5hsc": dict(stop=25, fundedRR=4, smallTp=40., hours=RTH),
+    "5hs25": dict(stop=50, fundedRR=4, smallTp=15., hours=RTH),
+    "5hs10": dict(stop=50, fundedRR=2, smallTp=25.),
+    "5hs5": dict(stop=50, fundedRR=2, smallTp=25.),
+    "5hs2": dict(stop=50, fundedRR=2, smallTp=25.),
+    "5hc25": dict(stop=50, fundedRR=4, smallTp=15., hours=RTH),
+    "5hc5": dict(stop=50, fundedRR=4, smallTp=15., hours=RTH),
+    "5hc2": dict(stop=50, fundedRR=4, smallTp=15., hours=RTH),
+    "5sum": dict(stop=25, fundedRR=2, smallTp=40., smallMult=3.5, hours=RTH, g1=True),
+    "5sum50": dict(stop=25, fundedRR=2, smallTp=40., smallMult=3.5, hours=RTH, g1=True),
+    "5win": dict(stop=50, fundedRR=2, smallTp=25., fundedBig=.4),
+    "5win50": dict(stop=50, fundedRR=2, smallTp=25., fundedBig=.4),
+}
+FLEET_BEST = {"5cfd": tuple(replace(f, **CFD_PLAN[k]) for k in CFD_PLAN for f in CFD_FIRMS if f.key == k)}
+# entry bar -> (minute of the New York day, is a G1 backup signal); filled when a CFD set is replayed
+SIGNAL_TAGS = {}
 
 
 def mfp_units(firm, price, fee, profit):
@@ -474,17 +498,36 @@ class CfdBook(Book):
         price = self.prices[entry]
         fee = 2 * f.bps * .0001 * price + self.drag
         budget = min(c * (f.risk or (f.daily or loss) * .94), a[0] + c * loss)
-        qty = min(budget / (stop + self.slip + fee), f.leverage * c / price)
+        most = f.leverage * c / price
+        qty = min(budget / (stop + self.slip + fee), most)
+        small = False
+        win = .0055 * c  # a small day: the 0.5% that counts as a profitable day, with a margin
         if funded:
             gain = qty * (f.fundedRR * stop - fee - TARGET_SLIP)
             goal = self.goal(a)
-            if goal < math.inf:
-                gain = min(gain, goal / 3 if p.consistency else max(goal - a[0], .001 * c))
+            if goal < math.inf and p.consistency:
+                left = goal - (a[0] - a[1])
+                gain = min((f.fundedBig or 1 / 3) * goal, max(left, .001 * c))
+                small = bool(f.smallTp) and gain <= 2 * win
+            elif goal < math.inf:
+                gain = min(gain, max(goal - a[0], .001 * c))
         else:
             target = c * p.targets[a[1]]
-            gain = max((target - a[0]) / max(1, p.minDays - a[2]), .005 * c)
-            if f.evalRR:
+            need = max(0, p.minDays - a[2])
+            left = target - a[0]
+            if f.smallTp and p.minDays:
+                # The big day leaves the other profitable days to small ones.
+                small = left <= max(need, 1) * win
+                gain = win if small else left - max(0, need - 1) * win
+            else:
+                gain = max(left / max(1, need), .005 * c)
+            if f.evalRR and not small:
                 gain = min(gain, qty * (f.evalRR * stop - fee - TARGET_SLIP))
+        if small and f.smallTp > fee + TARGET_SLIP:
+            units = min(gain / (f.smallTp - fee - TARGET_SLIP), most)
+            far = min(f.smallMult * f.smallTp, budget / units - self.slip - fee)
+            if far >= f.smallTp:
+                qty, stop = units, far
         tp = min(300, gain / qty + fee + TARGET_SLIP)
         points, why, exit_time = self.walk(entry, side, tp, stop)
         if why == "target":
@@ -511,6 +554,10 @@ class CfdBook(Book):
 
     def trade_day(self, i, today, signals):
         i += self.skipped
+        f = self.firm
+        if SIGNAL_TAGS:
+            lo, hi = ((int(t[:2]) * 60 + int(t[3:]) for t in f.hours.split("-")) if f.hours else (0, 1440))
+            signals = [x for x in signals if (f.g1 if SIGNAL_TAGS[x[0]][1] else lo <= SIGNAL_TAGS[x[0]][0] < hi)]
         for a in self.funded:
             self.pay(a, i)
         # A funded account that has filled its payout sits out until the payout is asked for.
@@ -654,7 +701,7 @@ def main():
         target = OUT.with_name(f"review-perps-{args.firm}.json")
     from review_inputs import AUDIT, RP, block_indices, load
     days, gos, _, tsl, arr = load()
-    if args.firm and FIRMS[0].hours:
+    if args.firm in BEST and FIRMS[0].hours:
         from datetime import datetime
         from zoneinfo import ZoneInfo
         lo, hi = (int(t[:2]) * 60 + int(t[3:]) for t in FIRMS[0].hours.split("-"))
@@ -664,6 +711,17 @@ def main():
             t = datetime.fromtimestamp(g["fill"] / 1e9, zone)
             return lo <= t.hour * 60 + t.minute < hi
         gos = {d: [g for g in gos[d] if inside(g)] for d in days}
+    if args.firm in FLEET_BEST:
+        # Engine 4 at all hours plus G1's backup entries; each account size then takes the part its plan names.
+        from datetime import datetime
+        from zoneinfo import ZoneInfo
+        import review_five
+        gos, backup = review_five.with_backup(days, gos, tsl)
+        zone = ZoneInfo("America/New_York")
+        for d in days:
+            for g in gos[d]:
+                t = datetime.fromtimestamp(g["fill"] / 1e9, zone)
+                SIGNAL_TAGS[g["e"]] = (t.hour * 60 + t.minute, bool(g.get("backup")))
     stream = [[(g["e"], g["fill"], g["side"]) for g in gos[d]] for d in days]
     signals = {g["e"]: g for d in days for g in gos[d]}
     if len(signals) != sum(map(len, stream)):
@@ -707,6 +765,8 @@ def main():
         out["assumptions"].update(
             stops={f.key: f.stop for f in FIRMS},
             execution="One trade per account per day, funded first. No opposing overlap between the accounts.",
+            plans={f.key: dict(stop=f.stop, hours=f.hours or "all", g1=f.g1, smallTp=f.smallTp, smallMult=f.smallMult,
+                               fundedRR=f.fundedRR, fundedBig=f.fundedBig) for f in FIRMS},
             limitations="NQ futures bars stand in for the NAS100 CFD. Spread, swaps, news restrictions, scaling, "
                         "discretionary denials and platform outages are excluded.")
     if args.firm:
