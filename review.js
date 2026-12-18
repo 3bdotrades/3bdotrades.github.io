@@ -2,7 +2,7 @@
   'use strict';
   const root = document.querySelector('#review');
   if (!root || document.documentElement.classList.contains('embed')) return;
-  const kind = root.dataset.system;
+  const kind = root.dataset.system, firm = root.dataset.firm || '';
   const title = {five:'The5ers Futures', perps:'Perps'}[kind];
   const engine = kind === 'five' ? 'Engine 4 + G1' : 'Engine 4', short4 = kind === 'five' ? 'E4 + G1' : 'E4';
   const dollars = x => (x < 0 ? '−' : '') + '$' + Math.abs(x).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
@@ -93,14 +93,16 @@
       <p class="note-r">Each missed turn is an account that could trade that day but ran out of available entries. The two profiles below are separate journals. This replay models both profiles starting fresh, each with its own 10 accounts.</p>`;
     const entries = Object.values(d.firms).map(f=>[escape(f.name),h.byFirm[f.key]]);
     const reserved = (s,k)=>dollars(Object.values(s.byFirm).reduce((total,firm)=>total+firm[k],0));
-    let html = '<h3>Perps · historical replay by firm</h3>'+panel('Cash sources',
+    let html = '<h3>'+(firm?escape(d.firm.name)+' · historical replay':'Perps · historical replay by firm')+'</h3>'+panel('Cash sources',
       ['Firm','Fees','Received','Net','Peak cash','Full / 21','Later / 21','Passed / bought'],
       entries.map(([name,v])=>[name,dollars(v.paid-v.net),dollars(v.paid),change(v.net),dollars(v.cashPeak),change(v.fullPace),change(v.pace),v.passes+' / '+v.evals]));
     html += '<details><summary>Account sizes, prices and trade targets</summary>'+panel('Firm assumptions',
       ['Firm','Capital','Fee','Eval seats','Funded seats','Copies','Eval target','Funded target','Profit split'],
       Object.values(d.firms).map(f=>[escape(f.name),dollars(f.capital),dollars(f.fee),f.evalSeats,f.fundedSeats,f.copies,
         f.evalRR ? '1∶'+f.evalRR : 'Pass target','1∶'+f.fundedRR,pct(f.split)]))+
-      '<p>Each account gets at most one trade a day, funded first. No opposing positions overlap within a firm. MFP takes one at a time with an eight-point sizing allowance except on the last trade. E8 funded profit is capped at 2% per trade. The fee assumptions use repeat pricing throughout, including $232.90 per E8 evaluation. No unverified first-order discount is included.</p></details>';
+      (firm ? '<p>Each account gets at most one trade a day, funded first. '+escape(d.firm.note)+'</p>'+(d.firm.listNet!==undefined?'<p>At the '+dollars(d.firm.listFee)+' list price, the same purchases would have netted '+change(d.firm.listNet)+' in the replay.</p>':'') :
+      '<p>Each account gets at most one trade a day, funded first. No opposing positions overlap within a firm. MFP takes one at a time with an eight-point sizing allowance except on the last trade. E8 funded profit is capped at 2% per trade. The fee assumptions use repeat pricing throughout, including $232.90 per E8 evaluation. No unverified first-order discount is included.</p>')+'</details>';
+    if (firm) return html;
     html += '<details><summary>Perps cash by firm and returns per 21 sessions</summary>'+
       panel('Separate Perps reserves',['Direction','One balance','Separate reserves'],[
         ['Replay peak',dollars(h.cashPeak),reserved(h,'cashPeak')],
@@ -142,7 +144,7 @@
       <button type="button" aria-pressed="${!stress}">Baseline</button><button type="button" aria-pressed="${stress}">Stress test</button></div>`;
     root.className = 'report';
     root.innerHTML = `<header class="topline">
-      <div><div class="eyebrow">Historical simulation · USD</div><h2>${title}</h2>
+      <div><div class="eyebrow">Historical simulation · USD</div><h2>${firm?escape(d.firm.name):title}</h2>
         <p>${date(w.first)} – ${date(w.last)} · ${w.days} sessions · ${num(w.signals)} ${d.backup?'Engine 4 signals · '+num(d.backup.signals)+' G1 backup signals':'signals'}</p></div>${reset}
       </header>
       <p class="scenario ${stress?'stress':''}">${limits} · ${kind==='five'&&!hold?'payouts received the same day':hold+' trading days to settlement'}${kind!=='five'?' · '+a.stopSlip+' pt stop slippage on Perps':''}</p>
@@ -158,7 +160,7 @@
         [['Historical '+short4,'—',dollars(h.cashPeak),change(h.net),change(h.fullPace),change(h.pace),'—'],
         moneyRow('Resampled '+short4,b),moneyRow('Coin flip',c)])}
       <p class="note-r"><strong>Full / 21</strong> averages the entire run over 21 trading sessions. <strong>Later / 21</strong> uses only the last ${w.paceDays} sessions. Existing funded accounts and unpaid claims carry forward. A positive later rate can coexist with a loss overall.</p>
-      ${kind==='perps'?'<p class="note-r"><a href="data/perps-results.csv" download>Download both scenarios (CSV)</a> · <a href="data/perps-daily-cash.csv" download>Daily cash ledger (CSV)</a></p>':''}
+      ${kind==='perps'&&!firm?'<p class="note-r"><a href="data/perps-results.csv" download>Download both scenarios (CSV)</a> · <a href="data/perps-daily-cash.csv" download>Daily cash ledger (CSV)</a></p>':''}
       <h3>First half versus once running</h3>
       ${compare('Net by half',['Direction','First '+split,'Last '+w.paceDays,'Total net','Profitable late'],
           [halves('Historical '+short4,h),halves('Resampled '+short4,b),halves('Coin flip',c)])}
@@ -181,10 +183,10 @@
         ['Evaluation fees',dollars(h.paid-h.net)],['Settled cash',dollars(h.paid)],['Pending · excluded',dollars(h.pending)],['Net cash',change(h.net)]])}
       ${detail(d,r)}
       ${kind==='perps'&&d.entryCost?`<details><summary>What if entries fill worse than the signal price?</summary>
-        ${panel('Entry cost',['Entry cost','Replay net','E8','Propr','MFP',short4+' sims net','Profitable','Cash P99','Coin flip net','Profitable','Cash P99'],
-          d.entryCost.map(x=>[x.points?x.points+' pt':'None (as above)',change(x.historical.net),change(x.historical.byFirm.e8),change(x.historical.byFirm.propr),change(x.historical.byFirm.mfp),
+        ${panel('Entry cost',['Entry cost','Replay net',...(firm?[]:['E8','Propr','MFP']),short4+' sims net','Profitable','Cash P99','Coin flip net','Profitable','Cash P99'],
+          d.entryCost.map(x=>[x.points?x.points+' pt':'None (as above)',change(x.historical.net),...(firm?[]:[change(x.historical.byFirm.e8),change(x.historical.byFirm.propr),change(x.historical.byFirm.mfp)]),
             change(x.bootstrap.meanNet),pct(x.bootstrap.profitRate),dollars(x.bootstrap.p99CashPeak),change(x.coin.meanNet),pct(x.coin.profitRate),dollars(x.coin.p99CashPeak)]))}
-        <p>Entry cost is the points lost between the signal price and the fill. Baseline and stress assume none. Each row reruns the baseline, for all ${w.days} sessions, with that cost known in advance: sizes allow for it and it comes off every trade. A cost the bots do not allow for is worse: the Propr bot risks $282 of a $300 daily limit, so a stop that fills about 2.7 points worse in total ends the account.</p>
+        <p>Entry cost is the points lost between the signal price and the fill. Baseline and stress assume none. Each row reruns the baseline, for all ${w.days} sessions, with that cost known in advance: sizes allow for it and it comes off every trade.${!firm||firm==='propr'?' A cost the bots do not allow for is worse: the Propr bot risks $282 of a $300 daily limit, so a stop that fills about 2.7 points worse in total ends the account.':''}</p>
         <p>The real cost is not measured yet. It depends on how each firm fills an order of this size and must be read from demo or first live fills.</p>
       </details>`:''}
       <details><summary>What if no payouts arrive?</summary>
@@ -199,7 +201,7 @@
         ${kind!=='perps'?`<p>The5ers uses two profiles, each with five 25K and five 50K seats. A signal goes to one profile only: the one with more accounts still due that day. Entries on different profiles are at least 3 minutes apart bar to bar, and the two profiles never hold opposite sides. Funded accounts go first, 25K before 50K. Evaluations follow, 50K before 25K. G1 signals count only from 09:30 to 14:30 New York, for accounts that have not traded that day, and Engine 4 keeps any minute it signalled. Each account gets at most one trade a day and each profile holds one trade at a time. Big days are on NQ. Every small day is on MNQ with a resting stop: funded accounts 5 MNQ (50K) or 4 MNQ (25K) with a stop of about $560 or $384, evaluations 6 MNQ or 4 MNQ with a stop of about $1,278 or $880. MNQ commission is assumed at $0.50 per contract per side. Evaluations cost $${a.evalPrices[25]} and $${a.evalPrices[50]}, the sale prices on 17 December 2026, with no hub credits. Promotion takes two sessions. A payout can be requested 14 calendar days after funding or the last request, and the account trades again the same day. The stress test delays only the cash. The 40% rule applies to funded accounts only. Inactivity closures are left out because accounts are kept active by hand. Cash share after deductions is 77.2%.</p>`:''}
         ${kind!=='five'?'<p>Perps uses NQ minute bars as a proxy for venue fills. The model omits funding, venue outages, news blackouts, inactivity and other reasons for denied payouts. The pause through settlement is a model assumption. Target slippage is 0.25 points. MFP targets and copy counts describe the simulated plan.</p>':''}
         <p>The timetable was selected on 13 December. Only the 14 December session followed selection. Resampling the same history cannot establish future returns. The scenarios do not establish firm eligibility or permission to automate.</p>
-        <p><a href="data/review-${kind}.json">Inspect daily results and parameters</a> · <a href="data/review-downside.json">Downside assumptions</a></p>
+        <p><a href="data/review-${firm?'perps-'+firm:kind}.json">Inspect daily results and parameters</a>${firm?'':' · <a href="data/review-downside.json">Downside assumptions</a>'}</p>
       </details>`;
     root.querySelectorAll('button').forEach((button,i) => {
       button.onclick = () => {
@@ -212,11 +214,11 @@
   }
   root.textContent='Loading verified replay…';
   const sensitivity = {perps:'sensitivity',five:'five-sensitivity'}[kind];
-  Promise.all([get(kind),sensitivity ? get(sensitivity) : null,get('downside')]).then(([d,bridge,t])=>{
+  Promise.all(firm ? [get('perps-'+firm),null,null] : [get(kind),sensitivity ? get(sensitivity) : null,get('downside')]).then(([d,bridge,t])=>{
     const hash = d.inputs.inputHash;
-    if (!hash || t.inputs.inputHash!==hash || (bridge && (bridge.inputs.inputHash!==hash || bridge.bridge.at(-1).net!==d.historical.net)) ||
+    if (firm ? !hash || !d.firm || d.firm.key!==firm : !hash || t.inputs.inputHash!==hash || (bridge && (bridge.inputs.inputHash!==hash || bridge.bridge.at(-1).net!==d.historical.net)) ||
         !t.reconciled || t[kind].historical.net!==d.historical.net) throw new Error('Reports out of sync');
-    const validFirms = obj => Object.keys(obj).sort().join(',')==='e8,mfp,propr';
+    const validFirms = obj => Object.keys(obj).sort().join(',')===(firm||'e8,mfp,propr');
     if (kind==='perps' && !validFirms(d.firms)) throw new Error('Unexpected firm list');
     for (const r of [d,d.stress]){
       for (const path of [r.historical,r.bootstrap,r.coin]){
@@ -230,7 +232,7 @@
             Math.abs(path.dailyNet.at(-1)-(path.net??path.meanNet))>.011) throw new Error('Ledger mismatch');
       }
     }
-    render(d,bridge,t[kind],false);
+    render(d,bridge,t ? t[kind] : {cap:{fees:d.firm.capFees}},false);
   }).catch(error=>{
     console.error(error);
     root.setAttribute('role','alert');

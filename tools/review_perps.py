@@ -69,6 +69,7 @@ class Firm:
     loss: float = .05
     daily: float = .03
     split: float = .80
+    risk: float = 0.  # share of capital risked per trade where the firm sets no daily limit
 
 
 # Recurring evaluation prices. No first-purchase rebates.
@@ -78,6 +79,25 @@ FIRMS = (
     Firm("propr", "Propr", 10000, 71.25, 20, 30, 5, 2, 1, .1, 40, 25),
     Firm("mfp", "MyFundedPerps", 10000, 84, 10, 10, 1, 2, 3, .25, 40, 50),
 )
+# Firms outside the three-firm plan, each replayed alone with --firm.
+# Vest: 1-Step 50K, 10% target, 6% static loss, no daily limit, list $850 less 5%. Its funded accounts have no API.
+# Tradeify: Limitless 25K with reduced fees, list $349.80 less the 40% LAUNCH code (ends 31 Dec 2026).
+# Its 3% daily limit pauses the account; here it ends it, which is stricter.
+EXTRA = (
+    Firm("vest", "Vest", 50000, 807.50, 5, 5, 1, 4, 4, .25, 50, 0, .10, .06, 0., .80, .01),
+    Firm("tradeify", "Tradeify Perps", 25000, 209.88, 10, 4, 2, 4, 2, .25, 30, 200),
+)
+NOTES = {
+    "e8": "E8 Pro 50K at $232.90, the $274 list price less 15%. Funded profit is capped at 2% a trade and pays 100%.",
+    "propr": "Propr 1-Step Max 10K at $71.25, which needs code MAX4 and four evaluations per order.",
+    "mfp": "MyFundedPerps Elite 10K at $84. It takes one position at a time, sized with an eight-point allowance.",
+    "vest": "Vest 1-Step 50K (10% target, 6% maximum loss, 80% split) at $807.50, the $850 list price less 5%. "
+            "Each trade risks 1% of the account. Vest fills on its own exchange and gives funded accounts no API, "
+            "so these trades would be placed by hand.",
+    "tradeify": "Tradeify Limitless 25K with reduced fees at $209.88: the $349.80 list price less the 40% LAUNCH code, "
+                "which ends on 31 December 2026. The daily limit is treated as the end of the account; Tradeify only "
+                "pauses it. Tradeify's rules prohibit automated trading.",
+}
 
 
 def mfp_units(firm, price, fee, profit):
@@ -104,7 +124,7 @@ def transitions(firm, slip, walk, prices, drag=0.):
     c = firm.capital
     target = c * firm.target
     e8 = firm.key == "e8"
-    limit = c * firm.daily * .94
+    limit = c * (firm.daily * .94 if firm.daily else firm.risk)
 
     @lru_cache(maxsize=100_000)
     def step(funded, profit, base, entry, side):
@@ -139,7 +159,7 @@ def transitions(firm, slip, walk, prices, drag=0.):
         else:
             raise ValueError(f"Missing exit for bar {entry}")
         profit += delta
-        if profit <= floor + EPS or delta <= -c * firm.daily + EPS:
+        if profit <= floor + EPS or (firm.daily and delta <= -c * firm.daily + EPS):
             return "dead", 0, 0, 0, exit_time
         if firm.key == "mfp" and not mfp_units(firm, price, fee, profit):
             return "dead", 0, 0, 0, exit_time
@@ -353,12 +373,19 @@ def entry_cost_row(points, result):
 
 
 def main():
+    global FIRMS
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--runs", type=int, default=1000)
     parser.add_argument("--write", action="store_true", help="Replace only data/review-perps.json")
+    parser.add_argument("--firm", choices=[f.key for f in FIRMS + EXTRA],
+                        help="Replay one firm alone and write data/review-perps-<firm>.json")
     args = parser.parse_args()
     if args.runs < 1:
         parser.error("--runs must be positive")
+    target = OUT
+    if args.firm:
+        FIRMS = tuple(f for f in FIRMS + EXTRA if f.key == args.firm)
+        target = OUT.with_name(f"review-perps-{args.firm}.json")
     from review_inputs import AUDIT, RP, block_indices, load
     days, gos, _, tsl, arr = load()
     stream = [[(g["e"], g["fill"], g["side"]) for g in gos[d]] for d in days]
@@ -400,9 +427,17 @@ def main():
     out["assumptions"]["entryCostNote"] = (
         "Entry cost is the points lost between the signal price and the fill. Baseline and stress use zero. "
         "The table reruns the baseline with the cost known in advance: sizes allow for it and it comes off every trade.")
+    if args.firm:
+        f = FIRMS[0]
+        out["firm"] = dict(key=f.key, name=f.name, note=NOTES[f.key],
+                           capFees=round(f.fee * f.evalSeats * len(days), 2))
+        if f.key == "tradeify":
+            # The same purchases at the price that returns when the code ends.
+            out["firm"]["listFee"] = 349.80
+            out["firm"]["listNet"] = round(out["historical"]["net"] - out["historical"]["evals"] * (349.80 - f.fee), 2)
     data = json.dumps(out, indent=2, allow_nan=False) + "\n"
     if args.write:
-        OUT.write_text(data, encoding="utf-8", newline="\n")
+        target.write_text(data, encoding="utf-8", newline="\n")
     else:
         print(data, end="")
 
