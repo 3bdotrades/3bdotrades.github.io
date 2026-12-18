@@ -127,8 +127,8 @@
       'All rows cover E8, Propr and MyFundedPerps only. The last row is the historical baseline. The stress test changes stop slippage and settlement time.'}</p>
       <p>All monthly rates use the same ledger as net cash. The later rate carries forward earlier accounts, costs already paid and outstanding claims.</p></details>`;
   }
-  function render(d,bridge,tail,stress){
-    const w = d.window, r = stress ? d.stress : d;
+  function render(d,bridge,tail){
+    const w = d.window, r = d.stress;
     const a = {...d.assumptions,...r.assumptions};
     const h = r.historical, b = r.bootstrap, c = r.coin, counts = d.inputs.counts;
     const hold = a.settlementDays;
@@ -140,14 +140,12 @@
     const riskRow = (label,s) => [label,change(s.minNet),change(s.minFullPace),change(s.minPace),change(s.worst21All),change(s.worst21)];
     const split = w.days-w.paceDays;
     const halves = (label,s) => [label,change(s.dailyNet[split-1]),change(s.dailyNet.at(-1)-s.dailyNet[split-1]),change(s.net??s.meanNet),s.secondProfitRate==null?'—':pct(s.secondProfitRate)];
-    const reset = `<div class="switch" role="group" aria-label="Settlement scenario">
-      <button type="button" aria-pressed="${!stress}">Baseline</button><button type="button" aria-pressed="${stress}">Stress test</button></div>`;
     root.className = 'report';
     root.innerHTML = `<header class="topline">
       <div><div class="eyebrow">Historical simulation · USD</div><h2>${firm?escape(d.firm.name):title}</h2>
-        <p>${date(w.first)} – ${date(w.last)} · ${w.days} sessions · ${num(w.signals)} ${d.backup?'Engine 4 signals · '+num(d.backup.signals)+' G1 backup signals':'signals'}</p></div>${reset}
+        <p>${date(w.first)} – ${date(w.last)} · ${w.days} sessions · ${num(w.signals)} ${d.backup?'Engine 4 signals · '+num(d.backup.signals)+' G1 backup signals':'signals'}</p></div>
       </header>
-      <p class="scenario ${stress?'stress':''}">${limits} · ${kind==='five'&&!hold?'payouts received the same day':hold+' trading days to settlement'}${kind!=='five'?' · '+a.stopSlip+' pt stop slippage on Perps':''}</p>
+      <p class="scenario stress">Stress test · ${limits} · ${kind==='five'&&!hold?'payouts received the same day':hold+' trading days to settlement'}${kind!=='five'?' · '+a.stopSlip+' pt stop slippage on Perps':''}</p>
       <div class="stats" aria-live="polite">
         ${card('Cash needed · '+engine+' P99','<span class="cash">'+dollars(b.p99CashPeak)+'</span>',
           'First buy '+dollars(start)+' · Historical peak '+dollars(h.cashPeak))}
@@ -182,15 +180,14 @@
       ${ledger([['Evaluations bought',num(h.evals)],['Evaluations passed',num(h.passes)],['Account trades',num(h.trades)],['Payments received',num(h.payouts)],
         ['Evaluation fees',dollars(h.paid-h.net)],['Settled cash',dollars(h.paid)],['Pending · excluded',dollars(h.pending)],['Net cash',change(h.net)]])}
       ${detail(d,r)}
-      ${kind==='perps'&&d.entryCost?`<details><summary>What if entries fill worse than the signal price?</summary>
-        ${panel('Entry cost',['Entry cost','Replay net',...(firm?[]:['E8','Propr','MFP']),short4+' sims net','Profitable','Cash P99','Coin flip net','Profitable','Cash P99'],
-          d.entryCost.map(x=>[x.points?x.points+' pt':'None (as above)',change(x.historical.net),...(firm?[]:[change(x.historical.byFirm.e8),change(x.historical.byFirm.propr),change(x.historical.byFirm.mfp)]),
-            change(x.bootstrap.meanNet),pct(x.bootstrap.profitRate),dollars(x.bootstrap.p99CashPeak),change(x.coin.meanNet),pct(x.coin.profitRate),dollars(x.coin.p99CashPeak)]))}
-        <p>Entry cost is the points lost between the signal price and the fill. Baseline and stress assume none. Each row reruns the baseline, for all ${w.days} sessions, with that cost known in advance: sizes allow for it and it comes off every trade.${!firm||firm==='propr'?' A cost the bots do not allow for is worse: the Propr bot risks $282 of a $300 daily limit, so a stop that fills about 2.7 points worse in total ends the account.':''}</p>
-        <p>The real cost is not measured yet. It depends on how each firm fills an order of this size and must be read from demo or first live fills.</p>
-      </details>`:''}
+      ${kind==='perps'&&d.entryCost?`<h3>Stress test with entry cost</h3>
+        ${panel('Stress with entry cost',['Conditions','Replay net',...(firm?[]:['E8','Propr','MFP']),short4+' net','Profitable','Cash P99','Once running / 21','Coin flip net','Profitable','Cash P99','Most cash','Once running / 21'],
+          d.entryCost.map(x=>[(x.stopSlip?'Hard stress · ':'Stress · ')+(x.points?x.points+' pt entry cost':'no entry cost (as above)'),change(x.historical.net),...(firm?[]:[change(x.historical.byFirm.e8),change(x.historical.byFirm.propr),change(x.historical.byFirm.mfp)]),
+            change(x.bootstrap.meanNet),pct(x.bootstrap.profitRate),dollars(x.bootstrap.p99CashPeak),x.bootstrap.meanPace==null?'—':change(x.bootstrap.meanPace),
+            change(x.coin.meanNet),pct(x.coin.profitRate),dollars(x.coin.p99CashPeak),x.coin.maxCashPeak==null?'—':dollars(x.coin.maxCashPeak),x.coin.meanPace==null?'—':change(x.coin.meanPace)]))}
+        <p class="note-r">Entry cost is the points lost between the signal price and the fill; the figures above assume none. Each row reruns the stress test for all ${w.days} sessions with that cost known in advance: sizes allow for it and it comes off every trade. Hard stress also doubles the stop slippage and the days to settlement. Coin flip keeps the entry times and draws the direction at random, so its rows show what the plan needs and makes if the engine has no edge. The real entry cost is not measured yet.</p>`:''}
       <details><summary>What if no payouts arrive?</summary>
-        <p>With the same purchases as the ${stress?'stress':'baseline'} replay and no receipts, the loss would equal the fees of <strong>${dollars(h.paid-h.net)}</strong>. This freezes the purchase schedule even though a real payment failure could change it.</p>
+        <p>With the same purchases as the replay and no receipts, the loss would equal the fees of <strong>${dollars(h.paid-h.net)}</strong>. This freezes the purchase schedule even though a real payment failure could change it.</p>
         <p>Replacing every available evaluation every session for ${w.days} sessions ${kind==='five'?'with zero receipts':'with zero credits and zero receipts'} would cost <strong>${dollars(tail.cap.fees)}</strong> in fees. This deliberately extreme spending limit assumes the modeled prices continue. It does not bound losses outside the model.</p>
       </details>
       ${explain(bridge)}
@@ -203,13 +200,6 @@
         <p>The timetable was selected on 13 December. Only the 14 December session followed selection. Resampling the same history cannot establish future returns. The scenarios do not establish firm eligibility or permission to automate.</p>
         <p><a href="data/review-${firm?'perps-'+firm:kind}.json">Inspect daily results and parameters</a>${firm?'':' · <a href="data/review-downside.json">Downside assumptions</a>'}</p>
       </details>`;
-    root.querySelectorAll('button').forEach((button,i) => {
-      button.onclick = () => {
-        if (!!i === stress) return;
-        render(d,bridge,tail,!!i);
-        root.querySelectorAll('button')[i].focus({preventScroll:true});
-      };
-    });
     chart(w,r);
   }
   root.textContent='Loading verified replay…';
@@ -232,7 +222,7 @@
             Math.abs(path.dailyNet.at(-1)-(path.net??path.meanNet))>.011) throw new Error('Ledger mismatch');
       }
     }
-    render(d,bridge,t ? t[kind] : {cap:{fees:d.firm.capFees}},false);
+    render(d,bridge,t ? t[kind] : {cap:{fees:d.firm.capFees}});
   }).catch(error=>{
     console.error(error);
     root.setAttribute('role','alert');

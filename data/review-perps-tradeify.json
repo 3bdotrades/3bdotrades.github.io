@@ -29,7 +29,7 @@
     "execution": "One trade per account per day, funded first. No opposing overlap per firm. MFP trades singly.",
     "mfp": "8-point sizing allowance except on the last trade. Evaluation 1:2 and funded 1:3 use the proposed plan.",
     "limitations": "NQ bars proxy perpetual fills. Funding, news restrictions, discretionary denials and venue outages are excluded.",
-    "entryCostNote": "Entry cost is the points lost between the signal price and the fill. Baseline and stress use zero. The table reruns the baseline with the cost known in advance: sizes allow for it and it comes off every trade."
+    "entryCostNote": "Entry cost is the points lost between the signal price and the fill. The stress test uses zero. The table reruns the stress test with the cost known in advance: sizes allow for it and it comes off every trade. The last two rows also double the stop slippage and the days to settlement."
   },
   "historical": {
     "net": 16379.22,
@@ -811,7 +811,11 @@
       "risk": 0.0,
       "stop": 25,
       "hours": "09:30-16:00",
-      "single": true
+      "single": true,
+      "smallTp": 0.0,
+      "smallMult": 7.5,
+      "fundedBig": 0.0,
+      "g1": false
     }
   },
   "stress": {
@@ -1457,83 +1461,168 @@
     {
       "points": 0.0,
       "historical": {
-        "net": 16379.22,
-        "cashPeak": 839.52,
-        "passes": 15,
+        "net": 14899.89,
+        "cashPeak": 1259.28,
+        "passes": 17,
         "evals": 35,
-        "payouts": 16,
+        "payouts": 14,
         "byFirm": {
-          "tradeify": 16379.22
+          "tradeify": 14899.89
         }
       },
       "bootstrap": {
-        "meanNet": 17776.95,
-        "profitRate": 0.981,
-        "p99CashPeak": 4393.53,
-        "minNet": -5011.84
+        "meanNet": 13901.38,
+        "profitRate": 0.965,
+        "p99CashPeak": 4980.09,
+        "minNet": -5529.18,
+        "maxCashPeak": 6755.81,
+        "meanFullPace": 2862.05,
+        "meanPace": 3517.11
       },
       "coin": {
-        "meanNet": 11002.67,
-        "profitRate": 0.963,
-        "p99CashPeak": 6041.46,
-        "minNet": -5050.85
+        "meanNet": 8484.75,
+        "profitRate": 0.951,
+        "p99CashPeak": 6296.4,
+        "minNet": -6150.46,
+        "maxCashPeak": 8084.93,
+        "meanFullPace": 1746.86,
+        "meanPace": 2484.54
       }
     },
     {
       "points": 1.5,
       "historical": {
-        "net": 13692.96,
+        "net": 13890.58,
         "cashPeak": 839.52,
-        "passes": 13,
-        "evals": 34,
-        "payouts": 16,
+        "passes": 17,
+        "evals": 32,
+        "payouts": 14,
         "byFirm": {
-          "tradeify": 13692.96
+          "tradeify": 13890.58
         }
       },
       "bootstrap": {
-        "meanNet": 15088.77,
-        "profitRate": 0.971,
+        "meanNet": 11754.52,
+        "profitRate": 0.956,
         "p99CashPeak": 4827.24,
-        "minNet": -5429.62
+        "minNet": -5867.95,
+        "maxCashPeak": 6716.16,
+        "meanFullPace": 2420.05,
+        "meanPace": 3038.83
       },
       "coin": {
-        "meanNet": 8822.1,
-        "profitRate": 0.94,
-        "p99CashPeak": 6281.52,
-        "minNet": -6630.76
+        "meanNet": 6651.15,
+        "profitRate": 0.895,
+        "p99CashPeak": 6709.56,
+        "minNet": -6040.68,
+        "maxCashPeak": 8181.96,
+        "meanFullPace": 1369.36,
+        "meanPace": 2041.28
       }
     },
     {
       "points": 3.0,
       "historical": {
-        "net": 12264.41,
+        "net": 8729.9,
         "cashPeak": 839.52,
-        "passes": 11,
-        "evals": 33,
-        "payouts": 16,
+        "passes": 18,
+        "evals": 34,
+        "payouts": 11,
         "byFirm": {
-          "tradeify": 12264.41
+          "tradeify": 8729.9
         }
       },
       "bootstrap": {
-        "meanNet": 12166.3,
-        "profitRate": 0.949,
-        "p99CashPeak": 5094.88,
-        "minNet": -5498.98
+        "meanNet": 9575.35,
+        "profitRate": 0.926,
+        "p99CashPeak": 5424.86,
+        "minNet": -6091.54,
+        "maxCashPeak": 7135.92,
+        "meanFullPace": 1971.4,
+        "meanPace": 2561.96
       },
       "coin": {
-        "meanNet": 6934.07,
-        "profitRate": 0.904,
-        "p99CashPeak": 6762.56,
-        "minNet": -6097.73
+        "meanNet": 5136.2,
+        "profitRate": 0.842,
+        "p99CashPeak": 7430.27,
+        "minNet": -7100.75,
+        "maxCashPeak": 9277.9,
+        "meanFullPace": 1057.45,
+        "meanPace": 1647.8
       }
+    },
+    {
+      "points": 3.0,
+      "historical": {
+        "net": 7249.41,
+        "cashPeak": 1679.04,
+        "passes": 16,
+        "evals": 32,
+        "payouts": 11,
+        "byFirm": {
+          "tradeify": 7249.41
+        }
+      },
+      "bootstrap": {
+        "meanNet": 5173.17,
+        "profitRate": 0.849,
+        "p99CashPeak": 6160.75,
+        "minNet": -6103.76,
+        "maxCashPeak": 7555.68,
+        "meanFullPace": 1065.06,
+        "meanPace": 1784.82
+      },
+      "coin": {
+        "meanNet": 1996.1,
+        "profitRate": 0.659,
+        "p99CashPeak": 7917.73,
+        "minNet": -8155.6,
+        "maxCashPeak": 8814.96,
+        "meanFullPace": 410.96,
+        "meanPace": 858.46
+      },
+      "stopSlip": 4,
+      "settlementDays": 10
+    },
+    {
+      "points": 5.0,
+      "historical": {
+        "net": 7708.91,
+        "cashPeak": 1679.04,
+        "passes": 15,
+        "evals": 31,
+        "payouts": 12,
+        "byFirm": {
+          "tradeify": 7708.91
+        }
+      },
+      "bootstrap": {
+        "meanNet": 3985.71,
+        "profitRate": 0.796,
+        "p99CashPeak": 6548.32,
+        "minNet": -7652.5,
+        "maxCashPeak": 7652.5,
+        "meanFullPace": 820.59,
+        "meanPace": 1476.18
+      },
+      "coin": {
+        "meanNet": 582.2,
+        "profitRate": 0.542,
+        "p99CashPeak": 8230.94,
+        "minNet": -9485.67,
+        "maxCashPeak": 9864.36,
+        "meanFullPace": 119.87,
+        "meanPace": 434.41
+      },
+      "stopSlip": 4,
+      "settlementDays": 10
     }
   ],
   "firm": {
     "key": "tradeify",
     "name": "Tradeify Perps",
     "note": "Tradeify Limitless 25K with reduced fees at $209.88: the $349.80 list price less the 40% LAUNCH code, which ends on 31 December 2026. Best plan: signals from 09:30 to 16:00 New York only, 25-point stop, evaluation trades aim straight at the pass target, funded trades aim at 1:4. The daily limit is treated as the end of the account; Tradeify only pauses it. Tradeify's rules prohibit automated trading. Only one account holds a position at a time: the firm rejects two of its accounts in a trade together.",
+    "members": "tradeify",
     "capFees": 42815.52,
     "listFee": 349.8,
     "listNet": 11482.02

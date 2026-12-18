@@ -678,7 +678,8 @@ ENTRY_COSTS = (1.5, 3.)
 def entry_cost_row(points, result):
     """One line of the entry-cost table: the baseline replay with every fill that many points worse."""
     h, b, c = result["historical"], result["bootstrap"], result["coin"]
-    side = lambda x: dict(meanNet=x["meanNet"], profitRate=x["profitRate"], p99CashPeak=x["p99CashPeak"], minNet=x["minNet"])
+    side = lambda x: dict(meanNet=x["meanNet"], profitRate=x["profitRate"], p99CashPeak=x["p99CashPeak"], minNet=x["minNet"],
+                          maxCashPeak=x["maxCashPeak"], meanFullPace=x["meanFullPace"], meanPace=x["meanPace"])
     return dict(points=points, historical=dict(net=h["net"], cashPeak=h["cashPeak"], passes=h["passes"], evals=h["evals"],
                                                payouts=h["payouts"], byFirm={k: v["net"] for k, v in h["byFirm"].items()}),
                 bootstrap=side(b), coin=side(c))
@@ -755,12 +756,16 @@ def main():
     if args.write:
         print("Baseline", out["historical"]["net"], out["coin"]["p99CashPeak"], flush=True)
     out["stress"] = scenario(days, stream, arr[0], walk, samples, 2, 5)
-    # The baseline again with a worse entry fill. Neither published scenario includes an entry cost.
-    out["entryCost"] = [entry_cost_row(0., out)] + [
-        entry_cost_row(points, scenario(days, stream, arr[0], walk, samples, 1.5, 2, points)) for points in ENTRY_COSTS]
+    # The stress test again with a worse entry fill, then with harder conditions. The page shows the stress test.
+    hard = lambda points: dict(entry_cost_row(points, scenario(days, stream, arr[0], walk, samples, 4, 10, points)),
+                               stopSlip=4, settlementDays=10)
+    out["entryCost"] = [entry_cost_row(0., out["stress"])] + [
+        entry_cost_row(points, scenario(days, stream, arr[0], walk, samples, 2, 5, points)) for points in ENTRY_COSTS
+    ] + [hard(3.), hard(5.)]
     out["assumptions"]["entryCostNote"] = (
-        "Entry cost is the points lost between the signal price and the fill. Baseline and stress use zero. "
-        "The table reruns the baseline with the cost known in advance: sizes allow for it and it comes off every trade.")
+        "Entry cost is the points lost between the signal price and the fill. The stress test uses zero. "
+        "The table reruns the stress test with the cost known in advance: sizes allow for it and it comes off every "
+        "trade. The last two rows also double the stop slippage and the days to settlement.")
     if FIRMS[0].key in CFD:
         out["assumptions"].update(
             stops={f.key: f.stop for f in FIRMS},

@@ -29,7 +29,7 @@
     "execution": "One trade per account per day, funded first. No opposing overlap between the accounts.",
     "mfp": "8-point sizing allowance except on the last trade. Evaluation 1:2 and funded 1:3 use the proposed plan.",
     "limitations": "NQ futures bars stand in for the NAS100 CFD. Spread, swaps, news restrictions, scaling, discretionary denials and platform outages are excluded.",
-    "entryCostNote": "Entry cost is the points lost between the signal price and the fill. Baseline and stress use zero. The table reruns the baseline with the cost known in advance: sizes allow for it and it comes off every trade.",
+    "entryCostNote": "Entry cost is the points lost between the signal price and the fill. The stress test uses zero. The table reruns the stress test with the cost known in advance: sizes allow for it and it comes off every trade. The last two rows also double the stop slippage and the days to settlement.",
     "stops": {
       "5hsc": 25,
       "5hs25": 50,
@@ -2971,20 +2971,20 @@
     {
       "points": 0.0,
       "historical": {
-        "net": 173917.73,
-        "cashPeak": 3104.0,
+        "net": 162561.88,
+        "cashPeak": 3483.2,
         "passes": 57,
-        "evals": 154,
-        "payouts": 88,
+        "evals": 157,
+        "payouts": 82,
         "byFirm": {
-          "5hsc": 33331.47,
-          "5hs25": 25008.09,
-          "5hs10": 15606.84,
-          "5hs5": 7792.95,
-          "5hs2": 3865.03,
-          "5hc25": 24922.97,
-          "5hc5": 4984.6,
-          "5hc2": 2481.09,
+          "5hsc": 33230.44,
+          "5hs25": 24770.12,
+          "5hs10": 9488.58,
+          "5hs5": 4733.69,
+          "5hs2": 2335.05,
+          "5hc25": 24685.0,
+          "5hc5": 4937.01,
+          "5hc2": 2457.3,
           "5sum": 23295.58,
           "5sum50": 11602.71,
           "5win": 14163.2,
@@ -2992,89 +2992,195 @@
         }
       },
       "bootstrap": {
-        "meanNet": 128960.78,
+        "meanNet": 126351.22,
         "profitRate": 1.0,
-        "p99CashPeak": 5679.2,
-        "minNet": 40524.99
+        "p99CashPeak": 6208.0,
+        "minNet": 27167.57,
+        "maxCashPeak": 8486.4,
+        "meanFullPace": 26013.49,
+        "meanPace": 33493.85
       },
       "coin": {
-        "meanNet": 82217.12,
+        "meanNet": 79607.95,
         "profitRate": 1.0,
-        "p99CashPeak": 6255.2,
-        "minNet": 18960.06
+        "p99CashPeak": 6476.8,
+        "minNet": 9939.75,
+        "maxCashPeak": 9620.8,
+        "meanFullPace": 16389.87,
+        "meanPace": 22038.17
       }
     },
     {
       "points": 1.5,
       "historical": {
-        "net": 150629.14,
-        "cashPeak": 3400.8,
-        "passes": 64,
-        "evals": 161,
-        "payouts": 77,
+        "net": 152966.72,
+        "cashPeak": 3880.0,
+        "passes": 59,
+        "evals": 165,
+        "payouts": 79,
         "byFirm": {
-          "5hsc": 32926.2,
-          "5hs25": 23911.79,
-          "5hs10": 12600.63,
-          "5hs5": 6290.25,
-          "5hs2": 3289.13,
-          "5hc25": 23826.67,
-          "5hc5": 4765.33,
-          "5hc2": 2371.47,
-          "5sum": 13188.0,
-          "5sum50": 6433.27,
+          "5hsc": 32825.17,
+          "5hs25": 23647.11,
+          "5hs10": 10536.76,
+          "5hs5": 5257.0,
+          "5hs2": 3926.57,
+          "5hc25": 23561.99,
+          "5hc5": 4712.4,
+          "5hc2": 2345.0,
+          "5sum": 16820.16,
+          "5sum50": 8308.16,
           "5win": 14163.2,
           "5win50": 6863.2
         }
       },
       "bootstrap": {
-        "meanNet": 118075.65,
+        "meanNet": 112081.89,
         "profitRate": 1.0,
-        "p99CashPeak": 6056.8,
-        "minNet": 29789.9
+        "p99CashPeak": 6504.8,
+        "minNet": 23953.91,
+        "maxCashPeak": 9103.2,
+        "meanFullPace": 23075.68,
+        "meanPace": 29898.53
       },
       "coin": {
-        "meanNet": 72501.31,
+        "meanNet": 68580.98,
         "profitRate": 1.0,
-        "p99CashPeak": 6895.2,
-        "minNet": 10108.29
+        "p99CashPeak": 7469.6,
+        "minNet": 6261.19,
+        "maxCashPeak": 11102.84,
+        "meanFullPace": 14119.61,
+        "meanPace": 19490.38
       }
     },
     {
       "points": 3.0,
       "historical": {
-        "net": 119849.28,
-        "cashPeak": 3400.8,
-        "passes": 61,
-        "evals": 181,
-        "payouts": 64,
+        "net": 138745.25,
+        "cashPeak": 3880.0,
+        "passes": 63,
+        "evals": 175,
+        "payouts": 71,
         "byFirm": {
-          "5hsc": 32520.93,
-          "5hs25": 22728.02,
-          "5hs10": 9398.09,
-          "5hs5": 4686.58,
-          "5hs2": 2203.87,
-          "5hc25": 12035.56,
-          "5hc5": 4528.58,
-          "5hc2": 2253.09,
-          "5sum": 12064.08,
-          "5sum50": 5932.08,
+          "5hsc": 32419.9,
+          "5hs25": 22431.59,
+          "5hs10": 11456.11,
+          "5hs5": 7375.81,
+          "5hs2": 3656.95,
+          "5hc25": 22346.47,
+          "5hc5": 4469.29,
+          "5hc2": 2223.45,
+          "5sum": 13992.53,
+          "5sum50": 6874.75,
           "5win": 7863.2,
           "5win50": 3635.2
         }
       },
       "bootstrap": {
-        "meanNet": 98738.48,
+        "meanNet": 94740.37,
         "profitRate": 1.0,
-        "p99CashPeak": 7129.81,
-        "minNet": 16621.07
+        "p99CashPeak": 7626.54,
+        "minNet": 14195.49,
+        "maxCashPeak": 9709.6,
+        "meanFullPace": 19505.37,
+        "meanPace": 25348.81
       },
       "coin": {
-        "meanNet": 61742.17,
-        "profitRate": 1.0,
-        "p99CashPeak": 7842.65,
-        "minNet": 630.5
+        "meanNet": 58458.81,
+        "profitRate": 0.999,
+        "p99CashPeak": 8209.55,
+        "minNet": -369.15,
+        "maxCashPeak": 11442.4,
+        "meanFullPace": 12035.64,
+        "meanPace": 16828.65
       }
+    },
+    {
+      "points": 3.0,
+      "historical": {
+        "net": 83786.9,
+        "cashPeak": 4456.0,
+        "passes": 61,
+        "evals": 207,
+        "payouts": 53,
+        "byFirm": {
+          "5hsc": 27162.8,
+          "5hs25": 8137.16,
+          "5hs10": 8527.76,
+          "5hs5": 4101.79,
+          "5hs2": 2009.85,
+          "5hc25": 10715.61,
+          "5hc5": 2143.12,
+          "5hc2": 1060.36,
+          "5sum": 12123.98,
+          "5sum50": 5901.27,
+          "5win": 1497.6,
+          "5win50": 405.6
+        }
+      },
+      "bootstrap": {
+        "meanNet": 80241.79,
+        "profitRate": 1.0,
+        "p99CashPeak": 8512.0,
+        "minNet": 1818.07,
+        "maxCashPeak": 9990.4,
+        "meanFullPace": 16520.37,
+        "meanPace": 23737.07
+      },
+      "coin": {
+        "meanNet": 47512.45,
+        "profitRate": 0.998,
+        "p99CashPeak": 10508.8,
+        "minNet": -7933.28,
+        "maxCashPeak": 14783.89,
+        "meanFullPace": 9781.97,
+        "meanPace": 14444.48
+      },
+      "stopSlip": 4,
+      "settlementDays": 10
+    },
+    {
+      "points": 5.0,
+      "historical": {
+        "net": 70594.56,
+        "cashPeak": 5018.4,
+        "passes": 60,
+        "evals": 212,
+        "payouts": 54,
+        "byFirm": {
+          "5hsc": 18798.8,
+          "5hs25": 7571.57,
+          "5hs10": 10057.28,
+          "5hs5": 5015.37,
+          "5hs2": 2389.05,
+          "5hc25": 9411.05,
+          "5hc5": 1882.21,
+          "5hc2": 929.9,
+          "5sum": 9583.5,
+          "5sum50": 4552.63,
+          "5win": 497.6,
+          "5win50": -94.4
+        }
+      },
+      "bootstrap": {
+        "meanNet": 64520.0,
+        "profitRate": 0.998,
+        "p99CashPeak": 9442.58,
+        "minNet": -12039.19,
+        "maxCashPeak": 13809.19,
+        "meanFullPace": 13283.53,
+        "meanPace": 19576.27
+      },
+      "coin": {
+        "meanNet": 36524.26,
+        "profitRate": 0.98,
+        "p99CashPeak": 11917.63,
+        "minNet": -9505.64,
+        "maxCashPeak": 16267.64,
+        "meanFullPace": 7519.7,
+        "meanPace": 11422.63
+      },
+      "stopSlip": 4,
+      "settlementDays": 10
     }
   ],
   "firm": {
