@@ -101,14 +101,18 @@ BEST = {
     "tradeify": EXTRA[1],
 }
 NOTES = {
-    "5cfd": "23 The5ers CFD accounts at 20% off list. High Stakes, 14 accounts: New 100K, 25K, three 10K, three 5K and "
-            "three 2.5K, and Classic 25K, 5K and 2.5K. Summer 2-Step: two 100K, one 200K, two 50K. Winter Plan: two 100K, "
-            "two 50K. One setting for all: every signal, 50-point stop, evaluation trades aim at the step target "
+    "5cfd": "22 The5ers CFD accounts at 20% off list, the most their account limits allow of the sizes that win. "
+            "High Stakes, 14 accounts: New 100K, 25K, three 10K, three 5K and three 2.5K, and Classic 25K, 5K and 2.5K. "
+            "Summer 2-Step: two 100K, two 50K. Winter Plan: two 100K, two 50K. Summer and Winter together are capped at "
+            "$600,000 of account size, which these eight fill exactly; the Summer 200K is left out for that reason. "
+            "One setting for all: every signal, 50-point stop, evaluation trades aim at the step target "
             "(in thirds where three profitable days are needed, never further than 300 points), funded trades aim at 1:2. "
             "Each size wins on average with coin-flip direction. Left out because they lose in about half of coin-flip "
             "runs or more: ProGrowth, Bootcamp and Hyper Growth. "
-            "Assumed, not confirmed by The5ers: the Summer and Winter plans may be held next to the 14 High Stakes "
-            "accounts; index leverage of 1:25 on Summer and Winter; profit above a payout cap stays in the account; "
+            "The5ers allows copying a trade across one's own accounts, but one of its pages ends that at $500,000 of "
+            "managed capital and another allows it across the $600,000 of Summer and Winter; that is not settled. "
+            "Assumed, not confirmed by The5ers: a funded account and a new evaluation of the same size count as one "
+            "account; index leverage of 1:25 on Summer and Winter; profit above a payout cap stays in the account; "
             "the Summer fee comes back with the third payout at 90%. NQ futures prices stand in for the NAS100 CFD, "
             "whose spread is not published; the entry-cost rows cover it. Scaling is left out.",
     "e8": "E8 Pro 50K at $232.90, the $274 list price less 15%. Funded profit is capped at 2% a trade and pays 100%. "
@@ -205,8 +209,10 @@ CFD_FLEETS = {
 }
 # The 5ers CFD tab: every account size that still wins with coin-flip direction, on one setting.
 # ProGrowth, Bootcamp and Hyper Growth are left out: they lose in about half of coin-flip runs or more.
+# Summer and Winter share a $600,000 cap on account sizes (the5ers.com/winter-plan, 18 Dec 2026), so the Summer 200K,
+# the size that earns least per dollar of that cap, stays out: 2 x 100K and 2 x 50K in each plan is exactly $600,000.
 FLEET_BEST = {"5cfd": tuple(replace(f, fundedRR=2, stop=50) for k in CFD_FLEETS["hs"] + CFD_FLEETS["sw"]
-                            for f in CFD_FIRMS if f.key == k)}
+                            for f in CFD_FIRMS if f.key == k and k != "5sum200")}
 
 
 def mfp_units(firm, price, fee, profit):
