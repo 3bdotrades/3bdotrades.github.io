@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="How the Perps plan starts at E8 Markets on a $4,000 limit and steps up with profit.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%226%22 fill=%22%23171b21%22/%3E%3Cpath d=%22M7 22l6-6 4 4 8-9%22 stroke=%22%236c9cf0%22 stroke-width=%223%22 fill=%22none%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3C/svg%3E">
+<title>Scale &middot; Funded Slots Roadmap</title>
+<link rel="stylesheet" href="review.css?v=graph1">
+<style>
+.report .calc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:12px 0}
+.report .calc label{display:block;font-size:13px;color:#aeb9c9}
+.report .calc input{width:100%;margin-top:6px;padding:10px 12px;font:inherit;font-size:16px;color:inherit;background:#11151b;border:1px solid #2a323d;border-radius:8px}
+.report tr.now td{background:rgba(108,156,240,.14)}
+.report .stop{color:var(--bad);font-weight:600}
+@media(max-width:560px){.report .calc{grid-template-columns:1fr}}
+</style>
+</head>
+<body class="replay">
+<main>
+  <nav class="tabs" aria-label="Fleet"><a class="tab" id="fleet-5ers" href="./?fleet=5ers">5ers</a><a class="tab" id="fleet-perps" href="perps.html">Perps</a><a class="tab" id="fleet-scale" aria-current="page" href="scale.html">Scale</a></nav>
+  <section class="report" aria-label="Scaling plan">
+    <div class="topline"><div><div class="eyebrow">Perps start &middot; USD</div><h2>Start small at E8, step up with profit</h2></div></div>
+    <p class="scenario">E8 Markets only, E8 Pro 50K accounts. Never more than $4,000 out of pocket. The size grows only from profit and shrinks again when half of a step's profit is gone.</p>
+
+    <div class="stats">
+      <div class="cashbox"><small>Most that can be lost</small><div class="number cash">$4,000</div></div>
+      <div class="cashbox"><small>Simulated runs ending in profit</small><div class="number up">70%</div></div>
+      <div class="cashbox"><small>Typical result, 102 sessions</small><div class="number up">+$2,989</div></div>
+    </div>
+    <p class="note-r">From 300 resampled runs of Engine 4's history with 2 points of entry cost on every trade. In the runs that fail, most of the $4,000 is lost. The real entry cost is not measured yet.</p>
+
+    <h3>The steps</h3>
+    <div class="pan" role="region" aria-label="Steps" tabindex="0"><table>
+      <thead><tr><th scope="col">Step</th><th scope="col">Net cash needed</th><th scope="col">Evaluations open</th><th scope="col">Accounts per signal</th><th scope="col">Steps back under</th></tr></thead>
+      <tbody id="steps"></tbody></table></div>
+    <p class="note-r">Net cash is payouts received minus evaluations bought. About 12% of simulated runs reach step 4 within 102 sessions.</p>
+
+    <h3>Where am I now?</h3>
+    <div class="cashbox">
+      <div class="calc">
+        <label>Spent on evaluations so far ($)<input id="spent" type="number" inputmode="decimal" min="0" step="0.01" value="0"></label>
+        <label>Payouts received so far ($)<input id="got" type="number" inputmode="decimal" min="0" step="0.01" value="0"></label>
+      </div>
+      <div class="ledger" id="now"></div>
+      <p id="say" style="margin:14px 0 0"></p>
+    </div>
+    <p class="note-r">This box reads totals only. A step that was reached and then given back needs the full history, which the ledger on the trading computer keeps (<code>perps_scale.py</code>); the bot follows that ledger.</p>
+
+    <details open><summary>Rules</summary>
+      <p><strong>Buying.</strong> Keep the step's number of evaluations open. Replace a failed one only while the limit allows it. At the limit, buy nothing; funded accounts keep trading and a payout reopens purchases.</p>
+      <p><strong>Stepping up.</strong> A step is reached when net cash touches its level. The bot then sends each signal to the step's number of accounts by itself.</p>
+      <p><strong>Stepping down.</strong> A step is given back when net cash falls under half its level.</p>
+      <p><strong>Other firms.</strong> Propr and MyFundedPerps stay out. Ladders that added them did no better in simulation, and their entry cost is not measured.</p>
+    </details>
+
+    <details><summary>Why $4,000 and why E8</summary>
+      <div class="pan" role="region" aria-label="Limit comparison" tabindex="0"><table>
+        <thead><tr><th scope="col">Limit</th><th scope="col">Runs ending in profit</th><th scope="col">Typical result</th></tr></thead>
+        <tbody><tr><td>$1,000</td><td>31%</td><td>&minus;$932</td></tr><tr><td>$1,500</td><td>47%</td><td>&minus;$1,277</td></tr><tr><td>$2,500</td><td>62%</td><td>+$2,513</td></tr><tr><td>$4,000</td><td>70%</td><td>+$3,205</td></tr><tr><td>$6,000</td><td>72%</td><td>+$3,240</td></tr><tr><td>$10,000</td><td>72%</td><td>+$3,240</td></tr></tbody></table></div>
+      <p>E8 only, two evaluations at a time, no step-ups. Under $2,500 the usual result is losing the whole limit. Above $4,000 the odds stop improving at this size.</p>
+      <div class="pan" role="region" aria-label="Firm comparison" tabindex="0"><table>
+        <thead><tr><th scope="col">Replay net by firm</th><th scope="col">No entry cost</th><th scope="col">1.5 points</th><th scope="col">3 points</th></tr></thead>
+        <tbody><tr><td>E8 Markets</td><td>+$25,929</td><td>+$24,844</td><td>+$4,216</td></tr><tr><td>Propr</td><td>+$14,091</td><td>&minus;$3,847</td><td>&minus;$2,196</td></tr><tr><td>MyFundedPerps</td><td>+$3,671</td><td>+$360</td><td>&minus;$1,357</td></tr></tbody></table></div>
+      <p>Full-size plan from the Perps tab. E8 is the only firm whose result holds once entries cost something: its funded trades aim for 75 points and its account pays 100% of profit.</p>
+    </details>
+
+    <details><summary>What is not proven</summary>
+      <p>The E8 bot has not placed an order yet. The entry cost is an estimate from the public order book (about 2.3 points for one E8 order outside US hours). Engine 4's history is a replay; its live record is a few days long. The simulation used 300 resampled runs, not the 1,000 on the Perps tab.</p>
+    </details>
+  </section>
+  <footer>Sized 18 Dec 2026 with the Perps simulator. <a href="perps.html">Perps simulation</a></footer>
+</main>
+<script>
+(function(){
+  var LIMIT = 4000, PRICE = 232.90;
+  var STEPS = [[0,2,1],[3000,4,1],[8000,8,1],[16000,8,2]];
+  var money = function(x){ return (x < 0 ? '\u2212' : '') + '$' + Math.abs(x).toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2}); };
+  var whole = function(x){ return (x > 0 ? '+' : '') + '$' + x.toLocaleString('en-US'); };
+  var body = document.getElementById('steps'), spent = document.getElementById('spent'), got = document.getElementById('got');
+  function draw(){
+    var s = Math.max(0, parseFloat(spent.value) || 0), g = Math.max(0, parseFloat(got.value) || 0), net = g - s, step = 0;
+    while (step + 1 < STEPS.length && net >= STEPS[step + 1][0]) step++;
+    body.innerHTML = STEPS.map(function(r, i){
+      return '<tr' + (i === step ? ' class="now"' : '') + '><td>' + (i + 1) + (i === 0 ? ' (start)' : '') + '</td><td>' + (i ? whole(r[0]) : '$0') +
+        '</td><td>' + r[1] + '</td><td>' + r[2] + '</td><td>' + (i ? whole(r[0] / 2) : '\u2014') + '</td></tr>';
+    }).join('');
+    var room = LIMIT + net, afford = Math.max(0, Math.floor((room + 1e-9) / PRICE)), next = STEPS[step + 1];
+    document.getElementById('now').innerHTML = [['Net cash', money(net)], ['Left before the limit', money(Math.max(room, 0))], ['Step', (step + 1) + ' of ' + STEPS.length],
+      ['Evaluations open', STEPS[step][1]], ['Accounts per signal', STEPS[step][2]], ['Next step up at', next ? whole(next[0]) : 'Top step']]
+      .map(function(p){ return '<div><small>' + p[0] + '</small><b>' + p[1] + '</b></div>'; }).join('');
+    var say = document.getElementById('say');
+    if (afford < 1) { say.className = 'stop'; say.textContent = 'Stop: the limit is reached. Buy no evaluation until a payout arrives.'; }
+    else { say.className = ''; say.textContent = 'You may buy up to ' + afford + ' more evaluation' + (afford === 1 ? '' : 's') + ' at ' + money(PRICE) +
+      ' before the limit, and never hold more than ' + STEPS[step][1] + ' open.' + (next ? ' ' + money(next[0] - net) + ' to go to the next step.' : ''); }
+  }
+  spent.addEventListener('input', draw); got.addEventListener('input', draw); draw();
+})();
+</script>
+</body>
+</html>
