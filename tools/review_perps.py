@@ -11,7 +11,7 @@ import math
 import random
 import sys
 from collections import deque
-from dataclasses import asdict, dataclass
+from dataclasses import replace, asdict, dataclass
 from datetime import date
 from functools import lru_cache
 from pathlib import Path
@@ -69,7 +69,9 @@ class Firm:
     loss: float = .05
     daily: float = .03
     split: float = .80
-    risk: float = 0.  # share of capital risked per trade where the firm sets no daily limit
+    risk: float = 0.  # share of capital risked per trade; 0 uses 94% of the daily limit
+    stop: int = 25    # stop distance in points
+    hours: str = ""   # New York trading window, HH:MM-HH:MM; empty takes every signal
 
 
 # Recurring evaluation prices. No first-purchase rebates.
@@ -79,24 +81,38 @@ FIRMS = (
     Firm("propr", "Propr", 10000, 71.25, 20, 30, 5, 2, 1, .1, 40, 25),
     Firm("mfp", "MyFundedPerps", 10000, 84, 10, 10, 1, 2, 3, .25, 40, 50),
 )
-# Firms outside the three-firm plan, each replayed alone with --firm.
+# Each firm's own best plan, replayed alone with --firm. Settings were chosen on coin-flip direction at 1.5 points of
+# entry cost, so the plan has to pay from the account terms before any signal edge. Every plan aims an evaluation
+# trade straight at the pass target.
 # Vest: 1-Step 50K, 10% target, 6% static loss, no daily limit, list $850 less 5%. Its funded accounts have no API.
 # Tradeify: Limitless 25K with reduced fees, list $349.80 less the 40% LAUNCH code (ends 31 Dec 2026).
 # Its 3% daily limit pauses the account; here it ends it, which is stricter.
 EXTRA = (
-    Firm("vest", "Vest", 50000, 807.50, 5, 5, 1, 4, 4, .25, 50, 0, .10, .06, 0., .80, .01),
-    Firm("tradeify", "Tradeify Perps", 25000, 209.88, 10, 4, 2, 4, 2, .25, 30, 200),
+    Firm("vest", "Vest", 50000, 807.50, 5, 5, 1, None, 4, .25, 50, 0, .10, .06, 0., .80, .02, 25, "09:30-16:00"),
+    Firm("tradeify", "Tradeify Perps", 25000, 209.88, 10, 4, 2, None, 4, .25, 30, 200, hours="09:30-16:00"),
 )
+BEST = {
+    "e8": replace(FIRMS[0], fundedRR=3, stop=50),
+    "propr": replace(FIRMS[1], evalRR=None, fundedRR=2, stop=50),
+    "mfp": replace(FIRMS[2], evalRR=None, fundedRR=2, stop=50),
+    "vest": EXTRA[0],
+    "tradeify": EXTRA[1],
+}
 NOTES = {
-    "e8": "E8 Pro 50K at $232.90, the $274 list price less 15%. Funded profit is capped at 2% a trade and pays 100%.",
-    "propr": "Propr 1-Step Max 10K at $71.25, which needs code MAX4 and four evaluations per order.",
-    "mfp": "MyFundedPerps Elite 10K at $84. It takes one position at a time, sized with an eight-point allowance.",
+    "e8": "E8 Pro 50K at $232.90, the $274 list price less 15%. Funded profit is capped at 2% a trade and pays 100%. "
+          "Best plan: 50-point stop, evaluation trades aim straight at the pass target, funded trades aim at 1:3.",
+    "propr": "Propr 1-Step Max 10K at $71.25, which needs code MAX4 and four evaluations per order. "
+             "Best plan: 50-point stop, evaluation trades aim straight at the pass target, funded trades aim at 1:2.",
+    "mfp": "MyFundedPerps Elite 10K at $84. It takes one position at a time, sized with an eight-point allowance. "
+           "Best plan: 50-point stop, evaluation trades aim straight at the pass target, funded trades aim at 1:2.",
     "vest": "Vest 1-Step 50K (10% target, 6% maximum loss, 80% split) at $807.50, the $850 list price less 5%. "
-            "Each trade risks 1% of the account. Vest fills on its own exchange and gives funded accounts no API, "
-            "so these trades would be placed by hand.",
+            "Best plan: signals from 09:30 to 16:00 New York only, 25-point stop, 2% of the account risked a trade, "
+            "evaluation trades aim straight at the pass target, funded trades aim at 1:4. Vest fills on its own "
+            "exchange and gives funded accounts no API, so these trades would be placed by hand.",
     "tradeify": "Tradeify Limitless 25K with reduced fees at $209.88: the $349.80 list price less the 40% LAUNCH code, "
-                "which ends on 31 December 2026. The daily limit is treated as the end of the account; Tradeify only "
-                "pauses it. Tradeify's rules prohibit automated trading.",
+                "which ends on 31 December 2026. Best plan: signals from 09:30 to 16:00 New York only, 25-point stop, "
+                "evaluation trades aim straight at the pass target, funded trades aim at 1:4. The daily limit is "
+                "treated as the end of the account; Tradeify only pauses it. Tradeify's rules prohibit automated trading.",
 }
 
 
@@ -124,7 +140,7 @@ def transitions(firm, slip, walk, prices, drag=0.):
     c = firm.capital
     target = c * firm.target
     e8 = firm.key == "e8"
-    limit = c * (firm.daily * .94 if firm.daily else firm.risk)
+    limit = c * (firm.risk or firm.daily * .94)
 
     @lru_cache(maxsize=100_000)
     def step(funded, profit, base, entry, side):
@@ -373,7 +389,7 @@ def entry_cost_row(points, result):
 
 
 def main():
-    global FIRMS
+    global FIRMS, STOP
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--runs", type=int, default=1000)
     parser.add_argument("--write", action="store_true", help="Replace only data/review-perps.json")
@@ -384,10 +400,21 @@ def main():
         parser.error("--runs must be positive")
     target = OUT
     if args.firm:
-        FIRMS = tuple(f for f in FIRMS + EXTRA if f.key == args.firm)
+        FIRMS = (BEST[args.firm],)
+        STOP = FIRMS[0].stop
         target = OUT.with_name(f"review-perps-{args.firm}.json")
     from review_inputs import AUDIT, RP, block_indices, load
     days, gos, _, tsl, arr = load()
+    if args.firm and FIRMS[0].hours:
+        from datetime import datetime
+        from zoneinfo import ZoneInfo
+        lo, hi = (int(t[:2]) * 60 + int(t[3:]) for t in FIRMS[0].hours.split("-"))
+        zone = ZoneInfo("America/New_York")
+
+        def inside(g):
+            t = datetime.fromtimestamp(g["fill"] / 1e9, zone)
+            return lo <= t.hour * 60 + t.minute < hi
+        gos = {d: [g for g in gos[d] if inside(g)] for d in days}
     stream = [[(g["e"], g["fill"], g["side"]) for g in gos[d]] for d in days]
     signals = {g["e"]: g for d in days for g in gos[d]}
     if len(signals) != sum(map(len, stream)):
