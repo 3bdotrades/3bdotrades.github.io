@@ -6,6 +6,8 @@ body.replay{background:var(--bg);color:#e6e9ed;margin:0;font:14px/1.45 system-ui
 .replay .tabs{display:flex;gap:4px;border-bottom:1px solid var(--edge);margin-bottom:18px}
 .replay .tab,.tabs .tab{padding:8px 16px;color:var(--muted);background:none;font:inherit;border:0;border-bottom:2px solid transparent;text-decoration:none;cursor:pointer}
 .tabs .tab[aria-current=page]{color:#fff;border-color:var(--blue);font-weight:650}
+.replay .tabs.sub{margin-top:-10px;flex-wrap:wrap}
+.tabs.sub .tab{padding:6px 14px;font-size:13px}
 .embed #review{display:none}
 .report{margin:24px 0 28px;line-height:1.5;color:#e6e9ed;font:14px/1.5 system-ui,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums}
 .report h2,.report h3,.report p{margin:0;letter-spacing:normal;text-transform:none;display:block}
