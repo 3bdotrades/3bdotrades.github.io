@@ -107,6 +107,10 @@ BEST = {
     "tradeify": EXTRA[1],
 }
 NOTES = {
+    "all": "E8, Propr, MyFundedPerps, Vest and Tradeify run together as one system, on one cash balance. Each firm "
+           "keeps its own best plan from its own tab and takes the same signals: one account in a trade at a time at "
+           "E8, Propr, Vest and Tradeify. The same trade at two firms at once is allowed. Vest and Tradeify trade "
+           "09:30 to 16:00 New York; the others take every signal.",
     "5cfd": "22 The5ers CFD accounts at 5% off list, the most their account limits allow of the sizes that win. "
             "High Stakes, 14 accounts: Classic 100K, 25K, 5K and 2.5K, and New 25K, three 10K, three 5K and three 2.5K. "
             "Summer 2-Step: two 100K, two 50K. Winter Plan: two 100K, two 50K. Summer and Winter together are capped at "
@@ -252,15 +256,20 @@ CFD_PLAN = {
     "5win": dict(stop=50, fundedRR=2, smallTp=25., fundedBig=.4),
     "5win50": dict(stop=50, fundedRR=2, smallTp=25., fundedBig=.4),
 }
-FLEET_BEST = {"5cfd": tuple(replace(f, **CFD_PLAN[k]) for k in CFD_PLAN for f in CFD_FIRMS if f.key == k)}
+FLEET_BEST = {"5cfd": tuple(replace(f, **CFD_PLAN[k]) for k in CFD_PLAN for f in CFD_FIRMS if f.key == k),
+              # The five perps firms as one system: each on its own best plan, all fed the same signals.
+              "all": tuple(BEST.values())}
+FLEET_NAMES = {"5cfd": "The5ers CFD", "all": "Perps"}
 # entry bar -> (minute of the New York day, is a G1 backup signal); filled when a CFD set is replayed
 SIGNAL_TAGS = {}
+FLEET = False  # several perps firms replayed together, each on its own stop and hours
 
 
 def mfp_units(firm, price, fee, profit):
     """Mirror the MFP 8-point allowance and the last-trade sizing exception."""
     daily = firm.capital * firm.daily
     normal = .97 * daily
+    STOP = firm.stop
     pad = normal / STOP * fee + 1
     available = profit + firm.capital * firm.loss - pad
     if available < .35 * normal:
@@ -283,6 +292,9 @@ def transitions(firm, slip, walk, prices, drag=0.):
     c = firm.capital
     target = c * firm.target
     e8 = firm.key == "e8"
+    # Firms replayed together keep their own stop; a firm alone uses the module's.
+    own = firm.stop if FLEET else None
+    STOP = firm.stop if FLEET else globals()["STOP"]
     limit = c * (firm.risk or firm.daily * .94)
 
     @lru_cache(maxsize=100_000)
@@ -307,7 +319,7 @@ def transitions(firm, slip, walk, prices, drag=0.):
                 gain = min(gain, qty * (firm.evalRR * STOP - fee - TARGET_SLIP))
         # An unreachable target never earns more than a 300-point move.
         tp = min(300, gain / qty + fee + TARGET_SLIP)
-        points, why, exit_time = walk(entry, side, tp)
+        points, why, exit_time = walk(entry, side, tp) if own is None else walk(entry, side, tp, own)
         if why == "target":
             delta = min(gain, qty * (tp - fee - TARGET_SLIP))
         elif why == "stop":
@@ -384,6 +396,9 @@ class Book:
         """Funded first, then evaluations. Unused accounts get first turn next day."""
         i += self.skipped  # Eligibility and due dates use the complete settlement calendar.
         f = self.firm
+        if SIGNAL_TAGS and f.hours:
+            lo, hi = (int(t[:2]) * 60 + int(t[3:]) for t in f.hours.split("-"))
+            signals = [x for x in signals if lo <= SIGNAL_TAGS[x[0]][0] < hi]
         used_eval, used_funded = [], []
         ready = deque(a for a in self.funded if a[2] <= i)
         paused = [a for a in self.funded if a[2] > i]
@@ -689,7 +704,7 @@ def entry_cost_row(points, result):
 
 
 def main():
-    global FIRMS, STOP
+    global FIRMS, STOP, FLEET
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--runs", type=int, default=1000)
     parser.add_argument("--write", action="store_true", help="Replace only data/review-perps.json")
@@ -719,8 +734,11 @@ def main():
         # Engine 4 at all hours plus G1's backup entries; each account size then takes the part its plan names.
         from datetime import datetime
         from zoneinfo import ZoneInfo
-        import review_five
-        gos, backup = review_five.with_backup(days, gos, tsl)
+        if args.firm == "5cfd":
+            import review_five
+            gos, backup = review_five.with_backup(days, gos, tsl)
+        else:
+            FLEET = True
         zone = ZoneInfo("America/New_York")
         for d in days:
             for g in gos[d]:
@@ -780,7 +798,7 @@ def main():
     if args.firm:
         f = FIRMS[0]
         fleet = args.firm in FLEET_BEST
-        out["firm"] = dict(key=args.firm, name="The5ers CFD" if fleet else f.name, note=NOTES[args.firm],
+        out["firm"] = dict(key=args.firm, name=FLEET_NAMES[args.firm] if fleet else f.name, note=NOTES[args.firm],
                            members=",".join(sorted(x.key for x in FIRMS)),
                            capFees=round(sum(x.fee * x.evalSeats for x in FIRMS) * len(days), 2))
         if f.key == "tradeify":

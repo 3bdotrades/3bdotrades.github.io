@@ -102,13 +102,13 @@
         f.evalRR ? '1∶'+f.evalRR : 'Pass target','1∶'+f.fundedRR,pct(f.split)]))+
       (firm ? '<p>Each account gets at most one trade a day, funded first. '+escape(d.firm.note)+'</p>'+(d.firm.listNet!==undefined?'<p>At the '+dollars(d.firm.listFee)+' list price, the same purchases would have netted '+change(d.firm.listNet)+' in the replay.</p>':'') :
       '<p>Each account gets at most one trade a day, funded first. No opposing positions overlap within a firm. MFP takes one at a time with an eight-point sizing allowance except on the last trade. E8 funded profit is capped at 2% per trade. The fee assumptions use repeat pricing throughout, including $232.90 per E8 evaluation. No unverified first-order discount is included.</p>')+'</details>';
-    if (firm) return html;
+    if (firm && Object.keys(d.firms).length<2) return html;
     html += '<details><summary>Perps cash by firm and returns per 21 sessions</summary>'+
       panel('Separate Perps reserves',['Direction','One balance','Separate reserves'],[
         ['Replay peak',dollars(h.cashPeak),reserved(h,'cashPeak')],
         ['E4 P99',dollars(r.bootstrap.p99CashPeak),reserved(r.bootstrap,'p99CashPeak')],
         ['Coin P99',dollars(r.coin.p99CashPeak),reserved(r.coin,'p99CashPeak')]])+
-      '<p>One balance covers the daily shortfall across all three firms. Separate reserves add each firm’s own peak or P99. Reserving each firm’s P99 does not guarantee 99% coverage for the full plan.</p>'+
+      '<p>One balance covers the daily shortfall across every firm. Separate reserves add each firm’s own peak or P99. Reserving each firm’s P99 does not guarantee 99% coverage for the full plan.</p>'+
       panel('Firm simulations',['Firm','E4 cash P99','E4 full / 21','E4 later / 21','Coin cash P99','Coin full / 21','Coin later / 21','Coin profitable'],
         Object.values(d.firms).map(f=>{
           const b = r.bootstrap.byFirm[f.key], c = r.coin.byFirm[f.key];
@@ -153,7 +153,7 @@
         ${card('Full period · '+engine+' mean',change(b.meanFullPace),under(change(c.meanFullPace))+'Per 21 sessions, including startup · '+num(w.days)+' sessions')}
         ${card('Once running · '+engine+' mean',change(b.meanPace),under(change(c.meanPace))+'Per 21 sessions · last '+num(w.paceDays)+' sessions only')}
       </div>
-      <p class="note-r">Cash needed includes the first purchase. P99 covers 99% of ${num(b.runs)} modeled shortfalls. Actual cash needs can be higher. ${kind==='five'?'This budget is for both profiles together, starting fresh.':'This budget uses one cash balance for all three firms. See the per-firm reserves below.'}</p>
+      <p class="note-r">Cash needed includes the first purchase. P99 covers 99% of ${num(b.runs)} modeled shortfalls. Actual cash needs can be higher. ${kind==='five'?'This budget is for both profiles together, starting fresh.':(firm&&Object.keys(d.firms).length<2?'':'This budget uses one cash balance for every firm or account size. See the separate reserves below.')}</p>
       <h3>Cash needed and net returns</h3>
       ${compare('Cash and net returns',['Direction','Cash P99','Most cash','Net · '+w.days+' days','Full / 21','Later / 21','Profitable'],
         [['Historical '+short4,'—',dollars(h.cashPeak),change(h.net),change(h.fullPace),change(h.pace),'—'],
