@@ -98,6 +98,11 @@ FIRMS = (
 EXTRA = (
     Firm("vest", "Vest", 50000, 807.50, 2, 2, 1, None, 4, .25, 50, 0, .10, .06, 0., .80, .02, 25, "09:30-16:00", True),
     Firm("tradeify", "Tradeify Perps", 25000, 209.88, 2, 2, 1, None, 4, .25, 30, 200, hours="09:30-16:00", single=True),
+    # AquaPerps Standard 1-Step, rules and price read on 19 Dec 2026: 10% target, 5% fixed max loss, 3% daily loss,
+    # indices at 10x leverage and 0.0025% taker. 80% split less the 3% withdrawal fee = 77.6%. A payout takes all
+    # the profit and is at least 1% of the size, so the profit withdrawn is at least 1.25%. 5 accounts and $200,000
+    # at most: two evaluations and two funded 50K. Plan chosen on coin flips under hard stress (aqua.py, 384 plans).
+    Firm("aqua", "AquaPerps", 50000, 299., 2, 2, 1, None, 3, .25, 10, 625, split=.776, stop=100, single=True),
 )
 BEST = {
     "e8": replace(FIRMS[0], fundedRR=3, stop=50, copies=1, single=True),
@@ -105,6 +110,7 @@ BEST = {
     "mfp": replace(FIRMS[2], evalRR=None, fundedRR=4, stop=25, hours="09:30-16:00"),
     "vest": EXTRA[0],
     "tradeify": EXTRA[1],
+    "aqua": EXTRA[2],
 }
 NOTES = {
     "all": "E8, Propr, MyFundedPerps and Tradeify run together as one system, on one cash balance. Each firm keeps "
@@ -148,6 +154,12 @@ NOTES = {
             "Best plan: signals from 09:30 to 16:00 New York only, 25-point stop, 2% of the account risked a trade, "
             "evaluation trades aim straight at the pass target, funded trades aim at 1:4. Vest fills on its own "
             "exchange and gives funded accounts no API, so these trades would be placed by hand. Only one account holds a position at a time: the firm rejects two of its accounts in a trade together. Not part of the combined Perps system: under hard stress with coin-flip direction its best plan makes about $340 on $18,000 of cash with limit entries and loses about $2,800 with market entries.",
+    "aqua": "AquaPerps Standard 1-Step 50K at $299, the price shown on 19 Dec 2026: 10% target, 5% fixed max loss, "
+            "3% daily loss. Two evaluations and two funded accounts, inside the firm's limit of 5 accounts and "
+            "$200,000. You keep 80% less a 3% withdrawal fee, 77.6%. A payout takes all the profit and the balance "
+            "starts again. The Nasdaq market is capped at 10x leverage, which is why the stop is 100 points: a "
+            "tighter stop could not use the daily limit. The plan was chosen from 384 on coin flips under hard "
+            "stress. The firm allows your own bot through its API (beta, on request). One account in a trade at a time.",
     "tradeify": "Tradeify Limitless 25K with reduced fees at $209.88: the $349.80 list price less the 40% LAUNCH code, "
                 "which ends on 31 December 2026. Best plan: signals from 09:30 to 16:00 New York only, 25-point stop, "
                 "evaluation trades aim straight at the pass target, funded trades aim at 1:4. The daily limit is "
