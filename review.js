@@ -140,17 +140,18 @@
     const riskRow = (label,s) => [label,change(s.minNet),change(s.minFullPace),change(s.minPace),change(s.worst21All),change(s.worst21)];
     const split = w.days-w.paceDays;
     const halves = (label,s) => [label,change(s.dailyNet[split-1]),change(s.dailyNet.at(-1)-s.dailyNet[split-1]),change(s.net??s.meanNet),s.secondProfitRate==null?'—':pct(s.secondProfitRate)];
+    const under = v => '<strong>Stress test · coin flip '+v+'</strong><br>';
     root.className = 'report';
     root.innerHTML = `<header class="topline">
       <div><div class="eyebrow">Historical simulation · USD</div><h2>${firm?escape(d.firm.name):title}</h2>
         <p>${date(w.first)} – ${date(w.last)} · ${w.days} sessions · ${num(w.signals)} ${d.backup?'Engine 4 signals · '+num(d.backup.signals)+' G1 backup signals':'signals'}</p></div>
       </header>
-      <p class="scenario stress">Stress test · ${limits} · ${kind==='five'&&!hold?'payouts received the same day':hold+' trading days to settlement'}${kind!=='five'?' · '+a.stopSlip+' pt stop slippage on Perps':''}</p>
+      <p class="scenario">${limits} · ${kind==='five'&&!hold?'payouts received the same day':hold+' trading days to settlement'}${kind!=='five'?' · '+a.stopSlip+' pt stop slippage on Perps':''}</p>
       <div class="stats" aria-live="polite">
         ${card('Cash needed · '+engine+' P99','<span class="cash">'+dollars(b.p99CashPeak)+'</span>',
-          'First buy '+dollars(start)+' · Historical peak '+dollars(h.cashPeak))}
-        ${card('Full period · '+engine+' mean',change(b.meanFullPace),'Per 21 sessions, including startup · '+num(w.days)+' sessions')}
-        ${card('Once running · '+engine+' mean',change(b.meanPace),'Per 21 sessions · last '+num(w.paceDays)+' sessions only')}
+          under(dollars(c.p99CashPeak))+'First buy '+dollars(start)+' · Historical peak '+dollars(h.cashPeak))}
+        ${card('Full period · '+engine+' mean',change(b.meanFullPace),under(change(c.meanFullPace))+'Per 21 sessions, including startup · '+num(w.days)+' sessions')}
+        ${card('Once running · '+engine+' mean',change(b.meanPace),under(change(c.meanPace))+'Per 21 sessions · last '+num(w.paceDays)+' sessions only')}
       </div>
       <p class="note-r">Cash needed includes the first purchase. P99 covers 99% of ${num(b.runs)} modeled shortfalls. Actual cash needs can be higher. ${kind==='five'?'This budget is for both profiles together, starting fresh.':'This budget uses one cash balance for all three firms. See the per-firm reserves below.'}</p>
       <h3>Cash needed and net returns</h3>
