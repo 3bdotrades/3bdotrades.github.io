@@ -107,7 +107,7 @@ BEST = {
     "tradeify": EXTRA[1],
 }
 NOTES = {
-    "5cfd": "22 The5ers CFD accounts at 20% off list, the most their account limits allow of the sizes that win. "
+    "5cfd": "22 The5ers CFD accounts at 5% off list, the most their account limits allow of the sizes that win. "
             "High Stakes, 14 accounts: Classic 100K, 25K, 5K and 2.5K, and New 25K, three 10K, three 5K and three 2.5K. "
             "Summer 2-Step: two 100K, two 50K. Winter Plan: two 100K, two 50K. Summer and Winter together are capped at "
             "$600,000 of account size, which these eight fill exactly. "
@@ -147,7 +147,7 @@ NOTES = {
 
 @dataclass(frozen=True, slots=True)
 class Prog:
-    """A The5ers CFD program. Rules read from the5ers.com on 18 Dec 2026; prices are list less the owner's 20%."""
+    """A The5ers CFD program. Rules read from the5ers.com on 18 Dec 2026; prices are list less the owner's 5% (CFD codes stop at 5%, unlike futures)."""
     targets: tuple          # profit target of each evaluation step, as a share of that step's balance
     balances: tuple = ()    # balance of each evaluation step; empty means the firm's capital throughout
     minDays: int = 0        # profitable days needed per step; a day counts at 0.5% of the balance
@@ -221,6 +221,9 @@ CFD_FIRMS = (
     Firm("5sum150", "The5ers Summer 1-Step 50K", 50000, 143.20, 2, 2, 1, None, 2, 0., 25, 0, .10, .06, .03, .75),
     Firm("5pg5", "The5ers Pro Growth 5K", 5000, 41.60, 1, 1, 1, None, 2, 0., 7.5, 0, .10, .06, .03, .75),
 )
+# The fees above were entered at 20% off; CFD discount codes are limited to 5% (owner, 18 Dec 2026).
+CFD_FIRMS = tuple(replace(f, fee=round(f.fee / .80 * .95, 2)) for f in CFD_FIRMS)
+
 # Sets of accounts that may be held together.
 CFD_FLEETS = {
     "hs": ("5hs", "5hs25", "5hs10", "5hs5", "5hs2", "5hc25", "5hc5", "5hc2"),   # 14 accounts
