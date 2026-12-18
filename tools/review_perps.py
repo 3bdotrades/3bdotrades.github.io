@@ -101,6 +101,18 @@ BEST = {
     "tradeify": EXTRA[1],
 }
 NOTES = {
+    "5sum": "The5ers Summer 2-Step 100K at $119.20, the $149 list price less 20%. Two accounts, the most the plan allows. "
+            "Steps of 10% and 5%, 10% maximum loss, 3% daily loss, 80% split, payouts every 14 days capped at $2,000, "
+            "and a funded account's best day must stay under half of the profit it withdraws. "
+            "Best plan: 100-point stop, 2.8% of the account risked a trade, evaluation trades aim at the step target "
+            "(never further than 300 points), funded trades take a third of the payout cap at a time. "
+            "Assumed, not confirmed by The5ers: index leverage of 1:25, profit above the cap stays in the account, "
+            "and the fee comes back with the third payout at 90%. NQ futures prices stand in for the NAS100 CFD, "
+            "whose spread is not published; the entry-cost rows cover it. Scaling is left out. "
+            "Others tested at 20% off with coin-flip direction and 1.5 points of entry cost, average over 102 sessions: "
+            "Winter 100K +$9,972, High Stakes Classic 100K +$9,247, Summer 200K +$8,386, Summer 1-Step 100K +$8,358, "
+            "High Stakes New 100K +$8,140, Pro Growth 50K +$6,783, High Stakes New 25K +$4,370 and 10K +$4,174, "
+            "Bootcamp 100K +$2,368, Hyper Growth 20K -$1,164.",
     "e8": "E8 Pro 50K at $232.90, the $274 list price less 15%. Funded profit is capped at 2% a trade and pays 100%. "
           "Best plan: 50-point stop, evaluation trades aim straight at the pass target, funded trades aim at 1:3. Only one account holds a position at a time: the firm rejects two of its accounts in a trade together.",
     "propr": "Propr 1-Step Max 10K at $71.25, which needs code MAX4 and four evaluations per order. "
@@ -116,6 +128,53 @@ NOTES = {
                 "evaluation trades aim straight at the pass target, funded trades aim at 1:4. The daily limit is "
                 "treated as the end of the account; Tradeify only pauses it. Tradeify's rules prohibit automated trading. Only one account holds a position at a time: the firm rejects two of its accounts in a trade together.",
 }
+
+
+@dataclass(frozen=True, slots=True)
+class Prog:
+    """A The5ers CFD program. Rules read from the5ers.com on 18 Dec 2026; prices are list less the owner's 20%."""
+    targets: tuple          # profit target of each evaluation step, as a share of that step's balance
+    balances: tuple = ()    # balance of each evaluation step; empty means the firm's capital throughout
+    minDays: int = 0        # profitable days needed per step; a day counts at 0.5% of the balance
+    fundedLoss: float = 0.  # maximum loss once funded; 0 means the evaluation's
+    payCaps: tuple = ()     # most the trader may withdraw, by payout number; the last repeats; empty means no cap
+    minPay: float = 150.
+    payGap: int = 10        # sessions from funding or the last payout to the next request (14 calendar days)
+    refund: float = 0.      # share of the fee returned in cash with payout number refundAt
+    refundAt: int = 1
+    activation: float = 0.  # paid when the account is funded
+    consistency: bool = False  # funded: the best day must stay under half of the profit withdrawn
+    accounts: int = 1       # active accounts allowed, evaluation and funded together
+
+
+CFD = {
+    "5hs": Prog((.10, .05), minDays=3, payCaps=(4000.,), minPay=500., refund=.7),
+    "5hsc": Prog((.08, .05), minDays=3, payCaps=(4000.,), minPay=500., refund=.7),
+    "5hs25": Prog((.10, .05), minDays=3, refund=.7),
+    "5hs10": Prog((.10, .05), minDays=3, refund=.7, accounts=3),
+    "5win": Prog((.10, .05), payCaps=(1000., 2000., 3000.), minPay=500., consistency=True, accounts=2),
+    "5sum": Prog((.10, .05), payCaps=(2000.,), minPay=250., consistency=True, refund=.9, refundAt=3, accounts=2),
+    "5sum200": Prog((.10, .05), payCaps=(3000.,), minPay=250., consistency=True, refund=.9, refundAt=3),
+    "5sum1": Prog((.10,), minDays=3, payCaps=(2000.,), minPay=250., consistency=True, refund=.9, refundAt=3, accounts=2),
+    "5pg": Prog((.10,), minDays=3),
+    "5hg": Prog((.10,), accounts=2),
+    "5bc": Prog((.06, .06, .06), balances=(25000, 50000, 75000), fundedLoss=.04, activation=164.),
+}
+# key, name, capital, fee, seats, seats, copies, evalRR, fundedRR, bps, index leverage, minGross, target, loss, daily, split
+CFD_FIRMS = (
+    Firm("5hs", "The5ers High Stakes New 100K", 100000, 324., 1, 1, 1, None, 2, 0., 25, 0, .10, .08, .04, .80),
+    Firm("5hsc", "The5ers High Stakes Classic 100K", 100000, 364., 1, 1, 1, None, 2, 0., 25, 0, .08, .08, .04, .80),
+    Firm("5hs25", "The5ers High Stakes New 25K", 25000, 140.80, 1, 1, 1, None, 2, 0., 25, 0, .10, .10, .05, .80),
+    Firm("5hs10", "The5ers High Stakes New 10K", 10000, 55.20, 3, 3, 1, None, 2, 0., 25, 0, .10, .10, .05, .80),
+    Firm("5win", "The5ers Winter Plan 100K", 100000, 111.20, 2, 2, 1, None, 2, 0., 25, 0, .10, .10, .03, .80),
+    Firm("5sum", "The5ers Summer 2-Step 100K", 100000, 119.20, 2, 2, 1, None, 2, 0., 25, 0, .10, .10, .03, .80),
+    Firm("5sum200", "The5ers Summer 2-Step 200K", 200000, 239.20, 1, 1, 1, None, 2, 0., 25, 0, .10, .10, .03, .80),
+    Firm("5sum1", "The5ers Summer 1-Step 100K", 100000, 199.20, 2, 2, 1, None, 2, 0., 25, 0, .10, .06, .03, .75),
+    Firm("5pg", "The5ers Pro Growth 50K", 50000, 263.20, 1, 1, 1, None, 2, 0., 7.5, 0, .10, .06, .03, .75),
+    Firm("5hg", "The5ers Hyper Growth 20K", 20000, 680., 2, 2, 1, None, 2, 0., 7.5, 0, .10, .06, .03, .50),
+    Firm("5bc", "The5ers Bootcamp 100K", 100000, 76., 1, 1, 1, None, 2, 0., 7.5, 0, .06, .05, 0., .50),
+)
+BEST["5sum"] = replace(next(f for f in CFD_FIRMS if f.key == "5sum"), fundedRR=2, stop=100)
 
 
 def mfp_units(firm, price, fee, profit):
@@ -139,6 +198,8 @@ def transitions(firm, slip, walk, prices, drag=0.):
     cost, like the fee: the size allows for it, a target that must reach a set profit sits that much further away,
     and a fixed 1:1, 1:2 or 1:3 target earns that much less.
     """
+    if firm.key in CFD:
+        return slip, walk, prices, drag
     c = firm.capital
     target = c * firm.target
     e8 = firm.key == "e8"
@@ -292,6 +353,138 @@ class Book:
                     queued=len(self.queue), trades=self.trades)
 
 
+class CfdBook(Book):
+    """The5ers CFD accounts: several evaluation steps, profitable-day minimums, payouts every 14 days.
+
+    An evaluation account is [profit, step, profitable days]; a funded one is
+    [profit, profit left after the last payout, best day since, first session a payout may be asked, payouts so far].
+    Scaling plans are left out: a funded account keeps its starting size.
+    """
+
+    def __init__(self, firm, step, horizon, delay, *, gaps=()):
+        super().__init__(firm, step, horizon + CFD[firm.key].payGap, delay, gaps=gaps)
+        self.prog = CFD[firm.key]
+        self.slip, self.walk, self.prices, self.drag = step
+
+    def open_day(self, today, *, evening=False):
+        f, p = self.firm, self.prog
+        if self.gaps:
+            for _ in self.gaps[self.session]:
+                slot = self.settled_through + 1
+                self.settle(slot)
+                self.between_paid += self.due[slot]
+                self.between_count += self.payments[slot]
+                self.skipped += 1
+            self.session += 1
+        spent = 0.
+        while self.queue and len(self.funded) < f.fundedSeats:
+            self.queue.popleft()
+            self.funded.append([0., 0., 0., None, 0])
+            spent += p.activation
+        count = max(0, min(f.evalSeats - len(self.evals) - len(self.queue),
+                           p.accounts - len(self.evals) - len(self.queue) - len(self.funded)))
+        self.evals.extend([0., 0, 0] for _ in range(count))
+        self.buys += count
+        spent += count * f.fee
+        self.cash -= spent
+        self.peak = max(self.peak, -self.cash)
+        return spent
+
+    def goal(self, a):
+        """Gross profit that fills the next payout's cap; infinite without a cap."""
+        caps = self.prog.payCaps
+        return caps[min(a[4], len(caps) - 1)] / self.firm.split if caps else math.inf
+
+    def consistent(self, a):
+        return not self.prog.consistency or a[2] < .5 * (a[0] - a[1]) - EPS
+
+    def pay(self, a, i):
+        f, p = self.firm, self.prog
+        if a[3] is None:
+            a[3] = i + p.payGap
+        if i < a[3] or a[0] * f.split < p.minPay or not self.consistent(a):
+            return
+        gross = min(a[0], self.goal(a))
+        a[4] += 1
+        paid = gross * f.split + (f.fee * p.refund if a[4] == p.refundAt else 0.)
+        due = i + self.delay
+        self.due[due] += round(paid, 2)
+        self.payments[due] += 1
+        a[0] -= gross
+        a[1], a[2], a[3] = a[0], 0., i + p.payGap
+
+    def trade(self, funded, a, entry, side):
+        f, p = self.firm, self.prog
+        c = f.capital if funded or not p.balances else p.balances[a[1]]
+        loss = (p.fundedLoss or f.loss) if funded else f.loss
+        price = self.prices[entry]
+        fee = 2 * f.bps * .0001 * price + self.drag
+        budget = min(c * (f.risk or (f.daily or loss) * .94), a[0] + c * loss)
+        qty = min(budget / (STOP + self.slip + fee), f.leverage * c / price)
+        if funded:
+            gain = qty * (f.fundedRR * STOP - fee - TARGET_SLIP)
+            goal = self.goal(a)
+            if goal < math.inf:
+                gain = min(gain, goal / 3 if p.consistency else max(goal - a[0], .001 * c))
+        else:
+            target = c * p.targets[a[1]]
+            gain = max((target - a[0]) / max(1, p.minDays - a[2]), .005 * c)
+            if f.evalRR:
+                gain = min(gain, qty * (f.evalRR * STOP - fee - TARGET_SLIP))
+        tp = min(300, gain / qty + fee + TARGET_SLIP)
+        points, why, exit_time = self.walk(entry, side, tp)
+        if why == "target":
+            delta = min(gain, qty * (tp - fee - TARGET_SLIP))
+        elif why == "stop":
+            delta = qty * (points + TICK - self.slip - fee)
+        elif why == "flatten":
+            delta = qty * (points - fee)
+        else:
+            raise ValueError(f"Missing exit for bar {entry}")
+        a[0] += delta
+        if a[0] <= -c * loss + EPS:
+            return "dead", exit_time
+        if funded:
+            a[2] = max(a[2], delta)
+            return "keep", exit_time
+        if delta >= .005 * c - EPS:
+            a[2] += 1
+        if a[0] >= target - EPS and a[2] >= p.minDays:
+            a[0], a[1], a[2] = 0., a[1] + 1, 0
+            if a[1] == len(p.targets):
+                return "pass", exit_time
+        return "keep", exit_time
+
+    def trade_day(self, i, today, signals):
+        i += self.skipped
+        for a in self.funded:
+            self.pay(a, i)
+        # A funded account that has filled its payout sits out until the payout is asked for.
+        idle = [a for a in self.funded if a[0] >= self.goal(a) - EPS and self.consistent(a)]
+        ready = deque(a for a in self.funded if not any(a is b for b in idle))
+        evals, used_eval, used_funded = deque(self.evals), [], []
+        last_exit, last_side = -1, 0
+        for entry, fill, side in signals:
+            if not ready and not evals:
+                break
+            if fill <= last_exit and (self.firm.single or side != last_side):
+                continue
+            last_side = side
+            funded = bool(ready)
+            a = (ready if funded else evals).popleft()
+            event, exit_time = self.trade(funded, a, entry, side)
+            last_exit = max(last_exit, exit_time)
+            self.trades += 1
+            if event == "pass":
+                self.queue.append(today)
+                self.passes += 1
+            elif event == "keep":
+                (used_funded if funded else used_eval).append(a)
+        self.evals = list(evals) + used_eval
+        self.funded = list(ready) + idle + used_funded
+        self.settle(i)
+
+
 def worst21(daily):
     """Worst 21-trading-day cash change with all 21 days in the second half."""
     n = len(daily)
@@ -303,7 +496,7 @@ def worst21(daily):
 def simulate(steps, dates, streams, delay, *, before_receipts=None):
     n = len(dates)
     gaps = settlement_gaps(dates)
-    books = [Book(f, step, n, delay, gaps=gaps) for f, step in zip(FIRMS, steps, strict=True)]
+    books = [(CfdBook if f.key in CFD else Book)(f, step, n, delay, gaps=gaps) for f, step in zip(FIRMS, steps, strict=True)]
     daily = []
     if before_receipts is None:
         before_receipts = []
@@ -395,7 +588,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--runs", type=int, default=1000)
     parser.add_argument("--write", action="store_true", help="Replace only data/review-perps.json")
-    parser.add_argument("--firm", choices=[f.key for f in FIRMS + EXTRA],
+    parser.add_argument("--firm", choices=list(BEST),
                         help="Replay one firm alone and write data/review-perps-<firm>.json")
     args = parser.parse_args()
     if args.runs < 1:
@@ -456,6 +649,11 @@ def main():
     out["assumptions"]["entryCostNote"] = (
         "Entry cost is the points lost between the signal price and the fill. Baseline and stress use zero. "
         "The table reruns the baseline with the cost known in advance: sizes allow for it and it comes off every trade.")
+    if args.firm in CFD:
+        out["assumptions"].update(
+            execution="One trade per account per day, funded first. No opposing overlap between the accounts.",
+            limitations="NQ futures bars stand in for the NAS100 CFD. Spread, swaps, news restrictions, scaling, "
+                        "discretionary denials and platform outages are excluded.")
     if args.firm:
         f = FIRMS[0]
         out["firm"] = dict(key=f.key, name=f.name, note=NOTES[f.key],
