@@ -8,7 +8,7 @@ import sys
 from unittest.mock import patch
 
 sys.dont_write_bytecode = True
-from review_five import LAG, MODEL, OUTPUT, STRESS_LAG, Replay, nq_small_days, with_backup
+from review_five import LAG, MODEL, OUTPUT, PLAN, STRESS_LAG, Replay, nq_small_days, with_backup
 from review_inputs import AUDIT, RP, load
 from review_sensitivity import original_stream
 
@@ -100,15 +100,17 @@ def build():
             reviewed("backup", "Add G1 signals from 09:30 New York as a backup", new, LAG),
         ]
     bridge.append(reviewed("mnq", "Trade every small day on MNQ with a stop", new, LAG))
+    new = Replay(days, signals, ts, arr, **PLAN)
+    bridge.append(reviewed("second", "Add a second profile with its own 10 accounts", new, LAG))
     checks = [
         reviewed("oneDay", "One-day payment delay", new, 1),
         reviewed("threeDays", "Three-day payment delay", new, 3),
         reviewed("stress", "Five-day payment delay", new, STRESS_LAG),
-        reviewed("oldInputs", "Original dates and signals, no G1 backup", Replay(original_days, original_gos, ts, arr, **MODEL), LAG),
+        reviewed("oldInputs", "Original dates and signals, no G1 backup", Replay(original_days, original_gos, ts, arr, **PLAN), LAG),
     ]
     with patch.object(RP, "TICK", 0):
         # A separate replay keeps the regular fill cache out of this check.
-        checks.append(reviewed("zeroSlip", "No execution slippage", Replay(days, signals, ts, arr, **MODEL), LAG))
+        checks.append(reviewed("zeroSlip", "No execution slippage", Replay(days, signals, ts, arr, **PLAN), LAG))
 
     if (old.count != 1062 or bridge[0]["net"] != 26954.30 or bridge[0]["payoutDayTrades"] != 33
             or bridge[1]["net"] != 20207 or bridge[1]["payouts"] != 29):

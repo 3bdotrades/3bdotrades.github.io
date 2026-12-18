@@ -38,6 +38,10 @@ SALE = {25: 49, 50: 83}             # the5ers' sale prices read 17 Dec 2026: pai
 # funded accounts only, and he keeps accounts active by hand (no inactivity closures). Cash the same day, or 5 days late.
 # Evaluations: 50K before 25K (funded accounts still go first, 25K before 50K).
 MODEL = dict(instant=True, sale=True, large_evals_first=True)
+# The plan from 18 Dec 2026: two profiles, each with its own 10 accounts. A signal goes to one profile only.
+PLAN = dict(MODEL, profiles=2)
+# go_relay.py --overlap: 2 minutes after the latest moment the other profile can have entered; 3 minutes bar to bar.
+PROFILE_GAP_NS = 180 * 10**9
 NEW_YORK = ZoneInfo("America/New_York")
 BACKUP_HOURS = (9 * 60 + 30, 14 * 60 + 30)  # the G1 backup's entries, New York (tools/e4_relay.py --g1-backup)
 LAG, STRESS_LAG = 0, 5
@@ -175,11 +179,12 @@ class Seat:
     ready: int = 0
     anchor: date | None = None
     due: int = 0
+    profile: int = 0
 
 
 class Replay:
     def __init__(self, days, gos, tsl, arr, sizes=SIZES, *, settlement_calendar=True, instant=False, sale=False,
-                 large_evals_first=False):
+                 large_evals_first=False, profiles=1):
         self.dates = [date.fromisoformat(d) for d in days]
         if not days or self.dates != sorted(set(self.dates)):
             raise ValueError("Expected unique chronological trading days")
@@ -196,6 +201,7 @@ class Replay:
         # instant: a requested payout never stops the account; its cash arrives receipt_lag sessions later.
         self.instant, self.sale = instant, sale
         self.large_evals_first = large_evals_first
+        self.profiles = profiles
         self.sessions = []
         self.count = 0
         for d in days:
@@ -220,7 +226,7 @@ class Replay:
             indices = range(len(self.dates))
         if len(indices) != len(self.dates):
             raise ValueError("A replay must span the full cash calendar")
-        seats = [Seat(k) for k in self.sizes]
+        seats = [Seat(k, profile=p) for p in range(self.profiles) for k in self.sizes]
         cash = peak = fees = receipts = first = 0
         credits = evals = passes = payouts = trades = missed = eligible = backup = 0
         wins = {"eval": 0, "funded": 0}
@@ -301,24 +307,35 @@ class Replay:
                     s.anchor = self.open_days[s.ready]
                 queue.append(s)
 
-            queue.sort(key=lambda s: (s.kind != "funded",
-                                      -s.size if self.large_evals_first and s.kind != "funded" else s.size))
+            rank = lambda s: (s.kind != "funded",
+                              -s.size if self.large_evals_first and s.kind != "funded" else s.size)
+            queues = [sorted((s for s in queue if s.profile == p), key=rank) for p in range(self.profiles)]
             signals = self.sessions[source]
             eligible += len(signals)
-            free, used = -1, 0
+            # Each profile holds one trade at a time. A signal goes to one profile: the one with the most accounts
+            # still due. Never within PROFILE_GAP_NS of another profile's entry, never against its open trade.
+            free, used = [-1] * self.profiles, [0] * self.profiles
+            entered, held = [None] * self.profiles, [0] * self.profiles
             for ordinal, signal in signals:
-                if used == len(queue):
+                if all(used[p] == len(queues[p]) for p in range(self.profiles)):
                     break
-                if signal["fill"] < free:
-                    continue
-                seat = queue[used]
-                qty, stop, target, whole, contract = bracket(seat.kind, seat.size, seat.record)
+                fill = signal["fill"]
                 side = signal["side"] if signs is None else signs[ordinal]
+                able = [p for p in range(self.profiles)
+                        if used[p] < len(queues[p]) and fill >= free[p]
+                        and not any(q != p and entered[q] is not None and fill - entered[q] < PROFILE_GAP_NS
+                                    for q in range(self.profiles))
+                        and not any(q != p and free[q] > fill and held[q] == -side for q in range(self.profiles))]
+                if not able:
+                    continue
+                p = max(able, key=lambda p: (len(queues[p]) - used[p], (p + i) % self.profiles))
+                seat = queues[p][used[p]]
+                qty, stop, target, whole, contract = bracket(seat.kind, seat.size, seat.record)
                 points, reason, exit_ns = self.walk(signal["e"], signal["fl"], side, stop, target)
                 if points is None or exit_ns is None:
                     raise ValueError(f"Missing exit for signal {ordinal} on {today}")
-                free = exit_ns + GAP_NS
-                used += 1
+                free[p], entered[p], held[p] = exit_ns + GAP_NS, fill, side
+                used[p] += 1
                 trades += 1
                 backup += bool(signal.get("backup"))
                 if reason == "target":
@@ -343,7 +360,7 @@ class Replay:
                     seat.kind = "waiting"
                 elif status != "trade":
                     raise ValueError(f"Unexpected account state {status}")
-            missed += len(queue) - used
+            missed += len(queue) - sum(used)
             collect(session)
             activity["trades"].append(trades - done_trades)
             activity["waiting"].append(sum(s.kind == "waiting" for s in seats))
@@ -426,13 +443,13 @@ def scenario(sim, lag, samples):
             "fundedLag": FUNDING_LAG, "payoutWait": PAYOUT_WAIT,
             "calendarSource": CALENDAR_SOURCE, "gapDates": sim.gap_dates,
             "calendar": "Open weekdays omitted from the signal archive count toward funding and payment delays. Purchases, requests and trades use observed sessions only. Gap receipts are available before the next observed purchase.",
-            "seats": {"25": 5, "50": 5}, "listPrices": LIST, "evalPrices": SALE,
+            "seats": {"25": 5 * sim.profiles, "50": 5 * sim.profiles}, "profiles": sim.profiles, "listPrices": LIST, "evalPrices": SALE,
             "netShare": float(NET_SHARE),
             "prices": "Sale prices read on 17 December 2026, held for the whole window. No hub credits.",
             "inactivity": "Accounts are kept active by hand. No inactivity closures are modeled.",
             "consistency": "The 40% rule applies to funded accounts only.",
             "priority": "Funded accounts first, 25K before 50K. Then evaluations, 50K before 25K.",
-            "execution": "One trade per account per day. Big days are on NQ. Every small day is on MNQ with a resting stop: funded accounts 5 MNQ (50K) or 4 MNQ (25K), stop about $560 or $384; evaluations 6 MNQ or 4 MNQ, stop about $1,278 or $880. MNQ commission is assumed at $0.50 per contract per side. The next fill must be at least 60 seconds after the prior exit bar timestamp.",
+            "execution": "Two profiles, each with its own 5 x 25K and 5 x 50K. A signal goes to one profile only, entries on different profiles are at least 3 minutes apart bar to bar, and the two never hold opposite sides. One trade per account per day, one trade at a time per profile. Big days are on NQ. Every small day is on MNQ with a resting stop: funded accounts 5 MNQ (50K) or 4 MNQ (25K), stop about $560 or $384; evaluations 6 MNQ or 4 MNQ, stop about $1,278 or $880. MNQ commission is assumed at $0.50 per contract per side. The next fill must be at least 60 seconds after the prior exit bar timestamp.",
             "payouts": "Request on the first qualifying morning at least 14 calendar days after funding or the previous request. The account trades again the same day. Its cash arrives after purchases on the settlement day.",
             "cashPeak": "Largest cash deficit after purchases and before receipts. Pending payouts, unused credits and open balances are excluded.",
             "pace": "Each rate scales settled cash change to 21 sessions. fullPace covers the entire window, firstPace the first half and pace the remaining sessions. secondProfitRate is the share of paths with a positive second-half change.",
@@ -447,7 +464,7 @@ def scenario(sim, lag, samples):
 def build(runs=RUNS):
     days, gos, _, tsl, arr = load()
     signals, backup = with_backup(days, gos, tsl)
-    sim = Replay(days, signals, tsl, arr, **MODEL)
+    sim = Replay(days, signals, tsl, arr, **PLAN)
     samples = list(block_indices(len(days), runs, seed=BLOCK_SEED, width=BLOCK_DAYS))
     if len(samples) != runs:
         raise ValueError("Unexpected bootstrap count")
