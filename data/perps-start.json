@@ -3,8 +3,7 @@
   "e8",
   "propr",
   "mfp",
-  "tradeify",
-  "vest"
+  "tradeify"
  ],
  "firms": {
   "e8": {
@@ -128,30 +127,6 @@
     "hardNet": 5652.11,
     "hardWin": 0.738,
     "hardCash": 15415.18
-   },
-   "inputHash": "535756d2303b6beae72f2ca5d0a532059656427c5dac7ebb1f970b509d61834c"
-  },
-  "vest": {
-   "name": "Vest",
-   "page": "perps-vest.html",
-   "trades": "By hand",
-   "status": "Left out: do not start it. With coin-flip direction it loses under hard stress.",
-   "inSystem": false,
-   "steps": [
-    "Nothing to buy. Vest stays out of the system because its best plan loses money on coin flips under hard stress, and under normal stress only 69.0% of runs end in profit.",
-    "It also gives funded accounts no API, so every trade would be placed by hand."
-   ],
-   "open": [],
-   "solo": {
-    "firstBuy": 1615.0,
-    "cash": 17389.79,
-    "net": 4654.49,
-    "win": 0.69,
-    "pace": 2102.93,
-    "worst": -19985.3,
-    "hardNet": -1930.06,
-    "hardWin": 0.377,
-    "hardCash": 20125.71
    },
    "inputHash": "535756d2303b6beae72f2ca5d0a532059656427c5dac7ebb1f970b509d61834c"
   }

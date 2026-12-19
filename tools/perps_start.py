@@ -14,7 +14,7 @@ import sys
 from pathlib import Path
 
 DATA = Path(__file__).resolve().parent.parent / "data"
-ORDER = ("e8", "propr", "mfp", "tradeify", "vest")
+ORDER = ("e8", "propr", "mfp", "tradeify")
 RELAY = "Start the signal relay: `python tools\\e4_relay.py --g1-backup`."
 NEWS = "Every Sunday, refresh the news file: `python -B tools\\news_refresh.py`. Funded accounts wait when it has ended."
 TEXT = {
@@ -59,11 +59,6 @@ TEXT = {
                "Every trade: limit entry at the signal price, 25-point stop, risk 2.8% of the account ($1,410). Evaluations aim at the pass target; funded accounts aim at 100 points (1:4)."],
         open=["Whether Tradeify allows more than two evaluations at once is not checked.",
               "By hand you will miss signals the test took. Missed signals lower the result; they do not raise the risk."]),
-    "vest": dict(
-        page="perps-vest.html", trades="By hand", status="Left out: do not start it. With coin-flip direction it loses under hard stress.",
-        steps=["Nothing to buy. Vest stays out of the system because its best plan loses money on coin flips under hard stress, and under normal stress only {win} of runs end in profit.",
-               "It also gives funded accounts no API, so every trade would be placed by hand."],
-        open=[]),
 }
 
 
@@ -82,7 +77,7 @@ def build() -> dict:
         money = lambda v: f"${v:,.2f}"
         fill = dict(n=f["evalSeats"], fee=money(f["fee"]), buy=money(f["fee"] * f["evalSeats"]), win=f"{s['profitRate']:.1%}")
         t = TEXT[k]
-        out[k] = dict(name=f["name"], page=t["page"], trades=t["trades"], status=t["status"], inSystem=k != "vest",
+        out[k] = dict(name=f["name"], page=t["page"], trades=t["trades"], status=t["status"], inSystem=True,
                       steps=[x.format(**fill) for x in t["steps"]], open=t["open"],
                       solo=dict(firstBuy=round(f["fee"] * f["evalSeats"], 2), cash=s["p99CashPeak"], net=s["meanNet"], win=s["profitRate"],
                                 pace=s["meanPace"], worst=s["minNet"], hardNet=h["meanNet"], hardWin=h["profitRate"], hardCash=h["p99CashPeak"]),
