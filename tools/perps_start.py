@@ -88,21 +88,33 @@ LADDER = dict(
     command="python tools\\perps_scale.py status")
 
 
-# The same for The5ers CFD (trade-alerts-wip tools\\cfd_scale.py; cfdstage.py, 19 Dec 2026, 300 runs, market entries).
+# The same for The5ers CFD (trade-alerts-wip tools\\cfd_scale.py; month_check.py, 19 Dec 2026, 300 runs, market entries).
 CFD_LADDER = dict(
-    limit=2000, runs=300, title="Start small and add accounts from profit",
-    intro=". Start with the eight Summer and Winter accounts ($904.40) and add the rest of the 22 when total profit (payouts and refunds received less everything spent on evaluations) reaches each level.",
-    note="market entries, each account size on its own day plan. The same steps under $1,500 end in profit in 95.3% of coin-flip runs, and under $1,000 in 85.7%.",
-    steps=[dict(at=0, what="2 Summer 100K, 2 Winter 100K, 2 Summer 50K, 2 Winter 50K", reached=1.0, session=1),
-           dict(at=500, what="Add 3 High Stakes New 10K, 3 of 5K, 3 of 2.5K", reached=.98, session=24),
-           dict(at=1500, what="Add High Stakes Classic 100K", reached=.98, session=27),
-           dict(at=3000, what="Add High Stakes New 25K, Classic 25K, Classic 5K, Classic 2.5K", reached=.98, session=32)],
-    results=[dict(label="These steps · coin flip · stress test", mean=65486, median=65061, win=.980, worst=-1987),
-             dict(label="These steps · coin flip · stress test with 1.5 points of entry cost", mean=55823, median=55656, win=.970, worst=-1997),
-             dict(label="These steps · coin flip · hard stress", mean=35232, median=35040, win=.943, worst=-1997),
-             dict(label="These steps · engines · stress test", mean=101236, median=103247, win=.980, worst=-1987),
-             dict(label="All 22 on day one, $4,000 limit · coin flip · stress test", mean=77423, median=76590, win=.980, worst=-3995)],
+    limit=1000, runs=300, title="Start small and add accounts from profit",
+    intro=". Start with the four 50K Summer and Winter accounts ($357.20) and add the rest of the 22 when total profit (payouts and refunds received less everything spent on evaluations) reaches each level.",
+    note="market entries, each account size on its own day plan. No start is back to zero by session 21 in every run: 15% of coin-flip runs are, 72% by session 42, 92% by session 63.",
+    steps=[dict(at=0, what="2 Summer 50K, 2 Winter 50K", reached=1.0, session=1),
+           dict(at=300, what="Add 2 Summer 100K, 2 Winter 100K", reached=.99, session=29),
+           dict(at=800, what="Add 3 High Stakes New 10K, 3 of 5K, 3 of 2.5K", reached=.977, session=32),
+           dict(at=1500, what="Add High Stakes Classic 100K", reached=.977, session=42),
+           dict(at=3000, what="Add High Stakes New 25K, Classic 25K, Classic 5K, Classic 2.5K", reached=.977, session=49)],
+    results=[dict(label="These steps · coin flip · stress test", mean=48471, median=46168, win=.983, worst=-997),
+             dict(label="These steps · coin flip · stress test with 1.5 points of entry cost", mean=39149, median=37413, win=.937, worst=-997),
+             dict(label="These steps · coin flip · hard stress", mean=32492, median=31589, win=.937, worst=-998),
+             dict(label="These steps · engines · stress test", mean=82285, median=81314, win=.987, worst=-987),
+             dict(label="The earlier steps, eight accounts first, $2,000 limit · coin flip · stress test", mean=63768, median=64036, win=.970, worst=-1969)],
     command="python tools\\cfd_scale.py status")
+
+# The5ers futures under a hard limit (month_check.py, 19 Dec 2026, 300 runs). No ledger tool keeps this count yet.
+FIVE_LADDER = dict(
+    limit=2000, runs=300, title="Cap the cash at $2,000",
+    intro=". Buy all 20 evaluations on day one ($1,320). After that, replace a lost evaluation only while the total out of pocket stays under the limit, 50K accounts first.",
+    note="both profiles on this page's plan. Without the limit the worst run is $9,901 out of pocket at its lowest. No run is back to zero by session 21, because the first payouts take about a month: 29% are by session 42, 80% by session 63, 93% by session 102. No tool keeps this count for futures yet: keep it by hand.",
+    steps=[dict(at=0, what="All 20: 5 × 25K and 5 × 50K on each profile", reached=1.0, session=1)],
+    results=[dict(label="This limit · coin flip · stress test", mean=15229, median=15656, win=.930, worst=-1999),
+             dict(label="This limit · coin flip · payouts take 10 sessions", mean=11123, median=11318, win=.920, worst=-1999),
+             dict(label="This limit · engines · stress test", mean=29872, median=30785, win=.993, worst=-1987),
+             dict(label="No limit · coin flip · stress test (the rest of this page)", mean=20163, median=19780, win=.993, worst=-512)])
 
 
 def row(d: dict, pick) -> dict:
@@ -125,7 +137,7 @@ def build() -> dict:
                       solo=dict(firstBuy=round(f["fee"] * f["evalSeats"], 2), cash=s["p99CashPeak"], net=s["meanNet"], win=s["profitRate"],
                                 pace=s["meanPace"], worst=s["minNet"], hardNet=h["meanNet"], hardWin=h["profitRate"], hardCash=h["p99CashPeak"]),
                       inputHash=d["inputs"]["inputHash"])
-    return dict(order=list(ORDER), firms=out, ladder=LADDER, cfdLadder=CFD_LADDER)
+    return dict(order=list(ORDER), firms=out, ladder=LADDER, cfdLadder=CFD_LADDER, fiveLadder=FIVE_LADDER)
 
 
 if __name__ == "__main__":

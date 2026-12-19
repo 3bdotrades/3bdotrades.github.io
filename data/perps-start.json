@@ -233,74 +233,125 @@
   "command": "python tools\\perps_scale.py status"
  },
  "cfdLadder": {
-  "limit": 2000,
+  "limit": 1000,
   "runs": 300,
   "title": "Start small and add accounts from profit",
-  "intro": ". Start with the eight Summer and Winter accounts ($904.40) and add the rest of the 22 when total profit (payouts and refunds received less everything spent on evaluations) reaches each level.",
-  "note": "market entries, each account size on its own day plan. The same steps under $1,500 end in profit in 95.3% of coin-flip runs, and under $1,000 in 85.7%.",
+  "intro": ". Start with the four 50K Summer and Winter accounts ($357.20) and add the rest of the 22 when total profit (payouts and refunds received less everything spent on evaluations) reaches each level.",
+  "note": "market entries, each account size on its own day plan. No start is back to zero by session 21 in every run: 15% of coin-flip runs are, 72% by session 42, 92% by session 63.",
   "steps": [
    {
     "at": 0,
-    "what": "2 Summer 100K, 2 Winter 100K, 2 Summer 50K, 2 Winter 50K",
+    "what": "2 Summer 50K, 2 Winter 50K",
     "reached": 1.0,
     "session": 1
    },
    {
-    "at": 500,
+    "at": 300,
+    "what": "Add 2 Summer 100K, 2 Winter 100K",
+    "reached": 0.99,
+    "session": 29
+   },
+   {
+    "at": 800,
     "what": "Add 3 High Stakes New 10K, 3 of 5K, 3 of 2.5K",
-    "reached": 0.98,
-    "session": 24
+    "reached": 0.977,
+    "session": 32
    },
    {
     "at": 1500,
     "what": "Add High Stakes Classic 100K",
-    "reached": 0.98,
-    "session": 27
+    "reached": 0.977,
+    "session": 42
    },
    {
     "at": 3000,
     "what": "Add High Stakes New 25K, Classic 25K, Classic 5K, Classic 2.5K",
-    "reached": 0.98,
-    "session": 32
+    "reached": 0.977,
+    "session": 49
    }
   ],
   "results": [
    {
     "label": "These steps \u00b7 coin flip \u00b7 stress test",
-    "mean": 65486,
-    "median": 65061,
-    "win": 0.98,
-    "worst": -1987
+    "mean": 48471,
+    "median": 46168,
+    "win": 0.983,
+    "worst": -997
    },
    {
     "label": "These steps \u00b7 coin flip \u00b7 stress test with 1.5 points of entry cost",
-    "mean": 55823,
-    "median": 55656,
-    "win": 0.97,
-    "worst": -1997
+    "mean": 39149,
+    "median": 37413,
+    "win": 0.937,
+    "worst": -997
    },
    {
     "label": "These steps \u00b7 coin flip \u00b7 hard stress",
-    "mean": 35232,
-    "median": 35040,
-    "win": 0.943,
-    "worst": -1997
+    "mean": 32492,
+    "median": 31589,
+    "win": 0.937,
+    "worst": -998
    },
    {
     "label": "These steps \u00b7 engines \u00b7 stress test",
-    "mean": 101236,
-    "median": 103247,
-    "win": 0.98,
-    "worst": -1987
+    "mean": 82285,
+    "median": 81314,
+    "win": 0.987,
+    "worst": -987
    },
    {
-    "label": "All 22 on day one, $4,000 limit \u00b7 coin flip \u00b7 stress test",
-    "mean": 77423,
-    "median": 76590,
-    "win": 0.98,
-    "worst": -3995
+    "label": "The earlier steps, eight accounts first, $2,000 limit \u00b7 coin flip \u00b7 stress test",
+    "mean": 63768,
+    "median": 64036,
+    "win": 0.97,
+    "worst": -1969
    }
   ],
   "command": "python tools\\cfd_scale.py status"
+ },
+ "fiveLadder": {
+  "limit": 2000,
+  "runs": 300,
+  "title": "Cap the cash at $2,000",
+  "intro": ". Buy all 20 evaluations on day one ($1,320). After that, replace a lost evaluation only while the total out of pocket stays under the limit, 50K accounts first.",
+  "note": "both profiles on this page's plan. Without the limit the worst run is $9,901 out of pocket at its lowest. No run is back to zero by session 21, because the first payouts take about a month: 29% are by session 42, 80% by session 63, 93% by session 102. No tool keeps this count for futures yet: keep it by hand.",
+  "steps": [
+   {
+    "at": 0,
+    "what": "All 20: 5 \u00d7 25K and 5 \u00d7 50K on each profile",
+    "reached": 1.0,
+    "session": 1
+   }
+  ],
+  "results": [
+   {
+    "label": "This limit \u00b7 coin flip \u00b7 stress test",
+    "mean": 15229,
+    "median": 15656,
+    "win": 0.93,
+    "worst": -1999
+   },
+   {
+    "label": "This limit \u00b7 coin flip \u00b7 payouts take 10 sessions",
+    "mean": 11123,
+    "median": 11318,
+    "win": 0.92,
+    "worst": -1999
+   },
+   {
+    "label": "This limit \u00b7 engines \u00b7 stress test",
+    "mean": 29872,
+    "median": 30785,
+    "win": 0.993,
+    "worst": -1987
+   },
+   {
+    "label": "No limit \u00b7 coin flip \u00b7 stress test (the rest of this page)",
+    "mean": 20163,
+    "median": 19780,
+    "win": 0.993,
+    "worst": -512
+   }
+  ]
  }
 }

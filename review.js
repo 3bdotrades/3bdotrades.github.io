@@ -143,7 +143,8 @@
         [String(i+1),x.at?change(x.at):'Start',escape(x.what),pct(x.reached),String(x.session)]))+
       panel('Staged results',['Test','Average net','Middle run','Runs in profit','Worst run'],L.results.map(x=>
         [escape(x.label),change(x.mean),change(x.median),pct(x.win),change(x.worst)]))+
-      '<p class="note-r">'+num(L.runs)+' runs of 102 sessions, '+escape(L.note)+' The two right-hand step columns are coin flip. Record every purchase and payout in the ledger, which refuses a purchase past the limit: '+mark('`'+L.command+'`')+'.</p>';
+      '<p class="note-r">'+num(L.runs)+' runs of 102 sessions, '+escape(L.note)+(L.command?' The two right-hand step columns are coin flip. Record every purchase and payout in the ledger, which refuses a purchase past the limit: '+mark('`'+L.command+'`')+'.':'')+'</p>';
+    if (kind==='five') return stagedBox(st.fiveLadder);
     const staged = stagedBox(st.ladder);
     if (firm==='5cfd') return stagedBox(st.cfdLadder);
     if (firm!=='all' && !st.firms[firm]) return '';
@@ -236,7 +237,7 @@
   }
   root.textContent='Loading verified replay…';
   const sensitivity = {perps:'sensitivity',five:'five-sensitivity'}[kind];
-  Promise.all(firm ? [get('perps-'+firm),null,null,fetch('data/perps-start.json',{cache:'no-store'}).then(x=>x.ok?x.json():null).catch(()=>null)] : [get(kind),sensitivity ? get(sensitivity) : null,get('downside')]).then(([d,bridge,t,st])=>{
+  Promise.all(firm ? [get('perps-'+firm),null,null,fetch('data/perps-start.json',{cache:'no-store'}).then(x=>x.ok?x.json():null).catch(()=>null)] : [get(kind),sensitivity ? get(sensitivity) : null,get('downside'),kind==='five'?fetch('data/perps-start.json',{cache:'no-store'}).then(x=>x.ok?x.json():null).catch(()=>null):null]).then(([d,bridge,t,st])=>{
     const hash = d.inputs.inputHash;
     if (firm ? !hash || !d.firm || d.firm.key!==firm : !hash || t.inputs.inputHash!==hash || (bridge && (bridge.inputs.inputHash!==hash || bridge.bridge.at(-1).net!==d.historical.net)) ||
         !t.reconciled || t[kind].historical.net!==d.historical.net) throw new Error('Reports out of sync');
