@@ -133,15 +133,16 @@
     const stat = v => [dollars(v.solo.firstBuy),dollars(v.solo.cash),change(v.solo.net),pct(v.solo.win),change(v.solo.pace),change(v.solo.hardNet),pct(v.solo.hardWin)];
     const heads = ['First purchase','Cash to hold','Coin-flip net','Runs in profit','Once running / 21','Hard stress net','Hard stress in profit'];
     const foot = '<p class="note-r">Each firm alone: coin-flip direction, limit entries, the stress test, '+num(1000)+' runs. Cash to hold covers 99% of those runs and includes the first purchase. A firm makes the same whether it starts alone or with the others; only the cash differs, because one balance covers several firms for less than their separate amounts added up.</p>';
-    if (firm!=='all' && !st.firms[firm]) return '';
-    const L = st.ladder;
-    const staged = !L ? '' : '<h3>Start small and add firms from profit</h3>'+
-      '<p class="note-r">Never more than '+dollars(L.limit)+' out of pocket, all firms together. Start with E8 and add each next firm when total profit (payouts received less everything spent on evaluations) reaches its level. A step once reached stays.</p>'+
+    const stagedBox = L => !L ? '' : '<h3>'+escape(L.title)+'</h3>'+
+      '<p class="note-r">Never more than '+dollars(L.limit)+' out of pocket'+escape(L.intro)+' A step once reached stays.</p>'+
       panel('Steps',['Step','When total profit reaches','Do this','Runs that got there','Typical session'],L.steps.map((x,i)=>
         [String(i+1),x.at?change(x.at):'Start',escape(x.what),pct(x.reached),String(x.session)]))+
       panel('Staged results',['Test','Average net','Middle run','Runs in profit','Worst run'],L.results.map(x=>
         [escape(x.label),change(x.mean),change(x.median),pct(x.win),change(x.worst)]))+
-      '<p class="note-r">'+num(L.runs)+' runs of 102 sessions, limit entries, each firm on its own plan. Runs that got there and typical session are for coin-flip direction at the stress test. The ledger keeps the count and refuses a purchase past the limit: '+mark('`'+L.command+'`')+'. Record every purchase and payout in it; the bots do not.</p>';
+      '<p class="note-r">'+num(L.runs)+' runs of 102 sessions, '+escape(L.note)+' Runs that got there and typical session are for coin-flip direction at the stress test. The ledger keeps the count and refuses a purchase past the limit: '+mark('`'+L.command+'`')+'. Record every purchase and payout in it; the bots do not.</p>';
+    const staged = stagedBox(st.ladder);
+    if (firm==='5cfd') return stagedBox(st.cfdLadder);
+    if (firm!=='all' && !st.firms[firm]) return '';
     if (firm==='all') return staged+'<h3>Start each firm on its own</h3>'+
       panel('Start each firm',['Firm',...heads,'Trades','Status'],st.order.map(k=>st.firms[k]).map(v=>
         ['<a href="'+v.page+'">'+escape(v.name)+'</a>',...(v.inSystem?stat(v):[dollars(v.solo.firstBuy),dollars(v.solo.cash),change(v.solo.net),pct(v.solo.win),change(v.solo.pace),change(v.solo.hardNet),pct(v.solo.hardWin)]),escape(v.trades),escape(v.status)]))+

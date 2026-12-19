@@ -135,6 +135,9 @@
  "ladder": {
   "limit": 4000,
   "runs": 300,
+  "title": "Start small and add firms from profit",
+  "intro": ", all firms together. Start with E8 and add each next firm when total profit (payouts received less everything spent on evaluations) reaches its level.",
+  "note": "limit entries, each firm on its own plan.",
   "steps": [
    {
     "at": 0,
@@ -198,5 +201,76 @@
    }
   ],
   "command": "python tools\\perps_scale.py status"
+ },
+ "cfdLadder": {
+  "limit": 2000,
+  "runs": 300,
+  "title": "Start small and add accounts from profit",
+  "intro": ". Start with the eight Summer and Winter accounts ($904.40) and add the rest of the 22 when total profit (payouts and refunds received less everything spent on evaluations) reaches each level.",
+  "note": "market entries, each account size on its own day plan. The same steps under $1,500 end in profit in 95.3% of coin-flip runs, and under $1,000 in 85.7%.",
+  "steps": [
+   {
+    "at": 0,
+    "what": "2 Summer 100K, 2 Winter 100K, 2 Summer 50K, 2 Winter 50K",
+    "reached": 1.0,
+    "session": 1
+   },
+   {
+    "at": 500,
+    "what": "Add 3 High Stakes New 10K, 3 of 5K, 3 of 2.5K",
+    "reached": 0.98,
+    "session": 24
+   },
+   {
+    "at": 1500,
+    "what": "Add High Stakes Classic 100K",
+    "reached": 0.98,
+    "session": 27
+   },
+   {
+    "at": 3000,
+    "what": "Add High Stakes New 25K, Classic 25K, Classic 5K, Classic 2.5K",
+    "reached": 0.98,
+    "session": 32
+   }
+  ],
+  "results": [
+   {
+    "label": "These steps \u00b7 coin flip \u00b7 stress test",
+    "mean": 65486,
+    "median": 65061,
+    "win": 0.98,
+    "worst": -1987
+   },
+   {
+    "label": "These steps \u00b7 coin flip \u00b7 stress test with 1.5 points of entry cost",
+    "mean": 55823,
+    "median": 55656,
+    "win": 0.97,
+    "worst": -1997
+   },
+   {
+    "label": "These steps \u00b7 coin flip \u00b7 hard stress",
+    "mean": 35232,
+    "median": 35040,
+    "win": 0.943,
+    "worst": -1997
+   },
+   {
+    "label": "These steps \u00b7 engines \u00b7 stress test",
+    "mean": 101236,
+    "median": 103247,
+    "win": 0.98,
+    "worst": -1987
+   },
+   {
+    "label": "All 22 on day one, $4,000 limit \u00b7 coin flip \u00b7 stress test",
+    "mean": 77423,
+    "median": 76590,
+    "win": 0.98,
+    "worst": -3995
+   }
+  ],
+  "command": "python tools\\cfd_scale.py status"
  }
 }
