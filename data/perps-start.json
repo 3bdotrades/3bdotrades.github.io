@@ -137,7 +137,7 @@
   "runs": 300,
   "title": "Start small and add firms from profit",
   "intro": ", all firms together. Start with E8 and add each next firm when total profit (payouts received less everything spent on evaluations) reaches its level.",
-  "note": "limit entries, each firm on its own plan.",
+  "note": "limit entries unless a row says market, each firm on its own plan. The bots enter at market; the real entry cost is not measured at E8 or Propr.",
   "steps": [
    {
     "at": 0,
@@ -179,11 +179,39 @@
     "worst": -3999
    },
    {
+    "label": "These steps \u00b7 coin flip \u00b7 stress test, market entries costing 1.5 points",
+    "mean": 19410,
+    "median": 9258,
+    "win": 0.843,
+    "worst": -3993
+   },
+   {
+    "label": "These steps \u00b7 coin flip \u00b7 stress test, market entries costing 2.5 points",
+    "mean": 9916,
+    "median": 4628,
+    "win": 0.74,
+    "worst": -3993
+   },
+   {
     "label": "These steps \u00b7 coin flip \u00b7 hard stress",
     "mean": 2983,
     "median": 1726,
     "win": 0.667,
     "worst": -3993
+   },
+   {
+    "label": "These steps \u00b7 coin flip \u00b7 hard stress, market entries costing 1.5 points",
+    "mean": 2520,
+    "median": 1299,
+    "win": 0.61,
+    "worst": -3999
+   },
+   {
+    "label": "These steps \u00b7 coin flip \u00b7 hard stress, market entries costing 2.5 points",
+    "mean": 1121,
+    "median": 579,
+    "win": 0.543,
+    "worst": -3991
    },
    {
     "label": "These steps \u00b7 engines \u00b7 stress test",

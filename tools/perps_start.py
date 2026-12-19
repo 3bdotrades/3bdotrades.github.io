@@ -68,14 +68,19 @@ TEXT = {
 LADDER = dict(
     limit=4000, runs=300, title="Start small and add firms from profit",
     intro=", all firms together. Start with E8 and add each next firm when total profit (payouts received less everything spent on evaluations) reaches its level.",
-    note="limit entries, each firm on its own plan.",
+    note="limit entries unless a row says market, each firm on its own plan. The bots enter at market; the real entry cost is not measured at E8 or Propr.",
     steps=[dict(at=0, what="E8: 4 evaluations", reached=1.0, session=1),
            dict(at=3000, what="Add MyFundedPerps: 4 evaluations", reached=.80, session=33),
            dict(at=5000, what="E8 up to 8 evaluations", reached=.69, session=56),
            dict(at=8000, what="Add Propr: 8 evaluations", reached=.61, session=64),
            dict(at=12000, what="Add Tradeify: 2 evaluations, by hand", reached=.45, session=78)],
     results=[dict(label="These steps · coin flip · stress test", mean=22135, median=10224, win=.853, worst=-3999),
+             # Market entries, as the bots trade (scratch ladder_market.py, 19 Dec 2026, the same 300 runs).
+             dict(label="These steps · coin flip · stress test, market entries costing 1.5 points", mean=19410, median=9258, win=.843, worst=-3993),
+             dict(label="These steps · coin flip · stress test, market entries costing 2.5 points", mean=9916, median=4628, win=.740, worst=-3993),
              dict(label="These steps · coin flip · hard stress", mean=2983, median=1726, win=.667, worst=-3993),
+             dict(label="These steps · coin flip · hard stress, market entries costing 1.5 points", mean=2520, median=1299, win=.610, worst=-3999),
+             dict(label="These steps · coin flip · hard stress, market entries costing 2.5 points", mean=1121, median=579, win=.543, worst=-3991),
              dict(label="These steps · engines · stress test", mean=48194, median=43262, win=.967, worst=-3998),
              dict(label="E8 alone, 4 then 8 at +$4,000 · coin flip · stress test", mean=9273, median=8735, win=.877, worst=-3987)],
     command="python tools\\perps_scale.py status")
