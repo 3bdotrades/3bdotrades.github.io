@@ -131,5 +131,72 @@
    },
    "inputHash": "535756d2303b6beae72f2ca5d0a532059656427c5dac7ebb1f970b509d61834c"
   }
+ },
+ "ladder": {
+  "limit": 4000,
+  "runs": 300,
+  "steps": [
+   {
+    "at": 0,
+    "what": "E8: 4 evaluations",
+    "reached": 1.0,
+    "session": 1
+   },
+   {
+    "at": 3000,
+    "what": "Add MyFundedPerps: 4 evaluations",
+    "reached": 0.8,
+    "session": 33
+   },
+   {
+    "at": 5000,
+    "what": "E8 up to 8 evaluations",
+    "reached": 0.69,
+    "session": 56
+   },
+   {
+    "at": 8000,
+    "what": "Add Propr: 8 evaluations",
+    "reached": 0.61,
+    "session": 64
+   },
+   {
+    "at": 12000,
+    "what": "Add Tradeify: 2 evaluations, by hand",
+    "reached": 0.45,
+    "session": 78
+   }
+  ],
+  "results": [
+   {
+    "label": "These steps \u00b7 coin flip \u00b7 stress test",
+    "mean": 22135,
+    "median": 10224,
+    "win": 0.853,
+    "worst": -3999
+   },
+   {
+    "label": "These steps \u00b7 coin flip \u00b7 hard stress",
+    "mean": 2983,
+    "median": 1726,
+    "win": 0.667,
+    "worst": -3993
+   },
+   {
+    "label": "These steps \u00b7 engines \u00b7 stress test",
+    "mean": 48194,
+    "median": 43262,
+    "win": 0.967,
+    "worst": -3998
+   },
+   {
+    "label": "E8 alone, 4 then 8 at +$4,000 \u00b7 coin flip \u00b7 stress test",
+    "mean": 9273,
+    "median": 8735,
+    "win": 0.877,
+    "worst": -3987
+   }
+  ],
+  "command": "python tools\\perps_scale.py status"
  }
 }

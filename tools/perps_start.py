@@ -63,6 +63,22 @@ TEXT = {
 }
 
 
+# The staged start under one cash limit: the scaling ledger's steps (trade-alerts-wip tools\\perps_scale.py) and their
+# test of 19 Dec 2026 (addfirm.py: 300 runs of 102 sessions, limit entries, each firm on its peak plan). Typed by hand.
+LADDER = dict(
+    limit=4000, runs=300,
+    steps=[dict(at=0, what="E8: 4 evaluations", reached=1.0, session=1),
+           dict(at=3000, what="Add MyFundedPerps: 4 evaluations", reached=.80, session=33),
+           dict(at=5000, what="E8 up to 8 evaluations", reached=.69, session=56),
+           dict(at=8000, what="Add Propr: 8 evaluations", reached=.61, session=64),
+           dict(at=12000, what="Add Tradeify: 2 evaluations, by hand", reached=.45, session=78)],
+    results=[dict(label="These steps · coin flip · stress test", mean=22135, median=10224, win=.853, worst=-3999),
+             dict(label="These steps · coin flip · hard stress", mean=2983, median=1726, win=.667, worst=-3993),
+             dict(label="These steps · engines · stress test", mean=48194, median=43262, win=.967, worst=-3998),
+             dict(label="E8 alone, 4 then 8 at +$4,000 · coin flip · stress test", mean=9273, median=8735, win=.877, worst=-3987)],
+    command="python tools\\perps_scale.py status")
+
+
 def row(d: dict, pick) -> dict:
     x = next(r for r in d["entryCost"] if pick(r))
     return x["coin"]
@@ -83,7 +99,7 @@ def build() -> dict:
                       solo=dict(firstBuy=round(f["fee"] * f["evalSeats"], 2), cash=s["p99CashPeak"], net=s["meanNet"], win=s["profitRate"],
                                 pace=s["meanPace"], worst=s["minNet"], hardNet=h["meanNet"], hardWin=h["profitRate"], hardCash=h["p99CashPeak"]),
                       inputHash=d["inputs"]["inputHash"])
-    return dict(order=list(ORDER), firms=out)
+    return dict(order=list(ORDER), firms=out, ladder=LADDER)
 
 
 if __name__ == "__main__":
