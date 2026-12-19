@@ -105,16 +105,17 @@ CFD_LADDER = dict(
              dict(label="The earlier steps, eight accounts first, $2,000 limit · coin flip · stress test", mean=63768, median=64036, win=.970, worst=-1969)],
     command="python tools\\cfd_scale.py status")
 
-# The5ers futures under a hard limit (month_check.py, 19 Dec 2026, 300 runs). No ledger tool keeps this count yet.
+# The5ers futures under a hard limit (month_check.py, 19 Dec 2026, 300 runs). The ledger is trade-alerts-wip tools\\five_scale.py.
 FIVE_LADDER = dict(
     limit=2000, runs=300, title="Cap the cash at $2,000",
     intro=". Buy all 20 evaluations on day one ($1,320). After that, replace a lost evaluation only while the total out of pocket stays under the limit, 50K accounts first.",
-    note="both profiles on this page's plan. Without the limit the worst run is $9,901 out of pocket at its lowest. No run is back to zero by session 21, because the first payouts take about a month: 29% are by session 42, 80% by session 63, 93% by session 102. No tool keeps this count for futures yet: keep it by hand.",
+    note="both profiles on this page's plan. Without the limit the worst run is $9,901 out of pocket at its lowest. No run is back to zero by session 21, because the first payouts take about a month: 29% are by session 42, 80% by session 63, 93% by session 102.",
     steps=[dict(at=0, what="All 20: 5 × 25K and 5 × 50K on each profile", reached=1.0, session=1)],
     results=[dict(label="This limit · coin flip · stress test", mean=15229, median=15656, win=.930, worst=-1999),
              dict(label="This limit · coin flip · payouts take 10 sessions", mean=11123, median=11318, win=.920, worst=-1999),
              dict(label="This limit · engines · stress test", mean=29872, median=30785, win=.993, worst=-1987),
-             dict(label="No limit · coin flip · stress test (the rest of this page)", mean=20163, median=19780, win=.993, worst=-512)])
+             dict(label="No limit · coin flip · stress test (the rest of this page)", mean=20163, median=19780, win=.993, worst=-512)],
+    command="python tools\\five_scale.py status")
 
 
 def row(d: dict, pick) -> dict:

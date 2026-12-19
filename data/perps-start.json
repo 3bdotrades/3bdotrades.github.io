@@ -314,7 +314,7 @@
   "runs": 300,
   "title": "Cap the cash at $2,000",
   "intro": ". Buy all 20 evaluations on day one ($1,320). After that, replace a lost evaluation only while the total out of pocket stays under the limit, 50K accounts first.",
-  "note": "both profiles on this page's plan. Without the limit the worst run is $9,901 out of pocket at its lowest. No run is back to zero by session 21, because the first payouts take about a month: 29% are by session 42, 80% by session 63, 93% by session 102. No tool keeps this count for futures yet: keep it by hand.",
+  "note": "both profiles on this page's plan. Without the limit the worst run is $9,901 out of pocket at its lowest. No run is back to zero by session 21, because the first payouts take about a month: 29% are by session 42, 80% by session 63, 93% by session 102.",
   "steps": [
    {
     "at": 0,
@@ -352,6 +352,7 @@
     "win": 0.993,
     "worst": -512
    }
-  ]
+  ],
+  "command": "python tools\\five_scale.py status"
  }
 }
