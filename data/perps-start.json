@@ -22,7 +22,7 @@
    ],
    "open": [
     "With less cash, use the staged start: a $4,000 limit, 4 evaluations first, 8 from $4,000 of profit. `python tools\\perps_scale.py status` says what to buy next. On coin flips 87% of those runs end in profit and none loses more than $4,000.",
-    "The first week on live accounts measures the real fill against the signal price; the plan assumes limit entries."
+    "The bot sends a limit order 5 points through the price, which fills like a market order; the tab's first figures assume a limit resting at the signal price. The first week on live accounts measures the real fill against the signal price."
    ],
    "solo": {
     "firstBuy": 1863.2,
@@ -55,7 +55,8 @@
    ],
    "open": [
     "This is the firm that needs the most cash. Starting it after E8 or MyFundedPerps has paid out lowers what you put in.",
-    "Each trade is about 27 units of the index: check the first fills against the signal price."
+    "Each trade is about 27 units of the index, and the bot enters at market: check the first fills against the signal price.",
+    "Replace lost evaluations four at a time, when four seats are free, so every order takes MAX4. In the staged start waiting costs nothing; buying them one at a time at the $495 list price takes about a sixth off the coin-flip average (tested 19 December 2026)."
    ],
    "solo": {
     "firstBuy": 2970.0,
@@ -116,6 +117,7 @@
    ],
    "open": [
     "Whether Tradeify allows more than two evaluations at once is not checked.",
+    "The staged start reaches Tradeify after the LAUNCH code has ended. At the $708.40 list price its coin-flip average is about 7% lower; without Tradeify at all it is about 3% lower (tested 19 December 2026).",
     "By hand you will miss signals the test took. Missed signals lower the result; they do not raise the risk."
    ],
    "solo": {
