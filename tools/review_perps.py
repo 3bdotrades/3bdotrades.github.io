@@ -114,61 +114,53 @@ BEST = {
     "tradeify": replace(EXTRA[1], capital=50000, fee=425.04),
 }
 NOTES = {
-    "all": "E8, Propr, MyFundedPerps and Tradeify run together as one system, on one cash balance. Each firm keeps "
-           "its own plan from its own tab and takes the same signals, one account in a trade at a time at each firm. "
-           "The same trade at two firms at once is allowed. MyFundedPerps and Tradeify trade 09:30 to 16:00 New "
-           "York; E8 and Propr take every Engine 4 signal and G1's backup signals. This is the peak plan of 19 December "
-           "2026: 50K accounts at Propr, MyFundedPerps and Tradeify, backup signals at E8 and Propr, and the account "
-           "nearest its goal goes next. Against the plan before it, coin flips make about 2.7 times as much and need "
-           "about 3 times the cash. Stop slippage here grows with the position, from one reading of the public order "
-           "book. Entries are planned as limit orders at the signal price. "
-           "A firm is in this system only if its plan still wins with coin-flip direction under hard stress (4 points "
-           "of stop slippage, 10 sessions to settlement), both with limit entries and with market entries costing "
-           "1.5 points. Vest was removed on 18 December 2026: its best plan of 480 tried makes about $340 on $18,000 "
-           "of cash with limit entries and loses about $2,800 with market entries. Its own tab remains.",
-    "5cfd": "22 The5ers CFD accounts at 5% off list, the most their account limits allow of the sizes that win. "
-            "High Stakes, 14 accounts: Classic 100K, 25K, 5K and 2.5K, and New 25K, three 10K, three 5K and three 2.5K. "
-            "Summer 2-Step: two 100K, two 50K. Winter Plan: two 100K, two 50K. Summer and Winter together are capped at "
-            "$600,000 of account size, which these eight fill exactly. "
-            "Built the way the futures plan was: each size's day plan was searched on the engines' real signals, with "
-            "coin flips as the floor. Where three profitable days are needed, an evaluation takes one big day and then "
-            "small days with a near target and a far stop. "
-            "High Stakes Classic 100K: Engine 4 from 09:30 to 16:00 New York, 25-point stop, funded 1:4. "
-            "The 25K sizes and Classic 5K and 2.5K: the same hours, 50-point stop, funded 1:4. "
-            "High Stakes New 10K, 5K and 2.5K: every Engine 4 signal, 50-point stop, funded 1:2. "
-            "Summer: Engine 4 from 09:30 to 16:00 plus G1's backup signals, 25-point stop. "
-            "Winter: every Engine 4 signal, 50-point stop in the evaluation. Winter pays by the profitable days since "
-            "the last payout ($200 on 100K): up to $1,000 at 80% with 0 to 7 days, $2,000 at 90% with 8 to 12, $3,000 "
-            "at 100% with 13 or more. A funded Winter account therefore takes a +1% day while its profit is under 2%, "
-            "then +0.22% days on a 200-point stop, and asks once 13 profitable days are in (changed on 19 December "
-            "2026; before that the cap was modelled by payout number, which the firm's page does not say). "
-            "Winter and Summer close an account that loses 3% of the day's opening balance; each trade is sized from "
-            "that balance. "
-            "Evaluation big days aim at the step target, never further than 300 points. "
-            "In each size an evaluation takes a signal before a funded account: tested against funded first, it made "
-            "7% more on coin flips and 13% more on the engines. "
-            "Left out: ProGrowth and Bootcamp, which lose in about a third to a half of coin-flip runs, and Hyper "
-            "Growth, which loses on average. "
-            "The5ers allows copying a trade across one's own accounts, but one of its pages ends that at $500,000 of "
-            "managed capital and another allows it across the $600,000 of Summer and Winter; that is not settled. "
-            "Assumed, not confirmed by The5ers: a funded account and a new evaluation of the same size count as one "
-            "account; a 3.5% fee on Winter payouts. The Summer fee comes back as Hub Credits, counted as nothing. "
-            "NQ futures prices stand in for the NAS100 CFD, "
-            "whose spread is not published; the entry-cost rows cover it. Scaling is left out.",
-    "e8": "E8 Pro 50K at $232.90, the $274 list price less 15%. Funded profit is capped at 2% a trade and pays 100%. "
-          "Best plan: 50-point stop, evaluation trades aim straight at the pass target, funded trades aim at 1:3. Since 19 December 2026 it also takes G1's backup signals and the account nearest its goal goes next: coin flips make about 20% more at stress, a little less under hard stress. A 100K account was tested and rejected: it loses too often. Only one account holds a position at a time: the firm rejects two of its accounts in a trade together.",
-    "propr": "Propr 1-Step Max 50K at $371.25 (10K until 19 December 2026; five times the account made about five times as much on coin flips, on about six times the cash), which needs code MAX4 and four evaluations per order. "
-             "Best plan: 50-point stop, evaluation trades aim straight at the pass target, funded trades aim at 1:4 (changed from 1:2 on 18 December 2026 so the plan still wins on coin flips under hard stress). It also takes G1's backup signals, and the account nearest its goal goes next. Only one account holds a position at a time: the firm rejects two of its accounts in a trade together.",
-    "mfp": "MyFundedPerps Elite 50K at $436, four evaluations and four funded (10K and ten of each until 19 December 2026; it made about 4.6 times as much on coin flips). The account nearest its goal goes next. It takes one position at a time, sized with an eight-point allowance. "
-           "Best plan: signals from 09:30 to 16:00 New York only, 25-point stop, evaluation trades aim straight at the pass target, funded trades aim at 1:4 (changed on 18 December 2026 so the plan still wins on coin flips under hard stress). Only one account holds a position at a time: the firm rejects two of its accounts in a trade together.",
-    "vest": "Vest 1-Step 50K (10% target, 6% maximum loss, 80% split) at $807.50, the $850 list price less 5%. "
-            "Best plan: signals from 09:30 to 16:00 New York only, 25-point stop, 2% of the account risked a trade, "
-            "evaluation trades aim straight at the pass target, funded trades aim at 1:4. Vest fills on its own "
-            "exchange and gives funded accounts no API, so these trades would be placed by hand. Only one account holds a position at a time: the firm rejects two of its accounts in a trade together. Not part of the combined Perps system: under hard stress with coin-flip direction its best plan loses about $1,900 with limit entries and about $4,000 with market entries, on about $20,000 of cash.",
-    "tradeify": "Tradeify Limitless 50K with reduced fees at $425.04 (25K until 19 December 2026): the $708.40 list price less the 40% LAUNCH code, "
-                "which ends on 31 December 2026. Best plan: signals from 09:30 to 16:00 New York only, 25-point stop, "
-                "evaluation trades aim straight at the pass target, funded trades aim at 1:4. The daily limit is "
-                "treated as the end of the account; Tradeify only pauses it. Tradeify's rules prohibit automated trading. Only one account holds a position at a time: the firm rejects two of its accounts in a trade together.",
+    "all": (
+        "E8, Propr, MyFundedPerps and Tradeify on one cash balance, each on its own plan, all on the same "
+        "signals. One account in a trade at a time at each firm. MyFundedPerps and Tradeify trade 09:30 to 16:00 "
+        "New York; E8 and Propr take every Engine 4 signal plus G1's backup signals. 50K accounts at Propr, "
+        "MyFundedPerps and Tradeify. The account nearest its goal goes next. Entries are planned as limit orders "
+        "at the signal price; stop slippage grows with the position. A firm is in only if its plan wins on coin "
+        "flips under hard stress (4 points of stop slippage, 10 sessions to settlement), with limit entries and "
+        "with market entries costing 1.5 points. Vest is out: it fails that test."),
+    "5cfd": (
+        "22 accounts at 5% off list. High Stakes, 14: Classic 100K, 25K, 5K and 2.5K; New 25K, three 10K, three "
+        "5K, three 2.5K. Summer 2-Step: two 100K, two 50K. Winter: two 100K, two 50K. Summer and Winter share a "
+        "$600,000 cap. High Stakes Classic 100K: Engine 4 from 09:30 to 16:00 New York, 25-point stop, funded "
+        "1:4. The 25K sizes and Classic 5K and 2.5K: the same hours, 50-point stop, funded 1:4. High Stakes New "
+        "10K, 5K and 2.5K: every Engine 4 signal, 50-point stop, funded 1:2. Summer: Engine 4 from 09:30 to 16:00 "
+        "plus G1's backup signals, 25-point stop. Winter: every Engine 4 signal, 50-point stop in the evaluation. "
+        "Where three profitable days are needed, an evaluation takes one big day, then small days with a near "
+        "target and a far stop. Evaluations take a signal before funded accounts. Winter pays by the profitable "
+        "days since the last payout ($200 on 100K): $1,000 at 80% with 0 to 7 days, $2,000 at 90% with 8 to 12, "
+        "$3,000 at 100% with 13 or more. A funded Winter account takes a +1% day while its profit is under 2%, "
+        "then +0.22% days on a 200-point stop, and asks at 13 days. Winter and Summer close an account that loses "
+        "3% of the day's opening balance; each trade is sized from that balance. Left out: ProGrowth, Bootcamp "
+        "and Hyper Growth, which lose too often on coin flips. Assumed: a 3.5% fee on Winter payouts; Summer's "
+        "fee refund (Hub Credits) counted as nothing; a funded account and a new evaluation of the same size "
+        "count as one account. Not modelled: the NAS100 spread (see the entry-cost rows) and scaling."),
+    "e8": (
+        "E8 Pro 50K at $232.90 ($274 list less 15%), 100% split. Funded profit is capped at 2% a trade. Plan: "
+        "50-point stop, evaluations aim at the pass target, funded 1:3, Engine 4 plus G1's backup signals, the "
+        "account nearest its goal goes next, one account in a trade at a time."),
+    "propr": (
+        "Propr 1-Step Max 50K at $371.25, which needs code MAX4 and four evaluations per order. Plan: 50-point "
+        "stop, evaluations aim at the pass target, funded 1:4, Engine 4 plus G1's backup signals, the account "
+        "nearest its goal goes next, one account in a trade at a time."),
+    "mfp": (
+        "MyFundedPerps Elite 50K at $436, four evaluations and four funded. The 25% code covers the first two "
+        "purchases; after that the price is $464, which these numbers do not include. Plan: signals from 09:30 to "
+        "16:00 New York, 25-point stop, evaluations aim at the pass target, funded 1:4, the account nearest its "
+        "goal goes next, one position at a time sized with an eight-point allowance."),
+    "vest": (
+        "Vest 1-Step 50K at $807.50 ($850 list less 5%): 10% target, 6% maximum loss, 80% split. Plan: signals "
+        "from 09:30 to 16:00 New York, 25-point stop, 2% risked a trade, evaluations aim at the pass target, "
+        "funded 1:4, one account in a trade at a time. Funded accounts have no API, so trades would be placed by "
+        "hand. Not in the Perps system: it loses on coin flips under hard stress."),
+    "tradeify": (
+        "Tradeify Limitless 50K with reduced fees at $425.04: $708.40 list less the 40% LAUNCH code, which ends "
+        "on 31 December 2026. Plan: signals from 09:30 to 16:00 New York, 25-point stop, evaluations aim at the "
+        "pass target, funded 1:4, one account in a trade at a time. The daily limit is treated as the end of the "
+        "account; Tradeify only pauses it. Tradeify's rules prohibit automated trading."),
 }
 
 

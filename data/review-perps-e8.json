@@ -1687,7 +1687,7 @@
   "firm": {
     "key": "e8",
     "name": "E8 Markets",
-    "note": "E8 Pro 50K at $232.90, the $274 list price less 15%. Funded profit is capped at 2% a trade and pays 100%. Best plan: 50-point stop, evaluation trades aim straight at the pass target, funded trades aim at 1:3. Since 19 December 2026 it also takes G1's backup signals and the account nearest its goal goes next: coin flips make about 20% more at stress, a little less under hard stress. A 100K account was tested and rejected: it loses too often. Only one account holds a position at a time: the firm rejects two of its accounts in a trade together.",
+    "note": "E8 Pro 50K at $232.90 ($274 list less 15%), 100% split. Funded profit is capped at 2% a trade. Plan: 50-point stop, evaluations aim at the pass target, funded 1:3, Engine 4 plus G1's backup signals, the account nearest its goal goes next, one account in a trade at a time.",
     "members": "e8",
     "capFees": 190046.4
   }

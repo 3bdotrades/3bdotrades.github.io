@@ -1687,7 +1687,7 @@
   "firm": {
     "key": "tradeify",
     "name": "Tradeify Perps",
-    "note": "Tradeify Limitless 50K with reduced fees at $425.04 (25K until 19 December 2026): the $708.40 list price less the 40% LAUNCH code, which ends on 31 December 2026. Best plan: signals from 09:30 to 16:00 New York only, 25-point stop, evaluation trades aim straight at the pass target, funded trades aim at 1:4. The daily limit is treated as the end of the account; Tradeify only pauses it. Tradeify's rules prohibit automated trading. Only one account holds a position at a time: the firm rejects two of its accounts in a trade together.",
+    "note": "Tradeify Limitless 50K with reduced fees at $425.04: $708.40 list less the 40% LAUNCH code, which ends on 31 December 2026. Plan: signals from 09:30 to 16:00 New York, 25-point stop, evaluations aim at the pass target, funded 1:4, one account in a trade at a time. The daily limit is treated as the end of the account; Tradeify only pauses it. Tradeify's rules prohibit automated trading.",
     "members": "tradeify",
     "capFees": 86708.16,
     "listFee": 708.4,

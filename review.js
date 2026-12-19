@@ -90,7 +90,7 @@
     if (kind === 'five') return `<h3>Account activity</h3>${ledger([
         ['Evaluation targets / stops',h.evalWins+' / '+h.evalLosses],['Funded targets / stops',h.fundedWins+' / '+h.fundedLosses],
         ['Trades on G1 backup signals',num(h.backupTrades)+' of '+num(h.trades)],['Accounts missing a turn',num(h.missed)]])}
-      <p class="note-r">Each missed turn is an account that could trade that day but ran out of available entries. The two profiles below are separate journals. This replay models both profiles starting fresh, each with its own 10 accounts.</p>`;
+      <p class="note-r">A missed turn: an account that could trade that day but had no signal left.</p>`;
     const entries = Object.values(d.firms).map(f=>[escape(f.name),h.byFirm[f.key]]);
     const reserved = (s,k)=>dollars(Object.values(s.byFirm).reduce((total,firm)=>total+firm[k],0));
     let html = '<h3>'+(firm?escape(d.firm.name)+' · historical replay':'Perps · historical replay by firm')+'</h3>'+panel('Cash sources',
@@ -100,15 +100,15 @@
       ['Firm','Capital','Fee','Eval seats','Funded seats','Copies','Eval target','Funded target','Profit split'],
       Object.values(d.firms).map(f=>[escape(f.name),dollars(f.capital),dollars(f.fee),f.evalSeats,f.fundedSeats,f.copies,
         f.evalRR ? '1∶'+f.evalRR : 'Pass target','1∶'+f.fundedRR,pct(f.split)]))+
-      (firm ? '<p>Each account gets at most one trade a day, funded first. '+escape(d.firm.note)+'</p>'+(d.firm.listNet!==undefined?'<p>At the '+dollars(d.firm.listFee)+' list price, the same purchases would have netted '+change(d.firm.listNet)+' in the replay.</p>':'') :
-      '<p>Each account gets at most one trade a day, funded first. No opposing positions overlap within a firm. MFP takes one at a time with an eight-point sizing allowance except on the last trade. E8 funded profit is capped at 2% per trade. The fee assumptions use repeat pricing throughout, including $232.90 per E8 evaluation. No unverified first-order discount is included.</p>')+'</details>';
+      (firm ? '<p>'+escape(d.firm.note)+'</p>'+(d.firm.listNet!==undefined?'<p>At the '+dollars(d.firm.listFee)+' list price, the same purchases would have netted '+change(d.firm.listNet)+' in the replay.</p>':'') :
+      '<p>One trade a day per account, funded first. E8 funded profit is capped at 2% a trade. Prices are repeat prices.</p>')+'</details>';
     if (firm && Object.keys(d.firms).length<2) return html;
     html += '<details><summary>'+(firm==='5cfd'?'The5ers CFD cash by account size':'Perps cash by firm')+' and returns per 21 sessions</summary>'+
       panel(firm==='5cfd'?'Separate The5ers CFD reserves':'Separate Perps reserves',['Direction','One balance','Separate reserves'],[
         ['Replay peak',dollars(h.cashPeak),reserved(h,'cashPeak')],
         ['E4 P99',dollars(r.bootstrap.p99CashPeak),reserved(r.bootstrap,'p99CashPeak')],
         ['Coin P99',dollars(r.coin.p99CashPeak),reserved(r.coin,'p99CashPeak')]])+
-      '<p>One balance covers the daily shortfall across every firm. Separate reserves add each firm’s own peak or P99. Reserving each firm’s P99 does not guarantee 99% coverage for the full plan.</p>'+
+      '<p>One balance for everything needs less than each one’s own reserve added up.</p>'+
       panel('Firm simulations',['Firm','E4 cash P99','E4 full / 21','E4 later / 21','Coin cash P99','Coin full / 21','Coin later / 21','Coin profitable'],
         Object.values(d.firms).map(f=>{
           const b = r.bootstrap.byFirm[f.key], c = r.coin.byFirm[f.key];
@@ -125,26 +125,25 @@
     if (kind === 'five' && shown != null && shown !== base)
       rows.push(['Wait '+days+' trading days for each payout (the stress test shown above)',change(shown),change(shown-base)]);
     return `<details><summary>Why the ${name} result changed</summary>
-      <p>Each row adds one change to the previous baseline replay. Effects depend on the order because a different trade changes which account gets the next signal.</p>
+      <p>Each row adds one change to the row before.</p>
       ${panel('Reconciliation',['Change','Net for window','Difference'],
           rows,'bridge')}
-      <p>${kind === 'five' ? 'The original replay allowed trading again on payout day. Holding those accounts reduced receipts from 38 to 29. The revised signals recovered part of the difference. The five rows from "Trade again as soon as a payout is requested" use the rules of 17 December 2026: payouts, sale prices, account order and the G1 backup. The next row moves every small day to MNQ with a resting stop, chosen on 18 December 2026 to cap what a small day can lose. The row after it adds the second profile: the same signals shared between two sets of 10 accounts, so it adds less than double. The last row is the stress test every figure above uses: the same trades, with each payout arriving later, so some cash is still on its way when the window ends.' :
-      'All rows cover E8, Propr and MyFundedPerps only. The last row is the historical baseline. The stress test changes stop slippage and settlement time.'}</p>
-      <p>All monthly rates use the same ledger as net cash. The later rate carries forward earlier accounts, costs already paid and outstanding claims.</p></details>`;
+      <p>${kind === 'five' ? 'From "Trade again as soon as a payout is requested" on, the rows use the rules of 17 December 2026. The last row is the stress test this page shows: the same trades, each payout arriving later.' :
+      'Rows cover E8, Propr and MyFundedPerps only.'}</p></details>`;
   }
   const mark = t => escape(t).replace(/`([^`]+)`/g,'<code>$1</code>');
   function startBox(st){
     if (!st) return '';
     const stat = v => [dollars(v.solo.firstBuy),dollars(v.solo.cash),change(v.solo.net),pct(v.solo.win),change(v.solo.pace),change(v.solo.hardNet),pct(v.solo.hardWin)];
     const heads = ['First purchase','Cash to hold','Coin-flip net','Runs in profit','Once running / 21','Hard stress net','Hard stress in profit'];
-    const foot = '<p class="note-r">Each firm alone: coin-flip direction, limit entries, the stress test, '+num(1000)+' runs. Cash to hold covers 99% of those runs and includes the first purchase. A firm makes the same whether it starts alone or with the others; only the cash differs, because one balance covers several firms for less than their separate amounts added up.</p>';
+    const foot = '<p class="note-r">Each firm alone: coin flip, limit entries, stress test, '+num(1000)+' runs. Cash to hold covers 99% of runs and includes the first purchase.</p>';
     const stagedBox = L => !L ? '' : '<h3>'+escape(L.title)+'</h3>'+
       '<p class="note-r">Never more than '+dollars(L.limit)+' out of pocket'+escape(L.intro)+' A step once reached stays.</p>'+
       panel('Steps',['Step','When total profit reaches','Do this','Runs that got there','Typical session'],L.steps.map((x,i)=>
         [String(i+1),x.at?change(x.at):'Start',escape(x.what),pct(x.reached),String(x.session)]))+
       panel('Staged results',['Test','Average net','Middle run','Runs in profit','Worst run'],L.results.map(x=>
         [escape(x.label),change(x.mean),change(x.median),pct(x.win),change(x.worst)]))+
-      '<p class="note-r">'+num(L.runs)+' runs of 102 sessions, '+escape(L.note)+' Runs that got there and typical session are for coin-flip direction at the stress test. The ledger keeps the count and refuses a purchase past the limit: '+mark('`'+L.command+'`')+'. Record every purchase and payout in it; the bots do not.</p>';
+      '<p class="note-r">'+num(L.runs)+' runs of 102 sessions, '+escape(L.note)+' The two right-hand step columns are coin flip. Record every purchase and payout in the ledger, which refuses a purchase past the limit: '+mark('`'+L.command+'`')+'.</p>';
     const staged = stagedBox(st.ladder);
     if (firm==='5cfd') return stagedBox(st.cfdLadder);
     if (firm!=='all' && !st.firms[firm]) return '';
@@ -184,22 +183,22 @@
         ${card('Full period · '+engine+' mean',change(b.meanFullPace),under(change(c.meanFullPace))+'Per 21 sessions, including startup · '+num(w.days)+' sessions')}
         ${card('Once running · '+engine+' mean',change(b.meanPace),under(change(c.meanPace))+'Per 21 sessions · last '+num(w.paceDays)+' sessions only')}
       </div>
-      <p class="note-r">Cash needed includes the first purchase. P99 covers 99% of ${num(b.runs)} modeled shortfalls. Actual cash needs can be higher. ${kind==='five'?'This budget is for both profiles together, starting fresh.':(firm&&Object.keys(d.firms).length<2?'':'This budget uses one cash balance for every firm or account size. See the separate reserves below.')}</p>
+      <p class="note-r">Cash needed includes the first purchase and covers 99% of ${num(b.runs)} runs.${kind==='five'?' Both profiles together.':(firm&&Object.keys(d.firms).length<2?'':' One balance for every firm or account size.')}</p>
       ${startBox(st)}
       <h3>Cash needed and net returns</h3>
       ${compare('Cash and net returns',['Direction','Cash P99','Most cash','Net · '+w.days+' days','Full / 21','Later / 21','Profitable'],
         [['Historical '+short4,'—',dollars(h.cashPeak),change(h.net),change(h.fullPace),change(h.pace),'—'],
         moneyRow('Resampled '+short4,b),moneyRow('Coin flip',c)])}
-      <p class="note-r"><strong>Full / 21</strong> averages the entire run over 21 trading sessions. <strong>Later / 21</strong> uses only the last ${w.paceDays} sessions. Existing funded accounts and unpaid claims carry forward. A positive later rate can coexist with a loss overall.</p>
+      <p class="note-r"><strong>Full / 21</strong>: the whole run, per 21 sessions. <strong>Later / 21</strong>: the last ${w.paceDays} sessions only.</p>
       ${kind==='perps'&&!firm?'<p class="note-r"><a href="data/perps-results.csv" download>Download both scenarios (CSV)</a> · <a href="data/perps-daily-cash.csv" download>Daily cash ledger (CSV)</a></p>':''}
       <h3>First half versus once running</h3>
       ${compare('Net by half',['Direction','First '+split,'Last '+w.paceDays,'Total net','Profitable late'],
           [halves('Historical '+short4,h),halves('Resampled '+short4,b),halves('Coin flip',c)])}
-      <p class="note-r">Amounts cover each entire half and are rounded separately. The later period starts ${date(w.dates[split])}. Profitable late counts runs that gained cash during that half, even if the full run lost money.</p>
+      <p class="note-r">The later half starts ${date(w.dates[split])}.</p>
       <h3>Worst cases observed</h3>
       ${compare('Worst outcomes',['Direction','Lowest net','Lowest full / 21','Lowest later / 21','Worst 21 days','Worst 21 late'],
         [['Historical '+short4,'—','—','—',change(h.worst21All),change(h.worst21)],riskRow('Resampled '+short4,b),riskRow('Coin flip',c)])}
-      <p class="note-r">The simulation rows above show means for returns and net, and the share of profitable runs. The worst cases can come from different runs. Rolling 21-session losses cover all windows or just the later half. Actual losses can be larger.</p>
+      <p class="note-r">Worst 21 days: the largest loss over any 21 sessions in a row.</p>
       <h3>Cash after purchases and receipts</h3>
       <figure class="cashbox curve"><div class="readout"></div>
         <h4>Cash so far${b.dailyLow?' <small>Shaded: the middle 90% of '+engine+' runs</small>':''}</h4><div class="plot cash-plot"></div>
@@ -207,7 +206,7 @@
         ${h.activity?'<h4>Accounts that traded <small>out of 10</small></h4><div class="plot trade-plot"></div>':''}
         <div class="months"></div>
         <input type="range" min="0" max="${w.days-1}" aria-label="Read the figures by session">
-        <small>${kind==='five'?'Cash only moves when you buy an evaluation or receive a payout. A flat stretch doesn’t mean no trading: the accounts are still building profit. ':''}The two lower charts show the historical run. Move over the charts or use the slider to read any session. Cash needed uses the earlier balance before receipts.</small>
+        <small>${kind==='five'?'Cash moves only on a purchase or a payout. ':''}Lower charts: the historical run. Hover or use the slider to read a session.</small>
       </figure>
       <h3>Historical account ledger</h3>
       ${ledger([['Evaluations bought',num(h.evals)],['Evaluations passed',num(h.passes)],['Account trades',num(h.trades)],['Payments received',num(h.payouts)],
@@ -218,19 +217,19 @@
           d.entryCost.map(x=>[(x.measured?'Measured on 44 live MyFundedPerps trades · 1.5 pt stop slip, payout next session':(x.stopSlip?'Hard stress · ':'Stress · ')+(x.limit?'limit entry':x.points?x.points+' pt entry cost':'no entry cost (as above)')),change(x.historical.net),...(firm?[]:[change(x.historical.byFirm.e8),change(x.historical.byFirm.propr),change(x.historical.byFirm.mfp)]),
             change(x.bootstrap.meanNet),pct(x.bootstrap.profitRate),dollars(x.bootstrap.p99CashPeak),x.bootstrap.meanPace==null?'—':change(x.bootstrap.meanPace),
             change(x.coin.meanNet),pct(x.coin.profitRate),dollars(x.coin.p99CashPeak),x.coin.maxCashPeak==null?'—':dollars(x.coin.maxCashPeak),x.coin.meanPace==null?'—':change(x.coin.meanPace)]))}
-        <p class="note-r">Entry cost is the points lost between the signal price and the fill; the figures above assume none. Each row reruns the stress test for all ${w.days} sessions with that cost known in advance: sizes allow for it and it comes off every trade. Hard stress also doubles the stop slippage and the days to settlement. A limit entry rests at the signal price for three minutes: it fills only if price trades a tick through it, at no entry cost, else the trade is missed. Coin flip keeps the entry times and draws the direction at random, so its rows show what the plan needs and makes if the engine has no edge. The real entry cost is not measured yet.</p>`:''}
+        <p class="note-r">Entry cost: points lost between the signal price and the fill. The figures above assume none. Hard stress doubles the stop slippage and the days to settlement. A limit entry rests 3 minutes at the signal price and is missed if it does not fill. The real entry cost is not measured yet.</p>`:''}
       <details><summary>What if no payouts arrive?</summary>
-        <p>With the same purchases as the replay and no receipts, the loss would equal the fees of <strong>${dollars(h.paid-h.net)}</strong>. This freezes the purchase schedule even though a real payment failure could change it.</p>
-        <p>Replacing every available evaluation every session for ${w.days} sessions ${kind==='five'?'with zero receipts':'with zero credits and zero receipts'} would cost <strong>${dollars(tail.cap.fees)}</strong> in fees. This deliberately extreme spending limit assumes the modeled prices continue. It does not bound losses outside the model.</p>
+        <p>Same purchases, no payouts: the loss is the fees, <strong>${dollars(h.paid-h.net)}</strong>.</p>
+        <p>Buying every evaluation again every session for ${w.days} sessions with no payouts: <strong>${dollars(tail.cap.fees)}</strong>.</p>
       </details>
       ${explain(bridge,h.net,a.settlementDays)}
       <details><summary>How the replay works and what it leaves out</summary>
-        <p>All paths start empty. Cash from earlier settlement dates is available before new purchases. Same-day payouts arrive after purchases. Settlement counts nine open sessions missing from the price data. No new trades or purchases are modeled on those dates. ${kind==='five'?'Accounts keep trading while a payout is on its way. Pending cash and open account equity are excluded.':'Accounts resume on the next session at the earliest. Pending cash, open account equity and unused credits are excluded.'}</p>
-        <p>${num(counts.raw)} inputs yielded ${num(counts.accepted)} usable entries after removing ${counts.cutoff} outside trading hours, ${counts.offCalendar} outside the usable calendar, ${counts.contractMismatch} contract mismatches, ${counts.duplicates} repeats and ${counts.conflicting} entries with contradictory directions.</p>
-        <p>${num(b.runs)} ${engine} paths resample consecutive blocks of ${a.blockDays||5} sessions. ${num(c.runs)} coin paths keep the original times and draw one fair direction per entry, shared across copies. Coin flip changes direction only. It does not assume a 50% account pass rate.</p>
-        ${kind!=='perps'?`<p>The5ers uses two profiles, each with five 25K and five 50K seats. A signal goes to one profile only: the one with more accounts still due that day. Entries on different profiles are at least 3 minutes apart bar to bar, and the two profiles never hold opposite sides. Funded accounts go first, 25K before 50K. Evaluations follow, 50K before 25K. G1 signals count only from 09:30 to 14:30 New York, for accounts that have not traded that day, and Engine 4 keeps any minute it signalled. Each account gets at most one trade a day and each profile holds one trade at a time. Big days are on NQ. Every small day is on MNQ with a resting stop: funded accounts 5 MNQ (50K) or 4 MNQ (25K) with a stop of about $560 or $384, evaluations 6 MNQ or 4 MNQ with a stop of about $1,278 or $880. MNQ commission is assumed at $0.50 per contract per side. Evaluations cost $${a.evalPrices[25]} and $${a.evalPrices[50]}, the sale prices on 17 December 2026, with no hub credits. Promotion takes two sessions. A payout can be requested 14 calendar days after funding or the last request, and the account trades again the same day. The stress test delays only the cash. The 40% rule applies to funded accounts only. Inactivity closures are left out because accounts are kept active by hand. Cash share after deductions is 77.2%.</p>`:''}
-        ${firm==='5cfd'?'<p>The5ers CFD uses NQ futures minute bars as a proxy for NAS100 fills. The model omits the spread (see the entry-cost rows), swaps, news blackouts, inactivity and other reasons for denied payouts. The pause through settlement is a model assumption. Target slippage is 0.25 points.</p>':kind!=='five'?'<p>Perps uses NQ minute bars as a proxy for venue fills. The model omits funding, venue outages, news blackouts, inactivity and other reasons for denied payouts. The pause through settlement is a model assumption. Target slippage is 0.25 points. MFP targets and copy counts describe the simulated plan.</p>':''}
-        <p>The timetable was selected on 13 December. Only the 14 December session followed selection. Resampling the same history cannot establish future returns. The scenarios do not establish firm eligibility or permission to automate.</p>
+        <p>Every run starts with no accounts and no cash. ${kind==='five'?'Accounts keep trading while a payout is on its way.':'An account that asked for a payout trades again the next session.'} Money still on its way and profit inside open accounts are not counted.</p>
+        <p>${num(counts.accepted)} of ${num(counts.raw)} signals are used. The rest were outside hours, off the calendar, on the wrong contract, repeats or pointing both ways.</p>
+        <p>${engine} rows: ${num(b.runs)} runs that resample the history in blocks of ${a.blockDays||5} sessions. Coin flip: the same entry times with the direction drawn at random, which shows what the plan makes with no edge.</p>
+        ${kind!=='perps'?`<ul class="steps"><li>Two profiles, each 5 × 25K and 5 × 50K. A signal goes to one profile only. Entries on different profiles are 3 minutes apart and never on opposite sides.</li><li>Order: funded first (25K, then 50K), then evaluations (50K, then 25K). One trade a day per account, one trade at a time per profile.</li><li>G1 backup: 09:30 to 14:30 New York, only for accounts that have not traded that day.</li><li>Big days on NQ. Small days on MNQ with a resting stop: funded 5 MNQ (50K) or 4 (25K), stop about $560 or $384; evaluations 6 or 4 MNQ, stop about $1,278 or $880.</li><li>Evaluations cost $${a.evalPrices[25]} and $${a.evalPrices[50]} (sale prices, 17 December 2026). No hub credits. MNQ commission $0.50 a side.</li><li>Funding takes 2 sessions. A payout can be asked 14 calendar days after funding or the last request, and the account trades again the same day.</li><li>The 40% rule is on funded accounts only. Inactivity is handled by hand. You keep 77.2% of a payout.</li></ul>`:''}
+        ${firm==='5cfd'?'<p>NQ futures bars stand in for NAS100. Not modelled: the spread (see the entry-cost rows), swaps, news blackouts and refused payouts.</p>':kind!=='five'?'<p>NQ bars stand in for the venue’s fills. Not modelled: funding, outages, news blackouts and refused payouts.</p>':''}
+        <p>The plans were chosen on this same history. Only 14 December came after.</p>
         <p><a href="data/review-${firm?'perps-'+firm:kind}.json">Inspect daily results and parameters</a>${firm?'':' · <a href="data/review-downside.json">Downside assumptions</a>'}</p>
       </details>`;
     chart(w,r);

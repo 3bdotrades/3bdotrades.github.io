@@ -1687,7 +1687,7 @@
   "firm": {
     "key": "mfp",
     "name": "MyFundedPerps",
-    "note": "MyFundedPerps Elite 50K at $436, four evaluations and four funded (10K and ten of each until 19 December 2026; it made about 4.6 times as much on coin flips). The account nearest its goal goes next. It takes one position at a time, sized with an eight-point allowance. Best plan: signals from 09:30 to 16:00 New York only, 25-point stop, evaluation trades aim straight at the pass target, funded trades aim at 1:4 (changed on 18 December 2026 so the plan still wins on coin flips under hard stress). Only one account holds a position at a time: the firm rejects two of its accounts in a trade together.",
+    "note": "MyFundedPerps Elite 50K at $436, four evaluations and four funded. The 25% code covers the first two purchases; after that the price is $464, which these numbers do not include. Plan: signals from 09:30 to 16:00 New York, 25-point stop, evaluations aim at the pass target, funded 1:4, the account nearest its goal goes next, one position at a time sized with an eight-point allowance.",
     "members": "mfp",
     "capFees": 177888.0
   }

@@ -1687,7 +1687,7 @@
   "firm": {
     "key": "propr",
     "name": "Propr",
-    "note": "Propr 1-Step Max 50K at $371.25 (10K until 19 December 2026; five times the account made about five times as much on coin flips, on about six times the cash), which needs code MAX4 and four evaluations per order. Best plan: 50-point stop, evaluation trades aim straight at the pass target, funded trades aim at 1:4 (changed from 1:2 on 18 December 2026 so the plan still wins on coin flips under hard stress). It also takes G1's backup signals, and the account nearest its goal goes next. Only one account holds a position at a time: the firm rejects two of its accounts in a trade together.",
+    "note": "Propr 1-Step Max 50K at $371.25, which needs code MAX4 and four evaluations per order. Plan: 50-point stop, evaluations aim at the pass target, funded 1:4, Engine 4 plus G1's backup signals, the account nearest its goal goes next, one account in a trade at a time.",
     "members": "propr",
     "capFees": 302940.0
   }
