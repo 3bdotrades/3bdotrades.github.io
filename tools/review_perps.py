@@ -80,6 +80,7 @@ class Firm:
     fundedBig: float = 0.   # funded, where the best day is limited: a big day's share of the payout; 0 means a third
     g1: bool = False        # also take G1's backup signals (09:30 to 14:30 New York), as the futures relay sends them
     near: bool = False      # the account nearest its goal takes the next signal, instead of the one that waited longest
+    days: int = 0           # funded, where a payout goes by profitable days (Winter): the days collected before asking
 
 
 # Recurring evaluation prices. No first-purchase rebates.
@@ -136,7 +137,13 @@ NOTES = {
             "The 25K sizes and Classic 5K and 2.5K: the same hours, 50-point stop, funded 1:4. "
             "High Stakes New 10K, 5K and 2.5K: every Engine 4 signal, 50-point stop, funded 1:2. "
             "Summer: Engine 4 from 09:30 to 16:00 plus G1's backup signals, 25-point stop. "
-            "Winter: every Engine 4 signal, 50-point stop, funded big days of 40% of a payout. "
+            "Winter: every Engine 4 signal, 50-point stop in the evaluation. Winter pays by the profitable days since "
+            "the last payout ($200 on 100K): up to $1,000 at 80% with 0 to 7 days, $2,000 at 90% with 8 to 12, $3,000 "
+            "at 100% with 13 or more. A funded Winter account therefore takes a +1% day while its profit is under 2%, "
+            "then +0.22% days on a 200-point stop, and asks once 13 profitable days are in (changed on 19 December "
+            "2026; before that the cap was modelled by payout number, which the firm's page does not say). "
+            "Winter and Summer close an account that loses 3% of the day's opening balance; each trade is sized from "
+            "that balance. "
             "Evaluation big days aim at the step target, never further than 300 points. "
             "In each size an evaluation takes a signal before a funded account: tested against funded first, it made "
             "7% more on coin flips and 13% more on the engines. "
@@ -145,8 +152,8 @@ NOTES = {
             "The5ers allows copying a trade across one's own accounts, but one of its pages ends that at $500,000 of "
             "managed capital and another allows it across the $600,000 of Summer and Winter; that is not settled. "
             "Assumed, not confirmed by The5ers: a funded account and a new evaluation of the same size count as one "
-            "account; index leverage of 1:25 on Summer and Winter; profit above a payout cap stays in the account; "
-            "the Summer fee comes back with the third payout at 90%. NQ futures prices stand in for the NAS100 CFD, "
+            "account; a 3.5% fee on Winter payouts. The Summer fee comes back as Hub Credits, counted as nothing. "
+            "NQ futures prices stand in for the NAS100 CFD, "
             "whose spread is not published; the entry-cost rows cover it. Scaling is left out.",
     "e8": "E8 Pro 50K at $232.90, the $274 list price less 15%. Funded profit is capped at 2% a trade and pays 100%. "
           "Best plan: 50-point stop, evaluation trades aim straight at the pass target, funded trades aim at 1:3. Since 19 December 2026 it also takes G1's backup signals and the account nearest its goal goes next: coin flips make about 20% more at stress, a little less under hard stress. A 100K account was tested and rejected: it loses too often. Only one account holds a position at a time: the firm rejects two of its accounts in a trade together.",
@@ -180,15 +187,29 @@ class Prog:
     activation: float = 0.  # paid when the account is funded
     consistency: bool = False  # funded: the best day must stay under half of the profit withdrawn
     accounts: int = 1       # active accounts allowed, evaluation and funded together
+    # Winter (the5ers.com/winter-plan, 19 Dec 2026): a payout's cap and split go by the profitable days since the
+    # last payout, and the count restarts after each one. (days, cap as a share of the balance, split), rising.
+    tiers: tuple = ()
+    dayMin: float = .005    # what counts as a profitable day, as a share of the balance
+    moving: bool = False    # the daily limit is a share of the day's opening balance, not of the account size
+    payFee: float = 0.      # taken off a payout; worker 18's 3.5% on Winter, not on the firm's page, kept as the worse reading
 
+
+WINTER_TIERS = ((0, .01, .80), (8, .02, .90), (13, .03, 1.))
+# A funded Winter account's day (worker 18's card, 19 Dec 2026): a +1% day while its profit is under 2%, then +0.22%
+# days, all on a 200-point stop; the small days trade 5 lots a 100K once profit is over 2.8%.
+CARD = dict(big=.01, until=.02, small=.0022, stop=200., lean=.028, leanLots=.00005)
 
 CFD = {
     "5hs": Prog((.10, .05), minDays=3, payCaps=(4000.,), minPay=500., refund=.7),
     "5hsc": Prog((.08, .05), minDays=3, payCaps=(4000.,), minPay=500., refund=.7),
     "5hs25": Prog((.10, .05), minDays=3, refund=.7),
     "5hs10": Prog((.10, .05), minDays=3, refund=.7, accounts=3),
-    "5win": Prog((.10, .05), payCaps=(1000., 2000., 3000.), minPay=500., consistency=True, accounts=2),
-    "5sum": Prog((.10, .05), payCaps=(2000.,), minPay=250., consistency=True, refund=.9, refundAt=3, accounts=2),
+    "5win": Prog((.10, .05), minPay=500., consistency=True, accounts=2, tiers=WINTER_TIERS, dayMin=.002, moving=True,
+                 payFee=.035),
+    # Summer's fee comes back as Hub Credits (10% at step 1, 20% at step 2, 70% with the third payout), not cash:
+    # counted as nothing (the5ers.com/summer-plan, 19 Dec 2026).
+    "5sum": Prog((.10, .05), payCaps=(2000.,), minPay=250., consistency=True, accounts=2, moving=True),
     "5sum200": Prog((.10, .05), payCaps=(3000.,), minPay=250., consistency=True, refund=.9, refundAt=3),
     "5sum1": Prog((.10,), minDays=3, payCaps=(2000.,), minPay=250., consistency=True, refund=.9, refundAt=3, accounts=2),
     "5pg": Prog((.10,), minDays=3),
@@ -205,8 +226,9 @@ CFD = {
     "5pg10": Prog((.10,), minDays=3),
     "5bc250": Prog((.06, .06, .06), balances=(100000, 150000, 200000), fundedLoss=.04, activation=280.),
     "5bc20": Prog((.06, .06, .06), balances=(5000, 10000, 15000), fundedLoss=.04, activation=40., accounts=2),
-    "5sum50": Prog((.10, .05), payCaps=(1000.,), minPay=250., consistency=True, refund=.9, refundAt=3, accounts=2),
-    "5win50": Prog((.10, .05), payCaps=(500., 1000., 1500.), minPay=250., consistency=True, accounts=2),
+    "5sum50": Prog((.10, .05), payCaps=(1000.,), minPay=250., consistency=True, accounts=2, moving=True),
+    "5win50": Prog((.10, .05), minPay=250., consistency=True, accounts=2, tiers=WINTER_TIERS, dayMin=.002, moving=True,
+                   payFee=.035),
     "5sum8": Prog((.08, .05), payCaps=(2000.,), minPay=250., consistency=True, refund=.9, refundAt=3, accounts=2),
     "5sum850": Prog((.08, .05), payCaps=(1000.,), minPay=250., consistency=True, refund=.9, refundAt=3, accounts=2),
     "5sum150": Prog((.10,), minDays=3, payCaps=(1000.,), minPay=250., consistency=True, refund=.9, refundAt=3, accounts=2),
@@ -269,8 +291,8 @@ CFD_PLAN = {
     "5hc2": dict(stop=50, fundedRR=4, smallTp=15., hours=RTH),
     "5sum": dict(stop=25, fundedRR=2, smallTp=40., smallMult=3.5, hours=RTH, g1=True),
     "5sum50": dict(stop=25, fundedRR=2, smallTp=40., smallMult=3.5, hours=RTH, g1=True),
-    "5win": dict(stop=50, fundedRR=2, smallTp=25., fundedBig=.4),
-    "5win50": dict(stop=50, fundedRR=2, smallTp=25., fundedBig=.4),
+    "5win": dict(stop=50, fundedRR=2, days=13),
+    "5win50": dict(stop=50, fundedRR=2, days=13),
 }
 FLEET_BEST = {"5cfd": tuple(replace(f, **CFD_PLAN[k]) for k in CFD_PLAN for f in CFD_FIRMS if f.key == k),
               # The five perps firms as one system: each on its own best plan, all fed the same signals.
@@ -524,7 +546,8 @@ class CfdBook(Book):
     """The5ers CFD accounts: several evaluation steps, profitable-day minimums, payouts every 14 days.
 
     An evaluation account is [profit, step, profitable days]; a funded one is
-    [profit, profit left after the last payout, best day since, first session a payout may be asked, payouts so far].
+    [profit, profit left after the last payout, best day since, first session a payout may be asked, payouts so far,
+    profitable days since the last payout].
     Scaling plans are left out: a funded account keeps its starting size.
     """
 
@@ -546,7 +569,7 @@ class CfdBook(Book):
         spent = 0.
         while self.queue and len(self.funded) < f.fundedSeats:
             self.queue.popleft()
-            self.funded.append([0., 0., 0., None, 0])
+            self.funded.append([0., 0., 0., None, 0, 0])
             spent += p.activation
         count = max(0, min(f.evalSeats - len(self.evals) - len(self.queue),
                            p.accounts - len(self.evals) - len(self.queue) - len(self.funded)))
@@ -559,6 +582,9 @@ class CfdBook(Book):
 
     def goal(self, a):
         """Gross profit that fills the next payout's cap; infinite without a cap."""
+        if self.prog.tiers:
+            # Paid by profitable days: nothing fills it until the days are in, then the account sits out.
+            return a[0] if a[5] >= self.firm.days else math.inf
         caps = self.prog.payCaps
         return caps[min(a[4], len(caps) - 1)] / self.firm.split if caps else math.inf
 
@@ -569,6 +595,18 @@ class CfdBook(Book):
         f, p = self.firm, self.prog
         if a[3] is None:
             a[3] = i + p.payGap
+        if p.tiers:
+            if i < a[3] or a[5] < f.days or a[0] - a[1] < p.minPay or not self.consistent(a):
+                return
+            cap, split = next((c, s) for d, c, s in reversed(p.tiers) if a[5] >= d)
+            gross = min(a[0], cap * f.capital)
+            a[4] += 1
+            due = i + self.delay
+            self.due[due] += round(gross * split * (1 - p.payFee), 2)
+            self.payments[due] += 1
+            a[0] -= gross
+            a[1], a[2], a[3], a[5] = a[0], 0., i + p.payGap, 0
+            return
         if i < a[3] or a[0] * f.split < p.minPay or not self.consistent(a):
             return
         gross = min(a[0], self.goal(a))
@@ -587,12 +625,22 @@ class CfdBook(Book):
         loss = (p.fundedLoss or f.loss) if funded else f.loss
         price = self.prices[entry]
         fee = 2 * f.bps * .0001 * price + self.drag
-        budget = min(c * (f.risk or (f.daily or loss) * .94), a[0] + c * loss)
+        # Winter and Summer: the daily limit is a share of the day's opening balance, so a drawn-down account risks less.
+        opened = c + a[0]
+        budget = min((min(c, opened) if p.moving else c) * (f.risk or (f.daily or loss) * .94), a[0] + c * loss)
         most = f.leverage * c / price
+        card = funded and p.tiers and f.days
+        if card:
+            stop = CARD["stop"]
         qty = min(budget / (stop + self.slip + fee), most)
         small = False
         win = .0055 * c  # a small day: the 0.5% that counts as a profitable day, with a margin
-        if funded:
+        if card:
+            big = a[0] < CARD["until"] * c - EPS
+            gain = (CARD["big"] if big else CARD["small"]) * c
+            if not big and a[0] >= CARD["lean"] * c:
+                qty = min(qty, CARD["leanLots"] * c)
+        elif funded:
             gain = qty * (f.fundedRR * stop - fee - TARGET_SLIP)
             goal = self.goal(a)
             if goal < math.inf and p.consistency:
@@ -629,10 +677,12 @@ class CfdBook(Book):
         else:
             raise ValueError(f"Missing exit for bar {entry}")
         a[0] += delta
-        if a[0] <= -c * loss + EPS:
+        if a[0] <= -c * loss + EPS or (p.moving and delta <= -f.daily * opened + EPS):
             return "dead", exit_time
         if funded:
             a[2] = max(a[2], delta)
+            if delta >= p.dayMin * c - EPS:
+                a[5] += 1
             return "keep", exit_time
         if delta >= .005 * c - EPS:
             a[2] += 1
@@ -900,7 +950,7 @@ def main():
             stops={f.key: f.stop for f in FIRMS},
             execution="One trade per account per day, evaluations first. No opposing overlap between the accounts.",
             plans={f.key: dict(stop=f.stop, hours=f.hours or "all", g1=f.g1, smallTp=f.smallTp, smallMult=f.smallMult,
-                               fundedRR=f.fundedRR, fundedBig=f.fundedBig) for f in FIRMS},
+                               fundedRR=f.fundedRR, fundedBig=f.fundedBig, days=f.days) for f in FIRMS},
             limitations="NQ futures bars stand in for the NAS100 CFD. Spread, swaps, news restrictions, scaling, "
                         "discretionary denials and platform outages are excluded.")
     if args.firm:
