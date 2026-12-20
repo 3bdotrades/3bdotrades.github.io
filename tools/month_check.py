@@ -1,7 +1,9 @@
 """Where does each run stand after 21, 42, 63 and 102 sessions, under a hard out-of-pocket limit and a staged start?
 Stress test (2 points of stop slippage, 5 sessions to settlement), coin-flip direction and resampled engines.
-usage: month_check.py five|perps|cfd N [name ...]"""
-import inspect, os, random, sys, textwrap, time
+usage: month_check.py five|perps|cfd N [name ...]
+JOINT=1 gives every fleet the same directions and the same resampled sessions, so their runs can be added up;
+DUMP=file writes each run's cash by session for joint_check.py."""
+import inspect, json, os, random, sys, textwrap, time
 from dataclasses import replace
 from datetime import date, datetime
 from functools import lru_cache
@@ -12,6 +14,13 @@ FLEET, N = sys.argv[1], int(sys.argv[2])
 ONLY = set(sys.argv[3:])
 MARKS = (21, 42, 63, 102)
 INF = float("inf")
+JOINT, DUMP = bool(os.environ.get("JOINT")), os.environ.get("DUMP")
+
+
+def shared(seed, days, table):
+    """One fair direction per signal, keyed by its entry bar, the same for every fleet."""
+    rng = random.Random(seed)
+    return {g["e"]: (1 if rng.random() < .5 else -1) for d in days for g in sorted(table[d], key=lambda g: (g["fill"], g["e"]))}
 
 
 def pct(xs, q):
@@ -84,9 +93,13 @@ if FLEET == "five":
 
     LAG = int(os.environ.get("LAG", RF.STRESS_LAG))
     sim = Staged(days, signals, tsl, arr, **RF.PLAN)
-    samples = list(block_indices(len(days), N, seed=RF.BLOCK_SEED, width=RF.BLOCK_DAYS))
+    samples = list(block_indices(len(days), N)) if JOINT else list(block_indices(len(days), N, seed=RF.BLOCK_SEED, width=RF.BLOCK_DAYS))
     SIGNS = []
     for i in range(N):
+        if JOINT:
+            m = shared(777000 + i, days, signals)
+            SIGNS.append([m[g["e"]] for session in sim.sessions for _, g in session])
+            continue
         rng = random.Random(RF.SEED + i)
         SIGNS.append([1 if rng.random() < .5 else -1 for _ in range(sim.count)])
     A25, A50, B25, B50 = (tuple(range(a, a + 5)) for a in (0, 5, 10, 15))
@@ -94,7 +107,7 @@ if FLEET == "five":
     ALL25 = A25 + B25 + A50 + B50
     MIX = tuple(x for pair in zip(A50, A25, B50, B25) for x in pair)
     PLANS = {"all 20, no limit": (None, ((0, ALL50),))}
-    for L in (3000, 2000, 1500, 1000, 660, 400):
+    for L in (8000, 6000, 5000, 4000, 3000, 2000, 1500, 1000, 660, 400):
         PLANS[f"all 20, limit {L}, 50K first"] = (L, ((0, ALL50),))
     for L in (2000, 1000, 660, 400):
         PLANS[f"all 20, limit {L}, 25K first"] = (L, ((0, ALL25),))
@@ -128,6 +141,9 @@ else:
     DATES = [date.fromisoformat(d).toordinal() for d in days]
 
     def coin(seed):
+        if JOINT:
+            m = shared(seed + 477000, days, gos)
+            return [[(e, t, m[e]) for e, t, _ in day] for day in STREAM]
         rng = random.Random(seed)
         return [[(e, t, 1 if rng.random() < .5 else -1) for e, t, _ in day] for day in STREAM]
     SETS = dict(coin=[coin(300000 + i) for i in range(N)],
@@ -172,8 +188,11 @@ else:
         FULL = {"e8": 8, "mfp": 4, "propr": 8, "tradeify": 2}
         FOUR = ((0, {"e8": 4}), (3000, {"mfp": 4}), (5000, {"e8": 8}), (8000, {"propr": 8}), (12000, {"tradeify": 2}))
         PLANS = {"all four at once, no limit": (INF, ((0, FULL),))}
-        for L in (4000, 2500, 1500, 1000):
+        for L in (20000, 12000, 8000, 6000, 4000, 2500, 1500, 1000):
             PLANS[f"published steps, limit {L}"] = (L, FOUR)
+        for L in (12000, 8000, 6000):
+            PLANS[f"E8 only: 4, 8 at +4000, limit {L}"] = (L, ((0, {"e8": 4}), (4000, {"e8": 8})))
+            PLANS[f"E8 only: 8 at once, limit {L}"] = (L, ((0, {"e8": 8}),))
         for L in (1000, 500):
             PLANS[f"E8 2 then 4 at +700 then steps, limit {L}"] = (
                 L, ((0, {"e8": 2}), (700, {"e8": 4}), (3000, {"mfp": 4}), (5000, {"e8": 8}), (8000, {"propr": 8}), (12000, {"tradeify": 2})))
@@ -232,7 +251,7 @@ else:
         PLANS = {"all 22 at once, no limit": (INF, ((0, FULL),))}
         for L in (2000, 1500, 1000):
             PLANS[f"published steps, limit {L}"] = (L, PUB)
-        for L in (1000, 500):
+        for L in (3000, 2000, 1500, 1000, 500):
             PLANS[f"50K four first, 100K at +300, limit {L}"] = (
                 L, ((0, {"5sum50": 2, "5win50": 2}), (300, {"5sum": 2, "5win": 2}), (800, SMALL), (1500, {"5hsc": 1}), (3000, BIG)))
             PLANS[f"small High Stakes first, limit {L}"] = (
@@ -268,10 +287,17 @@ else:
     def go(plan, kind):
         return [one(s, *plan) for s in SETS[kind]]
 
+KEEP = {}
 for name, plan in PLANS.items():
     if ONLY and not any(o in name for o in ONLY):
         continue
     t0 = time.time()
     for kind in ("coin", "engines"):
-        show(name, kind, go(plan, kind))
+        runs = go(plan, kind)
+        show(name, kind, runs)
+        if DUMP:
+            KEEP.setdefault(name, {})[kind] = [[round(x, 2) for x in d] for d, _ in runs]
     print(f"   ({time.time() - t0:.0f}s)", flush=True)
+if DUMP:
+    with open(DUMP, "w", encoding="utf-8") as fh:
+        json.dump(KEEP, fh)
