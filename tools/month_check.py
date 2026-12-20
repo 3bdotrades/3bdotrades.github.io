@@ -244,7 +244,7 @@ else:
                 return spent
 
         FULL = {k: F[k].evalSeats for k in ORDER}
-        SW = {"5sum": 2, "5win": 2, "5sum50": 2, "5win50": 2}
+        SW = {"5sum": 2, "5win": 2, "5sum50": 2, "5win50": 2}   # as published until 20 Dec 2026
         SMALL = {"5hs10": 3, "5hs5": 3, "5hs2": 3}
         BIG = {"5hs25": 1, "5hc25": 1, "5hc5": 1, "5hc2": 1}
         PUB = ((0, SW), (500, SMALL), (1500, {"5hsc": 1}), (3000, BIG))
@@ -256,8 +256,27 @@ else:
                 L, ((0, {"5sum50": 2, "5win50": 2}), (300, {"5sum": 2, "5win": 2}), (800, SMALL), (1500, {"5hsc": 1}), (3000, BIG)))
             PLANS[f"small High Stakes first, limit {L}"] = (
                 L, ((0, SMALL), (300, {"5sum50": 2, "5win50": 2}), (800, {"5sum": 2, "5win": 2}), (1500, {"5hsc": 1}), (3000, BIG)))
-        for k in ("5win50", "5sum50", "5win", "5sum"):
+        # 20 Dec 2026: the5ers took the Summer plan off sale. The same starts with no Summer account (18 accounts).
+        for L in (4000, 3000, 2000, 1500, 1000):
+            PLANS[f"no Summer A: Winter 50K two first, Winter 100K at +300, limit {L}"] = (
+                L, ((0, {"5win50": 2}), (300, {"5win": 2}), (800, SMALL), (1500, {"5hsc": 1}), (3000, BIG)))
+            PLANS[f"no Summer B: all four Winter first, limit {L}"] = (
+                L, ((0, {"5win50": 2, "5win": 2}), (500, SMALL), (1500, {"5hsc": 1}), (3000, BIG)))
+            PLANS[f"no Summer C: Winter 50K and small High Stakes first, limit {L}"] = (
+                L, ((0, {"5win50": 2, **SMALL}), (500, {"5win": 2}), (1500, {"5hsc": 1}), (3000, BIG)))
+        NOSUM = {k: v for k, v in FULL.items() if k not in ("5sum", "5sum50")}
+        for L in (12000, 8000, 6000):
+            PLANS[f"no Summer B: all four Winter first, limit {L}"] = (
+                L, ((0, {"5win50": 2, "5win": 2}), (500, SMALL), (1500, {"5hsc": 1}), (3000, BIG)))
+        for L in (12000, 8000, 6000, 4000, 3000):
+            PLANS[f"no Summer D: four Winter and small High Stakes first, limit {L}"] = (
+                L, ((0, {"5win50": 2, "5win": 2, **SMALL}), (1500, {"5hsc": 1}), (3000, BIG)))
+            PLANS[f"no Summer E: all 18 at once, limit {L}"] = (L, ((0, NOSUM),))
+        PLANS["no Summer E: all 18 at once, no limit"] = (INF, ((0, NOSUM),))
+        for k in ("5win50", "5win"):
             PLANS[f"2 x {k} alone, limit 500"] = (500, ((0, {k: 2}),))
+        # Summer left the fleet on 20 Dec 2026: the plans that hold a Summer account can no longer be run
+        PLANS = {n: p for n, p in PLANS.items() if all(k in F for _, st in p[1] for k in st)}
 
     REACH = []
 

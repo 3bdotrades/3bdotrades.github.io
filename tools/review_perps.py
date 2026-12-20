@@ -123,20 +123,20 @@ NOTES = {
         "flips under hard stress (4 points of stop slippage, 10 sessions to settlement), with limit entries and "
         "with market entries costing 1.5 points. Vest is out: it fails that test."),
     "5cfd": (
-        "22 accounts at 5% off list. High Stakes, 14: Classic 100K, 25K, 5K and 2.5K; New 25K, three 10K, three "
-        "5K, three 2.5K. Summer 2-Step: two 100K, two 50K. Winter: two 100K, two 50K. Summer and Winter share a "
-        "$600,000 cap. High Stakes Classic 100K: Engine 4 from 09:30 to 16:00 New York, 25-point stop, funded "
+        "18 accounts at 5% off list. High Stakes, 14: Classic 100K, 25K, 5K and 2.5K; New 25K, three 10K, three "
+        "5K, three 2.5K. Winter: two 100K, two 50K. The Summer plan is off sale since 20 Dec 2026 and is left "
+        "out. High Stakes Classic 100K: Engine 4 from 09:30 to 16:00 New York, 25-point stop, funded "
         "1:4. The 25K sizes and Classic 5K and 2.5K: the same hours, 50-point stop, funded 1:4. High Stakes New "
-        "10K, 5K and 2.5K: every Engine 4 signal, 50-point stop, funded 1:2. Summer: Engine 4 from 09:30 to 16:00 "
-        "plus G1's backup signals, 25-point stop. Winter: every Engine 4 signal, 50-point stop in the evaluation. "
+        "10K, 5K and 2.5K: every Engine 4 signal, 50-point stop, funded 1:2. "
+        "Winter: every Engine 4 signal, 50-point stop in the evaluation. "
         "Where three profitable days are needed, an evaluation takes one big day, then small days with a near "
         "target and a far stop. Evaluations take a signal before funded accounts. Winter pays by the profitable "
         "days since the last payout ($200 on 100K): $1,000 at 80% with 0 to 7 days, $2,000 at 90% with 8 to 12, "
         "$3,000 at 100% with 13 or more. A funded Winter account takes a +1% day while its profit is under 2%, "
-        "then +0.22% days on a 200-point stop, and asks at 13 days. Winter and Summer close an account that loses "
+        "then +0.22% days on a 200-point stop, and asks at 13 days. Winter closes an account that loses "
         "3% of the day's opening balance; each trade is sized from that balance. Left out: ProGrowth, Bootcamp "
-        "and Hyper Growth, which lose too often on coin flips. Assumed: a 3.5% fee on Winter payouts; Summer's "
-        "fee refund (Hub Credits) counted as nothing; a funded account and a new evaluation of the same size "
+        "and Hyper Growth, which lose too often on coin flips. Assumed: a 3.5% fee on Winter payouts; "
+        "a funded account and a new evaluation of the same size "
         "count as one account. Not modelled: the NAS100 spread (see the entry-cost rows) and scaling."),
     "e8": (
         "E8 Pro 50K at $232.90 ($274 list less 15%), 100% split. Funded profit is capped at 2% a trade. Plan: "
@@ -281,8 +281,7 @@ CFD_PLAN = {
     "5hc25": dict(stop=50, fundedRR=4, smallTp=15., hours=RTH),
     "5hc5": dict(stop=50, fundedRR=4, smallTp=15., hours=RTH),
     "5hc2": dict(stop=50, fundedRR=4, smallTp=15., hours=RTH),
-    "5sum": dict(stop=25, fundedRR=2, smallTp=40., smallMult=3.5, hours=RTH, g1=True),
-    "5sum50": dict(stop=25, fundedRR=2, smallTp=40., smallMult=3.5, hours=RTH, g1=True),
+    # the5ers took the Summer plan off sale (20 Dec 2026): 5sum and 5sum50 (stop 25, 1:2, G1 backup) are out
     "5win": dict(stop=50, fundedRR=2, days=13),
     "5win50": dict(stop=50, fundedRR=2, days=13),
 }

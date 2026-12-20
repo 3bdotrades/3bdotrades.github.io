@@ -88,21 +88,19 @@ LADDER = dict(
     command="python tools\\perps_scale.py status")
 
 
-# The same for The5ers CFD (trade-alerts-wip tools\\cfd_scale.py; month_check.py, 19 Dec 2026, 300 runs, market entries).
+# The same for The5ers CFD (trade-alerts-wip tools\\cfd_scale.py; month_check.py, 20 Dec 2026, 1,000 runs, market entries).
+# the5ers took the Summer plan off sale that day; without its four accounts the $2,000 limit gave 7.5%.
 CFD_LADDER = dict(
-    limit=2000, runs=1000, title="Start small and add accounts from profit",
-    intro=". Start with the four 50K Summer and Winter accounts ($357.20) and add the rest of the 22 when total profit (payouts and refunds received less everything spent on evaluations) reaches each level.",
-    note="market entries with 1.5 points of entry cost, each account size on its own day plan. The limit is $2,000 because that is where 1% of coin-flip runs end without profit; at $1,500 it is 3.1%. No start is back to zero by session 21 in every run: 15% of coin-flip runs are, 65% by session 42, 86% by session 63.",
-    steps=[dict(at=0, what="2 Summer 50K, 2 Winter 50K", reached=1.0, session=1),
-           dict(at=300, what="Add 2 Summer 100K, 2 Winter 100K", reached=.994, session=32),
-           dict(at=800, what="Add 3 High Stakes New 10K, 3 of 5K, 3 of 2.5K", reached=.988, session=34),
-           dict(at=1500, what="Add High Stakes Classic 100K", reached=.979, session=44),
-           dict(at=3000, what="Add High Stakes New 25K, Classic 25K, Classic 5K, Classic 2.5K", reached=.970, session=53)],
-    results=[dict(label="These steps · coin flip · stress test with 1.5 points of entry cost", mean=40570, median=39398, win=.990, worst=-1996),
-             dict(label="These steps · coin flip · hard stress with that cost", mean=28677, median=26218, win=.978, worst=-2000),
-             dict(label="These steps · engines · stress test with that cost", mean=73343, median=69922, win=1.0, worst=3414),
-             dict(label="A $1,500 limit · coin flip · stress test with that cost", mean=40006, median=39260, win=.969, worst=-1498),
-             dict(label="A $1,000 limit · coin flip · stress test with that cost (300 runs)", mean=39149, median=37413, win=.937, worst=-997)],
+    limit=8000, runs=1000, title="Start with 13 accounts and add five from profit",
+    intro=". Start with the four Winter accounts and the nine small High Stakes New ($783.75) and add the other five of the 18 when total profit (payouts and refunds received less everything spent on evaluations) reaches each level.",
+    note="market entries with 1.5 points of entry cost, each account size on its own day plan. The Summer plan is off sale since 20 Dec 2026, so its four accounts are out. The limit is $8,000 because that is where 1% of coin-flip runs end without profit; at $4,000 it is 4.8%, and the old $2,000 limit gives 7.5% or worse. The deepest a coin-flip run went was $7,837 out. Month one is negative: the typical run is $2,152 out at session 21. 76% of runs are back to zero by session 42, 92% by session 63.",
+    steps=[dict(at=0, what="2 Winter 50K, 2 Winter 100K, 3 High Stakes New 10K, 3 of 5K, 3 of 2.5K", reached=1.0, session=1),
+           dict(at=1500, what="Add High Stakes Classic 100K", reached=.987, session=34),
+           dict(at=3000, what="Add High Stakes New 25K, Classic 25K, Classic 5K, Classic 2.5K", reached=.980, session=41)],
+    results=[dict(label="These steps · coin flip · stress test with 1.5 points of entry cost", mean=38633, median=37004, win=.990, worst=-3499),
+             dict(label="These steps · coin flip · hard stress with that cost", mean=29198, median=27528, win=.961, worst=-7992),
+             dict(label="These steps · engines · stress test with that cost", mean=81351, median=76070, win=1.0, worst=5697),
+             dict(label="A $6,000 limit · coin flip · stress test with that cost", mean=38520, median=36946, win=.988, worst=-5999)],
     command="python tools\\cfd_scale.py status")
 
 # The5ers futures under a hard limit (month_check.py, 20 Dec 2026, 1,000 runs). The ledger is trade-alerts-wip tools\\five_scale.py.
