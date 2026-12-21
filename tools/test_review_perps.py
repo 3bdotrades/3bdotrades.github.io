@@ -2,9 +2,11 @@
 import json
 import unittest
 from dataclasses import replace
-from datetime import date
+from datetime import date, datetime
 
-from review_perps import FIRMS, OUT, Book, aggregate, coin_stream, mfp_units, settlement_gaps, transitions, worst21
+import review_perps
+from review_perps import (BEST, FIRMS, OUT, Book, OpenTape, aggregate, coin_stream, mfp_units, settlement_gaps,
+                          transitions, worst21)
 
 E8, PROPR, MFP = FIRMS
 
@@ -15,6 +17,90 @@ def target(entry, side, tp):
 
 def keep(funded, profit, base, entry, side):
     return "keep", profit, base, 0, entry + 3
+
+
+def bars(start, closes, spread=1.):
+    """Minute bars from a UTC time: (timestamps, [open, high, low, close]) with each bar flat at its close."""
+    first = int(datetime.fromisoformat(start).timestamp()) * 10**9
+    ts = [first + 60 * 10**9 * i for i in range(len(closes))]
+    return ts, [list(closes), [x + spread for x in closes], [x - spread for x in closes], list(closes)]
+
+
+class TestOpenTrades(unittest.TestCase):
+    """Perps trades with no clock exit."""
+
+    def setUp(self):
+        review_perps.HOLD = True
+        self.addCleanup(setattr, review_perps, "HOLD", False)
+        self.addCleanup(review_perps.SIGNAL_TAGS.clear)
+
+    def test_no_close_at_1530_and_funding_moves_an_evaluation_target(self):
+        # 15:20 to 17:19 New York on a Monday: past 15:30, still open; the target is reached at 16:50.
+        ts, arr = bars("2026-10-05T19:20:00+00:00", [100.] * 90 + [131.] * 30)
+        tape = OpenTape(ts, arr, ["NQZ6"] * 120)
+        points, why, (ahead, minute), hours, ref = tape.walk("e8", 0, 1, 30, 25, True, 0.)
+        self.assertEqual((points, why, ahead, minute, hours, ref), (30, "target", 0, 22 * 60 + 50, 1, 0.))
+        # An evaluation has to clear the funding too: 31.6 points of price are needed at 1.6 an hour, the high gives 31.75.
+        for carry, expected in ((1.6, "target"), (1.9, "flatten")):
+            review_perps.CARRY, keep = carry, review_perps.CARRY
+            self.assertEqual(tape.walk("e8", 0, 1, 30, 25, False, 0.)[1], expected)
+            review_perps.CARRY = keep
+
+    def test_contract_change_is_not_a_price_move(self):
+        ts, arr = bars("2026-09-10T14:00:00+00:00", [100.] * 5 + [400.] * 5)
+        tape = OpenTape(ts, arr, ["NQU6"] * 5 + ["NQZ6"] * 5)
+        self.assertEqual(tape.walk("e8", 0, 1, 30, 25, True, 0.)[1], "flatten")
+        self.assertEqual(tape.o, [400.] * 10)
+
+    def test_daily_reset_lifts_the_stop_only_where_the_limit_is_set_from_equity(self):
+        # 23:50 New York at 100, up to 120 before midnight, back to 98 after it: a stop 15 behind the reset price is hit.
+        ts, arr = bars("2026-10-06T03:50:00+00:00", [100.] * 5 + [120.] * 5 + [98.] * 10)
+        tape = OpenTape(ts, arr, ["NQZ6"] * 20)
+        points, why, _, _, ref = tape.walk("mfp", 0, 1, 60, 25, True, 15.)
+        self.assertEqual((why, ref), ("stop", 120. - 100.25))
+        self.assertAlmostEqual(points, 98. - .25 - 100.25)  # the bar opened through the lifted stop
+        for key in ("e8", "propr", "tradeify"):
+            self.assertEqual(tape.walk(key, 0, 1, 60, 25, True, 15.)[1], "flatten")
+
+    def test_tradeify_closes_before_the_weekend(self):
+        ts, arr = bars("2026-10-09T20:30:00+00:00", [100.] * 30)  # Friday 16:30 to 16:59 New York
+        tape = OpenTape(ts, arr, ["NQZ6"] * 30)
+        self.assertEqual(tape.walk("tradeify", 0, 1, 60, 25, True, 15.)[1:3], ("flatten", (0, 22 * 60 + 44)))
+        self.assertEqual(tape.walk("propr", 0, 1, 60, 25, True, 0.)[2], (1, 0))  # open at the end: closes in the next session
+
+    def test_a_held_trade_keeps_its_seat_and_blocks_its_firm(self):
+        firm = replace(BEST["propr"], evalSeats=2, fundedSeats=1)
+        review_perps.SIGNAL_TAGS.update({1: (600, False), 2: (700, False), 3: (600, False), 4: (700, False)})
+        # Entry 1 closes two sessions later at 10:30 New York; everything else at once.
+        step = lambda funded, profit, base, entry, side: ("pass", 0, 0, 0, (2, 990)) if entry == 1 else ("keep", 5., 0, 0, (0, 961))
+        book = Book(firm, step, 4, 1)
+        book.open_day(1)
+        book.trade_day(0, 1, [(1, 0, 1), (2, 0, 1)])
+        self.assertEqual((book.trades, len(book.evals), book.passes), (1, 1, 0))
+        self.assertEqual(book.open_day(2), 0)  # the account in the trade still fills its seat
+        book.trade_day(1, 2, [(3, 0, 1)])
+        self.assertEqual(book.trades, 1)
+        self.assertEqual(book.open_day(3), 0)
+        book.trade_day(2, 3, [(3, 0, 1), (4, 0, 1)])  # 10:00 is before the close, 11:40 is after it
+        self.assertEqual((book.trades, book.passes, len(book.evals), len(book.queue)), (2, 1, 1, 1))
+
+    def test_a_held_trade_can_close_on_a_date_without_entries(self):
+        monday = date(2026, 10, 12).toordinal()
+        firm = replace(BEST["propr"], evalSeats=1, fundedSeats=1)
+        review_perps.SIGNAL_TAGS.update({1: (600, False)})
+        book = Book(firm, lambda *_: ("pay", 0, 0, 300., (1, 900)), 2, 2, gaps=settlement_gaps([monday, monday + 4]))
+        book.queue.append(0)
+        book.open_day(monday)
+        book.trade_day(0, monday, [(1, 0, 1)])
+        self.assertEqual((book.payouts, len(book.funded), book.holding(True)), (0, 0, 1))
+        book.open_day(monday + 4)  # closed on the 13th, paid on the 15th
+        self.assertEqual((book.payouts, book.received, len(book.funded), book.holding(True)), (1, 300., 1, 0))
+
+    def test_exports_say_so(self):
+        for key in ("all", "e8", "propr", "mfp", "tradeify"):
+            self.assertTrue(json.loads(OUT.with_name(f"review-perps-{key}.json").read_text(encoding="utf-8"))["assumptions"]["hold"])
+        for name in ("review-perps.json", "review-perps-5cfd.json"):
+            self.assertNotIn("hold", json.loads(OUT.with_name(name).read_text(encoding="utf-8"))["assumptions"])
 
 
 class TestAccounts(unittest.TestCase):

@@ -121,7 +121,8 @@ NOTES = {
         "MyFundedPerps and Tradeify. The account nearest its goal goes next. Entries are planned as limit orders "
         "at the signal price; stop slippage grows with the position. A firm is in only if its plan wins on coin "
         "flips under hard stress (4 points of stop slippage, 10 sessions to settlement), with limit entries and "
-        "with market entries costing 1.5 points. Vest is out: it fails that test."),
+        "with market entries costing 1.5 points. Vest is out: it fails that test. Trades stay open until their "
+        "stop or target, as the bots trade."),
     "5cfd": (
         "18 accounts at 5% off list. High Stakes, 14: Classic 100K, 25K, 5K and 2.5K; New 25K, three 10K, three "
         "5K, three 2.5K. Winter: two 100K, two 50K. The Summer plan is off sale since 20 Dec 2026 and is left "
@@ -302,7 +303,77 @@ ROTATION, SORT = "funded", "queue"
 FLEET = False  # several perps firms replayed together, each on its own stop and hours
 
 
+# Perps trades stay open until their stop or target, as the bots trade (the owner, 21 Dec 2026). On for the perps pages
+# only: The5ers CFD and the old three-firm set still close at 15:30 New York.
+HOLD = False
+CARRY = .164  # points of funding per hour mark, both directions; 11 live MyFundedPerps trades, 24-27 Nov 2026
 LIMIT_WAIT = 3  # minute bars a limit entry rests before it is cancelled
+
+
+class OpenTape:
+    """Minute bars for trades with no clock exit. A session is a trading day, 18:00 to 17:00 New York.
+
+    Prices before a contract change are shifted by the step at the change, so a held trade sees no false jump.
+    Where a firm sets its daily limit from equity, an open trade's stop follows at each reset, so what it can lose from
+    there stays inside the limit: MyFundedPerps at midnight New York (its bot does this), Tradeify at 16:45. Tradeify
+    cuts leverage to 5x from Friday 16:45, so its trades close on the last bar before that. Propr sets the limit from
+    the balance and E8 from the starting balance: an open trade changes nothing there.
+    """
+
+    def __init__(self, tsl, arr, symbols):
+        import numpy as np
+        import pandas as pd
+        o, h, l, c = (np.array(x, dtype=float) for x in arr)
+        for i in range(1, len(tsl)):
+            if symbols[i] != symbols[i - 1]:
+                step = o[i] - c[i - 1]
+                for x in (o, h, l, c):
+                    x[:i] += step
+        t = pd.to_datetime(np.array(tsl, dtype=np.int64), utc=True).tz_convert("America/New_York")
+        first = lambda late: np.append(False, np.diff((t + late).tz_localize(None).normalize().asi8) != 0).tolist()
+        clock = np.asarray(t.hour * 60 + t.minute)
+        day = (t + pd.Timedelta(hours=6)).tz_localize(None).normalize()
+        self.o, self.h, self.l, self.c = (x.tolist() for x in (o, h, l, c))
+        self.hour = (np.array(tsl, dtype=np.int64) // 3_600_000_000_000).tolist()
+        self.minute = ((clock - 1080) % 1440).tolist()
+        self.session = np.unique(day.asi8, return_inverse=True)[1].tolist()
+        self.resets = dict(mfp=first(pd.Timedelta(0)), tradeify=first(pd.Timedelta(hours=7, minutes=15)))
+        before = np.asarray(day.weekday == 4) & ((clock < 1005) | (clock >= 1080))
+        self.weekend = dict(tradeify=(before & ~np.append(before[1:], False)).tolist())
+
+    def walk(self, key, entry, side, tp, stop, funded, back, wait=0):
+        """(points, reason, (sessions ahead, minute of that session), hour marks, points open at the last reset).
+
+        back: how far the stop may sit from the price at a reset. wait: minutes a limit entry rests, as in limit_walk;
+        0 enters at the open plus a tick. An evaluation's target moves out by the funding paid, so a hit still passes.
+        A trade still open when the bars end closes at the last price in the session after, so it counts for nothing
+        in the real order of days and does not block the firm when days are resampled.
+        """
+        o, h, l, c, hour = self.o, self.h, self.l, self.c, self.hour
+        n, k = len(o), entry
+        if wait:
+            for k in range(entry, min(entry + wait, n)):
+                if (l[k] <= o[entry] - TICK) if side > 0 else (h[k] >= o[entry] + TICK):
+                    break
+            else:
+                return 0., "miss", (0, self.minute[entry]), 0, 0.
+        ent = side * o[entry] + (0. if wait else TICK)
+        stp, tgt, ref, begun = ent - stop, ent + tp, 0., hour[k]
+        resets, weekend, carry = self.resets.get(key), self.weekend.get(key), 0. if funded else CARRY
+        at = lambda j: (self.session[j] - self.session[entry], self.minute[j])
+        for j in range(k, n):
+            if resets and j > k and resets[j]:
+                ref = side * c[j - 1] - ent
+                stp = max(stp, ent + ref - back)
+            O, FAV, ADV = (o[j], h[j], l[j]) if side > 0 else (-o[j], -l[j], -h[j])
+            fresh = wait and j == k  # the bar that filled a limit order: its stop can hit, its target cannot
+            if ADV <= stp:
+                return (stp if fresh else min(stp, O)) - TICK - ent, "stop", at(j), hour[j] - begun, ref
+            if not fresh and FAV >= tgt + carry * (hour[j] - begun):
+                return tp, "target", at(j), hour[j] - begun, ref
+            if weekend and weekend[j]:
+                return side * c[j] - TICK - ent, "flatten", at(j), hour[j] - begun, ref
+        return side * c[-1] - TICK - ent, "flatten", (at(n - 1)[0] + 1, 0), hour[-1] - begun, ref
 
 
 def limit_walk(tsl, arr, g, s, stop_pts, target_pts, wait=LIMIT_WAIT):
@@ -371,6 +442,7 @@ def transitions(firm, slip, walk, prices, drag=0.):
     own = firm.stop if FLEET else None
     STOP = firm.stop if FLEET else globals()["STOP"]
     limit = c * (firm.risk or firm.daily * .94)
+    hold = HOLD
 
     @lru_cache(maxsize=100_000)
     def step(funded, profit, base, entry, side):
@@ -394,7 +466,13 @@ def transitions(firm, slip, walk, prices, drag=0.):
                 gain = min(gain, qty * (firm.evalRR * STOP - fee - TARGET_SLIP))
         # An unreachable target never earns more than a 300-point move.
         tp = min(300, gain / qty + fee + TARGET_SLIP)
-        points, why, exit_time = walk(entry, side, tp) if own is None else walk(entry, side, tp, own)
+        carry = open_then = 0.
+        if hold:
+            back = limit / qty - slip if firm.key in ("mfp", "tradeify") else 0.
+            points, why, exit_time, hours, ref = walk(firm.key, entry, side, tp, STOP, funded, back)
+            carry, open_then = qty * CARRY * hours, qty * ref
+        else:
+            points, why, exit_time = walk(entry, side, tp) if own is None else walk(entry, side, tp, own)
         if why == "miss":
             return "miss", profit, base, 0, -1
         if why == "target":
@@ -406,8 +484,11 @@ def transitions(firm, slip, walk, prices, drag=0.):
             delta = qty * (points - fee)
         else:
             raise ValueError(f"Missing exit for bar {entry}")
+        if funded or why != "target":
+            delta -= carry
         profit += delta
-        if profit <= floor + EPS or (firm.daily and delta <= -c * firm.daily + EPS):
+        # The daily limit counts from the equity at the last reset, open profit included, where a firm sets it so.
+        if profit <= floor + EPS or (firm.daily and delta - open_then <= -c * firm.daily + EPS):
             return "dead", 0, 0, 0, exit_time
         if firm.key == "mfp" and not mfp_units(firm, price, fee, profit):
             return "dead", 0, 0, 0, exit_time
@@ -437,6 +518,34 @@ class Book:
         self.payments = [0] * len(self.due)
         self.buys = self.passes = self.trades = self.payouts = 0
         self.cash = self.received = self.peak = self.mid = 0.
+        self.held = None  # a trade open past its session: (session it closes in, minute, result)
+
+    def book(self, i, today, result, evals, funded):
+        """Apply a closed trade's result on session i; the account goes to the back of its list."""
+        was_funded, event, profit, base, paid = result
+        if event == "pass":
+            self.queue.append(today)
+            self.passes += 1
+        elif event == "pay":
+            due = i + self.delay
+            self.due[due] += paid
+            self.payments[due] += 1
+            funded.append((profit, base, due + 1))
+        elif event == "keep":
+            (funded if was_funded else evals).append((profit, base, 0))
+
+    def release(self, i, today, evals, funded):
+        """Book the held trade if it closes in session i; return the minute it closed, else None."""
+        if self.held is None or self.held[0] != i:
+            return None
+        _, minute, result = self.held
+        self.held = None
+        self.book(i, today, result, evals, funded)
+        return minute
+
+    def holding(self, funded):
+        """Seats of that kind taken by an account in a held trade."""
+        return int(self.held is not None and bool(self.held[2][0]) == funded)
 
     def settle(self, slot):
         self.payouts += self.payments[slot]
@@ -449,18 +558,19 @@ class Book:
         f = self.firm
         if self.gaps:
             # Settle gap payments before purchasing any new accounts.
-            # No fills, promotions or purchases on dates absent from the tape.
+            # No fills, promotions or purchases on dates absent from the tape; a held trade can close there.
             for _ in self.gaps[self.session]:
                 slot = self.settled_through + 1
+                self.release(slot, today, self.evals, self.funded)
                 self.settle(slot)
                 self.between_paid += self.due[slot]
                 self.between_count += self.payments[slot]
                 self.skipped += 1
             self.session += 1
-        while self.queue and len(self.funded) < f.fundedSeats:
+        while self.queue and len(self.funded) + self.holding(True) < f.fundedSeats:
             self.queue.popleft()
             self.funded.append((0., 0., 0))
-        count = f.evalSeats - len(self.evals) - (0 if f.key == "mfp" else len(self.queue))
+        count = f.evalSeats - len(self.evals) - self.holding(False) - (0 if f.key == "mfp" else len(self.queue))
         if f.key == "mfp" and self.received >= 100_000:
             count = 0
         self.evals.extend([(0., 0., 0)] * count)
@@ -485,9 +595,16 @@ class Book:
             ready = deque(sorted(ready, key=lambda a: a[0], reverse=sort == "near"))
             evals = deque(sorted(evals, key=lambda a: a[0], reverse=sort == "near"))
         last_exit, last_side = -1, 0
+        closed = self.release(i, today, used_eval, used_funded)
+        if closed is not None:
+            last_exit = closed
         for entry, fill, side in signals:
             if not ready and not evals:
                 break
+            if self.held is not None:
+                break  # one trade at a time: nothing opens until this one closes, in a later session
+            if HOLD:
+                fill = (SIGNAL_TAGS[entry][0] - 1080) % 1440  # exits are read as minutes of the session
             if fill <= last_exit and (f.key == "mfp" or f.single or side != last_side):
                 continue
             last_side = side
@@ -503,18 +620,15 @@ class Book:
                     (ready if funded else evals).appendleft((profit, base, held))
                     break
                 copies += 1
-                last_exit = max(last_exit, exit_time)
                 self.trades += 1
-                if event == "pass":
-                    self.queue.append(today)
-                    self.passes += 1
-                elif event == "pay":
-                    due = i + self.delay
-                    self.due[due] += paid
-                    self.payments[due] += 1
-                    used_funded.append((profit, base, due + 1))
-                elif event == "keep":
-                    (used_funded if funded else used_eval).append((profit, base, 0))
+                result = (funded, event, profit, base, paid)
+                if HOLD:
+                    ahead, exit_time = exit_time
+                    if ahead:
+                        self.held = (i + ahead, exit_time, result)
+                        break
+                last_exit = max(last_exit, exit_time)
+                self.book(i, today, result, used_eval, used_funded)
         self.evals = list(evals) + used_eval
         self.funded = list(ready) + paused + used_funded
         self.settle(i)
@@ -829,7 +943,7 @@ def entry_cost_row(points, result):
 
 
 def main():
-    global FIRMS, STOP, FLEET, ROTATION
+    global FIRMS, STOP, FLEET, ROTATION, HOLD
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--runs", type=int, default=1000)
     parser.add_argument("--write", action="store_true", help="Replace only data/review-perps.json")
@@ -844,8 +958,11 @@ def main():
         STOP = FIRMS[0].stop
         target = OUT.with_name(f"review-perps-{args.firm}.json")
         ROTATION = FLEET_ROTATION.get(args.firm, "funded")
-    from review_inputs import AUDIT, RP, block_indices, load
-    days, gos, _, tsl, arr = load()
+        HOLD = args.firm != "5cfd"
+        if HOLD and any(f.copies != 1 or not (f.single or f.key == "mfp") for f in FIRMS):
+            parser.error("open trades are replayed one at a time per firm")
+    from review_inputs import AUDIT, RP, block_indices, contract, load
+    days, gos, bars, tsl, arr = load()
     backup = any(f.g1 for f in FIRMS) and args.firm != "5cfd"
     if backup:
         # Engine 4 plus G1's backup entries; each firm then takes the part its plan names.
@@ -870,7 +987,7 @@ def main():
             gos, _ = review_five.with_backup(days, gos, tsl)
         else:
             FLEET = True
-    if args.firm in FLEET_BEST or backup:
+    if args.firm in FLEET_BEST or backup or HOLD:
         from datetime import datetime
         from zoneinfo import ZoneInfo
         FLEET = FLEET or backup
@@ -888,6 +1005,9 @@ def main():
     def walk(entry, side, tp, stop=None):
         return RP.walk(tsl, arr, signals[entry], side, stop or STOP, tp)
 
+    if HOLD:
+        tape = OpenTape(tsl, arr, [contract(x) for x in bars.symbol])
+        walk = lru_cache(maxsize=250_000)(tape.walk)
     samples = list(block_indices(len(days), args.runs))
     out = scenario(days, stream, arr[0], walk, samples, 1.5, 2)
     out["inputs"] = AUDIT
@@ -924,6 +1044,8 @@ def main():
         @lru_cache(maxsize=250_000)
         def resting(entry, side, tp, stop=None):
             return limit_walk(tsl, arr, signals[entry], side, stop or STOP, tp)
+        if HOLD:
+            resting = lru_cache(maxsize=250_000)(lambda *trade: tape.walk(*trade, LIMIT_WAIT))
         limit = lambda slip, delay: dict(entry_cost_row(0., scenario(days, stream, arr[0], resting, samples, slip, delay)),
                                          limit=True, **(dict(stopSlip=slip, settlementDays=delay) if slip > 2 else {}))
         out["entryCost"] += [limit(2, 5), limit(4, 10), dict(entry_cost_row(1.5, scenario(
@@ -944,6 +1066,15 @@ def main():
                                fundedRR=f.fundedRR, fundedBig=f.fundedBig, days=f.days) for f in FIRMS},
             limitations="NQ futures bars stand in for the NAS100 CFD. Spread, swaps, news restrictions, scaling, "
                         "discretionary denials and platform outages are excluded.")
+    if HOLD:
+        out["assumptions"].update(
+            hold=True, carry=CARRY,
+            exits="A trade ends at its stop or target, however long that takes. At MyFundedPerps the stop follows at "
+                  "midnight New York and at Tradeify at 16:45, where the daily limit is set again from equity. Tradeify "
+                  "trades close before Friday 16:45, when leverage is cut to 5x. A held account keeps its seat, its firm "
+                  "opens nothing else, and it trades again from the next session.",
+            limitations="NQ bars proxy perpetual fills: a trade held over a weekend meets the whole move at the Sunday "
+                        "reopening. News restrictions, discretionary denials and venue outages are excluded.")
     if args.firm:
         f = FIRMS[0]
         fleet = args.firm in FLEET_BEST

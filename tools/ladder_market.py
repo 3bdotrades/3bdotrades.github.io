@@ -7,9 +7,9 @@ from functools import lru_cache
 from statistics import fmean, median
 from zoneinfo import ZoneInfo
 import review_perps as R, review_five
-from review_inputs import RP, block_indices, load
+from review_inputs import block_indices, contract, load
 N = int(sys.argv[1])
-days, gos, _, tsl, arr = load()
+days, gos, bars, tsl, arr = load()
 gos, _bk = review_five.with_backup(days, gos, tsl)
 signals = {g["e"]: g for d in days for g in gos[d]}
 NY = ZoneInfo("America/New_York")
@@ -17,13 +17,14 @@ for d in days:
     for g in gos[d]:
         t = datetime.fromtimestamp(g["fill"] / 1e9, NY)
         R.SIGNAL_TAGS[g["e"]] = (t.hour * 60 + t.minute, bool(g.get("backup")))
-R.FLEET = True
+R.FLEET = R.HOLD = True  # trades stay open until their stop or target, as the bots trade (21 Dec 2026)
+TAPE = R.OpenTape(tsl, arr, [contract(x) for x in bars.symbol])
 STREAM = [[(g["e"], g["fill"], g["side"]) for g in gos[d]] for d in days]
 DATES = [date.fromisoformat(d).toordinal() for d in days]
 @lru_cache(maxsize=None)
-def limit_at(stop, entry, side, tp): return R.limit_walk(tsl, arr, signals[entry], side, stop, tp)
+def limit_at(*trade): return TAPE.walk(*trade, R.LIMIT_WAIT)
 @lru_cache(maxsize=None)
-def market_at(stop, entry, side, tp): return RP.walk(tsl, arr, signals[entry], side, stop, tp)
+def market_at(*trade): return TAPE.walk(*trade)
 def coin(seed):
     rng = random.Random(seed)
     return [[(e, t, 1 if rng.random() < .5 else -1) for e, t, _ in day] for day in STREAM]
@@ -39,11 +40,12 @@ class Capped(R.Book):
         f = self.firm
         if self.gaps:
             for _ in self.gaps[self.session]:
-                self.settle(self.settled_through + 1); self.skipped += 1
+                slot = self.settled_through + 1
+                self.release(slot, today, self.evals, self.funded); self.settle(slot); self.skipped += 1
             self.session += 1
-        while self.queue and len(self.funded) < f.fundedSeats:
+        while self.queue and len(self.funded) + self.holding(True) < f.fundedSeats:
             self.queue.popleft(); self.funded.append((0., 0., 0))
-        count = f.evalSeats - len(self.evals) - (0 if f.key == "mfp" else len(self.queue))
+        count = f.evalSeats - len(self.evals) - self.holding(False) - (0 if f.key == "mfp" else len(self.queue))
         if f.key == "mfp" and self.received >= 100_000: count = 0
         count = max(0, count)
         if self.room != INF: count = min(count, max(0, int((self.room + 1e-9) // f.fee)))
@@ -70,7 +72,7 @@ def run(sig, steps, budget, stages, delay):
 
 def steps_for(slip, mode, drag):
     at = limit_at if mode == "limit" else market_at
-    return {k: R.transitions(F[k], slip + R.size_slip(F[k]), lambda e, s, tp, stop: at(stop, e, s, round(tp, 2)), arr[0], drag) for k in ORDER}
+    return {k: R.transitions(F[k], slip + R.size_slip(F[k]), lambda key, e, s, tp, stop, funded, back: at(key, e, s, round(tp, 2), stop, funded, round(back, 2)), arr[0], drag) for k in ORDER}
 
 def pct(xs, q): xs = sorted(xs); return xs[min(len(xs) - 1, int(q * len(xs)))]
 def report(label, stages, slip, delay, mode, drag, kinds=("coin", "engines")):

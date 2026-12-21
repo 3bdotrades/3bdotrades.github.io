@@ -27,8 +27,9 @@ TEXT = {
                "Dry run on your real accounts, nothing sent: `python tools\\e8_bot.py --key-file F`.",
                "Live, started by you only: `python tools\\e8_bot.py --key-file F --send`."],
         open=["With less cash, use the staged start: a $4,000 limit, 4 evaluations first, 8 from $4,000 of profit. "
-              "`python tools\\perps_scale.py status` says what to buy next. On coin flips 87% of those runs end in profit and none loses more than $4,000.",
-              "The bot sends a limit order 5 points through the price, which fills like a market order; the tab's first figures assume a limit resting at the signal price. The first week on live accounts measures the real fill against the signal price."]),
+              "`python tools\\perps_scale.py status` says what to buy next. On coin flips 85% of those runs end in profit and none loses more than $4,000.",
+              "The bot sends a limit order 5 points through the price, which fills like a market order; the tab's first figures assume a limit resting at the signal price. The first week on live accounts measures the real fill against the signal price.",
+              "The bot leaves a trade open over a weekend. E8's rules page does not say whether that is allowed: ask E8 before the first Friday."]),
     "propr": dict(
         page="perps-propr.html", trades="Bot (propr_bot.py)", status="Ready: bot on the peak plan, 180 offline checks pass.",
         steps=["Buy {n} Propr 1-Step Max 50K evaluations (3% daily limit) at {fee} each with code MAX4, four per order: {buy}.",
@@ -40,7 +41,7 @@ TEXT = {
                "Live, started by you only: `python tools\\propr_bot.py --key-file F --send`."],
         open=["This is the firm that needs the most cash. Starting it after E8 or MyFundedPerps has paid out lowers what you put in.",
               "Each trade is about 27 units of the index, and the bot enters at market: check the first fills against the signal price.",
-              "Replace lost evaluations four at a time, when four seats are free, so every order takes MAX4. In the staged start waiting costs nothing; buying them one at a time at the $495 list price takes about a sixth off the coin-flip average (tested 19 December 2026)."]),
+              "Replace lost evaluations four at a time, when four seats are free, so every order takes MAX4. In the staged start waiting costs nothing; buying them one at a time at the $495 list price takes about a sixth off the coin-flip average (tested 21 December 2026)."]),
     "mfp": dict(
         page="perps-mfp.html", trades="Bot (mfp_bot.py, Engine 4 plan)",
         status="Ready: the bot is on the peak plan, 200 offline checks pass, and its Engine 4 plan was opened for live accounts on 19 December 2026. It has not placed a live order on this plan yet.",
@@ -51,40 +52,42 @@ TEXT = {
                "Sandbox run with a test key: `python tools\\mfp_bot.py run --mode sandbox --engine4-plan`.",
                "Live, yours to start: `python tools\\mfp_bot.py run --mode live --engine4-plan`. It asks for the word LIVE and trades Elite 50K accounts only."],
         open=["Your live account list has no Elite 50K account yet; the plan trades only those.",
-              "The bot enters at market; the tab's first figures assume limit entries. With market entries the coin-flip result is about $15,200 instead of $18,500.",
+              "The bot enters at market; the tab's first figures assume limit entries. With market entries the coin-flip result is about $17,500 instead of $21,300.",
               "The old G1 plan for this firm is unchanged and stopped since 29 November. Do not run it and this plan at the same time."]),
     "tradeify": dict(
         page="perps-tradeify.html", trades="By hand", status="No bot: Tradeify's rules prohibit automated trading, so you place these trades yourself.",
         steps=["Buy {n} Tradeify Limitless 50K evaluations (3% daily limit, no consistency rule, reduced fees) at {fee} each with code LAUNCH: {buy}. The code ends on 31 December 2026; after that the price is $708.40.",
                "Start the signal relay so the alerts arrive: `python tools\\e4_relay.py`.",
                "Take Engine 4 signals from 09:30 to 16:00 New York only, one account at a time, each account once a day, funded accounts first.",
-               "Every trade: limit entry at the signal price, 25-point stop, risk 2.8% of the account ($1,410). Evaluations aim at the pass target; funded accounts aim at 100 points (1:4)."],
+               "Every trade: limit entry at the signal price, 25-point stop, risk 2.8% of the account ($1,410). Evaluations aim at the pass target; funded accounts aim at 100 points (1:4).",
+               "Leave the trade open until its stop or target. If it is still open at 16:45 New York, move the stop to 25 points from the price at that moment when that is nearer. On Friday close it before 16:45, when Tradeify cuts leverage to 5x."],
         open=["Whether Tradeify allows more than two evaluations at once is not checked.",
-              "The staged start reaches Tradeify after the LAUNCH code has ended. At the $708.40 list price its coin-flip average is about 7% lower; without Tradeify at all it is about 3% lower (tested 19 December 2026).",
+              "The staged start reaches Tradeify after the LAUNCH code has ended. At the $708.40 list price its coin-flip average is about 9% lower; without Tradeify at all it is about 2% lower (tested 21 December 2026).",
               "By hand you will miss signals the test took. Missed signals lower the result; they do not raise the risk."]),
 }
 
 
 # The staged start under one cash limit: the scaling ledger's steps (trade-alerts-wip tools\\perps_scale.py) and their
-# test of 19 Dec 2026 (addfirm.py: 300 runs of 102 sessions, limit entries, each firm on its peak plan). Typed by hand.
+# test of 21 Dec 2026 (tools\\ladder_market.py 300: 102 sessions, trades open until stop or target, each firm on its
+# peak plan; prices in tools\\ladder_prices.py 300). Typed by hand.
 LADDER = dict(
     limit=4000, runs=300, title="Start small and add firms from profit",
     intro=", all firms together. Start with E8 and add each next firm when total profit (payouts received less everything spent on evaluations) reaches its level.",
     note="limit entries unless a row says market, each firm on its own plan. The bots enter at market; the real entry cost is not measured at E8 or Propr.",
     steps=[dict(at=0, what="E8: 4 evaluations", reached=1.0, session=1),
-           dict(at=3000, what="Add MyFundedPerps: 4 evaluations", reached=.80, session=33),
-           dict(at=5000, what="E8 up to 8 evaluations", reached=.69, session=56),
-           dict(at=8000, what="Add Propr: 8 evaluations", reached=.61, session=64),
-           dict(at=12000, what="Add Tradeify: 2 evaluations, by hand", reached=.45, session=78)],
-    results=[dict(label="These steps · coin flip · stress test", mean=22135, median=10224, win=.853, worst=-3999),
-             # Market entries, as the bots trade (tools\\ladder_market.py 300, 19 Dec 2026, the same 300 runs; prices in tools\\ladder_prices.py).
-             dict(label="These steps · coin flip · stress test, market entries costing 1.5 points", mean=19410, median=9258, win=.843, worst=-3993),
-             dict(label="These steps · coin flip · stress test, market entries costing 2.5 points", mean=9916, median=4628, win=.740, worst=-3993),
-             dict(label="These steps · coin flip · hard stress", mean=2983, median=1726, win=.667, worst=-3993),
-             dict(label="These steps · coin flip · hard stress, market entries costing 1.5 points", mean=2520, median=1299, win=.610, worst=-3999),
-             dict(label="These steps · coin flip · hard stress, market entries costing 2.5 points", mean=1121, median=579, win=.543, worst=-3991),
-             dict(label="These steps · engines · stress test", mean=48194, median=43262, win=.967, worst=-3998),
-             dict(label="E8 alone, 4 then 8 at +$4,000 · coin flip · stress test", mean=9273, median=8735, win=.877, worst=-3987)],
+           dict(at=3000, what="Add MyFundedPerps: 4 evaluations", reached=.81, session=38),
+           dict(at=5000, what="E8 up to 8 evaluations", reached=.71, session=60),
+           dict(at=8000, what="Add Propr: 8 evaluations", reached=.62, session=64),
+           dict(at=12000, what="Add Tradeify: 2 evaluations, by hand", reached=.44, session=65)],
+    results=[dict(label="These steps · coin flip · stress test", mean=23209, median=10537, win=.817, worst=-3995),
+             # Market entries, as the bots trade, on the same 300 runs.
+             dict(label="These steps · coin flip · stress test, market entries costing 1.5 points", mean=19955, median=8571, win=.823, worst=-3983),
+             dict(label="These steps · coin flip · stress test, market entries costing 2.5 points", mean=12388, median=4320, win=.710, worst=-3993),
+             dict(label="These steps · coin flip · hard stress", mean=3698, median=1737, win=.607, worst=-3999),
+             dict(label="These steps · coin flip · hard stress, market entries costing 1.5 points", mean=2036, median=843, win=.553, worst=-3998),
+             dict(label="These steps · coin flip · hard stress, market entries costing 2.5 points", mean=1326, median=725, win=.540, worst=-3998),
+             dict(label="These steps · engines · stress test", mean=43535, median=36198, win=.937, worst=-3990),
+             dict(label="E8 alone, 4 then 8 at +$4,000 · coin flip · stress test", mean=10117, median=9898, win=.847, worst=-3995)],
     command="python tools\\perps_scale.py status")
 
 
