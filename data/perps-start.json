@@ -57,7 +57,7 @@
    "open": [
     "This is the firm that needs the most cash. Starting it after E8 or MyFundedPerps has paid out lowers what you put in.",
     "Each trade is about 27 units of the index, and the bot enters at market: check the first fills against the signal price.",
-    "Replace lost evaluations four at a time, when four seats are free, so every order takes MAX4. In the staged start waiting costs nothing; buying them one at a time at the $495 list price takes about a sixth off the coin-flip average (tested 21 December 2026)."
+    "Replace lost evaluations four at a time, when four seats are free, so every order takes MAX4. In the staged start waiting costs nothing; buying them one at a time at the $495 list price takes about a sixth off the coin-flip average (tested 22 December 2026)."
    ],
    "solo": {
     "firstBuy": 2970.0,
@@ -119,7 +119,7 @@
    ],
    "open": [
     "Whether Tradeify allows more than two evaluations at once is not checked.",
-    "The staged start reaches Tradeify after the LAUNCH code has ended. At the $708.40 list price its coin-flip average is about 9% lower; without Tradeify at all it is about 2% lower (tested 21 December 2026).",
+    "The staged start reaches Tradeify after the LAUNCH code has ended. At the $708.40 list price its coin-flip average is about 7% lower; without Tradeify at all it is about 1% lower (tested 22 December 2026).",
     "By hand you will miss signals the test took. Missed signals lower the result; they do not raise the risk."
    ],
    "solo": {
@@ -141,7 +141,7 @@
   "runs": 300,
   "title": "Start small and add firms from profit",
   "intro": ", all firms together. Start with E8 and add each next firm when total profit (payouts received less everything spent on evaluations) reaches its level.",
-  "note": "limit entries unless a row says market, each firm on its own plan. The bots enter at market; the real entry cost is not measured at E8 or Propr.",
+  "note": "limit entries unless a row says market, each firm on its own plan. A signal against a trade that is open at another firm is skipped. The bots enter at market; the real entry cost is not measured at E8 or Propr.",
   "steps": [
    {
     "at": 0,
@@ -158,70 +158,70 @@
    {
     "at": 5000,
     "what": "E8 up to 8 evaluations",
-    "reached": 0.71,
+    "reached": 0.69,
     "session": 60
    },
    {
     "at": 8000,
     "what": "Add Propr: 8 evaluations",
-    "reached": 0.62,
+    "reached": 0.56,
     "session": 64
    },
    {
     "at": 12000,
     "what": "Add Tradeify: 2 evaluations, by hand",
-    "reached": 0.44,
-    "session": 65
+    "reached": 0.34,
+    "session": 77
    }
   ],
   "results": [
    {
     "label": "These steps \u00b7 coin flip \u00b7 stress test",
-    "mean": 23209,
-    "median": 10537,
-    "win": 0.817,
+    "mean": 16735,
+    "median": 7893,
+    "win": 0.787,
     "worst": -3995
    },
    {
     "label": "These steps \u00b7 coin flip \u00b7 stress test, market entries costing 1.5 points",
-    "mean": 19955,
-    "median": 8571,
-    "win": 0.823,
+    "mean": 13624,
+    "median": 5911,
+    "win": 0.78,
     "worst": -3983
    },
    {
     "label": "These steps \u00b7 coin flip \u00b7 stress test, market entries costing 2.5 points",
-    "mean": 12388,
-    "median": 4320,
-    "win": 0.71,
-    "worst": -3993
+    "mean": 8900,
+    "median": 3561,
+    "win": 0.697,
+    "worst": -3991
    },
    {
     "label": "These steps \u00b7 coin flip \u00b7 hard stress",
-    "mean": 3698,
-    "median": 1737,
-    "win": 0.607,
+    "mean": 3044,
+    "median": 1550,
+    "win": 0.593,
     "worst": -3999
    },
    {
     "label": "These steps \u00b7 coin flip \u00b7 hard stress, market entries costing 1.5 points",
-    "mean": 2036,
-    "median": 843,
-    "win": 0.553,
+    "mean": 1993,
+    "median": 518,
+    "win": 0.527,
     "worst": -3998
    },
    {
     "label": "These steps \u00b7 coin flip \u00b7 hard stress, market entries costing 2.5 points",
-    "mean": 1326,
-    "median": 725,
-    "win": 0.54,
+    "mean": 1286,
+    "median": 730,
+    "win": 0.537,
     "worst": -3998
    },
    {
     "label": "These steps \u00b7 engines \u00b7 stress test",
-    "mean": 43535,
-    "median": 36198,
-    "win": 0.937,
+    "mean": 35371,
+    "median": 24761,
+    "win": 0.92,
     "worst": -3990
    },
    {

@@ -96,9 +96,39 @@ class TestOpenTrades(unittest.TestCase):
         book.open_day(monday + 4)  # closed on the 13th, paid on the 15th
         self.assertEqual((book.payouts, book.received, len(book.funded), book.holding(True)), (1, 300., 1, 0))
 
+    def test_a_signal_against_another_firms_open_trade_is_skipped(self):
+        # Signals at 10:00 long, 11:00, 12:00 and 13:00 short, 14:00 long. E8's trades last 30 minutes. Propr's first
+        # one is open until 12:00, that minute included, so E8 may not go short at 11:00 and 12:00.
+        review_perps.SIGNAL_TAGS.update({k: (540 + 60 * k, False) for k in range(1, 6)})
+        self.addCleanup(setattr, review_perps, "CROSS", False)
+        ends = {"e8": {1: 990, 2: 1050, 3: 1110, 4: 1170, 5: 1230}, "propr": {1: 1080, 4: 1185, 5: 1240}}
+        for cross, expected in ((True, [3, 3]), (False, [5, 3])):
+            review_perps.CROSS = cross
+            books = []
+            for key in ("e8", "propr"):
+                step = lambda funded, profit, base, entry, side, key=key: ("keep", 0., 0, 0, (0, ends[key][entry]))
+                books.append(Book(replace(BEST[key], evalSeats=9, fundedSeats=1), step, 2, 1))
+                books[-1].open_day(1)
+            review_perps.trade_together(books, 0, 1, [(1, 0, 1), (2, 0, -1), (3, 0, -1), (4, 0, -1), (5, 0, 1)])
+            self.assertEqual([b.trades for b in books], expected)
+
+    def test_a_trade_held_overnight_still_blocks_the_other_side(self):
+        review_perps.SIGNAL_TAGS.update({1: (600, False), 2: (600, False), 3: (700, False)})
+        review_perps.CROSS = True
+        self.addCleanup(setattr, review_perps, "CROSS", False)
+        held = Book(replace(BEST["propr"], evalSeats=2, fundedSeats=1), lambda *_: ("keep", 0., 0, 0, (1, 1000)), 3, 1)
+        free = Book(replace(BEST["e8"], evalSeats=4, fundedSeats=1), lambda *_: ("keep", 0., 0, 0, (0, 961)), 3, 1)
+        for i, day in enumerate(([(1, 0, 1)], [(2, 0, -1), (3, 0, -1)])):  # it closes on day two at 10:40, minute 1000
+            for b in (held, free):
+                b.open_day(i + 1)
+            review_perps.trade_together([held, free], i, i + 1, day)
+        self.assertEqual((held.trades, free.trades), (2, 2))
+
     def test_exports_say_so(self):
         for key in ("all", "e8", "propr", "mfp", "tradeify"):
-            self.assertTrue(json.loads(OUT.with_name(f"review-perps-{key}.json").read_text(encoding="utf-8"))["assumptions"]["hold"])
+            said = json.loads(OUT.with_name(f"review-perps-{key}.json").read_text(encoding="utf-8"))["assumptions"]
+            self.assertTrue(said["hold"])
+            self.assertEqual(said.get("cross", False), key == "all")
         for name in ("review-perps.json", "review-perps-5cfd.json"):
             self.assertNotIn("hold", json.loads(OUT.with_name(name).read_text(encoding="utf-8"))["assumptions"])
 

@@ -18,6 +18,7 @@ for d in days:
         t = datetime.fromtimestamp(g["fill"] / 1e9, NY)
         R.SIGNAL_TAGS[g["e"]] = (t.hour * 60 + t.minute, bool(g.get("backup")))
 R.FLEET = R.HOLD = True  # trades stay open until their stop or target, as the bots trade (21 Dec 2026)
+R.CROSS = True  # and no firm opens against another firm's open trade (22 Dec 2026)
 TAPE = R.OpenTape(tsl, arr, [contract(x) for x in bars.symbol])
 STREAM = [[(g["e"], g["fill"], g["side"]) for g in gos[d]] for d in days]
 DATES = [date.fromisoformat(d).toordinal() for d in days]
@@ -74,7 +75,7 @@ def run(sig, steps, budget, stages, delay):
             b.room = budget + sum(x.cash for x in books.values())
             b.open_day(today)
         low = min(low, sum(b.cash for b in books.values()))
-        for b in books.values(): b.trade_day(i, today, s)
+        R.trade_together(list(books.values()), i, today, s)
     return sum(b.cash for b in books.values()), -low, reached
 
 def steps_for(slip, mode, drag):

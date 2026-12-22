@@ -119,10 +119,10 @@ NOTES = {
         "signals. One account in a trade at a time at each firm. MyFundedPerps and Tradeify trade 09:30 to 16:00 "
         "New York; E8 and Propr take every Engine 4 signal plus G1's backup signals. 50K accounts at Propr, "
         "MyFundedPerps and Tradeify. The account nearest its goal goes next. Entries are planned as limit orders "
-        "at the signal price; stop slippage grows with the position. A firm is in only if its plan wins on coin "
+        "at the signal price; stop slippage grows with the position. A firm is in only if its plan, run alone, wins on coin "
         "flips under hard stress (4 points of stop slippage, 10 sessions to settlement), with limit entries and "
         "with market entries costing 1.5 points. Vest is out: it fails that test. Trades stay open until their "
-        "stop or target, as the bots trade."),
+        "stop or target. A signal against a trade that is open at another firm is skipped. Both as the bots trade."),
     "5cfd": (
         "18 accounts at 5% off list. High Stakes, 14: Classic 100K, 25K, 5K and 2.5K; New 25K, three 10K, three "
         "5K, three 2.5K. Winter: two 100K, two 50K. The Summer plan is off sale since 20 Dec 2026 and is left "
@@ -308,6 +308,9 @@ FLEET = False  # several perps firms replayed together, each on its own stop and
 HOLD = False
 CARRY = .164  # points of funding per hour mark, both directions; 11 live MyFundedPerps trades, 24-27 Nov 2026
 LIMIT_WAIT = 3  # minute bars a limit entry rests before it is cancelled
+# Perps firms replayed together never hold opposite trades: a signal against a trade that is open at another firm is
+# skipped, as the bots do (the owner, 22 Dec 2026). Propr forbids the opposite side at another prop firm. Needs HOLD.
+CROSS = False
 
 
 class OpenTape:
@@ -519,6 +522,7 @@ class Book:
         self.buys = self.passes = self.trades = self.payouts = 0
         self.cash = self.received = self.peak = self.mid = 0.
         self.held = None  # a trade open past its session: (session it closes in, minute, result)
+        self.side, self.until = 0, (-1, -1)  # the last trade's side and when it ends: (session, minute)
 
     def book(self, i, today, result, evals, funded):
         """Apply a closed trade's result on session i; the account goes to the back of its list."""
@@ -581,11 +585,14 @@ class Book:
 
     def trade_day(self, i, today, signals):
         """Funded first, then evaluations. Unused accounts get first turn next day."""
+        for _ in self.turns(i, today, signals):
+            pass
+
+    def turns(self, i, today, signals, others=()):
+        """One session, stopping before each signal, so that firms replayed together can take their turns side by side."""
         i += self.skipped  # Eligibility and due dates use the complete settlement calendar.
         f = self.firm
-        if SIGNAL_TAGS:
-            lo, hi = (int(t[:2]) * 60 + int(t[3:]) for t in f.hours.split("-")) if f.hours else (0, 1440)
-            signals = [x for x in signals if (f.g1 if SIGNAL_TAGS[x[0]][1] else lo <= SIGNAL_TAGS[x[0]][0] < hi)]
+        lo, hi = (int(t[:2]) * 60 + int(t[3:]) for t in f.hours.split("-")) if f.hours else (0, 1440)
         used_eval, used_funded = [], []
         ready = deque(a for a in self.funded if a[2] <= i)
         paused = [a for a in self.funded if a[2] > i]
@@ -599,6 +606,9 @@ class Book:
         if closed is not None:
             last_exit = closed
         for entry, fill, side in signals:
+            yield
+            if SIGNAL_TAGS and not (f.g1 if SIGNAL_TAGS[entry][1] else lo <= SIGNAL_TAGS[entry][0] < hi):
+                continue
             if not ready and not evals:
                 break
             if self.held is not None:
@@ -607,6 +617,8 @@ class Book:
                 fill = (SIGNAL_TAGS[entry][0] - 1080) % 1440  # exits are read as minutes of the session
             if fill <= last_exit and (f.key == "mfp" or f.single or side != last_side):
                 continue
+            if any(b.side == -side and b.until >= (i, fill) for b in others):
+                continue  # another firm's trade is open the other way
             last_side = side
             copies = 0
             while copies < f.copies and (ready or evals):
@@ -624,6 +636,7 @@ class Book:
                 result = (funded, event, profit, base, paid)
                 if HOLD:
                     ahead, exit_time = exit_time
+                    self.side, self.until = side, (i + ahead, exit_time)
                     if ahead:
                         self.held = (i + ahead, exit_time, result)
                         break
@@ -834,6 +847,18 @@ class CfdBook(Book):
         self.settle(i)
 
 
+def trade_together(books, i, today, signals):
+    """One session at several firms, signal by signal. With CROSS a firm skips a signal against another firm's open trade."""
+    if not CROSS:
+        for book in books:
+            book.trade_day(i, today, signals)
+        return
+    turns = [b.turns(i, today, signals, [x for x in books if x is not b]) for b in books]
+    for _ in range(len(signals) + 1):
+        for firm in turns:
+            next(firm, None)
+
+
 def worst21(daily):
     """Worst 21-trading-day cash change with all 21 days in the second half."""
     n = len(daily)
@@ -864,8 +889,7 @@ def simulate(steps, dates, streams, delay, *, before_receipts=None):
         peak = max(peak, -cash)
         before_receipts.append(round(cash, 2))
         between_receipts.append(round(between, 2))
-        for book in books:
-            book.trade_day(i, today, signals)
+        trade_together(books, i, today, signals)
         daily.append(round(sum(b.cash for b in books), 2))
     firms = {b.firm.key: b.summary(n) for b in books}
     return dict(net=daily[-1], cashPeak=round(peak, 2), dailyNet=daily, byFirm=firms,
@@ -943,7 +967,7 @@ def entry_cost_row(points, result):
 
 
 def main():
-    global FIRMS, STOP, FLEET, ROTATION, HOLD
+    global FIRMS, STOP, FLEET, ROTATION, HOLD, CROSS
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--runs", type=int, default=1000)
     parser.add_argument("--write", action="store_true", help="Replace only data/review-perps.json")
@@ -959,6 +983,7 @@ def main():
         target = OUT.with_name(f"review-perps-{args.firm}.json")
         ROTATION = FLEET_ROTATION.get(args.firm, "funded")
         HOLD = args.firm != "5cfd"
+        CROSS = HOLD and len(FIRMS) > 1
         if HOLD and any(f.copies != 1 or not (f.single or f.key == "mfp") for f in FIRMS):
             parser.error("open trades are replayed one at a time per firm")
     from review_inputs import AUDIT, RP, block_indices, contract, load
@@ -1075,6 +1100,9 @@ def main():
                   "opens nothing else, and it trades again from the next session.",
             limitations="NQ bars proxy perpetual fills: a trade held over a weekend meets the whole move at the Sunday "
                         "reopening. News restrictions, discretionary denials and venue outages are excluded.")
+    if CROSS:
+        out["assumptions"].update(cross=True, execution="One trade per account per day, funded first. One trade at a time "
+                                  "at each firm. A signal against a trade that is open at another firm is skipped.")
     if args.firm:
         f = FIRMS[0]
         fleet = args.firm in FLEET_BEST
