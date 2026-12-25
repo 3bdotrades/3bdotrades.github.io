@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
-<meta name="description" content="Compare Engine 4 and random directions using the same account and payment rules.">
+<meta name="description" content="The5ers Futures: two profiles, average per month, the coin-flip worst case and the system.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%226%22 fill=%22%23171b21%22/%3E%3Cpath d=%22M7 22l6-6 4 4 8-9%22 stroke=%22%236c9cf0%22 stroke-width=%223%22 fill=%22none%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3C/svg%3E">
 <title>Funded Slots Roadmap</title>
 <style>
@@ -146,16 +146,18 @@ span.pick{cursor:default}
 .sys td{text-align:left;white-space:normal}
 .sys td:first-child{width:7em;color:var(--mute);white-space:nowrap}
 </style>
-<link rel="stylesheet" href="review.css?v=start3">
-<script defer src="review.js?v=skip1"></script>
+<link rel="stylesheet" href="review.css?v=mix1">
+<script defer src="five-mix.js?v=mix1"></script>
 </head>
 <body>
 <main>
   <h1 class="sr">Funded Slots Roadmap</h1>
   <nav class="tabs" aria-label="Fleet"><a class="tab" id="fleet-5ers" href="?fleet=5ers">5ers</a><a class="tab" id="fleet-5cfd" href="5ers-cfd.html">5ers CFD</a><a class="tab" id="fleet-perps" href="perps.html">Perps</a></nav>
-  <section id="review" data-system="five" aria-label="Simulated results"></section>
+  <section id="plan" aria-label="The system and its results"></section>
   <div id="split" hidden>
-    <div class="profiles"><iframe id="pf1" title="Profile 1"></iframe><iframe id="pf2" title="Profile 2"></iframe></div>
+    <details class="live" id="live"><summary>Accounts right now</summary>
+    <div class="profiles"><iframe id="pf1" title="Profile 1"></iframe><iframe id="pf2" title="Profile 2"></iframe></div></details>
+    <p class="note"><a href="5ers-replay.html">Earlier replay (Engine 4 + G1)</a></p>
   </div>
   <div id="one">
   <h2 class="prof" id="prof-h" hidden></h2>
@@ -1080,7 +1082,12 @@ if (TWO_UP){
       if (typeof d.h === 'number' && d.h > 100 && d.h < 30000) frames[i].style.height = Math.ceil(d.h) + 'px';
     });
     // a fresh copy of each profile every minute, so a page update is not hidden behind the browser's kept copy
-    var fresh = '&t=' + Math.floor(Date.now() / 6e4); frames[0].src = '?fleet=5ers&p=1' + fresh; frames[1].src = '?fleet=5ers&p=2' + fresh;
+    // (read when the owner opens "Accounts right now": closed since 26 Dec 2026, "make the page plain")
+    var live = document.getElementById('live');
+    live.addEventListener('toggle', function(){
+      if (!live.open || frames[0].src) return;
+      var fresh = '&t=' + Math.floor(Date.now() / 6e4); frames[0].src = '?fleet=5ers&p=1' + fresh; frames[1].src = '?fleet=5ers&p=2' + fresh;
+    });
   })();
   return;
 }
