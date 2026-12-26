@@ -23,7 +23,8 @@
     root.className = 'report';
     root.innerHTML = `
       <header><h2>The5ers Futures</h2>
-        <p>Two profiles · each 5 × 50K and 5 × 25K · one trade a day per account</p></header>
+        <p>Two profiles · each 5 × 50K and 5 × 25K · one trade a day per account</p>
+        <p class="note-r">Model results on past days the signals were picked from, not live fills. The order bot does not trade this plan yet.</p></header>
       <div class="stats">
         ${card('Average per month, both profiles', net(low('mix').mix.month), `${low('mix').name}<br>${high('mix').name}: ${net(high('mix').mix.month)}`)}
         ${card('Worst case: coin flip, per month', net(low('coin').coin.month), `The signals turn out no better than a coin.<br>With worse fills and late payouts too: ${net(low('coinHard').coinHard.month)}`)}
@@ -58,7 +59,7 @@
       </ol>
       <h3>The day's trade</h3>
       ${table("The day's trade", ['', '50K account', '25K account'], d.trades.map(([name, big, t]) => [`${name}<br>${big ? 'big day' : 'small day'}`, trade(t['50']), trade(t['25'])]), 'plain trades-t')}
-      <p class="note-r">Model results on past days the signals were picked from, not live fills. The order bot does not trade this plan yet.</p>`;
+`;
   }
   root.textContent = 'Loading…';
   fetch('data/five-mix.json', { cache: 'no-store' }).then(r => { if (!r.ok) throw new Error('Missing data'); return r.json(); }).then(render).catch(e => {

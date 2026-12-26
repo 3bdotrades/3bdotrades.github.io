@@ -26,11 +26,11 @@
 // now cover a real purchase of its size within those 30 days instead (taken off the list by a session when that is known).
 // Accounts whose results he gave himself (a session records them; the owner, 20 Nov 2026: "the 50k account passed and 25k
 // blown ... we will start boot on monday when account created as funded"): a file next to the marker, on this PC only
-// (`<marker>.hand`, as BlackArrow's tag ends and size: [{ "end": "289", "k": "50", "from": "2026-11-20T00:00:00+02:00",
+// (`<marker>.hand`, as BlackArrow's tag ends and size: [{ "end": "NNN", "k": "50", "from": "2026-11-20T00:00:00+02:00",
 // "skip": "results" }]) lists them, and what the bot's journal says of them from `from` on is left out: "results" leaves out
 // their passes, losses, wins and blocks (an eval he passed that the5ers then close is not a loss), "all" leaves out their
 // new-account sighting too (an eval that ended before the bot saw it, whose purchase is in the journal already). The bot's
-// tags are BlackArrow's last three digits, so two accounts can share one (two ****290 in Nov 2026): an entry holds only for
+// tags are BlackArrow's last three digits, so two accounts can share one (two did in Nov 2026): an entry holds only for
 // accounts of its size, from its time on.
 // On both profiles, legacy due dates move the original three-part schedule forward.
 // They are recorded as 'u' (scheduled only). Only an actual receipt goes into 'p'.
@@ -330,7 +330,7 @@ async function profile1(o, text, relay, old, state, marker, now, today){
   if (got.last && got.list.length) done.five.fed = got.last;
   const paid = payoutsCome(done.five, today);
   if (!got.list.length && !paid.came.length && o.creditsAs === undefined){ keepPre(withPre); return 'five: nothing new'; }
-  const part = { k: '5ers', n: (top ? top.n : 0) + 1, t: new Date(now).toISOString(), by: BY, five: S.cleanFive(paid.five) };
+  const part = Object.assign({ k: '5ers' }, S.nextVersion(top, now, BY), { five: S.cleanFive(paid.five) });
   const body = JSON.stringify(part), said = [words(done.count), cameWords(paid.came)].filter(Boolean).join(', ');
   if (JSON.stringify(part.five) === JSON.stringify(base)){ keepPre(withPre); return 'five: nothing new'; }
   if (Buffer.byteLength(body) > 4000) return 'five: the part is too long for the relay: left to him';
@@ -347,7 +347,7 @@ async function profile2(o, relay, old, state, now, today){
   if (now - newestEdit(relay, '5ers2') < QUIET_MS && !o.dry) return '';
   const base = S.cleanFive(top.five, true), paid = payoutsCome(base, today);
   if (!paid.came.length) return '';
-  const part = { k: '5ers2', n: top.n + 1, t: new Date(now).toISOString(), by: BY, five: S.cleanFive(paid.five, true) };
+  const part = Object.assign({ k: '5ers2' }, S.nextVersion(top, now, BY), { five: S.cleanFive(paid.five, true) });
   const body = JSON.stringify(part);
   if (Buffer.byteLength(body) > 4000) return 'five2: the part is too long for the relay: left to him';
   if (o.dry) return 'five2 (dry): ' + cameWords(paid.came) + ' | ' + body;

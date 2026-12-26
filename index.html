@@ -1414,11 +1414,19 @@ var LIVE_SITE = /^3bdotrades\.github\.io$/i.test(String((window.location && wind
 var waitFleetSettings = LIVE_SITE && !FIVE && !FRESH;
 var SHARE_URL = 'https://ntfy.sh/funded-slots-roadmap-edits-7c41f9' + (LIVE_SITE ? '' : '-dev'), SHARE_KEY = FLEET.key + (P2 ? '2' : '');
 function cleanKeys(a){ var o = []; (Array.isArray(a) ? a : []).forEach(function(k){ if (typeof k === 'string' && KEY_RX.test(k) && o.indexOf(k) < 0 && o.length < 40) o.push(k); }); return o; }
+// (Anyone can send one: a time more than a day ahead is not taken, and the edit after the highest number there is keeps the
+// number with a later time, so no version sent from outside can stop the later edits. 26 Dec 2026, as in tools/share.js.)
+var V_MAX = 1e12 - 1, V_AHEAD_MS = 864e5;
+function nextVersion(top, now, by){
+  var n = Math.min((top ? top.n : 0) + 1, V_MAX);
+  return { n: n, t: new Date(top && top.n === n ? Math.max(now, Date.parse(top.t) + 1) : now).toISOString(), by: by };
+}
 function cleanVersion(o){
   if (!o || typeof o !== 'object') return null;
   var n = o.n;
-  if (typeof n !== 'number' || !(n >= 1 && n < 1e12) || Math.floor(n) !== n) return null;
+  if (typeof n !== 'number' || !(n >= 1 && n <= V_MAX) || Math.floor(n) !== n) return null;
   if (typeof o.t !== 'string' || !/^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d\.\d{3}Z$/.test(o.t) || typeof o.by !== 'string' || !/^[a-z0-9]{6,16}$/.test(o.by)) return null;
+  if (!(Date.parse(o.t) <= Date.now() + V_AHEAD_MS)) return null;
   var p = { n: n, t: o.t, by: o.by };
   if (!FIVE && o.slotsV === 2) p.slotsV = 2;
   return p;
@@ -1549,8 +1557,8 @@ function shareEdit(){
   shareTimer = setTimeout(function(){
     relayPart().then(function(relay){
       if (mine !== shareSeq) return;                   // edited again meanwhile: that edit sends
-      var top = Math.max(relay.best ? relay.best.n : 0, state.sh ? state.sh.n : 0, keptSeen ? keptSeen.n : 0);
-      state.sh = { n: top + 1, t: new Date().toISOString(), by: state.dev };
+      var top = [relay.best, state.sh, keptSeen].reduce(function(a, b){ return b && (!a || b.n > a.n || (b.n === a.n && b.t > a.t)) ? b : a; }, null);
+      state.sh = nextVersion(top, Date.now(), state.dev);
       if (!FIVE) state.sh.slotsV = 2;
       save();
       return sendPart();

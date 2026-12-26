@@ -92,11 +92,19 @@ function cleanSlots(o){
 }
 function cleanKeys(a){ const o = []; (Array.isArray(a) ? a : []).forEach(k => { if (typeof k === 'string' && KEY_RX.test(k) && o.indexOf(k) < 0 && o.length < 40) o.push(k); }); return o; }
 // a version: n counts the edits of a part, t is when the last one was made, by is the browser that made it
+// Anyone can send one. A time more than a day ahead is not taken, and the edit after the highest number there is keeps the
+// number with a later time, so nobody can send a version that no later edit gets past (26 Dec 2026).
+const V_MAX = 1e12 - 1, V_AHEAD_MS = 864e5;
+function nextVersion(top, now, by){
+  const n = Math.min((top ? top.n : 0) + 1, V_MAX);
+  return { n: n, t: new Date(top && top.n === n ? Math.max(now, Date.parse(top.t) + 1) : now).toISOString(), by: by };
+}
 function cleanVersion(o){
   if (!o || typeof o !== 'object') return null;
   const n = o.n;
-  if (typeof n !== 'number' || !(n >= 1 && n < 1e12) || Math.floor(n) !== n) return null;
+  if (typeof n !== 'number' || !(n >= 1 && n <= V_MAX) || Math.floor(n) !== n) return null;
   if (typeof o.t !== 'string' || !/^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d\.\d{3}Z$/.test(o.t) || typeof o.by !== 'string' || !/^[a-z0-9]{6,16}$/.test(o.by)) return null;
+  if (!(Date.parse(o.t) <= Date.now() + V_AHEAD_MS)) return null;
   return { n: n, t: o.t, by: o.by };
 }
 // is version a newer than version b?
@@ -173,4 +181,4 @@ if (require.main === module){
   if (!process.argv[2]){ console.error('usage: node tools/share.js <folder>'); process.exit(2); }
   pass(process.argv[2]).then(line => console.log(line), e => console.log('shared: ' + String(e && e.message || e).slice(0, 120)));
 }
-module.exports = { relayText: relayText, jLine: jLine, cleanKeys: cleanKeys, cleanSlots: cleanSlots, cleanFive: cleanFive, cleanVersion: cleanVersion, ahead: ahead, cleanPart: cleanPart, readKept: readKept, merge: merge, dump: dump, pass: pass, TOPIC: TOPIC };
+module.exports = { relayText: relayText, jLine: jLine, cleanKeys: cleanKeys, cleanSlots: cleanSlots, cleanFive: cleanFive, cleanVersion: cleanVersion, nextVersion: nextVersion, ahead: ahead, cleanPart: cleanPart, readKept: readKept, merge: merge, dump: dump, pass: pass, TOPIC: TOPIC };
